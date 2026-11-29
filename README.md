@@ -108,6 +108,8 @@ Hai nguồn mâu thuẫn: ghi vào `docs/PROGRESS.md` mục "Mâu thuẫn nguồ
 
 ## 4. Cài đặt lần đầu (Windows)
 
+Dùng Ubuntu thì xem [Chạy demo PMS trên Ubuntu](Prorotype%20Demo_PMS/docs/demo/ubuntu.md). Sau khi cấu hình `.env`, chạy `docker compose up -d --build --wait` để bật toàn bộ demo.
+
 Prototype được dựng và kiểm trên Windows 10/11. Runtime để ở một thư mục riêng, mặc định `D:\DevTools`. Máy không có ổ D thì chọn thư mục khác và đặt biến môi trường `PMS_DEVTOOLS` (ví dụ `C:\DevTools`) cho tài khoản Windows của mình. Mọi script đều đọc biến này.
 
 1. **Cài phần mềm:**

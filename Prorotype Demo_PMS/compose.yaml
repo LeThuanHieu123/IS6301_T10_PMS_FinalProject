@@ -1,0 +1,64 @@
+name: pms-demo
+
+x-backend: &backend-runtime
+  build:
+    context: .
+    target: backend
+  env_file: backend/.env
+  environment:
+    PMS_DB: demo
+    DATABASE_URL: "postgresql+psycopg://pms_app:${PMS_DB_URL_PASSWORD:-${PMS_DB_PASSWORD:?Set PMS_DB_PASSWORD in .env}}@postgres:5432/pms_proto"
+
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_PASSWORD: ${PMS_POSTGRES_ADMIN_PASSWORD:?Set PMS_POSTGRES_ADMIN_PASSWORD in .env}
+      PMS_DB_PASSWORD: ${PMS_DB_PASSWORD:?Set PMS_DB_PASSWORD in .env}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C --locale-provider=icu --icu-locale=vi-VN --auth-host=scram-sha-256"
+      TZ: Asia/Ho_Chi_Minh
+    command: ["postgres", "-c", "timezone=Asia/Ho_Chi_Minh", "-c", "log_timezone=Asia/Ho_Chi_Minh"]
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./scripts/postgres/init-demo.sql:/docker-entrypoint-initdb.d/init-demo.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "pms_app", "-d", "pms_proto"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  prestart:
+    <<: *backend-runtime
+    command: ["python", "prestart.py"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  backend:
+    <<: *backend-runtime
+    depends_on:
+      prestart:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/health', timeout=2).close()"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+
+  web:
+    build:
+      context: .
+      target: web
+    ports:
+      - "127.0.0.1:${PMS_DEMO_PORT:-5173}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/api/health"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  pgdata:
