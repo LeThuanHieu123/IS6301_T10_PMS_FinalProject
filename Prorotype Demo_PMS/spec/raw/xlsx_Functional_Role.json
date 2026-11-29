@@ -1,0 +1,90 @@
+[
+ {
+  "row": 1,
+  "key": "Functional Role và phạm vi dữ liệu",
+  "cells": [
+   "Functional Role và phạm vi dữ liệu"
+  ],
+  "hash": "c6c0b5f2233eaad0"
+ },
+ {
+  "row": 2,
+  "key": "Một tài khoản có thể giữ nhiều role (ví dụ Coordinator vừa là L1 Manager vừa là Employee).",
+  "cells": [
+   "Một tài khoản có thể giữ nhiều role (ví dụ Coordinator vừa là L1 Manager vừa là Employee)."
+  ],
+  "hash": "971201de1644e378"
+ },
+ {
+  "row": 4,
+  "key": "Role code",
+  "cells": [
+   "Role code",
+   "Role",
+   "Phạm vi dữ liệu",
+   "Sub-process",
+   "Làm gì"
+  ],
+  "hash": "26f9327938c4c6ff"
+ },
+ {
+  "row": 5,
+  "key": "ROLE-CHR",
+  "cells": [
+   "ROLE-CHR",
+   "Corporate HR",
+   "Toàn tập đoàn (mọi campus). Mỗi campus có 2 - 3 Corporate HR phụ trách chính, nhưng ai cũng xem và quản lý được mọi campus",
+   "SP1, SP2 (duyệt), SP3 (bổ sung template), SP5 - SP7 (comment, trao đổi), SP8",
+   "Tạo KRA - KPI (kèm target, cách đo, Auto Rating), template, rubric, trọng số; revoke / publish template; duyệt yêu cầu của campus; cấu hình Appraisal Policy; tạo / clone / kích hoạt chu kỳ cho mọi campus; bật / tắt PMS eligible của designation; tạo / khóa / mở khóa tài khoản; comment Mid-Year với nhân viên và L1; trao đổi với L1 ở Year-End; chuẩn hóa, công bố điểm và đóng chu kỳ"
+  ],
+  "hash": "440cf1380fdba314"
+ },
+ {
+  "row": 6,
+  "key": "ROLE-CAHR",
+  "cells": [
+   "ROLE-CAHR",
+   "Campus HR",
+   "Nhân viên thuộc campus của mình",
+   "SP2, SP3, SP5 - SP7",
+   "Tạo / clone và kích hoạt chu kỳ; tạo tài khoản, gán role Campus HR, khóa / mở khóa tài khoản của nhân viên campus mình (trừ tài khoản Corporate HR và nhân sự cấp cao); đề xuất chọn / bỏ / thêm KRA - KPI, trọng số, rubric cho campus rồi gửi Corporate HR duyệt; apply template (trong cửa sổ điều chỉnh, bản đang dùng đổi thì mọi goal sheet của template được áp lại); xử lý ngoại lệ giao mục tiêu; gia hạn tự đánh giá; comment Mid-Year với nhân viên và L1; trao đổi với L1 ở Year-End"
+  ],
+  "hash": "e4b4a2bd63494e02"
+ },
+ {
+  "row": 7,
+  "key": "ROLE-L1",
+  "cells": [
+   "ROLE-L1",
+   "L1 Manager",
+   "Nhân viên báo cáo trực tiếp (Reports To = mình, theo org chart hiện tại); backup resource: direct report của L1 đã nghỉ việc mà chưa có người thay (BR-45)",
+   "SP5, SP6, SP7",
+   "Xem tự đánh giá; Mid-Year: chấm và comment với nhân viên, HR; Year-End: nhận xét từng KPI, trao đổi với Campus HR / Corporate HR; nhập hoặc sửa achievement, chọn mức điểm KPI rồi Submit (Submit xong thì khóa; chấm trễ tối đa theo Appraisal Policy, BR-44). Role tự gán theo org chart cho ai có direct report trong chu kỳ, hoặc là backup resource của L1 đã nghỉ việc"
+  ],
+  "hash": "bcbaa8c2541f50bc"
+ },
+ {
+  "row": 8,
+  "key": "ROLE-EMP",
+  "cells": [
+   "ROLE-EMP",
+   "Employee",
+   "Bản thân",
+   "SP4 - SP8",
+   "Xem và nộp mục tiêu (nộp lại nếu mục tiêu được điều chỉnh), tự đánh giá, comment với L1 và HR (chỉ Mid-Year), xem điểm cuối cùng và nhận xét của L1 sau publish"
+  ],
+  "hash": "b8299ee166702c51"
+ },
+ {
+  "row": 9,
+  "key": "ROLE-SYS",
+  "cells": [
+   "ROLE-SYS",
+   "System",
+   "Không phải người dùng",
+   "SP3, SP5 - SP8",
+   "System task: tự giao mục tiêu, gửi thông báo, đồng bộ achievement, tính điểm, gợi ý mức chuẩn hóa"
+  ],
+  "hash": "509975bb470db888"
+ }
+]

@@ -1,0 +1,139 @@
+# Rules that live only in the docx (not in xlsx Business_Rules), normalized by hand (G1 finding 14). Plan 3.2.
+# A. docx mục 8 "Các điểm đã chốt" (thứ bậc 2): mỗi dòng trỏ tới vế BR đã có, hoặc thành rule DR riêng.
+# B. Câu rule rải trong docx, chưa có trong BR: mỗi DR có đúng một owner (thêm `also` nếu increment khác cũng phải test).
+# check_drift theo dõi hash của bảng mục 8 và của từng mục docx được trích; mục đổi thì phải soát lại rồi stamp.
+
+section8:
+  source: {docx_table_contains: "1 | Thang rating | "}
+  rows:
+    "1": {maps_to: [BR-20.1]}
+    "2": {maps_to: [BR-03.1, BR-04.1]}
+    "3": {maps_to: [BR-02.1, BR-02.2, BR-03.1]}
+    "4": {maps_to: [BR-21.1]}
+    "5": {maps_to: [BR-22.1, BR-23.1]}
+    "6": {maps_to: [BR-25.1, BR-25.2]}
+    "7": {maps_to: [BR-26.1, BR-27.1, BR-27.2]}
+    "8": {maps_to: [BR-05.1, BR-17.1]}
+    "9": {maps_to: [BR-12.1], note: "Dữ liệu tổ chức kiểm ở INC-01 AC-1."}
+    "10": {maps_to: [BR-29.1, BR-29.2, BR-29.3, BR-29.4, BR-45.2, BR-45.3, BR-45.6, BR-45.7]}
+    "11": {scope: out, note: "Ngoài phạm vi; không có test. v9.5: người vào sau 31/07 hoặc nghỉ việc trước khi publish không có rating (dòng 57, BR-13.3, BR-13.5)."}
+    "12": {maps_to: [BR-32.1, BR-32.2, BR-32.3, BR-32.4, BR-32.5, BR-32.6, BR-32.7, BR-23.1]}
+    "13": {maps_to: [menu.yaml], note: "Cây 8 menu; Employee nộp mục tiêu ở menu 3 (INC-5)."}
+    "14": {maps_to: [milestones.yaml]}
+    "15": {maps_to: [BR-16.1, BR-16.2, BR-16.4, BR-33.1, BR-33.2]}
+    "16": {maps_to: [BR-37.1, BR-37.2, BR-37.3, BR-37.4]}
+    "17": {maps_to: [BR-34.1, BR-34.2]}
+    "18": {maps_to: [DR-18, BR-17.3, BR-18.1, BR-18.2, BR-36.7]}
+    "19": {maps_to: [BR-36.1, BR-36.2, BR-36.3, BR-36.9]}
+    "20": {maps_to: [BR-35.1, BR-35.3, BR-35.5, BR-35.7, BR-35.10]}
+    "21": {maps_to: [BR-42.1, BR-42.2]}
+    "22": {maps_to: [BR-38.1, BR-38.2, BR-38.3, BR-38.6, BR-38.7]}
+    "23": {maps_to: [BR-40.1, BR-41.2, BR-40.6]}
+    "24": {maps_to: [BR-41.1, BR-41.3, BR-41.4, BR-41.6]}
+    "25": {maps_to: [BR-40.3, BR-40.4, BR-40.5]}
+    "26": {maps_to: [BR-39.1, BR-39.4, BR-39.6, BR-39.7, BR-39.9]}
+    "27": {scope: project, note: "Phân công và demo; 62 tài khoản (INC-01 AC-2); achievement Automation giả lập (BR-18.1)."}
+    "28": {maps_to: [BR-43.1, BR-43.3, BR-43.4, BR-43.5]}
+    "29": {maps_to: [BR-44.1, BR-44.2, BR-44.3, BR-44.5]}
+    "30": {maps_to: [BR-45.1, BR-45.2]}
+    "31": {maps_to: [permissions.yaml, DR-19], note: "PM-02, PM-40"}
+    "32": {maps_to: [DR-20]}
+    "33": {maps_to: [BR-30.1, BR-30.3, BR-45.1, statuses.yaml], note: "PM-03, TR user_account.unlock_account"}
+    "34": {maps_to: [permissions.yaml], note: "PM-01, PM-02"}
+    "35": {maps_to: [DR-21]}
+    "36": {maps_to: [DR-18, DR-22]}
+    "37": {maps_to: [permissions.yaml, BR-36.5, BR-36.8], note: "VIS-4, VIS-8, PM-31, PM-35"}
+    "38": {maps_to: [DR-23]}
+    "39": {maps_to: [permissions.yaml, statuses.yaml], note: "PM-41; Appraisal Cycle Published → Closed"}
+    "40": {maps_to: [DR-24]}
+    "41": {maps_to: [DR-25]}
+    "42": {maps_to: [DR-26]}
+    "43": {maps_to: [DR-27, DR-28]}
+    "44": {maps_to: [DR-29, BR-36.9]}
+    "45": {maps_to: [DR-30]}
+    "46": {maps_to: [DR-31]}
+    "47": {maps_to: [DR-32]}
+    "48": {maps_to: [DR-33]}
+    "49": {maps_to: [DR-34]}
+    "50": {maps_to: [DR-35, BR-17.1]}
+    "51": {maps_to: [DR-36]}
+    "52": {maps_to: [DR-37, DR-38, permissions.yaml], note: "PM-02"}
+    "53": {maps_to: [DR-39]}
+    "54": {maps_to: [BR-46.1, BR-46.2, BR-46.3, BR-46.4]}
+    "55": {maps_to: [BR-26.2]}
+    "56": {scope: out, note: "Không có quy trình khiếu nại sau publish; không có test."}
+    "57": {maps_to: [BR-13.2, BR-13.3, BR-13.4, BR-13.5]}
+    "58": {maps_to: [BR-43.6]}
+    "59": {maps_to: [BR-13.6, BR-17.5, BR-17.6, BR-42.1, BR-42.2, BR-42.3]}
+    "60": {maps_to: [DR-40, DR-29]}
+    "61": {maps_to: [DR-41]}
+    "62": {maps_to: [DR-42]}
+    "63": {maps_to: [DR-43]}
+    "64": {maps_to: [DR-44, BR-35.11]}
+    "65": {maps_to: [DR-45]}
+    "66": {maps_to: [DR-46]}
+    "67": {maps_to: [DR-47]}
+    "68": {maps_to: [DR-48]}
+    "69": {maps_to: [BR-38.6, BR-38.9, BR-38.10]}
+    "70": {maps_to: [DR-50, DR-51]}
+    "71": {maps_to: [DR-52]}
+
+rules:
+  - {id: DR-18, owner: INC-7, rule: "Hai ô achievement trên mỗi KPI, Mid-Year làm giống Year-End: hệ thống gợi ý mức cho từng bên ở mọi KPI; nhân viên vẫn chọn được mức khác kèm nhận xét (giống L1). Ở Mid-Year, KPI cộng dồn so với mốc giữa năm (BR-17.5).", source: {docx_section: "8.", contains: "Hai ô achievement trên mỗi KPI"}, note: "Bắt buộc nhận xét khi chọn khác mức gợi ý, cho cả nhân viên và L1 (Q-02 chốt 10/11/2026, DR-22)."}
+  - {id: DR-01, owner: INC-1, rule: "Ở màn hình Org Structure, bấm 'Show details' một department thì mở organization chart của department đó.", source: {docx_section: "3.1.", contains: "Show details"}}
+  - {id: DR-02, owner: INC-2, rule: "Nếu ngày khóa rơi vào hoặc trước hạn nộp mục tiêu thì chu kỳ không còn cửa sổ điều chỉnh sau hạn nộp; hệ thống cảnh báo Campus HR lúc kích hoạt.", source: {docx_section: "5.1.2.", contains: "cảnh báo Campus HR lúc kích hoạt"}}
+  - {id: DR-15, owner: INC-2, rule: "Mã policy không trùng (kiểm khi lưu).", source: {docx_section: "5.1.2.", contains: "Mã không trùng"}}
+  - {id: DR-16, owner: INC-2, rule: "Policy dùng chung cho nhiều campus: chỉ cần một chu kỳ đã chốt tới mốc đó là field bị khóa.", source: {docx_section: "5.1.2.", contains: "chỉ cần một chu kỳ đã chốt tới mốc đó"}}
+  - {id: DR-03, owner: INC-3, rule: "Cho lưu khi tổng trọng số khác 100%, nhưng khóa nút Publish; hiện tổng KRA của template và tổng KPI của từng KRA, tô đỏ chỗ chưa đủ.", source: {docx_section: "4.3.", contains: "tô đỏ chỗ chưa đủ"}}
+  - {id: DR-04, owner: INC-3, also: [INC-4], rule: "Campus không thấy template Draft.", source: {sheet: Status_Catalog, key: "Template | Draft"}}
+  - {id: DR-05, owner: INC-3, also: [INC-4], rule: "Hai người cùng sửa một bản: mỗi lần lưu tăng số version của bản ghi; người lưu sau được báo và phải tải lại.", source: {docx_section: "5.2.", contains: "người lưu sau được báo"}}
+  - {id: DR-06, owner: INC-4, rule: "Hai Corporate HR cùng duyệt một yêu cầu: người bấm trước được ghi nhận; người sau thấy 'đã được xử lý bởi …'. Campus phụ trách chỉ để ưu tiên hiển thị.", source: {docx_section: "5.2.", contains: "người bấm trước được ghi nhận"}}
+  - {id: DR-07, owner: INC-4, rule: "Apply nguyên bản gốc: phần riêng cũ của campus (nếu có) thôi hiệu lực, lịch sử vẫn giữ.", source: {docx_section: "5.2.", contains: "thôi hiệu lực, lịch sử vẫn giữ"}}
+  - {id: DR-08, owner: INC-5, rule: "Áp lại xong, hệ thống báo nhân viên và L1.", source: {docx_section: "5.2.", contains: "Áp lại xong, hệ thống báo nhân viên và L1"}}
+  - {id: DR-09, owner: INC-5, rule: "Người được giao sau khi bản đang dùng đổi (nhân viên mới vào) nhận luôn bản mới; từ ngày khóa, version mới không đổi bản đang dùng, kể cả cho nhân viên mới vào.", source: {docx_section: "5.2.", contains: "nhân viên mới vào"}}
+  - {id: DR-10, owner: INC-5, rule: "KPI trọng số 0%: không giao xuống goal sheet; các KPI còn lại của KRA vẫn phải đủ 100%.", source: {docx_section: "6.4.", contains: "KPI 0%: không giao"}}
+  - {id: DR-11, owner: INC-7, rule: "Self rating Year-End đã Submit thì khóa; L1 không sửa được self rating.", source: {docx_section: "4.9.", contains: "L1 không sửa được self rating"}}
+  - {id: DR-12, owner: INC-7, rule: "Hiện cả mức gợi ý và mức L1 chọn, để Corporate HR thấy chỗ L1 đổi.", source: {docx_section: "4.9.", contains: "Hiện cả mức gợi ý và mức L1 chọn"}}
+  - {id: DR-13, owner: INC-8, rule: "Người bị tính 5B phần self có cờ 'Thiếu self-rating' trên Calibration Board.", source: {docx_section: "4.10.", contains: "trên board"}}
+  - {id: DR-14, owner: INC-9, rule: "Sau publish, Dashboard của Campus HR và L1 hiện cả điểm trước và sau chuẩn hóa, ghi rõ nhãn.", source: {docx_section: "5.1.1.", contains: "hiện cả điểm trước và sau chuẩn hóa"}}
+  # v9.3 (BA lead 10/11/2026): câu hỏi Q-01 - Q-23 của plan mục 13, ghi ở docx mục 8 dòng 31 - 51
+  - {id: DR-19, owner: INC-5, rule: "Đổi cờ PMS eligible chỉ ảnh hưởng lần giao mục tiêu sau; goal sheet đã giao giữ nguyên.", source: {docx_section: "8.", contains: "đổi cờ chỉ ảnh hưởng lần giao mục tiêu sau"}}
+  - {id: DR-20, owner: INC-3, also: [INC-5], rule: "Danh sách chức danh áp dụng và Cơ sở áp dụng lưu ở template bản gốc (Corporate HR sửa ở 2.2); cùng chức danh và cùng campus ở hai template Published là ngoại lệ trùng template: publish không chặn, Campus HR chọn một template ở menu 3 (BR-14).", source: {docx_section: "8.", contains: "Danh sách chức danh áp dụng và Cơ sở áp dụng"}, note: "v18 (decision 0018 B1.4)."}
+  - {id: DR-21, owner: INC-2, also: [INC-6, INC-7], rule: "Mốc 'từ ngày' trong bảng mốc chỉ là mốc kế hoạch; hệ thống chỉ chặn / chuyển giai đoạn ở ngày có trong BR / Data_Dictionary (01/06, 31/07, 01/10, hạn tự đánh giá, 15/12, ngày khóa, 01/12).", source: {docx_section: "8.", contains: "Chỉ là mốc kế hoạch"}}
+  - {id: DR-22, owner: INC-7, rule: "Chọn khác mức hệ thống gợi ý thì bắt buộc nhận xét (L1 và nhân viên); nhận xét của nhân viên lưu cùng self rating Year-End, L1 / Campus HR / Corporate HR thấy khi nhân viên Submit.", source: {docx_section: "8.", contains: "Bắt buộc nhận xét, cho cả L1 và nhân viên"}}
+  - {id: DR-23, owner: INC-8, rule: "Normalization Record sang Confirmed khi Corporate HR publish pool; không có nút riêng.", source: {docx_section: "8.", contains: "Hệ thống tự đặt khi Corporate HR publish pool"}}
+  - {id: DR-24, owner: INC-5, rule: "Goal sheet Exception chỉ giao được tới hết ngày đóng Mid-Year (31/07); sau đó giữ Exception, không được đánh giá trong chu kỳ.", source: {docx_section: "8.", contains: "Chỉ giao được tới hết ngày đóng Mid-Year"}}
+  - {id: DR-25, owner: INC-8, rule: "L1 chấm trễ khi pool đã có mức: người mới ở Pre-Normalized, không tự nhận mức; Corporate HR áp mức (có lý do) rồi mới publish được.", source: {docx_section: "8.", contains: "không tự nhận mức của pool"}}
+  - {id: DR-26, owner: INC-8, also: [INC-2], rule: "Báo Corporate HR bắt đầu chuẩn hóa một lần ngày 01/12; L1 Submit trễ sau ngày đó thì báo có người mới vào pool.", source: {docx_section: "8.", contains: "Một lần ngày 01/12 (chu kỳ sang Normalization)"}}
+  - {id: DR-27, owner: INC-7, rule: "Mức đã tắt Enable Rating thì nhân viên cũng không chọn được khi tự chấm.", source: {docx_section: "8.", contains: "cả nhân viên cũng không chọn được"}}
+  - {id: DR-28, owner: INC-8, rule: "Mức gợi ý rơi đúng giữa hai bước 5% thì làm tròn ra xa 0 (-7.5% thành -10%).", source: {docx_section: "8.", contains: "làm tròn ra xa 0"}}
+  - {id: DR-29, owner: INC-5, also: [INC-7], rule: "Campus HR với goal sheet của chính mình chỉ có quyền Employee; goal sheet của Campus HR khác (kể cả cùng campus) thì không xem, không comment, không trao đổi với L1; mọi việc HR trên goal sheet của Campus HR (giao lại, gia hạn, comment Mid-Year, trao đổi Year-End với L1) do Corporate HR làm; Apply, giao tự động, áp lại cho cả campus vẫn gồm các goal sheet này (BR-36.9).", source: {docx_section: "8.", contains: "Với goal sheet của chính mình chỉ có quyền Employee"}}
+  - {id: DR-30, owner: INC-7, rule: "Gia hạn tự đánh giá chỉ trước khi hạn hiện tại qua; nhiều lần được nếu tổng không quá số ngày tối đa của policy; ngày làm việc = thứ Hai tới thứ Sáu, chưa tính ngày lễ.", source: {docx_section: "8.", contains: "Chỉ gia hạn trước khi hạn hiện tại qua"}}
+  - {id: DR-31, owner: INC-8, also: [INC-9], rule: "Goal sheet đã Published giữ L1 lúc publish; L1 hiện tại vẫn xem D9 (lịch sử) của direct report hiện tại.", source: {docx_section: "8.", contains: "Goal sheet đã Published giữ L1 lúc publish"}}
+  - {id: DR-32, owner: INC-1, rule: "Tài khoản chưa có role thấy 1.1 (ghi 'chưa có việc') và 7.1.", source: {docx_section: "8.", contains: "Tài khoản chưa có role"}}
+  - {id: DR-33, owner: INC-2, rule: "Danh mục thông báo 8.4: 21 loại mẫu (v19 thêm Nhắc nộp mục tiêu GOAL_SUBMIT_REMINDER và Yêu cầu được duyệt REQUEST_APPROVED, decision 0022 B5; Nhắc Apply template TEMPLATE_APPLY_REMINDER, decision 0023 B2), chỉ lấy từ BR, system task, mốc ngày đã có và quyết định của BA lead (docs/design/05); người nhận cố định theo BR, chỉ xem; loại nhắc hạn có ít nhất 1 mốc nhắc, mỗi mốc trong -30 đến +30 ngày so với hạn; loại đang tắt thì không gửi (v12, dòng 48). Corporate HR bật / tắt, sửa mẫu, lịch nhắc; Campus HR, L1 Manager, Employee chỉ xem 8.4 (v21, CR-024, decision 0025).", source: {docx_section: "8.", contains: "21 loại mẫu"}}
+  - {id: DR-34, owner: INC-9, rule: "Chu kỳ 2025 là chu kỳ đã Closed (POL-2025, tỷ lệ 20 : 80): cùng 43 người được đánh giá và bộ KRA - KPI hiện tại, đủ mục tiêu, Mid-Year, Year-End, đã chuẩn hóa và publish, chỉ xem. D7 so sánh được 2025 với 2026; D9 có final rating của 2025; điểm 2025 do hệ thống tự tính từ mức chấm sinh sẵn.", source: {docx_section: "8.", contains: "Chu kỳ 2025 là chu kỳ đã xong"}}
+  - {id: DR-35, owner: INC-7, rule: "KPI càng thấp càng tốt mà achievement = 0: gợi ý mức cao nhất đang bật của rubric; nhân viên và L1 vẫn chọn mức khác được.", source: {docx_section: "8.", contains: "Gợi ý mức cao nhất đang bật của rubric"}}
+  - {id: DR-36, owner: INC-5, also: [INC-9], rule: "Người nhiều role: menu 3 là một danh sách gộp có bộ lọc 'Quan hệ' (Của tôi / Direct report / Campus mình); goal sheet của chính mình có dấu 'Của tôi' và đứng đầu (v20, CR-022, không còn cột Quan hệ); nút theo quan hệ với từng dòng; D1 - D10 lấy phạm vi rộng nhất; Overview vẫn 2 tab.", source: {docx_section: "8.", contains: "Menu 3 là một danh sách gộp"}}
+  - {id: DR-37, owner: INC-1, rule: "Employee Directory: Corporate HR, Campus HR thấy cả người đã nghỉ việc (lọc theo trạng thái, mặc định chỉ Active); L1, Employee chỉ thấy người Active.", source: {docx_section: "8.", contains: "Employee Directory và người đã nghỉ"}}
+  - {id: DR-38, owner: INC-1, rule: "Ở 7.2, cột Reports To của Corporate HR / Campus HR ghi tên L1 đã nghỉ kèm '(đã nghỉ)' và backup đang làm thay; org chart, panel 7.1, L1, Employee ghi 'Vị trí trống'.", source: {docx_section: "8.", contains: "cột Reports To của Corporate HR / Campus HR"}}
+  # v9.5 (BA lead 16 - 17/11/2026, decision 0009): docx mục 8 dòng 53 - 57
+  - {id: DR-39, owner: INC-1, rule: "8 chức danh chỉ có ở HQ (DES-DACA, DES-HRD, DES-DOPS, DES-DMKT, DES-CHRM, DES-CHRE, DES-FC, DES-FINS) có PMS eligible = N và không thuộc template nào, giống CEO; không làm đổi số người được đánh giá.", note: "v20 (decision 0024 B6): thêm DES-DOPS, DES-DMKT (chưa có nhân viên mẫu).", source: {docx_section: "8.", contains: "8 chức danh chỉ có ở HQ"}}
+  # v10 (BA lead 18/11/2026, decision 0009 L, N): docx mục 8 dòng 58 - 60
+  - {id: DR-40, owner: INC-1, also: [INC-5, INC-7], rule: "Mỗi campus có 2 - 3 Campus HR (C01: 3, C02 - C05: 2); ai cũng có đủ quyền Campus HR của campus mình; không ai xem hay làm việc HR trên goal sheet của Campus HR khác (Corporate HR làm, DR-29).", source: {docx_section: "8.", contains: "Mỗi campus có 2 - 3 Campus HR (C01"}, note: "CR-006; seed 6 người EMP-074 - EMP-079 kiểm ở INC-1. Số 2 - 3 là dữ liệu mẫu: menu 8.3 không giới hạn số Campus HR của một campus (CR004_2 finding 7)."}
+  # v12 (BA lead 18/11/2026, decision 0010): docx mục 8 dòng 61 - 63, sửa dòng 48; chốt khi xem prototype INC-2
+  - {id: DR-41, owner: INC-2, rule: "Mỗi campus mỗi năm chỉ chạy một chu kỳ: campus đã có chu kỳ từ Active tới Published (chưa Closed) thì chu kỳ khác cùng năm vẫn tạo được ở Draft nhưng không kích hoạt được; nút Kích hoạt ghi lý do.", source: {docx_section: "8.", contains: "Một campus, một chu kỳ mỗi năm"}, note: "Reviewer G4.2 Q1. Ví dụ CYC-2026 C01 Active thì CYC-2026-02 C01 giữ Draft; C02 vẫn kích hoạt CYC-2026 của mình."}
+  - {id: DR-42, owner: INC-2, also: [INC-5], rule: "Sửa chu kỳ: Draft sửa tên và các mốc (trong năm của chu kỳ); từ Active chỉ tên và ngày mở Mid-Year, ngày mở Mid-Year sửa được tới khi bắt đầu giao mục tiêu (đã có goal sheet được giao hoặc đã sang Mid-Year) và chỉ dời về sau ngày hiện tại; Closed chỉ xem; các mốc theo đúng thứ tự thời gian.", source: {docx_section: "8.", contains: "Sửa chu kỳ sau khi tạo"}, note: "INC-5 thêm phần tra goal sheet khi chu kỳ còn Active (services/cycle/stage.py)."}
+  - {id: DR-43, owner: INC-2, also: [INC-8], rule: "Thông báo chưa có policy để kích hoạt chu kỳ và thông báo bắt đầu chuẩn hóa gửi Corporate HR có campus đó trong campus phụ trách; không ai phụ trách thì gửi mọi Corporate HR.", source: {docx_section: "8.", contains: "Thông báo về chu kỳ gửi ai"}, note: "Ví dụ C01: EMP-003 (Director HR, mọi campus), EMP-004, EMP-005, EMP-006; EMP-011 chỉ phụ trách C04 thì không nhận."}
+  # v13 (BA lead 18/11/2026, CR-009, decision 0010 C): docx mục 8 dòng 64, 65; quy ước mã ở mục 7.1
+  - {id: DR-44, owner: INC-2, also: [INC-3, INC-4, INC-5], rule: "Mọi mã của bản ghi tạo trong PMS do hệ thống sinh khi lưu thành công lần đầu theo quy ước mục 7.1 (POL-<năm>, CYC-<năm> theo campus, KRA-<số>, KPI <tiền tố>-<số>, TPL-<số>, REQ-<số>, GS-<năm>-<số nhân viên>; số tiếp theo = số lớn nhất + 1); không ai nhập hay sửa; mã đã cấp không đổi; năm của policy và chu kỳ đặt một lần lúc tạo.", source: {docx_section: "8.", contains: "Mã do hệ thống sinh"}, note: "INC-2: policy, chu kỳ; INC-3: KRA, KPI, template; INC-4: yêu cầu duyệt; INC-5: goal sheet."}
+  - {id: DR-45, owner: INC-2, rule: "Corporate HR tạo, clone, sửa, kích hoạt chu kỳ của mọi campus (tạo mới thì chọn campus, clone thì theo campus của chu kỳ gốc); Campus HR chỉ campus mình; đóng chu kỳ vẫn chỉ Corporate HR.", source: {docx_section: "8.", contains: "Ai tạo chu kỳ"}, note: "PM-09 Corporate HR C R U mọi campus (Role_Permission v13)."}
+  - {id: DR-46, owner: INC-1, rule: "Ở 8.3 Campus HR xem và quản lý tài khoản của nhân viên campus mình: tạo, gán / bỏ role Campus HR, khóa / mở khóa. Không khóa / mở khóa, không sửa role của tài khoản Corporate HR và nhân sự cấp cao (CEO, Director Academics, Director HR, Finance Controller, Principal, Vice Principal); không gán role Corporate HR, không đặt campus phụ trách; không tự khóa, không tự bỏ role của mình.", source: {docx_section: "8.", contains: "Campus HR quản lý tài khoản"}, note: "CR-010 (v14); PM-03 Campus HR C R U / campus. Chức danh cấp cao: DES-CEO, DES-DACA, DES-HRD, DES-FC, DES-PRIN, DES-VP."}
+  # v15 (BA lead 19/11/2026, CR-011, decision 0011 A1): docx mục 8 dòng 67
+  - {id: DR-47, owner: INC-3, also: [INC-4], rule: "Template có rubric chung do hệ thống sinh lúc tạo template (thang 10 mức); rubric từng KPI lấy từ rubric chung (KPI Number: % × target). Corporate HR sửa rubric chung (template Draft / Revoked) thì mọi KPI còn Default đổi theo; KPI đã sửa riêng, dù chỉ một phần, giữ nguyên. Reset rubric của KPI về rubric chung; reset rubric chung về thang 10 mức.", source: {docx_section: "8.", contains: "Rubric chung của template"}, note: "CR-011 (v15), thay bulk chọn KPI của v14. Ví dụ TPL-AST: ACA-02, COM-02, COM-03, VB-04 theo rubric chung; ACA-01 giữ. INC-4: campus vẫn đề xuất rubric từng KPI."}
+  # v16 (BA lead 19/11/2026, CR-012, decision 0012 A1): docx mục 8 dòng 68
+  - {id: DR-48, owner: INC-3, rule: "Chiều tốt của KPI: Higher (càng cao càng tốt) hoặc Lower (càng thấp càng tốt). Lower chỉ đặt được với KPI cách đo Percentage; KPI Number luôn là Higher, lưu Number + Lower thì bị chặn.", source: {docx_section: "8.", contains: "KPI càng thấp càng tốt"}, note: "Cùng luật với BR-42.4 (G4.3 Q2). Ví dụ OPS-02 số lỗi, target 3: 2 lỗi = 150%, ra 1A."}
+  # v18 (BA lead 23/11/2026, CR-018, decision 0018 B4, B5): docx mục 5.2 C, mục 8 dòng 70
+  - {id: DR-50, owner: INC-4, rule: "Danh sách 2.2 có tab Template và Yêu cầu sửa đổi cho Corporate HR (mọi campus) và Campus HR (campus mình). Tab Yêu cầu sửa đổi là danh sách lồng: template rồi các yêu cầu của template đó (mọi status); số trên tab = số template đang có yêu cầu chờ duyệt. Mở yêu cầu thì thấy cả template (bản campus đề xuất), phần đổi có New / Old.", source: {docx_section: "8.", contains: "Tab Yêu cầu sửa đổi ở 2.2"}, note: "Số DR-49 không dùng lại (đã hủy ở CR-014)."}
+  - {id: DR-51, owner: INC-4, rule: "Tab History của template: Corporate HR thấy thay đổi của bản gốc (version, publish, revoke); Campus HR thấy các lần bản đang dùng của campus mình đổi (Apply, theo version mới, được duyệt). Yêu cầu chỉ xem ở tab Yêu cầu sửa đổi.", source: {docx_section: "5.2.", contains: "Tab History của template: Corporate HR thấy thay đổi của bản gốc"}, note: "Tự diễn giải (decision 0018 B5.4): History của Campus HR có thêm dòng 'nhận version vN' (ngày publish), không có log sửa của Corporate HR; yêu cầu bị từ chối / rút không đổi bản đang dùng nên không có dòng."}
+  - {id: DR-52, owner: INC-5, also: [INC-1], rule: "Chức danh cấp lãnh đạo có PMS eligible = N và không thuộc template nào: Principal, Vice Principal (Academic); Director, Vice Director mọi loại (Non-Academic). Họ không có goal sheet, vẫn là L1 của người báo cáo cho mình và vẫn làm backup resource được. Chức danh quản lý khác vẫn Y. Dữ liệu mẫu: 40 chức danh, 43 người được đánh giá; 5 Principal và Vice Principal C01 không có goal sheet.", note: "v20 (decision 0024 B6, B7, CR-023). TPL-LDR bỏ khỏi dữ liệu mẫu.", source: {docx_section: "8.", contains: "Cấp lãnh đạo không được đánh giá"}}

@@ -1,0 +1,434 @@
+[
+ {
+  "row": 1,
+  "key": "Data Flow",
+  "cells": [
+   "Data Flow"
+  ],
+  "hash": "bf98ce6b6187c739"
+ },
+ {
+  "row": 2,
+  "key": "Đọc từ trên xuống theo thứ tự quy trình. Cột cuối là task BPMN tạo ra luồng dữ liệu đó.",
+  "cells": [
+   "Đọc từ trên xuống theo thứ tự quy trình. Cột cuối là task BPMN tạo ra luồng dữ liệu đó."
+  ],
+  "hash": "8af85ca2dae55c5d"
+ },
+ {
+  "row": 4,
+  "key": "#",
+  "cells": [
+   "#",
+   "Sub-process",
+   "Từ (nguồn)",
+   "Đến (đích)",
+   "Dữ liệu / ý nghĩa",
+   "Task BPMN"
+  ],
+  "hash": "01f8a85b3d2dffae"
+ },
+ {
+  "row": 5,
+  "key": "1",
+  "cells": [
+   "1",
+   "Nền",
+   "HRMS (giả lập bằng file import)",
+   "Employee",
+   "Hồ sơ nhân viên: Org Unit, Department, Designation, Reports To, backup resource, trạng thái (Active / Inactive)",
+   "Ngoài BPMN (Dev seed)"
+  ],
+  "hash": "1af039ca11f20a9f"
+ },
+ {
+  "row": 6,
+  "key": "2",
+  "cells": [
+   "2",
+   "SP1",
+   "Corporate HR",
+   "KPI Library",
+   "Tạo KRA - KPI với target, cách đo, Auto Rating (status Draft → Active)",
+   "Create KPI parameter library (KRA - KPI)"
+  ],
+  "hash": "88335e4c1d961bfc"
+ },
+ {
+  "row": 7,
+  "key": "3",
+  "cells": [
+   "3",
+   "SP1",
+   "KPI Library (Active)",
+   "Template + Template KPI line",
+   "Chọn KPI Active, đặt trọng số 2 tầng (target, Auto Rating đọc từ KPI); lưu được khi chưa đủ 100%",
+   "Create Designation Based Template Library"
+  ],
+  "hash": "614406a9f9dfe1ce"
+ },
+ {
+  "row": 8,
+  "key": "4",
+  "cells": [
+   "4",
+   "SP1",
+   "Rating Scale (hard-code)",
+   "Rubric (Default)",
+   "Hệ thống sinh rubric chung của template và default rubric 10 mức cho từng KPI line (lấy từ rubric chung) của template mới",
+   "Create Designation Based Template Library → Check Template Rubric"
+  ],
+  "hash": "0f30394d9b1d9784"
+ },
+ {
+  "row": 9,
+  "key": "5",
+  "cells": [
+   "5",
+   "SP1",
+   "Corporate HR",
+   "Rubric (Customized)",
+   "Sửa achievement range / description của một KPI, hoặc bulk cả template (template Draft hoặc đang Revoked)",
+   "Customize Rubric's Score Range or Description for each KPI"
+  ],
+  "hash": "d1f04ca5ca0894c8"
+ },
+ {
+  "row": 10,
+  "key": "6",
+  "cells": [
+   "6",
+   "SP1 → SP2",
+   "Template (Published)",
+   "Campus Template (status New)",
+   "Template được công bố xuống campus khi đủ điều kiện (BR-38); mọi campus trong Cơ sở áp dụng nhận status New",
+   "Publish Library for Campus Level"
+  ],
+  "hash": "f3e4de4d511b90b1"
+ },
+ {
+  "row": 11,
+  "key": "7",
+  "cells": [
+   "7",
+   "SP2",
+   "Campus HR",
+   "Campus Request → Corporate HR",
+   "Đề xuất chọn / bỏ / thêm KRA - KPI, trọng số, rubric cho campus (không có target, Auto Rating)",
+   "Configure Template Library or its Rubric → Send for Approval"
+  ],
+  "hash": "a1c17aba4a490170"
+ },
+ {
+  "row": 12,
+  "key": "8",
+  "cells": [
+   "8",
+   "SP2",
+   "Corporate HR",
+   "Campus Template",
+   "Approved (bản campus có hiệu lực) hoặc Rejected (quay lại bước xem library)",
+   "Approve / Reject Change Request"
+  ],
+  "hash": "1b680c9e051ef86d"
+ },
+ {
+  "row": 13,
+  "key": "9",
+  "cells": [
+   "9",
+   "SP2 → SP3",
+   "Bản đang dùng của campus + Employee.Designation",
+   "Goal Sheet",
+   "Giao theo chức danh, chụp KPI, trọng số, target, rubric vào goal sheet (snapshot)",
+   "Apply Template Library to Employee → Automatically Assign Goal"
+  ],
+  "hash": "776d8c81ac62990b"
+ },
+ {
+  "row": 14,
+  "key": "10",
+  "cells": [
+   "10",
+   "SP3 → SP1",
+   "Goal Sheet (thiếu template)",
+   "Notification → Corporate HR, Campus HR",
+   "Báo designation chưa có template để bổ sung (Campus HR của campus cũng nhận)",
+   "Notify Corporate HR"
+  ],
+  "hash": "18c064919fd16c79"
+ },
+ {
+  "row": 15,
+  "key": "11",
+  "cells": [
+   "11",
+   "SP3 → SP4",
+   "Goal Sheet (Assigned)",
+   "Employee",
+   "Thông báo nhân viên vào xem mục tiêu",
+   "Notify Employee"
+  ],
+  "hash": "adca296caa2df6b6"
+ },
+ {
+  "row": 16,
+  "key": "12",
+  "cells": [
+   "12",
+   "SP4",
+   "Employee",
+   "Goal Sheet",
+   "Xác nhận mục tiêu (status Goal Submitted)",
+   "Submit Goal"
+  ],
+  "hash": "c278db38f417b69a"
+ },
+ {
+  "row": 17,
+  "key": "13",
+  "cells": [
+   "13",
+   "SP5",
+   "Employee",
+   "Goal Line (MY self rating) → L1",
+   "Tự chấm Mid-Year từng KPI: nhập Achievement (Emp.), chọn mức (chỉ để tham khảo)",
+   "Conduct / Submit Self-Rating"
+  ],
+  "hash": "6f79c5d62512b5fa"
+ },
+ {
+  "row": 18,
+  "key": "14",
+  "cells": [
+   "14",
+   "SP5, SP6",
+   "Employee ↔ L1 ↔ Campus HR / Corporate HR",
+   "Feedback (phase MY)",
+   "Comment chung và trên từng KPI, không giới hạn số lượt, không có nút Yes / No; khóa khi mở Year-End (BR-16)",
+   "Comment / Respond / Notify"
+  ],
+  "hash": "34a14fe9b669154d"
+ },
+ {
+  "row": 19,
+  "key": "15",
+  "cells": [
+   "15",
+   "SP6",
+   "L1 Manager",
+   "Goal Line (MY L1 rating) → Employee",
+   "L1 chấm Mid-Year, nhân viên xem và comment",
+   "Rate Employee Goal → Submit Manager Rating"
+  ],
+  "hash": "b078a5a841355725"
+ },
+ {
+  "row": 20,
+  "key": "16",
+  "cells": [
+   "16",
+   "SP7",
+   "Hệ thống ngoài (CRM, tài chính, LMS, helpdesk, chấm công)",
+   "Goal Line (ô achievement của nhân viên và của L1)",
+   "Auto Rating = On: đồng bộ số vào cả hai ô achievement và gợi ý mức; nhân viên sửa được ô của mình, L1 sửa được ô của mình",
+   "Rating Data? = Automation Input"
+  ],
+  "hash": "2bc7e6d8a0b7623f"
+ },
+ {
+  "row": 21,
+  "key": "17",
+  "cells": [
+   "17",
+   "SP7",
+   "L1 Manager",
+   "Goal Line.ye_l1_achievement, ye_l1_level",
+   "Auto Rating = Off: ô Achievement (Manager) điền sẵn số của nhân viên, L1 sửa được; hệ thống tính progress, so với achievement range, gợi ý mức; L1 chọn mức",
+   "Input Achievement → Rate score based on associated Rubric"
+  ],
+  "hash": "8bf3c67eb7cc0229"
+ },
+ {
+  "row": 22,
+  "key": "18",
+  "cells": [
+   "18",
+   "SP8",
+   "Goal Line (mức self, mức L1) + trọng số 2 tầng",
+   "Goal Sheet.ye_self_score, ye_l1_score, pre_norm_score",
+   "Hệ thống tính điểm KPI Year-End (30% self + 70% L1), điểm KRA và điểm Year-End (số lẻ) trước chuẩn hóa",
+   "Calculate Score pre Normalization"
+  ],
+  "hash": "2b0b16b1adbd2c5f"
+ },
+ {
+  "row": 23,
+  "key": "19",
+  "cells": [
+   "19",
+   "SP8",
+   "Goal Sheet theo calibration pool (campus)",
+   "Calibration Board",
+   "Bell curve Ideal / Actual, thẻ từng mức, mức gợi ý theo pool",
+   "Review Rating Score Pre Normalization"
+  ],
+  "hash": "643ae3ffd7370060"
+ },
+ {
+  "row": 24,
+  "key": "20",
+  "cells": [
+   "20",
+   "SP8",
+   "Corporate HR + Normalization Level",
+   "Normalization Record → Goal Sheet.final_score / final_level",
+   "Chọn Scale Up / Scale Down / No Change cho pool hoặc từng người, hệ thống tính lại, lặp tới khi hài lòng",
+   "Scale Up / Keep (No Change) / Scale Down → Re-Calculate Rating Score"
+  ],
+  "hash": "35ce3fdd5aaf6908"
+ },
+ {
+  "row": 25,
+  "key": "21",
+  "cells": [
+   "21",
+   "SP8",
+   "Goal Sheet (Published)",
+   "Employee",
+   "Nhân viên xem final rating, điểm self, điểm L1 và nhận xét của L1 (không gồm trao đổi nội bộ L1 ↔ HR)",
+   "Publish Final Rating Score & Feedback → View Final Rating"
+  ],
+  "hash": "3c61b05dfb1da027"
+ },
+ {
+  "row": 26,
+  "key": "22",
+  "cells": [
+   "22",
+   "SP7",
+   "Employee",
+   "Goal Line.ye_self_achievement, ye_self_level → L1",
+   "Tự chấm Year-End từng KPI: nhập Achievement (Emp.), hệ thống gợi ý mức, nhân viên chọn mức (phần self chiếm 30% điểm Year-End theo POL-2026); quá hạn gia hạn thì hệ thống ghi 5B (BR-34)",
+   "Conduct / Submit Self-Rating (Year-End)"
+  ],
+  "hash": "8d35bf6ffe56f5e8"
+ },
+ {
+  "row": 27,
+  "key": "23",
+  "cells": [
+   "23",
+   "SP7",
+   "Campus HR (Corporate HR với goal sheet của Campus HR)",
+   "Goal Sheet.self_due_date",
+   "Gia hạn tự đánh giá Year-End cho từng người, tối đa số ngày làm việc của Appraisal Policy, kèm lý do",
+   "Ngoài BPMN (BR-34)"
+  ],
+  "hash": "65ec3688399ddc0e"
+ },
+ {
+  "row": 28,
+  "key": "24",
+  "cells": [
+   "24",
+   "SP2 → SP8",
+   "Corporate HR → Appraisal Policy",
+   "Appraisal Cycle.policy_code → Goal Sheet",
+   "Chu kỳ chốt policy Active theo campus + năm lúc kích hoạt; hệ thống đọc số ngày khóa và số ngày Submit lại khi áp lại mục tiêu, số ngày gia hạn khi Campus HR gia hạn, hạn chấm tối đa của L1 khi khóa phần chấm của L1, tỷ lệ Self : L1 khi tính điểm Year-End",
+   "Create / Clone new Appraisal Cycle; Apply Template Library to Employee; Calculate Score pre Normalization (BR-35)"
+  ],
+  "hash": "3b9d4a495523ec01"
+ },
+ {
+  "row": 29,
+  "key": "25",
+  "cells": [
+   "25",
+   "SP1 → SP2",
+   "Corporate HR",
+   "Template (Revoked → Published, version mới) → Campus Template",
+   "Revoke template để sửa; mọi campus áp dụng thành Revoked, yêu cầu đang chờ thành Withdrawn; publish lại thì version mới, mọi campus áp dụng về New",
+   "Ngoài BPMN (BR-38, BR-41)"
+  ],
+  "hash": "c13852f5cee4c9b5"
+ },
+ {
+  "row": 30,
+  "key": "26",
+  "cells": [
+   "26",
+   "SP2 → SP4",
+   "Campus Template (Campus HR Apply bản mới trong cửa sổ điều chỉnh: theo version mới hoặc bản đã duyệt)",
+   "Goal Sheet (về Assigned) → Employee",
+   "Áp lại cho mọi goal sheet của template ở campus; nhân viên xem New / Old và Submit lại trước hạn",
+   "Apply Template Library to Employee (BR-39)"
+  ],
+  "hash": "bbdeff6e29878e7c"
+ },
+ {
+  "row": 31,
+  "key": "27",
+  "cells": [
+   "27",
+   "SP7",
+   "L1 ↔ Campus HR / Corporate HR",
+   "Feedback (Year-End nội bộ)",
+   "Trao đổi nhiều vòng về rating đã Submit; Employee không thấy; không mở lại rating",
+   "Ngoài BPMN (BR-37)"
+  ],
+  "hash": "65e123f19d920031"
+ },
+ {
+  "row": 32,
+  "key": "28",
+  "cells": [
+   "28",
+   "SP5, SP6",
+   "System",
+   "Goal Sheet (MY Completed, my_incomplete)",
+   "Hết 31/07 tự đóng Mid-Year; thiếu self hoặc L1 rating thì gắn cờ \"Mid-Year chưa hoàn tất\" (BR-43)",
+   "Ngoài BPMN (BR-43)"
+  ],
+  "hash": "4a3fcdd9c494ba6d"
+ },
+ {
+  "row": 33,
+  "key": "29",
+  "cells": [
+   "29",
+   "SP7 → SP8",
+   "Appraisal Policy.l1_late_last_date",
+   "Goal Sheet (YE Manager-Missing, l1_missing)",
+   "L1 chấm trễ được tới hết hạn chấm tối đa của policy, không ai phải bấm gia hạn; quá hạn thì hệ thống khóa, người đó không vào chuẩn hóa (BR-44)",
+   "Ngoài BPMN (BR-44)"
+  ],
+  "hash": "7b8d45a0e49a83c3"
+ },
+ {
+  "row": 34,
+  "key": "30",
+  "cells": [
+   "30",
+   "Nền → SP5 - SP7",
+   "HRMS (Employee Inactive, Reports To, backup resource)",
+   "Goal Sheet (L1 hiện tại / backup làm thay)",
+   "L1 nghỉ việc chưa có người thay: backup resource làm thay; có người thay: L1 mới làm tiếp; lưu người thực sự Submit (BR-29, BR-45)",
+   "Ngoài BPMN (BR-45)"
+  ],
+  "hash": "106c70986ef217c1"
+ },
+ {
+  "row": 35,
+  "key": "31",
+  "cells": [
+   "31",
+   "SP5 - SP7",
+   "Employee, L1 Manager",
+   "KPI Attachment",
+   "Tải tài liệu lên từng KPI khi tự đánh giá / khi chấm (không bắt buộc); khóa khi bên đó Submit; ai thấy rating của bên nào thì thấy file của bên đó (BR-46)",
+   "Ngoài BPMN (BR-46)"
+  ],
+  "hash": "aa6afa0931518f07"
+ }
+]

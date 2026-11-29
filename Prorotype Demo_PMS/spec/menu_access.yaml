@@ -1,0 +1,22 @@
+# Menu / sub-menu visible per role, normalized by hand from xlsx Menu_Structure (v11):
+# table 1 (menu, sub menu, "Ai dùng") and table 2 "Menu theo role và phạm vi dữ liệu" (empty cell = role does not see the menu).
+# A user sees the union of the menus of all his roles (e.g. Campus HR is also Employee, so sees menu 6).
+# Scope inside each screen comes from permissions.yaml, not from here. Owner P3 (shell); re-tested with real roles in INC-5.
+source: {sheet: Menu_Structure, tables: ["menu", "Menu theo role và phạm vi dữ liệu"]}
+menus:
+  - {id: MN-1.1, menu: "1. Dashboard", sub: "1.1 Overview (trang mặc định)", CHR: Y, CAHR: Y, L1: Y, EMP: Y}
+  # v9.5 (decision 0009, CR-003, CR-004): bỏ sub menu 1.2; 10 trang D1 - D10 mở từ thẻ, biểu đồ và danh sách "Tất cả báo cáo" trong Overview.
+  - {id: MN-2.1, menu: "2. Appraisal Parameter Library", sub: "2.1 KRA - KPI Library", CHR: Y, CAHR: Y, L1: N, EMP: N}
+  - {id: MN-2.2, menu: "2. Appraisal Parameter Library", sub: "2.2 Designation Based Template Library", CHR: Y, CAHR: Y, L1: N, EMP: N}
+  - {id: MN-3, menu: "3. Employee Goal Setting", sub: "(một màn hình)", CHR: Y, CAHR: Y, L1: Y, EMP: Y}
+  - {id: MN-4, menu: "4. Normalization", sub: "(một màn hình)", CHR: Y, CAHR: N, L1: N, EMP: N}
+  - {id: MN-5, menu: "5. Team Appraisal Review", sub: "(một màn hình, 2 tab)", CHR: N, CAHR: N, L1: Y, EMP: N}
+  - {id: MN-6, menu: "6. My Appraisal Rating & Review", sub: "Appraisal Review (một màn hình, 2 tab)", CHR: N, CAHR: N, L1: N, EMP: Y, note: "Bảng theo role ghi Campus HR 'Có (Campus HR cũng được đánh giá)' và L1 'Có, nếu cũng là Employee': cả hai thấy menu 6 nhờ role Employee."}
+  - {id: MN-7.1, menu: "7. Organization", sub: "7.1 Org Structure", CHR: Y, CAHR: Y, L1: Y, EMP: Y}
+  - {id: MN-7.2, menu: "7. Organization", sub: "7.2 Employee Directory", CHR: Y, CAHR: Y, L1: Y, EMP: Y, note: "Q-16 (v9.3), decision 0008 (v9.4): L1 và Employee xem 7.2 theo PM-02 (đơn vị mình; người làm ở HQ: mọi campus; L1 thêm direct report)."}
+  - {id: MN-8.1, menu: "8. Configuration", sub: "8.1 Appraisal Policy", CHR: Y, CAHR: Y, L1: N, EMP: N}
+  - {id: MN-8.2, menu: "8. Configuration", sub: "8.2 Appraisal Cycle", CHR: Y, CAHR: Y, L1: N, EMP: N}
+  - {id: MN-8.3, menu: "8. Configuration", sub: "8.3 Access Management", CHR: Y, CAHR: Y, L1: N, EMP: N}
+  - {id: MN-8.4, menu: "8. Configuration", sub: "8.4 Notification", CHR: Y, CAHR: Y, L1: Y, EMP: Y, note: "v21 (CR-024, decision 0025): mọi role xem, chỉ Corporate HR sửa (PM-38). L1 và Employee thấy nhóm 8 chỉ có 8.4."}
+# Tài khoản chưa có role nào (Q-18, DR-32, docx mục 8 dòng 47): thấy 1.1 (ghi "chưa có việc") và 7.1.
+no_role: [MN-1.1, MN-7.1]

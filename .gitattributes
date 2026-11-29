@@ -1,0 +1,3 @@
+# Keep every file byte-for-byte as committed (no CRLF/LF conversion), so the hashes in spec/ and the
+# drift check give the same result on every machine (CONTRIBUTING.md mục 6).
+* -text

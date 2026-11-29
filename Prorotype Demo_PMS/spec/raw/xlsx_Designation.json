@@ -1,0 +1,674 @@
+[
+ {
+  "row": 1,
+  "key": "Designation",
+  "cells": [
+   "Designation"
+  ],
+  "hash": "c17f19632b45a636"
+ },
+ {
+  "row": 2,
+  "key": "Chức danh thuộc một phòng ban (dữ liệu từ HRMS). Employee Category lấy theo chức danh. Cột \"Template áp dụng\" chỉ để tra cứu: suy ra từ Template_Library, Designation không lưu template. Đồ án dùng 40 chức danh tiêu biểu; 16 chức danh thêm ở bản 20 chưa có nhân viên mẫu. Cấp lãnh đạo (Principal, Vice Principal; Director, Vice Director mọi loại) có PMS eligible = N, không thuộc template nào.",
+  "cells": [
+   "Chức danh thuộc một phòng ban (dữ liệu từ HRMS). Employee Category lấy theo chức danh. Cột \"Template áp dụng\" chỉ để tra cứu: suy ra từ Template_Library, Designation không lưu template. Đồ án dùng 40 chức danh tiêu biểu; 16 chức danh thêm ở bản 20 chưa có nhân viên mẫu. Cấp lãnh đạo (Principal, Vice Principal; Director, Vice Director mọi loại) có PMS eligible = N, không thuộc template nào."
+  ],
+  "hash": "a1851cbe42beaf56"
+ },
+ {
+  "row": 4,
+  "key": "Designation code",
+  "cells": [
+   "Designation code",
+   "Tên (EN)",
+   "Tên (VN)",
+   "Dept code",
+   "Department",
+   "Employee category",
+   "PMS eligible",
+   "Template áp dụng (suy ra từ Template_Library)",
+   "Số nhân viên mẫu"
+  ],
+  "hash": "250eb1e0671763e2"
+ },
+ {
+  "row": 5,
+  "key": "DES-CEO",
+  "cells": [
+   "DES-CEO",
+   "Chief Executive Officer",
+   "Tổng Giám đốc",
+   "DEP-MGT",
+   "Corporate Management",
+   "Non-Academic",
+   "N",
+   "",
+   "1"
+  ],
+  "hash": "004b3560044826d5"
+ },
+ {
+  "row": 6,
+  "key": "DES-DACA",
+  "cells": [
+   "DES-DACA",
+   "Director, Academics",
+   "Giám đốc Học thuật",
+   "DEP-MGT",
+   "Corporate Management",
+   "Academic",
+   "N",
+   "",
+   "1"
+  ],
+  "hash": "afaa054ac1bc4539"
+ },
+ {
+  "row": 7,
+  "key": "DES-HRD",
+  "cells": [
+   "DES-HRD",
+   "Director, Human Resources",
+   "Giám đốc Nhân sự",
+   "DEP-HR",
+   "Human Resources",
+   "Non-Academic",
+   "N",
+   "",
+   "1"
+  ],
+  "hash": "d39a6d00f1a5b1c6"
+ },
+ {
+  "row": 8,
+  "key": "DES-CHRM",
+  "cells": [
+   "DES-CHRM",
+   "Manager, Corporate HR (HRBP)",
+   "Trưởng nhóm Nhân sự Tập đoàn",
+   "DEP-HR",
+   "Human Resources",
+   "Non-Academic",
+   "N",
+   "",
+   "5"
+  ],
+  "hash": "39ccbcafac9275ed"
+ },
+ {
+  "row": 9,
+  "key": "DES-CHRE",
+  "cells": [
+   "DES-CHRE",
+   "Executive, Corporate HR (HRBP)",
+   "Chuyên viên Nhân sự Tập đoàn",
+   "DEP-HR",
+   "Human Resources",
+   "Non-Academic",
+   "N",
+   "",
+   "6"
+  ],
+  "hash": "ee9ede4ce3ce8fd1"
+ },
+ {
+  "row": 10,
+  "key": "DES-FC",
+  "cells": [
+   "DES-FC",
+   "Finance Controller",
+   "Kiểm soát viên Tài chính",
+   "DEP-FIN",
+   "Finance",
+   "Non-Academic",
+   "N",
+   "",
+   "1"
+  ],
+  "hash": "4b99d2800d7b58dd"
+ },
+ {
+  "row": 11,
+  "key": "DES-FINS",
+  "cells": [
+   "DES-FINS",
+   "Sr Executive, Finance",
+   "Chuyên viên chính Tài chính",
+   "DEP-FIN",
+   "Finance",
+   "Non-Academic",
+   "N",
+   "",
+   "1"
+  ],
+  "hash": "145400f8b6304792"
+ },
+ {
+  "row": 12,
+  "key": "DES-DOPS",
+  "cells": [
+   "DES-DOPS",
+   "Director, Operations",
+   "Giám đốc Vận hành",
+   "DEP-MGT",
+   "Corporate Management",
+   "Non-Academic",
+   "N",
+   "",
+   "0"
+  ],
+  "hash": "046df712d03154a0"
+ },
+ {
+  "row": 13,
+  "key": "DES-DMKT",
+  "cells": [
+   "DES-DMKT",
+   "Director, Marketing & Admissions",
+   "Giám đốc Marketing & Tuyển sinh",
+   "DEP-MGT",
+   "Corporate Management",
+   "Non-Academic",
+   "N",
+   "",
+   "0"
+  ],
+  "hash": "afb59aa98385f360"
+ },
+ {
+  "row": 14,
+  "key": "DES-PRIN",
+  "cells": [
+   "DES-PRIN",
+   "Principal",
+   "Hiệu trưởng",
+   "DEP-SLA",
+   "School Leadership & Administration",
+   "Academic",
+   "N",
+   "",
+   "5"
+  ],
+  "hash": "362782a878dbcf5f"
+ },
+ {
+  "row": 15,
+  "key": "DES-VP",
+  "cells": [
+   "DES-VP",
+   "Vice Principal",
+   "Phó Hiệu trưởng",
+   "DEP-SLA",
+   "School Leadership & Administration",
+   "Academic",
+   "N",
+   "",
+   "1"
+  ],
+  "hash": "f1ad0a98494f6d3a"
+ },
+ {
+  "row": 16,
+  "key": "DES-EA",
+  "cells": [
+   "DES-EA",
+   "EA to Principal",
+   "Thư ký Hiệu trưởng",
+   "DEP-SLA",
+   "School Leadership & Administration",
+   "Non-Academic",
+   "Y",
+   "TPL-NAS",
+   "1"
+  ],
+  "hash": "381a8e948d94fe3d"
+ },
+ {
+  "row": 17,
+  "key": "DES-NURSE",
+  "cells": [
+   "DES-NURSE",
+   "Student Health Executive (Nurse)",
+   "Nhân viên y tế học đường",
+   "DEP-SLA",
+   "School Leadership & Administration",
+   "Non-Academic",
+   "Y",
+   "TPL-NAS",
+   "1"
+  ],
+  "hash": "89d1eb298240940c"
+ },
+ {
+  "row": 18,
+  "key": "DES-COOR",
+  "cells": [
+   "DES-COOR",
+   "Segment Coordinator",
+   "Tổ trưởng chuyên môn",
+   "DEP-ACA",
+   "Campus Academic",
+   "Academic",
+   "Y",
+   "TPL-COOR",
+   "6"
+  ],
+  "hash": "f10e79a0d658cc3d"
+ },
+ {
+  "row": 19,
+  "key": "DES-SRT",
+  "cells": [
+   "DES-SRT",
+   "Senior Teacher",
+   "Giáo viên chính",
+   "DEP-ACA",
+   "Campus Academic",
+   "Academic",
+   "Y",
+   "TPL-SRT",
+   "6"
+  ],
+  "hash": "958b6eab249b84cd"
+ },
+ {
+  "row": 20,
+  "key": "DES-TCH",
+  "cells": [
+   "DES-TCH",
+   "Teacher",
+   "Giáo viên",
+   "DEP-ACA",
+   "Campus Academic",
+   "Academic",
+   "Y",
+   "TPL-TCH",
+   "6"
+  ],
+  "hash": "94fa95cf6e27fcb3"
+ },
+ {
+  "row": 21,
+  "key": "DES-AST",
+  "cells": [
+   "DES-AST",
+   "Assistant Teacher",
+   "Trợ giảng",
+   "DEP-ACA",
+   "Campus Academic",
+   "Academic",
+   "Y",
+   "TPL-AST",
+   "5"
+  ],
+  "hash": "ba083f74e4558cbf"
+ },
+ {
+  "row": 22,
+  "key": "DES-HRE",
+  "cells": [
+   "DES-HRE",
+   "Executive, Human Resources (Campus)",
+   "Chuyên viên Nhân sự Campus",
+   "DEP-HR",
+   "Human Resources",
+   "Non-Academic",
+   "Y",
+   "TPL-NAS",
+   "11"
+  ],
+  "hash": "5172c2479ede044c"
+ },
+ {
+  "row": 23,
+  "key": "DES-ACC",
+  "cells": [
+   "DES-ACC",
+   "Executive, Finance (School Accountant)",
+   "Kế toán trường",
+   "DEP-FIN",
+   "Finance",
+   "Non-Academic",
+   "Y",
+   "TPL-NAS",
+   "5"
+  ],
+  "hash": "ba628a207e179401"
+ },
+ {
+  "row": 24,
+  "key": "DES-ITS",
+  "cells": [
+   "DES-ITS",
+   "Support Executive, IT",
+   "Nhân viên hỗ trợ CNTT",
+   "DEP-IT",
+   "Information Technology",
+   "Non-Academic",
+   "Y",
+   "TPL-NAS",
+   "1"
+  ],
+  "hash": "178537d58d08cb0b"
+ },
+ {
+  "row": 25,
+  "key": "DES-MKE",
+  "cells": [
+   "DES-MKE",
+   "Executive, Marketing",
+   "Chuyên viên Marketing",
+   "DEP-MKT",
+   "Marketing & Communications",
+   "Non-Academic",
+   "Y",
+   "TPL-ADM",
+   "2"
+  ],
+  "hash": "4da303a6278048c5"
+ },
+ {
+  "row": 26,
+  "key": "DES-SRC",
+  "cells": [
+   "DES-SRC",
+   "Sr Counsellor, Admissions",
+   "Chuyên viên tư vấn tuyển sinh chính",
+   "DEP-ADM",
+   "Admissions",
+   "Non-Academic",
+   "Y",
+   "TPL-ADM",
+   "5"
+  ],
+  "hash": "6fd37e0e8aa195a7"
+ },
+ {
+  "row": 27,
+  "key": "DES-CNS",
+  "cells": [
+   "DES-CNS",
+   "Counselor, Admissions",
+   "Chuyên viên tư vấn tuyển sinh",
+   "DEP-ADM",
+   "Admissions",
+   "Non-Academic",
+   "Y",
+   "TPL-ADM",
+   "1"
+  ],
+  "hash": "27dde1264b269c41"
+ },
+ {
+  "row": 28,
+  "key": "DES-ADMN",
+  "cells": [
+   "DES-ADMN",
+   "Manager, Admin (Campus)",
+   "Trưởng ban Hành chính campus",
+   "DEP-OPS",
+   "Operations & Administration",
+   "Non-Academic",
+   "Y",
+   "TPL-NAM",
+   "1"
+  ],
+  "hash": "0db93e40c5bb6e6a"
+ },
+ {
+  "row": 29,
+  "key": "DES-ADE",
+  "cells": [
+   "DES-ADE",
+   "Executive, Admin",
+   "Nhân viên hành chính",
+   "DEP-OPS",
+   "Operations & Administration",
+   "Non-Academic",
+   "Y",
+   "TPL-NAS",
+   "4"
+  ],
+  "hash": "20ae17778c448381"
+ },
+ {
+  "row": 30,
+  "key": "DES-FAC",
+  "cells": [
+   "DES-FAC",
+   "Executive, Facilities Management",
+   "Nhân viên quản lý cơ sở vật chất",
+   "DEP-OPS",
+   "Operations & Administration",
+   "Non-Academic",
+   "Y",
+   "TPL-NAS",
+   "1"
+  ],
+  "hash": "8c53a5901b651a75"
+ },
+ {
+  "row": 31,
+  "key": "DES-HOD",
+  "cells": [
+   "DES-HOD",
+   "Head of Department",
+   "Trưởng bộ môn",
+   "DEP-ACA",
+   "Campus Academic",
+   "Academic",
+   "Y",
+   "TPL-COOR",
+   "0"
+  ],
+  "hash": "dddcce46f7fd15d6"
+ },
+ {
+  "row": 32,
+  "key": "DES-ECA",
+  "cells": [
+   "DES-ECA",
+   "Coordinator, Activities (ECA)",
+   "Điều phối hoạt động ngoại khóa",
+   "DEP-ACA",
+   "Campus Academic",
+   "Academic",
+   "Y",
+   "TPL-COOR",
+   "0"
+  ],
+  "hash": "a0484c18ae54e18e"
+ },
+ {
+  "row": 33,
+  "key": "DES-SEN",
+  "cells": [
+   "DES-SEN",
+   "Learning Support Teacher",
+   "Giáo viên hỗ trợ học tập",
+   "DEP-ACA",
+   "Campus Academic",
+   "Academic",
+   "Y",
+   "TPL-TCH",
+   "0"
+  ],
+  "hash": "ef0526e4880a0686"
+ },
+ {
+  "row": 34,
+  "key": "DES-LIB",
+  "cells": [
+   "DES-LIB",
+   "Librarian",
+   "Thủ thư",
+   "DEP-SLA",
+   "School Leadership & Administration",
+   "Non-Academic",
+   "Y",
+   "TPL-NAS",
+   "0"
+  ],
+  "hash": "f66327f8d1ff79e6"
+ },
+ {
+  "row": 35,
+  "key": "DES-CSL",
+  "cells": [
+   "DES-CSL",
+   "School Counsellor",
+   "Chuyên viên tâm lý học đường",
+   "DEP-SLA",
+   "School Leadership & Administration",
+   "Non-Academic",
+   "Y",
+   "TPL-NAS",
+   "0"
+  ],
+  "hash": "f2766666ebf03e77"
+ },
+ {
+  "row": 36,
+  "key": "DES-EXO",
+  "cells": [
+   "DES-EXO",
+   "Examinations Officer",
+   "Chuyên viên khảo thí",
+   "DEP-ACA",
+   "Campus Academic",
+   "Non-Academic",
+   "Y",
+   "TPL-NAS",
+   "0"
+  ],
+  "hash": "529e5b9508ec5f42"
+ },
+ {
+  "row": 37,
+  "key": "DES-LAB",
+  "cells": [
+   "DES-LAB",
+   "Lab Technician",
+   "Nhân viên phòng thí nghiệm",
+   "DEP-ACA",
+   "Campus Academic",
+   "Non-Academic",
+   "Y",
+   "TPL-NAS",
+   "0"
+  ],
+  "hash": "1b74e788400e9774"
+ },
+ {
+  "row": 38,
+  "key": "DES-REC",
+  "cells": [
+   "DES-REC",
+   "Receptionist",
+   "Lễ tân",
+   "DEP-OPS",
+   "Operations & Administration",
+   "Non-Academic",
+   "Y",
+   "TPL-NAS",
+   "0"
+  ],
+  "hash": "5c69dfe18e81577e"
+ },
+ {
+  "row": 39,
+  "key": "DES-PUR",
+  "cells": [
+   "DES-PUR",
+   "Executive, Procurement",
+   "Chuyên viên mua hàng",
+   "DEP-OPS",
+   "Operations & Administration",
+   "Non-Academic",
+   "Y",
+   "TPL-NAS",
+   "0"
+  ],
+  "hash": "f0e634ad78a62664"
+ },
+ {
+  "row": 40,
+  "key": "DES-TRN",
+  "cells": [
+   "DES-TRN",
+   "Coordinator, Transport",
+   "Điều phối xe đưa đón",
+   "DEP-OPS",
+   "Operations & Administration",
+   "Non-Academic",
+   "Y",
+   "TPL-NAS",
+   "0"
+  ],
+  "hash": "980d4c836829f5da"
+ },
+ {
+  "row": 41,
+  "key": "DES-SECM",
+  "cells": [
+   "DES-SECM",
+   "Supervisor, Security",
+   "Giám sát an ninh",
+   "DEP-OPS",
+   "Operations & Administration",
+   "Non-Academic",
+   "Y",
+   "TPL-NAS",
+   "0"
+  ],
+  "hash": "3bd54a3c69e49172"
+ },
+ {
+  "row": 42,
+  "key": "DES-PRE",
+  "cells": [
+   "DES-PRE",
+   "Executive, Parent Relations",
+   "Chuyên viên chăm sóc phụ huynh",
+   "DEP-ADM",
+   "Admissions",
+   "Non-Academic",
+   "Y",
+   "TPL-ADM",
+   "0"
+  ],
+  "hash": "540d7d258b76b7e9"
+ },
+ {
+  "row": 43,
+  "key": "DES-ITM",
+  "cells": [
+   "DES-ITM",
+   "Manager, IT (Campus)",
+   "Trưởng nhóm CNTT campus",
+   "DEP-IT",
+   "Information Technology",
+   "Non-Academic",
+   "Y",
+   "TPL-NAM",
+   "0"
+  ],
+  "hash": "af708247d4751e0b"
+ },
+ {
+  "row": 44,
+  "key": "DES-FINM",
+  "cells": [
+   "DES-FINM",
+   "Manager, Finance (Campus)",
+   "Trưởng bộ phận Kế toán campus",
+   "DEP-FIN",
+   "Finance",
+   "Non-Academic",
+   "Y",
+   "TPL-NAM",
+   "0"
+  ],
+  "hash": "53253f019c6d9814"
+ }
+]

@@ -1,0 +1,936 @@
+[
+ {
+  "heading": "(đầu tài liệu)",
+  "level": 0,
+  "text": [
+   "ĐỒ ÁN CUỐI KỲ PTTK HTTT NÂNG CAO: TÀI LIỆU ĐỊNH HƯỚNG NGHIỆP VỤ PMS",
+   "Môn: Phân tích thiết kế hệ thống thông tin nâng cao (IS6301). Giảng viên: Cô Nhạn. Nhóm 3.",
+   "Thành viên: Lê Thuận Hiếu (BA lead), Hưng Nguyễn (BA, QC), Hưng Tăng (BA), Huy (Developer lead).",
+   "Phiên bản 21, ngày 28/11/2026: menu 8.4 Notification mọi role xem được (chỉ đọc), chỉ Corporate HR bật / tắt và sửa (mục 5.1; mục 8, dòng 48). Tập đoàn giả lập: VietGrowth Group. Quy trình dùng file PMS_Đồ án cuối kỳ_Final_Ver.bpmn (bản rút gọn, không có group KPI và L2 Manager). Tài liệu chỉ giữ những gì nhóm đã chốt; các phương án không chọn đã được bỏ."
+  ],
+  "hash": "41645649d39db0fb"
+ },
+ {
+  "heading": "1. Bối cảnh và phạm vi",
+  "level": 1,
+  "text": [],
+  "hash": "e3b0c44298fc1c14"
+ },
+ {
+  "heading": "1.1. Đồ án làm gì",
+  "level": 2,
+  "text": [
+   "Chủ đề: hệ thống quản lý và đánh giá hiệu suất nhân sự (PMS, Performance Management System) cho một tập đoàn giáo dục có nhiều campus.",
+   "Nghiệp vụ lấy từ một dự án thực tế mà BA lead từng tham gia. Tên doanh nghiệp, người và số liệu đều đã thay bằng dữ liệu giả lập (tập đoàn VietGrowth Group).",
+   "Môn này ưu tiên phân tích và thiết kế chi tiết một hệ thống ứng dụng: từ quy trình nghiệp vụ, đi tới dữ liệu, chức năng, màn hình và ứng dụng demo.",
+   "Kết quả cuối cùng gồm hai phần đi song song:",
+   "Phần phân tích thiết kế do 3 BA làm.",
+   "Ví dụ: đặc tả use case, ERD, status, business rule, thiết kế màn hình cho từng sub-process.",
+   "Phần ứng dụng demo do Huy (Developer lead) làm.",
+   "Demo dùng chung master data trong file Excel đi kèm, để phân tích và demo khớp nhau.",
+   "Trọng tâm demo: Corporate HR tạo master data, sau đó là quy trình đánh giá, tính điểm và chuẩn hóa cho nhân viên của nhiều campus."
+  ],
+  "hash": "50061a4fe291340e"
+ },
+ {
+  "heading": "1.2. Phạm vi đã chốt",
+  "level": 2,
+  "text": [],
+  "hash": "e3b0c44298fc1c14"
+ },
+ {
+  "heading": "1.3. File BPMN của đồ án",
+  "level": 2,
+  "text": [
+   "File đúng là PMS_Đồ án cuối kỳ_Final_Ver.bpmn: 4 lane (Corporate HR, Campus HR, Employee, L1 Manager). Bản BPMN để nhầm trước đó đã bỏ, không dùng.",
+   "Các chỉnh sửa đã làm trên file:",
+   "Thêm task Keep Rating Score (No Change) giữa gateway \"Normalize Rating Score Option\" và gateway gộp; đặt tên ba nhánh Scale Up / No Change (0%) / Scale Down.",
+   "Đổi 12 task có ghi chú \"Service / Automation Task\" thành service task (system task, biểu tượng bánh răng) và bỏ 12 ghi chú đó.",
+   "BA lead đổi thêm task Notify to Manager (Mid-Year, sau khi nhân viên phản hồi L1) thành system task, chỉnh lại bố cục để không chồng sequence flow và xuất SVG (Hình 6).",
+   "Hiện có 85 node: 45 user task, 13 system task, 25 gateway, 1 start, 1 end; 98 sequence flow.",
+   "Hệ quả của việc bỏ Group KPI:",
+   "Điểm cuối cùng chỉ còn Individual KPI, chiếm 100%; chuẩn hóa chỉ tác động lên rating cá nhân.",
+   "Trọng số KRA và KPI là cấu hình trong template: Corporate HR đặt ở bản gốc, campus đề xuất chỉnh và Corporate HR duyệt. Mọi tỷ lệ trong file Excel chỉ là dữ liệu giả định.",
+   "Những phần không vẽ thành task riêng trong BPMN (xử lý bằng business rule và tính năng màn hình):",
+   "Trao đổi Year-End giữa L1 và Campus HR / Corporate HR (BR-37).",
+   "Revoke template, Withdrawn và cửa sổ điều chỉnh mục tiêu (BR-38 đến BR-41).",
+   "Gia hạn tự đánh giá Year-End và tính 5B khi thiếu self rating (BR-34).",
+   "Gateway \"Feedback / Respond?\" ở Mid-Year là sự hài lòng của con người; trên hệ thống là tính năng comment, không có nút Yes / No (BR-16). Hệ thống tự đóng Mid-Year hết 31/07 (BR-43).",
+   "L1 chấm Year-End trễ tới hạn tối đa của Appraisal Policy (BR-44); backup resource làm thay L1 đã nghỉ việc (BR-45)."
+  ],
+  "hash": "d3da2044eba79249"
+ },
+ {
+  "heading": "1.4. Phân công theo sub-process",
+  "level": 2,
+  "text": [
+   "Phân công chia đều theo sub-process để mỗi người phụ trách một phần báo cáo. Phần dùng chung (thuật ngữ, tổ chức, khung sườn, master data, business rule) do BA lead làm.",
+   "Tài khoản demo theo sheet User_Account: 62 tài khoản, không có L2 Manager (mục 3.6). Số này thay cho số tài khoản trong file phân công ban đầu.",
+   "Achievement của KPI Automation trong demo: giả lập bằng bảng dữ liệu mẫu (mock) hoặc file import, không tích hợp hệ thống thật."
+  ],
+  "hash": "071d44e2a986f92e"
+ },
+ {
+  "heading": "1.5. Mốc thời gian của một chu kỳ",
+  "level": 2,
+  "text": [
+   "Mốc đã chốt cho chu kỳ 2026; có một khoảng cho Corporate HR chuẩn hóa trước khi công bố.",
+   "Cửa sổ điều chỉnh mục tiêu: Mid-Year mở 01/06/2026; Appraisal Policy đặt khóa 30 ngày trước đó, nên ngày khóa là 02/05/2026 và ngày cuối campus còn đổi được bản đang dùng (mọi nhân viên của template đó Submit lại) là 01/05/2026. Nhân viên có 7 ngày để Submit lại, nên hạn Submit lại muộn nhất là 08/05/2026, vẫn trước ngày mở Mid-Year (mục 5.2 E, BR-39).",
+   "Mid-Year: hạn 20/06 (tự đánh giá) và 15/07 (L1 chấm) là hạn để hệ thống nhắc; vẫn Submit trễ được tới hết 31/07, sau đó hệ thống tự đóng Mid-Year (BR-43). Goal sheet chưa nộp mục tiêu tới lúc đó thì hệ thống nộp thay bằng đúng mục tiêu đang được giao. Comment Mid-Year mở tới hết 30/09; mở Year-End 01/10 thì khóa (BR-16).",
+   "Gia hạn tự đánh giá Year-End: 31/10/2026 là thứ Bảy; Campus HR gia hạn được cho từng người tối đa số ngày làm việc Corporate HR đặt ở Appraisal Policy (POL-2026: 5 ngày), tức muộn nhất 06/11/2026. Quá mốc này mà chưa Submit thì phần self tính 5B ở mọi KPI (BR-34). L1 vẫn chấm trong hạn 30/11.",
+   "L1 chấm Year-End trễ: hạn 30/11/2026 là thứ Hai; Appraisal Policy ghi hạn chấm tối đa của L1 là 15/12/2026, trước khi hết khoảng chuẩn hóa 20/12. Từ 01/12 tới hết ngày đó L1 vẫn chấm và Submit được, không ai phải bấm gia hạn; hệ thống chỉ báo hạn và nhắc theo cấu hình ở menu 8.4; quá hạn mà chưa Submit thì khóa, người đó không vào chuẩn hóa (BR-44).",
+   "Người vào giữa chu kỳ: hồ sơ từ HRMS vào PMS tới hết ngày đóng Mid-Year (31/07) thì vẫn được giao goal sheet, xem và Submit mục tiêu tới hết 31/07, rồi được đánh giá Year-End như mọi người, vì Mid-Year không tính điểm. Vào sau 31/07 thì không có goal sheet và rating của chu kỳ, bắt đầu từ chu kỳ sau. Người nghỉ việc trước khi publish không có final rating (mục 8 dòng 57, BR-13)."
+  ],
+  "hash": "76694c680655eb40"
+ },
+ {
+  "heading": "2. Bảng thuật ngữ (definition table)",
+  "level": 1,
+  "text": [
+   "Thuật ngữ chia theo 5 nhóm. Ví dụ dùng chính dữ liệu mẫu trong file Excel để tiện đối chiếu."
+  ],
+  "hash": "ee97ab0846150428"
+ },
+ {
+  "heading": "2.1. Tổ chức, nhân sự và tài khoản",
+  "level": 2,
+  "text": [],
+  "hash": "e3b0c44298fc1c14"
+ },
+ {
+  "heading": "2.2. KPI, template, trọng số và rubric",
+  "level": 2,
+  "text": [],
+  "hash": "e3b0c44298fc1c14"
+ },
+ {
+  "heading": "2.3. Chu kỳ và luồng xử lý",
+  "level": 2,
+  "text": [],
+  "hash": "e3b0c44298fc1c14"
+ },
+ {
+  "heading": "2.4. Tính điểm và chuẩn hóa",
+  "level": 2,
+  "text": [],
+  "hash": "e3b0c44298fc1c14"
+ },
+ {
+  "heading": "2.5. Ký hiệu trong sơ đồ",
+  "level": 2,
+  "text": [],
+  "hash": "e3b0c44298fc1c14"
+ },
+ {
+  "heading": "3. Tổ chức, organization chart và phân cấp tài khoản",
+  "level": 1,
+  "text": [],
+  "hash": "e3b0c44298fc1c14"
+ },
+ {
+  "heading": "3.1. Ba lớp dữ liệu và cách hiển thị trên ứng dụng",
+  "level": 2,
+  "text": [
+   "Về dữ liệu có ba lớp khác nhau (bảng dưới). Tài liệu giữ định nghĩa tách biệt để BA và Dev hiểu giống nhau.",
+   "Trên ứng dụng không cần tách hai màn hình cho org structure và organization chart: ở màn hình Org Structure, bấm \"Show details\" một department thì mở organization chart của department đó (menu 7.1). Bấm vào một người trên org chart thì hiện thông tin người đó, gồm backup resource (dữ liệu từ HRMS, BR-45). Sơ đồ phân cấp tài khoản xem ở Access Management (menu 8.3).",
+   "Cấp bậc (job level / grade) không đưa vào đồ án, vì làm phức tạp mà không ảnh hưởng tới quy trình đánh giá."
+  ],
+  "hash": "7c715b429030b2e1"
+ },
+ {
+  "heading": "3.2. Cơ cấu tổ chức: Org Unit và Department",
+  "level": 2,
+  "text": [
+   "Hình 1. Cơ cấu tổ chức và số nhân viên mẫu. File gốc: Buiness Docs/drawio/ORG1_Structure.drawio (mở bằng app.diagrams.net).",
+   "Gốc là tập đoàn VietGrowth Group (cấp 0). Văn phòng Tập đoàn (HQ) là đơn vị cấp 1, 5 campus là đơn vị cấp 2 trực thuộc HQ.",
+   "Phạm vi dữ liệu kế thừa theo cây: role giữ ở một Org Unit thấy đơn vị đó và mọi đơn vị con. Corporate HR (phòng HR của HQ) thấy cả 5 campus; Campus HR chỉ thấy campus của mình.",
+   "Quan hệ cha - con của Org Unit là quan hệ quản lý giữa đơn vị, khác với Reports To giữa từng người: Principal báo cáo cho Director, Academics ở HQ, còn Campus HR báo cáo L1 cho Principal.",
+   "Department là danh mục chung (9 phòng ban), không tạo riêng cho từng campus:",
+   "Nhân viên được xác định bằng bộ ba Org Unit + Department + Designation. Ví dụ: C01 + Finance + Kế toán trường.",
+   "HQ chỉ có 3 department (16 người): Corporate Management, Human Resources, Finance.",
+   "Một văn phòng tập đoàn với đội Corporate HR chia theo campus phụ trách, thay cho việc mỗi campus có một văn phòng tập đoàn riêng.",
+   "Demo chỉ tập trung vào Corporate HR. Corporate Management chỉ quản lý trực tiếp các Principal (Principal không được đánh giá trên PMS); Finance chỉ có trong master data.",
+   "Campus có khối Academic (giáo viên, tổ chuyên môn), ban giám hiệu và khối Non-Academic (tuyển sinh, kế toán trường, hành chính, Campus HR; C01 có thêm IT, marketing).",
+   "C01 là campus demo đầy đủ (21 người). C02 - C05 là campus chuẩn (10 - 11 người)."
+  ],
+  "hash": "cde76adf4c7e110c"
+ },
+ {
+  "heading": "3.3. Organization chart: Văn phòng Tập đoàn (HQ)",
+  "level": 2,
+  "text": [
+   "Hình 2. Organization chart HQ. File gốc: Buiness Docs/drawio/ORG2_HQ.drawio.",
+   "Corporate Management: CEO (không có tài khoản) và Trần Quốc Bảo (EMP-002) (Director, Academics), quản lý trực tiếp 5 Principal; không chấm ai trên PMS vì Principal có PMS eligible = N.",
+   "Human Resources: đội Corporate HR 12 người, đều có tài khoản.",
+   "Lê Minh Tuấn (EMP-003) (Director, Human Resources) là trưởng đội.",
+   "Mỗi campus có 1 Manager và 1 - 2 Executive phụ trách chính, tức 2 - 3 người mỗi campus (C01 là campus demo nên có 3).",
+   "Ai cũng xem và quản lý được mọi campus. Campus phụ trách chỉ để chia việc khi có nhiều yêu cầu duyệt hay nhiều pool cần chuẩn hóa.",
+   "Corporate HR không là Employee trong chu kỳ demo, vì demo tập trung vào việc họ tạo master data và chuẩn hóa.",
+   "Finance: Dương Thanh Sơn (EMP-015) (Finance Controller) và 1 Sr Executive. Chỉ là master data; Finance Controller là functional manager của kế toán các campus."
+  ],
+  "hash": "1996f4236af39fe4"
+ },
+ {
+  "heading": "3.4. Organization chart: Campus Hà Nội (C01)",
+  "level": 2,
+  "text": [
+   "Hình 3. Organization chart C01 (campus demo đầy đủ). File gốc: Buiness Docs/drawio/ORG3_C01.drawio.",
+   "Principal Đinh Thị Kim báo cáo cho Director, Academics ở HQ (ô nét đứt phía trên).",
+   "Nhánh Academic:",
+   "Vice Principal Trương Hoàng Phát quản lý 2 Segment Coordinator (Tiểu học, THCS).",
+   "Mỗi Coordinator là L1 của các giáo viên trong khối. Ví dụ Lâm Thị Thu là L1 của Cao Minh Quân.",
+   "Nhánh Non-Academic:",
+   "Trưởng ban Hành chính Thái Minh Đức là L1 của kế toán, IT support, cơ sở vật chất và y tế.",
+   "Sr Counsellor Admissions Nguyễn Minh Khoa là L1 của tư vấn tuyển sinh và marketing.",
+   "Thư ký Hiệu trưởng và Campus HR báo cáo trực tiếp cho Principal.",
+   "Department khác Reports To: nhân viên Marketing (phòng Marketing) báo cáo cho trưởng nhóm tuyển sinh (phòng Admissions). Org chart vẽ theo Reports To, phòng ban chỉ là thuộc tính trên thẻ."
+  ],
+  "hash": "63585535a61484f5"
+ },
+ {
+  "heading": "3.5. Organization chart: campus chuẩn (C02, áp dụng tương tự C03 - C05)",
+  "level": 2,
+  "text": [
+   "Hình 4. Organization chart C02. File gốc: Buiness Docs/drawio/ORG4_C02.drawio.",
+   "Campus chuẩn có 10 vị trí: Principal, 1 Coordinator, 3 giáo viên, 2 Campus HR, tuyển sinh, kế toán, hành chính. C03 có thêm 1 Marketing.",
+   "Mỗi campus có 2 - 3 Campus HR để chia việc (C01: 3, C02 - C05: 2), ai cũng có đủ quyền Campus HR của campus mình. Người thêm ở bản 10 có mã EMP-074 - EMP-079 (mã EMP-073 để dành cho hồ sơ Coordinator mới trong kịch bản HRMS giả lập của bản demo). Campus HR không xem goal sheet của Campus HR khác; mọi việc HR trên goal sheet của Campus HR do Corporate HR làm (mục 8 dòng 44).",
+   "Khối Non-Academic ở C02 - C05 có hồ sơ và hiện trên org chart nhưng chưa có tài khoản demo (viền nét đứt), để giữ số tài khoản vừa sức demo.",
+   "Muốn demo thêm người nào, chỉ cần tạo tài khoản cho hồ sơ đó; không phải sửa org chart."
+  ],
+  "hash": "412825f6d95e84d5"
+ },
+ {
+  "heading": "3.6. Sơ đồ phân cấp tài khoản và phân quyền",
+  "level": 2,
+  "text": [
+   "Hình 5. Phân cấp tài khoản theo role và phạm vi dữ liệu. File gốc: Buiness Docs/drawio/ROLE1_Access.drawio.",
+   "Role khác chức danh. Chức danh nằm trên hồ sơ Employee; role nằm trên User Account.",
+   "Role L1 Manager và Employee do hệ thống tự gán theo Reports To và Goal Sheet của chu kỳ, nên đổi org chart là role tự đổi theo (BR-29):",
+   "L1 của goal sheet luôn là Reports To hiện tại. HRMS đổi Reports To (ví dụ có người thay L1 đã nghỉ việc) thì org chart hiện người mới và người mới làm các bước còn lại; rating và comment đã Submit giữ nguyên, hệ thống lưu người đã làm.",
+   "HRMS chuyển nhân viên sang Inactive (nghỉ việc) thì tài khoản PMS tự khóa; Corporate HR (mọi tài khoản) và Campus HR (tài khoản campus mình, trừ Corporate HR và nhân sự cấp cao) vẫn khóa / mở tay ở 8.3 (mục 8 dòng 66). Org chart không hiện người đã nghỉ.",
+   "L1 nghỉ việc mà chưa có người thay: ô của vị trí đó ghi \"Vị trí trống · Backup đang làm thay: <tên>\", các direct report vẫn nằm dưới ô này; backup resource của L1 (dữ liệu từ HRMS) làm thay mọi việc của L1 với các direct report đó, màn hình ghi \"Làm thay cho\" L1 cũ (BR-45).",
+   "PMS chỉ cover tới đây. Gán backup resource (HRMS), tạo hồ sơ người thay (onboarding) và việc chuyển campus, đổi chức danh của người được đánh giá nằm ngoài phạm vi; người vào hoặc nghỉ giữa chu kỳ xem mục 8 dòng 57.",
+   "Ma trận quyền chi tiết (Create, Read, Update, Approve, Execute) ở sheet Role_Permission."
+  ],
+  "hash": "b3d9e021d290ce5c"
+ },
+ {
+  "heading": "4. Quy trình tổng thể và 8 sub-process",
+  "level": 1,
+  "text": [],
+  "hash": "e3b0c44298fc1c14"
+ },
+ {
+  "heading": "4.1. Quy trình tổng thể (BPMN Final_Ver)",
+  "level": 2,
+  "text": [
+   "Hình 6. BPMN tổng thể (4 lane, 85 node, 98 sequence flow), bản BA lead đã chỉnh bố cục và xuất SVG. File gốc: PMS_Đồ án cuối kỳ_Final_Ver.bpmn, mở bằng demo.bpmn.io.",
+   "Đọc từ trái sang phải. Lane trên cùng là Corporate HR, tiếp theo là Campus HR, Employee và L1 Manager.",
+   "Quy trình chạy trọn một năm: thiết lập đầu năm, đặt mục tiêu, đánh giá giữa năm, đánh giá cuối năm, chuẩn hóa và công bố.",
+   "Task có biểu tượng bánh răng là system task (service task): hệ thống tự chạy, không cần người thao tác.",
+   "Vì hình tổng rất dài, nhóm làm việc trên 8 sub-process ở các mục dưới. Mỗi sub-process giữ đúng tên task trong BPMN để dễ đối chiếu (Phụ lục A)."
+  ],
+  "hash": "eeda29792b6ac140"
+ },
+ {
+  "heading": "4.2. Bản đồ 8 sub-process",
+  "level": 2,
+  "text": [
+   "Hình 7. Bản đồ 8 sub-process, gom theo 5 giai đoạn, có start / end event. File gốc: Buiness Docs/drawio/SP0_Map.drawio.",
+   "Hai chỗ quay lại quan trọng:",
+   "SP3 → SP1:",
+   "Khi có nhân viên chưa có template, Corporate HR phải bổ sung chức danh vào template rồi chạy lại từ SP1.",
+   "Trong SP2:",
+   "Yêu cầu bị Reject thì Campus HR quay lại bước xem library, sửa và gửi lại.",
+   "Mid-Year (SP5, SP6): Employee, L1 và Campus HR / Corporate HR trao đổi thoải mái bằng comment (chung và trên từng KPI), khóa khi mở Year-End. Year-End (SP7) không có trao đổi giữa Employee và L1; L1 chỉ trao đổi nội bộ với Campus HR / Corporate HR. Đây là khác biệt lớn nhất giữa hai đợt đánh giá, vì chỉ Year-End được tính điểm (30% self + 70% L1), chuẩn hóa và thành final rating; Mid-Year chỉ để định hướng.",
+   "Mỗi hình sub-process có START (ghi bắt đầu sau sub-process nào) và END (ghi sang sub-process nào), để đọc riêng từng hình vẫn rõ luồng."
+  ],
+  "hash": "6799adb67242ee0e"
+ },
+ {
+  "heading": "4.3. SP1. Thiết lập master data (Corporate HR)",
+  "level": 2,
+  "text": [
+   "Hình 8. SP1. File gốc: Buiness Docs/drawio/SP1.drawio.",
+   "Mục đích",
+   "Chuẩn bị bộ \"luật chơi\" chung cho cả tập đoàn: chấm KPI nào, nặng nhẹ ra sao, chấm theo tiêu chí gì.",
+   "Diễn giải các bước",
+   "Create KPI parameter library (KRA - KPI): Corporate HR tạo KRA và KPI với đủ thuộc tính: đơn vị, cách đo (Percentage hoặc Number), chiều tốt (Higher: càng cao càng tốt; Lower: càng thấp càng tốt, chỉ KPI Percentage), cộng dồn trong năm (Y / N, chỉ KPI Percentage: achievement cộng dồn qua các tháng, ví dụ số giờ đào tạo), target, nguồn achievement (Auto Rating). KPI mới ở status Draft, chuyển Active khi dùng được. KRA - KPI trong library không có trọng số.",
+   "Create Designation Based Template Library: thêm KRA - KPI Active từ library (hoặc tạo KPI mới ngay trong template, KPI đó cũng được lưu vào library), bắt buộc nhập trọng số KRA và trọng số KPI trong KRA (0 - 100%). Target và Auto Rating lấy từ library, không sửa ở template. Được lưu khi tổng chưa đủ 100%. Khi lưu, hệ thống tự sinh rubric chung của template (thang 10 mức) và default rubric 10 mức cho từng KPI lấy từ rubric chung (KRA không có rubric).",
+   "Check Template Rubric: với từng KPI, giữ default rubric hay sửa.",
+   "View Default Global Rubric (nhánh giữ mặc định) hoặc Customize Rubric Score Range or Description rồi View Customized Rubric: sửa achievement range và / hoặc description, bật / tắt từng mức; sửa rubric chung của template (mọi KPI còn Default đổi theo) hoặc sửa riêng từng KPI (mục 6.3).",
+   "Publish Library for Campus Level: hệ thống kiểm tra đủ điều kiện (2 tầng trọng số đúng 100%, rubric đúng quy tắc range, mọi KPI đang Active) rồi mới cho publish; mọi campus trong Cơ sở áp dụng nhận status New; chuyển sang SP2.",
+   "Rẽ nhánh và lặp",
+   "Gateway \"Check Template Rubric\" có 2 nhánh: không cần cấu hình, hoặc cần cấu hình range / mô tả.",
+   "Gateway gộp đầu tiên nhận luồng quay lại từ SP3 khi có chức danh chưa có template.",
+   "Dữ liệu và status",
+   "Đọc data store \"KRA - KPI (Status = Active)\" và \"Default Global Rubric Data\" (thang 10 mức hard-code).",
+   "Status: KPI Draft → Active → Inactive; Template Draft → Published → Revoked → Published (version mới); Rubric Default → Customized.",
+   "Lưu ý khi thiết kế",
+   "Cho lưu khi tổng trọng số khác 100%, nhưng khóa nút Publish; hiện tổng của template và tổng của từng KRA, tô đỏ chỗ chưa đủ (BR-02).",
+   "Template đã Published không sửa trực tiếp: Corporate HR bấm Revoke rồi mới sửa; publish lại thì lên version mới (BR-38, mục 5.2 B).",
+   "KPI đang nằm trong template Published thì không sửa được target, cách đo, chiều tốt, cộng dồn trong năm, Auto Rating; phải revoke các template đó trước (BR-42).",
+   "Một màn hình sửa rubric chung cho range và description; Reset To Default chọn được phần cần reset (BR-07).",
+   "Danh sách chọn KPI chỉ hiện KPI Active (BR-01). Rubric sinh theo template (rubric chung và rubric từng KPI), không sinh lúc tạo KRA / KPI (BR-04)."
+  ],
+  "hash": "c715c5eabbd76a0d"
+ },
+ {
+  "heading": "4.4. SP2. Mở chu kỳ và cấu hình cấp đơn vị cho template (Campus HR và Corporate HR)",
+  "level": 2,
+  "text": [
+   "Hình 9. SP2. File gốc: Buiness Docs/drawio/SP2.drawio.",
+   "Mục đích",
+   "Mỗi campus mở chu kỳ của mình và chỉnh template cho phù hợp (số lượng KRA - KPI, trọng số, rubric), nhưng mọi thay đổi phải qua Corporate HR duyệt. Danh mục KRA - KPI và thuộc tính của KPI do Corporate HR quyết để giữ chuẩn chung.",
+   "Diễn giải các bước",
+   "Create / Clone new Appraisal Cycle: Campus HR tạo chu kỳ mới hoặc sao chép mốc thời gian của chu kỳ năm trước (Corporate HR cũng làm được cho mọi campus; mã chu kỳ do hệ thống sinh). Lúc kích hoạt chu kỳ (Draft → Active), hệ thống chốt Appraisal Policy đang Active của campus + năm vào chu kỳ; chưa có policy thì không kích hoạt được. Campus HR chỉ xem các tham số của policy (BR-35).",
+   "View Published Designation Based Template Library: xem template Corporate HR đã publish, với status của campus mình trong chu kỳ đang chọn (New, Applied, Approved...). Kích hoạt chu kỳ thì mọi template Published áp cho campus về New trong chu kỳ đó, mang sẵn bản đang dùng của chu kỳ trước (mục 5.2 A).",
+   "Configure Template Library or its Rubric và Send for Approval: Campus HR chọn / bỏ / thêm KRA - KPI (KPI Active từ library), chỉnh trọng số KRA, trọng số KPI và rubric, rồi gửi duyệt. Không sửa được target, cách đo, cộng dồn trong năm, Auto Rating. Chỉ gửi được khi cả 2 tầng trọng số đúng 100% và rubric đúng quy tắc range (BR-02, BR-40).",
+   "Approve / Reject Change Request: Corporate HR duyệt hoặc từ chối (bắt buộc lý do), chỉ trước ngày khóa điều chỉnh mục tiêu. Duyệt thì template ở campus thành Approved và hệ thống báo Campus HR; bản đã duyệt chỉ có hiệu lực khi Campus HR bấm Apply.",
+   "Apply Template Library to Employee: Campus HR bấm Apply ở menu 2.2: nguyên bản gốc, theo hết version mới hoặc bản mang sang từ chu kỳ trước thì không cần duyệt; bản có phần riêng thì Apply sau khi được duyệt (Approved). Bản đó thành bản đang dùng của campus trong chu kỳ (Applied) và hệ thống tự giao mục tiêu cho nhân viên theo chức danh, chuyển sang SP3. Menu 3 không có nút Apply riêng. Nếu chu kỳ đã giao mục tiêu và còn trong cửa sổ điều chỉnh, bản đang dùng đổi thì mọi nhân viên của template đó ở campus Submit lại (mục 5.2 E).",
+   "Rẽ nhánh và lặp",
+   "Gateway \"Cần cấu hình riêng hoặc sửa sau khi bị từ chối?\": No thì đi thẳng tới bước Apply; Yes thì gửi duyệt, được duyệt (Approved) rồi mới bấm Apply.",
+   "Bị Reject thì quay về gateway gộp trước bước xem library (đường cam), Campus HR sửa rồi gửi lại.",
+   "Dữ liệu và status",
+   "Appraisal Cycle: Draft → Active (chốt policy) → Closed.",
+   "Template tại campus (theo chu kỳ): New → Applied (Apply), hoặc New → Waiting Approval → Approved (rồi Apply → Applied) / Rejected; Withdraw đưa về status trước khi gửi; Corporate HR revoke thì thành Revoked. Yêu cầu: Waiting Approval → Approved / Rejected / Withdrawn (mục 5.2 C).",
+   "Ví dụ trong Excel (sheet Local_Config_CR): REQ-001 đổi rubric COM-01 của C02 (duyệt 10/01, C02 bấm Apply 14/01); REQ-002 của C04 bị từ chối, REQ-003 là bản sửa, được duyệt và C04 bấm Apply 14/01; REQ-004 C05 bỏ chọn OPS-02 rồi tự rút (Withdraw); REQ-005 C03 thêm KPI ACA-05 vào TPL-TCH, tới ngày khóa 02/05 chưa được duyệt nên hệ thống tự chuyển Rejected. C04 gửi tổng KPI trong KRA 110% thì bị chặn ngay, không tạo yêu cầu.",
+   "Lưu ý khi thiết kế",
+   "Bắt buộc nhập lý do khi Reject (BR-11).",
+   "Campus HR chỉ thấy dữ liệu campus mình (BR-10). Corporate HR nào cũng duyệt được, không cần đúng người phụ trách campus (BR-12).",
+   "Bản gốc và bản campus, status, version mới và cửa sổ điều chỉnh mục tiêu: xem mục 5.2."
+  ],
+  "hash": "33e8214ef3e51e5d"
+ },
+ {
+  "heading": "4.5. SP3. Giao mục tiêu và kiểm tra kết quả giao (Campus HR, System)",
+  "level": 2,
+  "text": [
+   "Hình 10. SP3. File gốc: Buiness Docs/drawio/SP3.drawio.",
+   "Mục đích",
+   "Bảo đảm mỗi nhân viên được đánh giá có đúng một bộ mục tiêu trước khi mở cho nhân viên xem.",
+   "Diễn giải các bước",
+   "Automatically Assign Goal (system task): chạy ngay khi Campus HR bấm Apply ở SP2; hệ thống tạo Goal Sheet cho nhân viên theo chức danh, sao chép KRA, KPI, trọng số 2 tầng, target và rubric.",
+   "Check Assigned Goal: kiểm tra kết quả giao của cả campus trong chu kỳ, có 3 khả năng (xem dưới). Người mà template của campus chưa Apply thì chưa giao, chờ campus Apply.",
+   "Manually Re-Assign Goal: Campus HR chọn các dòng trùng template ở menu 3 rồi giao lại (menu 3 chỉ để xem kết quả giao và giao lại).",
+   "Notify Employee (system task): báo nhân viên vào xem mục tiêu, chuyển sang SP4.",
+   "Rẽ nhánh và lặp",
+   "Đủ mục tiêu và không trùng → đi tiếp.",
+   "Trùng template → Campus HR giao lại thủ công.",
+   "Có nhân viên chưa có template → Notify Corporate HR (system task, báo cả Campus HR của campus; goal sheet của Campus HR thì chỉ báo Corporate HR) rồi kết thúc nhánh; Corporate HR quay lại SP1 bổ sung chức danh vào template, campus Apply lại ở SP2.",
+   "Dữ liệu và status",
+   "Goal Sheet: Exception → Assigned. Goal Sheet là bản chụp (snapshot) KRA, KPI, trọng số 2 tầng, target, rubric của bản đang hiệu lực tại thời điểm giao; sửa template sau đó không làm đổi goal sheet đã giao.",
+   "Ngoại lệ: trong cửa sổ điều chỉnh mục tiêu (tới hết 01/05/2026), Campus HR Apply bản mới (theo version mới hoặc bản đã duyệt) thì hệ thống áp lại cho mọi goal sheet của template đó ở campus; goal sheet về Assigned và nhân viên Submit lại (mục 5.2 E, BR-39).",
+   "Lưu ý khi thiết kế",
+   "Menu 3 là danh sách nhân viên của chu kỳ (chọn chu kỳ là bộ lọc chủ đạo), kể cả người chưa giao; thẻ số Tất cả nhân viên / Chưa giao - Trùng / Assigned / Đã nộp mục tiêu; ngoại lệ (trùng, thiếu template) là bộ lọc, để Campus HR xử lý một chỗ.",
+   "Test TS-08 trong file Excel."
+  ],
+  "hash": "8b0faa001f1a3970"
+ },
+ {
+  "heading": "4.6. SP4. Nhân viên xem và nộp mục tiêu (Employee)",
+  "level": 2,
+  "text": [
+   "Hình 11. SP4. File gốc: Buiness Docs/drawio/SP4.drawio.",
+   "Mục đích",
+   "Nhân viên biết rõ mình được đánh giá bằng KPI nào, nặng nhẹ ra sao và được chấm theo tiêu chí gì.",
+   "Diễn giải các bước",
+   "Select Current Appraisal Cycle → View Assigned Goal (KRA và trọng số KRA, KPI và trọng số trong KRA, trọng số hiệu lực, target) → View Rubric for each KPI (10 mức, achievement range, description) → Submit Goal.",
+   "Rẽ nhánh và lặp",
+   "Không có rẽ nhánh. Đây là sub-process ngắn nhất.",
+   "Dữ liệu và status",
+   "Goal Sheet: Assigned → Goal Submitted. Hạn 28/02 chỉ để nhắc; hết ngày đóng Mid-Year (31/07) mà chưa Submit thì hệ thống nộp thay bằng đúng mục tiêu đang được giao, ghi \"Hệ thống nộp thay\" (BR-43).",
+   "Goal sheet được áp lại trong cửa sổ điều chỉnh (người đã Submit hay chưa đều vậy) thì về Assigned, kèm phần thay đổi (New / Old); nhân viên Submit lại trong 7 ngày, không sớm hơn hạn nộp mục tiêu (BR-39).",
+   "Lưu ý khi thiết kế",
+   "Nút Submit chỉ bật khi nhân viên đã mở rubric của mọi KPI, để nhân viên biết mỗi KPI được chấm thế nào (BR-15)."
+  ],
+  "hash": "37576784c8d3019b"
+ },
+ {
+  "heading": "4.7. SP5. Mid-Year: tự đánh giá và trao đổi phản hồi (Employee và L1)",
+  "level": 2,
+  "text": [
+   "Hình 12. SP5. File gốc: Buiness Docs/drawio/SP5.drawio.",
+   "Mục đích",
+   "Nhân viên tự nhìn lại nửa năm đầu; L1 và HR góp ý trên bản tự đánh giá để hai bên hiểu nhau trước khi L1 chấm.",
+   "Diễn giải các bước",
+   "Conduct Self-rating (Mid-Year) → Submit Self-Rating → Notify to Manager. Nhân viên nhập Achievement (Emp.), hệ thống gợi ý mức, nhân viên chọn mức; KPI cộng dồn trong năm (ví dụ COM-03 số giờ đào tạo) so với mốc giữa năm = 50% target, màn hình ghi \"Tiến độ giữa năm\" kèm số so với cả năm và nhãn \"Đạt mốc giữa năm\" hoặc \"Chưa đạt mốc giữa năm\" (BR-17); tải được tài liệu lên từng KPI (không bắt buộc). Cách làm giống Year-End (SP7), chỉ để tham khảo.",
+   "View Employee's Self Rating: L1 xem bản tự đánh giá.",
+   "Comment on each Employee's Self Rating KRA / KPI → Notify to Employee: L1 comment chung cho cả goal sheet hoặc trên từng KPI.",
+   "Review Manager's Feedback / Respond → Respond Manager's Feedback → Notify to Manager: nhân viên trả lời bằng comment.",
+   "Campus HR / Corporate HR cũng xem và comment được trên goal sheet Mid-Year (theo phạm vi dữ liệu). Có comment mới thì hệ thống báo những người còn lại.",
+   "Rẽ nhánh và lặp",
+   "Hai gateway \"Feedback / Respond?\" (một của L1, một của Employee) thể hiện con người thấy đã hài lòng hay chưa; trên hệ thống không có nút Yes / No (BR-16).",
+   "Trao đổi là tính năng comment, không giới hạn số lượt; vòng lặp (đường cam) trong BPMN chính là các lượt comment.",
+   "Comment không làm đổi status. Mở Year-End (01/10/2026) thì hệ thống khóa comment, chỉ xem.",
+   "Dữ liệu và status",
+   "Goal Sheet: Goal Submitted → MY Self-Rated.",
+   "Mỗi comment là một bản ghi Feedback loại MY: goal sheet, KPI (để trống = comment chung), người viết, role, thời điểm.",
+   "Lưu ý khi thiết kế",
+   "Hiển thị comment theo từng KPI và comment chung, dạng hội thoại.",
+   "Hạn tự đánh giá 20/06 là hạn để hệ thống nhắc; nhân viên vẫn Submit trễ được tới hết 31/07, sau đó hệ thống tự đóng Mid-Year (BR-43).",
+   "Cả hai task \"Notify to Manager\" của SP5 (sau khi nộp tự đánh giá và sau khi nhân viên trả lời) đều là system task."
+  ],
+  "hash": "421a4a81aee8e214"
+ },
+ {
+  "heading": "4.8. SP6. Mid-Year: L1 chấm điểm và trao đổi phản hồi (L1 và Employee)",
+  "level": 2,
+  "text": [
+   "Hình 13. SP6. File gốc: Buiness Docs/drawio/SP6.drawio.",
+   "Mục đích",
+   "L1 chấm giữa năm để nhân viên biết mình đang ở đâu, còn nửa năm để cải thiện.",
+   "Diễn giải các bước",
+   "Rate Employee Goal (Mid-Year) → Submit Manager Rating → Notify to Employee. L1 chấm khi nhân viên đã Submit tự đánh giá Mid-Year; L1 có ô Achievement (Manager) và tải được tài liệu như ở Year-End; KPI cộng dồn trong năm so với mốc giữa năm như ở SP5.",
+   "View Manager Rating: nhân viên xem điểm L1.",
+   "Comment on each Manager's Rating KRA / KPI → Notify Respond to Manager: nhân viên comment chung hoặc trên từng KPI.",
+   "Review Employee's Feedback / Respond → Respond Employee's Feedback → Notify to Employee: L1 trả lời bằng comment. Campus HR / Corporate HR comment được như ở SP5.",
+   "Rẽ nhánh và lặp",
+   "Cấu trúc đối xứng với SP5 nhưng người khởi đầu là L1. Gateway Yes / No cũng là sự hài lòng của con người; trên hệ thống là comment (BR-16).",
+   "Hết 31/07 hệ thống tự đóng Mid-Year (BR-43); comment vẫn mở tới khi mở Year-End 01/10.",
+   "Dữ liệu và status",
+   "Goal Sheet: MY Self-Rated → MY Manager-Rated → MY Completed (hệ thống đặt khi hết 31/07).",
+   "Goal sheet chưa có self rating hoặc L1 rating Mid-Year (kể cả goal sheet chưa nộp mục tiêu) tới hết 31/07 vẫn sang MY Completed, có cờ \"Mid-Year chưa hoàn tất\"; không chặn Year-End (BR-43).",
+   "Mức Mid-Year lưu ở my_self_level, my_l1_level; hai ô achievement của Mid-Year lưu ở my_self_achievement, my_l1_achievement; chỉ để tham khảo, không tính vào final rating (BR-33).",
+   "Lưu ý khi thiết kế",
+   "Hạn L1 chấm Mid-Year 15/07 là hạn để hệ thống nhắc; L1 chấm trễ được tới hết 31/07."
+  ],
+  "hash": "1dfaddeb6c2d05b8"
+ },
+ {
+  "heading": "4.9. SP7. Year-End: tự đánh giá và L1 chấm điểm (Employee và L1)",
+  "level": 2,
+  "text": [
+   "Hình 14. SP7. File gốc: Buiness Docs/drawio/SP7.drawio.",
+   "Mục đích",
+   "Thu thập hai rating chính thức của năm: self rating của nhân viên (30%) và rating của L1 (70%), dựa trên achievement và rubric.",
+   "Diễn giải các bước",
+   "Conduct Self-rating (Year-End) → Submit Self-Rating → Notify to Manager. Với mọi KPI có trọng số > 0, nhân viên nhập Achievement (Emp.) (KPI Automation: hệ thống đồng bộ sẵn, nhân viên vẫn sửa được); hệ thống tính progress và gợi ý mức; nhân viên chọn mức, chọn khác mức gợi ý thì bắt buộc ghi nhận xét (BR-17, BR-18). Nhân viên tải được tài liệu lên từng KPI, không bắt buộc (BR-46). Đã Submit thì khóa, L1 không sửa được self rating.",
+   "Trễ hạn: Campus HR gia hạn tối đa số ngày làm việc của Appraisal Policy (POL-2026: 5 ngày, muộn nhất 06/11/2026); goal sheet của Campus HR (kể cả Campus HR khác cùng campus) thì Corporate HR gia hạn. Quá hạn mà chưa Submit thì hệ thống khóa và tính phần self là 5B ở mọi KPI (BR-34).",
+   "View Employee's Self Rating, có thể Provide feedback on Employee's Self Rating: L1 ghi nhận xét trên từng KPI. Nhận xét này Campus HR, Corporate HR thấy ngay; nhân viên chỉ thấy sau khi publish (BR-37).",
+   "Rate Employee Goal (Year-End), sau đó theo từng KPI:",
+   "Input Achievement: L1 có ô Achievement (Manager) riêng. Auto Rating tắt (Manual): ô này điền sẵn số của nhân viên, L1 sửa được (nhân viên bị tính 5B thì ô để trống cho L1 nhập). Auto Rating bật (Automation): số đã được đồng bộ sẵn, L1 vẫn sửa được.",
+   "Rate score based on associated Rubric: hệ thống tính progress từ ô của L1, so với achievement range của rubric và gợi ý mức. L1 luôn chọn được mức khác (bắt buộc kèm nhận xét). L1 tải được tài liệu lên từng KPI, không bắt buộc (BR-46).",
+   "Submit Manager Rating: chỉ khi đã chấm đủ mọi KPI. Submit xong thì rating khóa, không mở lại; chuyển sang SP8.",
+   "L1 chấm trễ: hạn 30/11; L1 vẫn chấm và Submit được tới hết hạn chấm tối đa ghi ở Appraisal Policy (15/12/2026), không ai phải bấm gia hạn; hệ thống chỉ báo hạn và nhắc theo menu 8.4; tab Year-End của L1 vẫn mở trong lúc chu kỳ đã sang chuẩn hóa. Quá hạn mà chưa Submit thì hệ thống khóa, người đó không vào chuẩn hóa (BR-44).",
+   "L1 nghỉ việc mà chưa có người thay: backup resource của L1 (dữ liệu từ HRMS) làm thay các bước trên, kể cả bản L1 đang chấm dở; có người thay thì người mới làm tiếp (BR-29, BR-45).",
+   "Trao đổi L1 ↔ HR (nội bộ): trong giai đoạn Year-End, L1 và Campus HR / Corporate HR comment / respond nhiều vòng trên goal sheet (theo KPI hoặc chung). Employee không bao giờ thấy phần này. Trao đổi không mở lại rating; HR muốn điều chỉnh thì qua chuẩn hóa ở SP8 (BR-37).",
+   "Rẽ nhánh và lặp",
+   "Gia hạn và tính 5B, L1 chấm trễ, backup resource là luồng ngoại lệ, xử lý bằng business rule (BR-34, BR-44, BR-45), không cần thêm nhánh vào BPMN.",
+   "Gateway \"Feedback?\": L1 có thể bỏ qua nhận xét.",
+   "Gateway \"Rating Data?\": Manual Input hoặc Automation Input, theo Auto Rating của KPI (BR-18).",
+   "Không có vòng lặp giữa Employee và L1: nhân viên không phản hồi ở Year-End. Trao đổi L1 ↔ HR là tính năng comment trên goal sheet, không đổi luồng BPMN.",
+   "Dữ liệu và status",
+   "Goal Sheet: YE Self-Rated (hoặc YE Self-Missing khi quá hạn) → YE Manager-Rated (hoặc YE Manager-Missing khi L1 quá hạn chấm tối đa, BR-44).",
+   "Goal Line lưu ye_self_achievement, ye_l1_achievement, progress, suggested_level, ye_self_level, ye_l1_level và nhận xét của L1; file tải lên lưu ở KPI Attachment. Goal Sheet lưu hạn gia hạn, cờ thiếu self-rating, cờ thiếu L1 rating và người thực sự Submit rating L1 (L1, backup resource hoặc L1 mới).",
+   "Bản ghi Feedback có loại: comment Mid-Year (Employee, L1, HR), nhận xét Year-End của L1, hoặc trao đổi Year-End nội bộ (L1 ↔ HR), để phân quyền xem.",
+   "Lưu ý khi thiết kế",
+   "Ví dụ: COM-02 của Cao Minh Quân: nhân viên nhập 95 (100% → gợi ý 3A); L1 sửa thành 90 (90 / 95 = 94.7% → gợi ý 4A), chọn 3B và ghi lý do (BR-18).",
+   "Hiện cả mức gợi ý và mức L1 chọn để Corporate HR thấy chỗ L1 đổi.",
+   "Màn hình của nhân viên luôn có cả hai ô achievement; ô của L1 ghi \"Hiện sau khi công bố\" tới khi nhân viên được thấy rating của L1. Nhân viên không xem được điểm L1 và nhận xét của L1 cho tới khi publish. Sau khi L1 Submit, Campus HR và L1 xem được điểm L1 và điểm Year-End trước chuẩn hóa (BR-36).",
+   "Hạn tự đánh giá 31/10 (gia hạn tối đa tới 06/11), L1 chấm 30/11 (chấm trễ tối đa tới 15/12)."
+  ],
+  "hash": "50212663c6c14508"
+ },
+ {
+  "heading": "4.10. SP8. Tính điểm, chuẩn hóa (calibration) và công bố kết quả (System, Corporate HR, Employee)",
+  "level": 2,
+  "text": [
+   "Hình 15. SP8. File gốc: Buiness Docs/drawio/SP8.drawio.",
+   "Mục đích",
+   "Đưa ra rating cuối cùng công bằng giữa các campus và các L1, rồi công bố cho nhân viên.",
+   "Diễn giải các bước",
+   "Calculate Score pre Normalization và Notify Corp HR to start Normalization: hai system task nằm ở lane L1. Calculate chạy ngay khi L1 nộp điểm. Notify chạy một lần ngày 01/12 (chu kỳ sang Normalization); L1 Submit trễ sau ngày đó thì hệ thống báo Corporate HR có người mới vào pool. Hệ thống tính điểm KPI Year-End (30% self + 70% L1) → điểm KRA → điểm Year-End (số lẻ), cách tính ở mục 6.5.",
+   "Review Rating Score Pre Normalization: Corporate HR mở Calibration Board: chọn pool (một campus), xem bell curve Ideal / Actual, thẻ từng mức, mức gợi ý của pool. Chỉ có người đã được L1 chấm xong; người L1 chấm trễ (tới hạn tối đa 15/12) vào board khi L1 Submit, mức gợi ý của pool tính lại.",
+   "Normalize Rating Score Option: chọn Scale Up, Keep Rating Score (No Change) hoặc Scale Down cho cả pool hoặc từng người, mức -15% … +15%, bắt buộc ghi lý do.",
+   "Re-Calculate Rating Score (system task): điểm sau = điểm Year-End số lẻ × (1 + mức %), làm tròn ra rating. Mức self và mức L1 của từng KPI giữ nguyên.",
+   "Review Re-Calculated Rating Score → Publish Final Rating Score & Feedback for Employee → nhân viên View Final Rating Score & Feedback: final rating, điểm self, điểm L1 và nhận xét của L1 trên từng KPI (không gồm trao đổi nội bộ L1 ↔ HR).",
+   "Publish theo pool: khi mọi người trong pool đã có L1 rating, hoặc đã qua hạn chấm tối đa của L1 (15/12); người quá hạn mà chưa có L1 rating không vào chuẩn hóa, không có final rating (BR-44).",
+   "Rẽ nhánh và lặp",
+   "Gateway \"Normalize Rating Score Option\" có 3 nhánh: Scale Up, No Change, Scale Down.",
+   "Gateway \"Satisfied?\": No thì quay lại chọn mức khác (đường cam), lặp tới khi hài lòng.",
+   "Mỗi lần làm lại luôn tính từ điểm trước chuẩn hóa, không cộng dồn (BR-23). Mức theo người ghi đè mức theo pool.",
+   "Dữ liệu và status",
+   "Goal Sheet: Pre-Normalized → Normalized → Published. Normalization Record: Draft → Applied → Confirmed.",
+   "Normalization Record lưu phạm vi (pool hoặc từng người), mức gợi ý, mức áp dụng, lý do, người thực hiện.",
+   "Lưu ý khi thiết kế",
+   "Board hiển thị rating đã làm tròn; Corporate HR xem được điểm số lẻ, điểm self, điểm L1 và xem trước Post Norm trước khi lưu (BR-28).",
+   "Người bị tính 5B phần self có cờ \"Thiếu self-rating\" trên board.",
+   "Chỉ Corporate HR mở được board. Mức đang thử, Post Norm và phân bố sau chuẩn hóa không hiện cho Campus HR, L1, Employee tới khi publish. Rating L1 đã khóa từ lúc Submit, nên điểm của từng người trên board đứng yên; qua hạn chấm tối đa của L1 thì danh sách người của pool cũng chốt (BR-36, BR-37, BR-44).",
+   "Sheet Calibration_Pool trong file Excel mô phỏng đúng màn hình này, có công thức để thử.",
+   "Cách tính và cách đọc bell curve ở mục 6.6, 6.7."
+  ],
+  "hash": "b8dbd1fb809fea52"
+ },
+ {
+  "heading": "5. Khung sườn hệ thống (menu item và sub menu item)",
+  "level": 1,
+  "text": [],
+  "hash": "e3b0c44298fc1c14"
+ },
+ {
+  "heading": "5.1. Cây menu",
+  "level": 2,
+  "text": [
+   "Nghiệp vụ đã chốt mà cây menu phải bám theo (rà lại từ BPMN và các lần review):",
+   "4 role người dùng: Corporate HR (mọi campus), Campus HR (campus mình), L1 Manager (direct report), Employee (bản thân). System chỉ chạy system task.",
+   "Một chu kỳ có các giai đoạn: thiết lập tiêu chí (SP1, SP2) → giao và nộp mục tiêu (SP3, SP4) → Mid-Year (SP5, SP6) → Year-End (SP7) → chuẩn hóa và công bố (SP8).",
+   "Đồ án cố định 2 đợt đánh giá: Mid-Year và Year-End. Chỉ Year-End được tính: 30% self rating + 70% L1 rating, rồi chuẩn hóa thành final rating; Mid-Year chỉ để định hướng (BR-33).",
+   "Chuẩn hóa chỉ do Corporate HR làm, trên một pool (toàn bộ nhân viên được đánh giá của một campus), xem bell curve, chọn mức, xem lại tới khi hài lòng rồi publish.",
+   "Campus HR tự tạo / clone chu kỳ của campus mình, không cần Corporate HR duyệt (Corporate HR cũng tạo được cho mọi campus). Vì vậy các tham số ảnh hưởng tới điểm và mốc không nằm trên chu kỳ mà ở Appraisal Policy (năm + campus áp dụng), chỉ Corporate HR sửa; chu kỳ chốt policy lúc kích hoạt (menu 8.1, mục 5.1.2).",
+   "Mid-Year: Employee, L1 và Campus HR / Corporate HR trao đổi bằng comment (chung và trên từng KPI), không có nút Yes / No, khóa khi mở Year-End; hết 31/07 hệ thống tự đóng Mid-Year (BR-16, BR-43).",
+   "Year-End: Employee không trao đổi với L1; L1 trao đổi nội bộ với Campus HR / Corporate HR (BR-37). L1 chấm trễ được tới hạn tối đa của Appraisal Policy (BR-44).",
+   "L1 luôn theo org chart: L1 nghỉ việc mà chưa có người thay thì backup resource của L1 làm thay (BR-29, BR-45).",
+   "Nguyên tắc thiết kế menu:",
+   "Thứ tự menu theo BA lead chốt (06/11): Dashboard → Appraisal Parameter Library → Employee Goal Setting → Normalization → Team Appraisal Review → My Appraisal Rating & Review → Organization → Configuration.",
+   "Một việc nghiệp vụ là một màn hình, dùng chung cho nhiều role. Phạm vi dữ liệu quyết định mỗi role thấy gì (bảng thứ hai bên dưới), không tách menu theo role.",
+   "Không tách sub menu chỉ vì khác bước hay khác đợt. Mid-Year và Year-End là 2 tab của cùng một màn hình; danh sách ngoại lệ khi giao mục tiêu là bộ lọc trong danh sách goal sheet.",
+   "Dashboard thay cho menu Reports: thanh menu chỉ có một mục Overview (nội dung khác nhau cho từng actor); 10 trang báo cáo chi tiết D1 - D10 không là mục menu, mở từ chính các thẻ, biểu đồ và danh sách \"Tất cả báo cáo\" trong Overview (mục 5.1.1). Lịch sử thay đổi vẫn là tab History của từng bản ghi.",
+   "Rubric và trọng số nằm trong template, không nằm trong KRA - KPI library. Target, cách đo và Auto Rating là thuộc tính của KPI trong library. Thang 10 mức là hard-code, nên không có màn hình sửa thang.",
+   "Màn hình theo giai đoạn (Mid-Year, Year-End, Normalization) chỉ mở khi chu kỳ tới mốc tương ứng.",
+   "Các bảng dưới cũng có ở sheet Menu_Structure của file Excel.",
+   "Menu theo role và phạm vi dữ liệu (ô trống: role đó không thấy menu)"
+  ],
+  "hash": "5dc0c1bbaf78352d"
+ },
+ {
+  "heading": "5.1.1. Dashboard theo actor",
+  "level": 3,
+  "text": [
+   "Dashboard gồm nhiều trang, không phải một màn hình:",
+   "Trang mặc định là Overview, nội dung khác nhau cho từng actor (bảng 1).",
+   "Bấm vào một thẻ số liệu hoặc biểu đồ thì mở trang báo cáo chi tiết (D1 - D10, bảng 2). Overview cũng có danh sách \"Tất cả báo cáo\" mà role đó được xem.",
+   "Nặng phân quyền dữ liệu: mọi số liệu chỉ đếm trong phạm vi của role.",
+   "Corporate HR: mọi campus. Campus HR: campus mình, không tính goal sheet của Campus HR (BR-36). L1: direct report (kể cả direct report của L1 đã nghỉ việc mà mình là backup resource, BR-45). Employee: bản thân.",
+   "Ví dụ cùng thẻ \"% đã tự đánh giá Year-End\": Corporate HR thấy số của cả tập đoàn và so sánh 5 campus; Campus HR C02 chỉ thấy C02; L1 chỉ thấy team mình.",
+   "Quy tắc xem kết quả trước khi publish (đã chốt 06/11, BR-36, bảng 3):",
+   "Employee không thấy mức L1 chọn, số ở ô Achievement (Manager), điểm L1, nhận xét của L1, điểm Year-End hay final rating cho tới khi Corporate HR publish (ô Achievement (Manager) ghi \"Hiện sau khi công bố\"). Self rating của mình thì luôn xem được.",
+   "Campus HR và L1 xem được L1 rating đã Submit (đã hoàn tất) và điểm Year-End trước chuẩn hóa bất cứ lúc nào, kể cả khi Corporate HR đang chuẩn hóa. Bản L1 đang chấm dở thì chỉ người đang chấm thấy (L1, hoặc backup resource / L1 mới làm thay, BR-45).",
+   "Dữ liệu của bước chuẩn hóa (mức % của pool / từng người, mức gợi ý, Post Norm, phân bố sau chuẩn hóa, trang D10) chỉ Corporate HR thấy cho tới khi publish.",
+   "Goal sheet của Campus HR: Campus HR mở goal sheet của chính mình thì chỉ có quyền Employee; goal sheet của Campus HR khác (kể cả cùng campus) thì không xem, không comment, không trao đổi với L1. Corporate HR làm mọi việc HR trên các goal sheet này. Ví dụ Quách Thị Phương (Campus HR C01) không thấy điểm Year-End trước chuẩn hóa 8.10 (2A) của Lưu Thị Thanh Tuyền, Campus HR cùng C01; Corporate HR thấy (BR-36).",
+   "Lý do: số Campus HR và L1 đang xem là số đã chốt (L1 đã Submit), nên không phải đồng bộ realtime theo từng lần Corporate HR thử mức; và Campus HR, L1 không thấy kết quả đang chỉnh dở nên không vận động hay phản ứng theo nó (tránh bias).",
+   "Người có nhiều role (ví dụ Coordinator vừa là L1 vừa là Employee):",
+   "Overview có 2 tab: \"Việc của tôi\" (phần Employee) và \"Team của tôi\" (phần L1).",
+   "Trang báo cáo dùng chung khung: bộ lọc chu kỳ / campus / department / category / L1 (chỉ hiện giá trị trong phạm vi), bảng danh sách người, nút xuất Excel.",
+   "Bảng 1. Overview theo actor",
+   "Bảng 2. Trang báo cáo chi tiết và phạm vi dữ liệu (ô trống: role đó không xem được)",
+   "Mỗi trang báo cáo trả lời một câu hỏi quản lý cụ thể. Ví dụ D5 trả lời \"nhân viên tự chấm cao hơn L1 bao nhiêu, ở đâu\", D6 trả lời \"L1 nào chấm dễ hoặc khắt khe\" để Corporate HR có căn cứ khi chuẩn hóa.",
+   "Màn hình chi tiết của Overview và từng trang sẽ dựng trong prototype.",
+   "Bảng 3. Ai thấy dữ liệu điểm nào, ở giai đoạn nào (áp cho Dashboard và mọi màn hình khác, BR-36)",
+   "L1 Submit thì rating khóa (BR-37), trao đổi với HR cũng không mở lại. Nhờ vậy điểm của từng người mà Campus HR và L1 đang xem đứng yên, khớp với đầu vào Corporate HR đang chuẩn hóa; tới hạn chấm tối đa của L1 (15/12) pool vẫn có thể thêm người được chấm trễ (BR-44).",
+   "Sau publish, Dashboard của Campus HR và L1 hiện cả điểm trước và sau chuẩn hóa, ghi rõ nhãn, để giải thích được vì sao final rating khác mức L1 đã chấm."
+  ],
+  "hash": "917470c82e5b0f74"
+ },
+ {
+  "heading": "5.1.2. Appraisal Policy: mốc neo của chu kỳ",
+  "level": 3,
+  "text": [
+   "Vì sao tách thành Appraisal Policy (menu 8.1): Campus HR tự tạo / clone chu kỳ của campus mình mà không qua Corporate HR (SP2).",
+   "Các tham số ảnh hưởng tới điểm và tới mốc thời gian phải do Corporate HR kiểm soát ở một chỗ, nên không đặt trên chu kỳ.",
+   "Policy là mốc neo cho các bước sau: cửa sổ điều chỉnh mục tiêu (SP2 - SP4), gia hạn tự đánh giá và hạn chấm tối đa của L1 (SP7), tỷ lệ Self : L1 khi tính điểm (SP8).",
+   "Ai thao tác: chỉ Corporate HR tạo, sửa, clone, bật / tắt. Campus HR chỉ xem policy đang Active hoặc đã chốt vào chu kỳ của campus mình; không có request sửa, không có luồng duyệt.",
+   "Employee thấy tỷ lệ Self : L1 ở tab Year-End của menu 6. Policy Corporate HR đang chuẩn bị (Inactive, chưa dùng) Campus HR không thấy.",
+   "Các field, kiểm tra khi lưu và thời điểm khóa",
+   "Status chỉ có Active / Inactive (toggle). Tạo mới và clone luôn là Inactive, nên Corporate HR soạn được policy năm sau mà không ảnh hưởng năm đang chạy.",
+   "Ví dụ (minh họa): POL-2027 áp C01 - C04 (30 : 70), POL-2027-C05 thí điểm 40 : 60 cho C05; hai policy bật cùng lúc được vì không trùng campus.",
+   "Không xóa được policy đã chốt vào chu kỳ; chỉ xóa policy chưa chu kỳ nào dùng.",
+   "Chu kỳ chốt policy lúc kích hoạt: Campus HR (hoặc Corporate HR) kích hoạt chu kỳ (Draft → Active) thì hệ thống tìm policy Active của campus + năm và chốt mã policy vào chu kỳ.",
+   "Chưa có policy Active cho campus + năm đó thì không kích hoạt được, hệ thống báo Corporate HR.",
+   "Mỗi campus mỗi năm chỉ chạy một chu kỳ: campus đã có chu kỳ đang chạy (từ Active tới Published, chưa Closed) thì chu kỳ khác cùng năm vẫn tạo được ở Draft nhưng không kích hoạt được; nút Kích hoạt ghi lý do. Ví dụ CYC-2026 của C01 đang Active thì CYC-2026-02 của C01 giữ Draft; C02 vẫn kích hoạt CYC-2026 của mình.",
+   "Sửa chu kỳ: Draft sửa được tên và các mốc (trong năm của chu kỳ); từ Active chỉ sửa tên và ngày mở Mid-Year; Closed chỉ xem. Khi lưu, các mốc phải theo đúng thứ tự thời gian. Mã chu kỳ do hệ thống sinh (mục 7.1).",
+   "Appraisal Cycle (menu 8.2) không có field tỷ lệ, số ngày hay hạn chấm tối đa của L1; chỉ hiện các tham số của policy đã chốt ở dạng chỉ đọc.",
+   "Clone chu kỳ chỉ chép mốc thời gian, không chép policy. Ví dụ CYC-2026 của C01 clone từ CYC-2025 nhưng chốt POL-2026 (30 : 70), không dùng POL-2025 (20 : 80).",
+   "Field nào dùng tới đâu thì khóa tới đó (cột \"Khóa khi\" ở bảng trên):",
+   "Số ngày khóa và số ngày Submit lại dùng để tính cửa sổ điều chỉnh mục tiêu, nên khóa từ khi chu kỳ bắt đầu giao mục tiêu.",
+   "Tỷ lệ Self : L1, số ngày gia hạn và hạn chấm tối đa của L1 dùng ở Year-End, nên khóa từ khi chu kỳ sang Year-End. Nhờ vậy nhân viên tự đánh giá khi đã biết phần self chiếm bao nhiêu, và tỷ lệ không đổi giữa chừng.",
+   "Policy dùng chung cho nhiều campus: chỉ cần một chu kỳ đã chốt tới mốc đó là field bị khóa.",
+   "Cửa sổ điều chỉnh mục tiêu tính từ policy và mốc của chu kỳ (BR-39, mục 5.2 E):",
+   "Ngày khóa = ngày mở Mid-Year của chu kỳ − số ngày khóa. Chu kỳ 2026: 01/06/2026 − 30 ngày = 02/05/2026, nên ngày cuối còn được áp lại là 01/05/2026.",
+   "Hạn Submit lại = ngày muộn hơn trong hai ngày: hạn nộp mục tiêu của chu kỳ, hoặc ngày áp lại + số ngày Submit lại.",
+   "Vì số ngày Submit lại luôn nhỏ hơn số ngày khóa, hạn Submit lại luôn rơi trước ngày mở Mid-Year.",
+   "Mốc mở Mid-Year của chu kỳ chỉ sửa được trước khi chu kỳ bắt đầu giao mục tiêu, để ngày khóa không bị dời sau khi đã có goal sheet. Chu kỳ coi là đã bắt đầu giao mục tiêu khi đã có goal sheet được giao hoặc đã sang Mid-Year; ngày mở Mid-Year mới và ngày khóa mới phải sau ngày hiện tại.",
+   "Nếu ngày khóa rơi vào hoặc trước hạn nộp mục tiêu thì chu kỳ không còn cửa sổ điều chỉnh sau hạn nộp; hệ thống cảnh báo Campus HR lúc kích hoạt.",
+   "Hạn chấm tối đa của L1 (BR-44) ghi thẳng ở Appraisal Policy, là một ngày cụ thể: POL-2026 là 15/12/2026, sau hạn L1 chấm Year-End của chu kỳ (30/11/2026).",
+   "Từ sau hạn tới hết hạn tối đa, L1 vẫn chấm và Submit được, không ai phải bấm gia hạn; hệ thống chỉ báo hạn và nhắc L1, báo Campus HR theo lịch ở menu 8.4.",
+   "Quá hạn tối đa mà L1 chưa Submit thì hệ thống khóa; người đó không vào chuẩn hóa, không có final rating trong chu kỳ.",
+   "History: mỗi lần lưu là một version, bắt buộc ghi lý do; tab History so sánh New / Old như template. Bật / tắt ghi thành sự kiện.",
+   "Lưu ý khi chuẩn hóa: nếu hai nhóm campus dùng tỷ lệ khác nhau trong cùng năm, chuẩn hóa vẫn chạy trên điểm Year-End của từng campus; Dashboard D5, D7 ghi tỷ lệ theo campus để giải thích.",
+   "Guideline distribution và danh mục mức chuẩn hóa để ở nút Settings của menu 4, vì chỉ dùng ở bước chuẩn hóa và cũng chỉ Corporate HR dùng."
+  ],
+  "hash": "78d5f8f9271b3f52"
+ },
+ {
+  "heading": "5.2. Template Library dùng chung: cấu hình cấp trung ương và cấu hình cấp đơn vị",
+  "level": 2,
+  "text": [
+   "Bài toán: Corporate HR và Campus HR cùng dùng màn hình 2.2. Phải giữ được bản gốc của Corporate HR (cấu hình cấp trung ương) và bản campus của từng campus (cấu hình cấp đơn vị); bản campus chỉ có hiệu lực khi Corporate HR duyệt. Danh mục KRA - KPI do Corporate HR quyết để giữ chuẩn chung; mỗi campus linh hoạt về số lượng KRA - KPI, trọng số và rubric trong template.",
+   "A. Ai quyết cái gì",
+   "Bản campus là bản ghi riêng gắn với template + version bản gốc làm nền + campus + chu kỳ, chỉ lưu phần khác bản gốc:",
+   "KRA - KPI campus bỏ chọn hoặc thêm; trọng số KRA, trọng số KPI; rubric của từng KPI.",
+   "Phần campus không đổi thì đọc từ bản gốc, nên màn hình so sánh chỉ cần hiện các phần đã đổi.",
+   "Bản đang dùng ở một campus (trong một chu kỳ) = version bản gốc campus đã nhận, cộng phần campus đã được duyệt (nếu có), từ lần Campus HR bấm Apply.",
+   "Bấm Apply thì hệ thống tự giao mục tiêu theo bản đang dùng (SP3). Menu 3 (Employee Goal Setting) chỉ để xem kết quả giao và giao lại khi trùng.",
+   "Bản đang dùng chỉ đổi khi Campus HR bấm Apply, kể cả khi yêu cầu đã được duyệt (Approved rồi mới Apply). Corporate HR publish version mới không tự đổi bản đang dùng (mục D).",
+   "Bản gốc không gắn với chu kỳ; template ở campus theo chu kỳ:",
+   "Bản gốc là danh mục của Corporate HR, dùng qua nhiều năm. Mỗi chu kỳ của campus có status, bản đang dùng và yêu cầu riêng; chu kỳ Closed chỉ xem. Danh sách 2.2 và menu 3 lấy chu kỳ làm bộ lọc chủ đạo.",
+   "Kích hoạt chu kỳ (chốt policy) thì mọi template đang Published áp cho campus về New trong chu kỳ đó, mang sẵn bản đang dùng của chu kỳ trước (bản campus đã duyệt và đã dùng). Campus HR bấm Apply là dùng lại, không cần duyệt; bản gốc đã lên version mới thì item khác có icon (mục D). Chu kỳ trước chưa có bản đang dùng thì bắt đầu từ bản gốc mới nhất.",
+   "Ví dụ: C02 năm 2026 dùng TPL-TCH v1 + rubric COM-01 riêng (REQ-001). Ngày C02 kích hoạt CYC-2027, TPL-TCH ở C02 là New, mang sẵn v1 + rubric COM-01; bấm Apply là dùng lại.",
+   "Mỗi lần campus gửi duyệt là một yêu cầu (REQ-…), xem ở tab Yêu cầu sửa đổi (mục C): ai gửi, ai duyệt, lý do, phần đổi (New / Old).",
+   "B. Bản gốc: status Draft / Published / Revoked (màn hình của Corporate HR)",
+   "Muốn sửa template đã Published thì phải Revoke trước (BR-38):",
+   "Trong lúc Revoked: campus không sửa, không gửi duyệt, không Apply được cho nhân viên mới (chức danh đó vào bộ lọc \"chưa có template\" ở menu 3). Goal sheet đã giao giữ nguyên.",
+   "Mọi campus áp dụng thành Revoked, kể cả campus đang chờ duyệt: yêu cầu đang chờ bị rút tự động (yêu cầu thành Withdrawn), lý do hệ thống tự điền \"Corporate HR đã revoke template\"; hệ thống báo Campus HR.",
+   "Publish lại: hệ thống kiểm tra đủ điều kiện rồi mới cho publish:",
+   "2 tầng trọng số đúng 100% (KRA 0% thì không kiểm tra KPI bên trong).",
+   "Mọi KPI trong template đang Active.",
+   "Rubric của mọi KPI đúng quy tắc range (BR-08, BR-09).",
+   "Cơ sở áp dụng có ít nhất một campus.",
+   "Publish lại thì lên version mới (v1 → v2…) và mọi campus trong Cơ sở áp dụng về New (mục D).",
+   "Xóa template:",
+   "Draft: xóa được.",
+   "\"Đã có dữ liệu ở campus\" = đã có ít nhất một nhân viên Submit goal được giao từ template này. Đã có dữ liệu thì không xóa được, chỉ giữ Revoked (ngừng dùng) hoặc publish lại.",
+   "Revoked mà chưa có dữ liệu thì xóa được; sửa rồi publish lại thì vẫn theo các bước trên.",
+   "Cơ sở áp dụng (BR-38):",
+   "Corporate HR chọn các campus dùng template; Draft để trống được, Publish phải có ít nhất một campus; chỉ sửa khi Draft hoặc Revoked.",
+   "Publish (lần đầu hoặc lại) thì chỉ campus trong Cơ sở áp dụng nhận status New (trong chu kỳ mới nhất đang chạy của campus). Campus HR chỉ thấy template áp cho campus mình. Dữ liệu mẫu: 7 template Published áp cả 5 campus; TPL-DRAFT áp C01, C03.",
+   "Bỏ một campus khỏi template Revoked: lần publish sau campus đó không nhận New và không thấy template; yêu cầu, bản campus cũ giữ làm lịch sử; goal sheet đã giao giữ nguyên (Campus HR giao lại ở menu 3). Thêm campus trở lại thì lần publish sau campus đó nhận New, bản đang dùng cũ giữ hiệu lực tới khi campus xử lý (mục D).",
+   "Hai template Published cùng chức danh và cùng campus: publish không chặn; khi campus Apply, nhân viên khớp cả hai vào danh sách ngoại lệ trùng template (hộp xác nhận Apply cảnh báo trước); Campus HR chọn một template ở menu 3 (BR-14).",
+   "C. Status của template ở campus, status của yêu cầu, tab Yêu cầu sửa đổi",
+   "Mỗi template ở mỗi campus trong mỗi chu kỳ có một status (bảng dưới). Mỗi yêu cầu có status riêng: Waiting Approval, Approved, Rejected, Withdrawn. Yêu cầu đang chờ thì template ở campus cũng Waiting Approval; mỗi template ở mỗi campus chỉ có một yêu cầu đang chờ (campus khác vẫn gửi được cho cùng template).",
+   "Danh sách 2.2 có 2 tab cho cả Corporate HR và Campus HR: Template và Yêu cầu sửa đổi. Tab Yêu cầu sửa đổi là danh sách lồng: mỗi template một dòng, bên dưới là các yêu cầu của template đó (mọi status); số trên tab là số template đang có yêu cầu chờ duyệt. Corporate HR thấy yêu cầu của mọi campus, Campus HR chỉ thấy của campus mình.",
+   "Mở một yêu cầu thì thấy cả template (bản campus đề xuất); phần đổi được tô và có New / Old, phần không đổi vẫn xem được.",
+   "Tab History của template: Corporate HR thấy thay đổi của bản gốc (version, publish, revoke); Campus HR thấy các lần bản đang dùng của campus mình đổi (Apply, theo version mới, Apply bản đã duyệt). Yêu cầu xem ở tab Yêu cầu sửa đổi.",
+   "Campus HR không có bản nháp: sửa xong thì gửi duyệt hoặc hủy, không lưu dở (BR-41).",
+   "Withdraw do Campus HR bấm: yêu cầu thành Withdrawn, template ở campus quay về status ngay trước khi gửi (New, Applied, Approved hoặc Rejected).",
+   "Withdrawn là status của yêu cầu, không phải của template ở campus: Campus HR rút, hoặc hệ thống rút khi Corporate HR revoke template.",
+   "Apply nguyên bản gốc không cần duyệt, vì bản gốc đã được Corporate HR chốt; phần riêng cũ của campus (nếu có) thôi hiệu lực, lịch sử vẫn giữ.",
+   "Mỗi lần bấm Apply (bản gốc, theo version mới, bản mang sang, bản đã duyệt), hệ thống tự giao mục tiêu cho cả campus trong chu kỳ; hộp xác nhận báo trước số người được giao, số người trùng template và số người phải Submit lại.",
+   "Duyệt xong vẫn bấm Apply: Corporate HR duyệt thì template ở campus thành Approved và hệ thống báo Campus HR (thông báo Yêu cầu được duyệt); Campus HR bấm Apply thì bản đã duyệt mới thành bản đang dùng (Applied). Approved mà tới ngày khóa chưa Apply thì giữ Approved, chu kỳ đó không dùng; chu kỳ sau mang sang bản đang dùng.",
+   "Từ ngày khóa điều chỉnh mục tiêu tới khi chu kỳ Closed, Campus HR không Apply, không gửi duyệt và Corporate HR không duyệt được (mục E). Riêng lần Apply đầu của template ở campus trong chu kỳ (chưa có bản đang dùng) vẫn bấm được tới hết ngày đóng Mid-Year (mục E).",
+   "Campus HR không thấy status và yêu cầu của campus khác (phạm vi dữ liệu theo cây Org Unit, mục 3.2).",
+   "D. Khi Corporate HR publish version mới",
+   "Mọi campus trong Cơ sở áp dụng về New, bản đang dùng giữ hiệu lực tới khi campus xử lý (BR-40):",
+   "Ở màn hình của campus, item nào bản gốc mới khác với bản đang dùng thì có icon báo thay đổi: KRA - KPI thêm / bớt, trọng số, rubric, thuộc tính KPI (target, cách đo, Auto Rating).",
+   "Với từng item có icon, campus chọn Theo thay đổi hoặc Giữ giá trị đang dùng. Thay đổi thuộc tính KPI chỉ có lựa chọn Theo, vì campus không giữ riêng các thuộc tính này.",
+   "Khi nào phải gửi duyệt:",
+   "Theo hết thay đổi và không sửa thêm: áp dụng ngay, không cần duyệt. Status thành Applied; phần đã duyệt mà version mới không đụng tới vẫn giữ. Nếu chu kỳ đang trong cửa sổ điều chỉnh thì mọi nhân viên của template đó ở campus Submit lại (mục E).",
+   "Giữ giá trị cũ ở item Corporate HR vừa đổi, hoặc sửa thêm: gửi duyệt (Waiting Approval).",
+   "Phần campus đã được duyệt mà version mới không đụng tới thì không phải duyệt lại.",
+   "Ví dụ (minh họa, không có trong dữ liệu mẫu): C01 đã được duyệt đổi trọng số KRA Teaching Quality từ 30% lên 35% (Student Outcomes từ 35% xuống 30%) ở TPL-TCH v1.",
+   "Corporate HR publish v2, chỉ sửa description rubric ACA-02. C01 thấy icon ở rubric ACA-02, chọn Theo rồi Apply: không cần duyệt, trọng số đã duyệt giữ nguyên, status Applied.",
+   "Nếu v2 đổi đúng trọng số KRA Teaching Quality (thành 25%) mà C01 muốn giữ 35%, thì C01 phải gửi duyệt.",
+   "E. Goal sheet đang chạy: áp lại cho mọi nhân viên trong cửa sổ điều chỉnh mục tiêu (BR-39)",
+   "Goal sheet là bản chụp (snapshot) của bản đang dùng của campus lúc giao. Corporate HR publish version mới không tự đổi goal sheet (mục D).",
+   "Bản đang dùng của campus chỉ đổi khi Campus HR bấm Apply (theo hết version mới, Apply nguyên bản gốc, bản mang sang, hoặc bản Corporate HR đã duyệt).",
+   "Cách này theo thông lệ của SAP SuccessFactors và Keka: form đã launch giữ template lúc tạo; muốn đổi thì phải launch lại.",
+   "Bản đang dùng đổi trong cửa sổ điều chỉnh (chu kỳ 2026: tới hết 01/05/2026) thì hệ thống áp lại cho mọi nhân viên đang có goal sheet của template đó ở campus, không trừ ai:",
+   "Người đã Submit goal và người chưa Submit đều như nhau: goal sheet về Assigned, có phần thay đổi (New / Old); nhân viên xem và Submit lại.",
+   "Người được giao sau đó (nhân viên mới vào) nhận luôn bản mới. Nhờ vậy mọi nhân viên cùng template ở một campus luôn dùng chung một bản.",
+   "Áp lại không có bước duyệt riêng: theo hết version mới thì không cần duyệt (mục D); có phần riêng của campus thì chỉ duyệt một lần, ở chính yêu cầu đó.",
+   "Trước khi Campus HR bấm Apply, hệ thống báo số nhân viên sẽ phải Submit lại và hạn Submit lại. Áp lại xong, hệ thống báo nhân viên và L1.",
+   "Cách này giống greytHR (modification window: hết cửa sổ thì khóa) và Workday / Oracle (mục tiêu đổi thì nhân viên nộp lại).",
+   "Từ ngày khóa tới khi chu kỳ Closed, không đổi được bản đang dùng của campus, để cả chu kỳ mọi người cùng một bản:",
+   "Ngày khóa = ngày mở Mid-Year − số ngày khóa của Appraisal Policy đã chốt vào chu kỳ = 01/06/2026 − 30 ngày = 02/05/2026 (mục 5.1.2).",
+   "Campus HR không Apply lại, không gửi duyệt được. Corporate HR publish version mới thì campus vẫn thấy New và icon thay đổi, nhưng bản đang dùng giữ nguyên, kể cả cho nhân viên mới vào.",
+   "Riêng lần Apply đầu vẫn được tới hết ngày đóng Mid-Year (31/07/2026): template ở campus chưa có bản đang dùng trong chu kỳ (campus quên Apply) thì Campus HR vẫn bấm Apply được, vì lần này không đổi goal sheet nào đã giao; người chờ được giao ngay, hạn nhắc = ngày giao + 7 ngày. Ví dụ: C03 quên Apply TPL-NAS, ngày 10/05 bấm Apply thì 2 nhân viên TPL-NAS của C03 có goal sheet, hạn 17/05. Sau ngày đóng Mid-Year không giao nữa: người đó không được đánh giá trong chu kỳ.",
+   "Nhắc Apply template: còn nhân viên chưa được giao vì template chưa Apply thì hệ thống nhắc Campus HR (thông báo Nhắc Apply template, lịch ở 8.4: mặc định 3 ngày trước, đúng ngày, 7 và 14 ngày sau hạn nộp mục tiêu); danh sách 2.2 của Campus HR có dải báo số người chờ theo từng template.",
+   "Corporate HR không duyệt được sau ngày khóa. Yêu cầu còn Waiting Approval tới ngày khóa thì hệ thống tự chuyển Rejected, lý do tự điền \"Đã tới ngày khóa điều chỉnh mục tiêu\", và báo Campus HR.",
+   "Chu kỳ sau kích hoạt thì template về New trong chu kỳ đó, mang sẵn bản đang dùng của chu kỳ trước; campus xử lý version mới như bình thường.",
+   "Hạn Submit lại = ngày muộn hơn trong hai ngày: hạn nộp mục tiêu (28/02/2026) hoặc ngày áp lại + 7 ngày:",
+   "Vì số ngày Submit lại luôn nhỏ hơn số ngày khóa, hạn Submit lại luôn trước ngày mở Mid-Year.",
+   "Quá hạn Submit lại thì hệ thống nhắc nhân viên và Campus HR (trang D2); goal sheet vẫn dùng bản đã áp lại.",
+   "Ví dụ (minh họa): Corporate HR publish TPL-NAS v2 ngày 10/03/2026, chỉ sửa description rubric OPS-01. Ngày 15/03, Campus HR C01 chọn Theo và bấm Apply: không cần duyệt; trước khi xác nhận, hệ thống báo \"8 nhân viên sẽ phải Submit lại, hạn 22/03/2026\". Sau khi Apply, cả 8 goal sheet TPL-NAS của C01, gồm người đã Submit và người chưa Submit, về Assigned, có New / Old ở OPS-01; nhân viên Submit lại trước 22/03/2026.",
+   "F. Các quy tắc đi kèm",
+   "Hai Corporate HR cùng duyệt một yêu cầu (ai cũng quản lý mọi campus): người bấm trước được ghi nhận; người sau thấy \"đã được xử lý bởi …\". Campus phụ trách chỉ để ưu tiên hiển thị.",
+   "Không duyệt từng phần, không sửa giúp: Corporate HR không sửa trực tiếp yêu cầu của campus; muốn khác thì Reject kèm lý do (ghi được ở từng dòng), Campus HR sửa và gửi lại.",
+   "Hai người cùng sửa một bản: mỗi lần lưu tăng số version của bản ghi; người lưu sau được báo và phải tải lại.",
+   "KPI trong library đang nằm trong template Published: không Inactive được, và không sửa được target, cách đo, chiều tốt, cộng dồn trong năm, Auto Rating. Hệ thống hiện danh sách template đang dùng KPI đó; Corporate HR revoke các template đó trước (BR-01, BR-42).",
+   "Campus đề xuất rubric sai quy tắc range: hệ thống chặn trước khi gửi duyệt, giống bản gốc (BR-08, BR-09).",
+   "Khớp với BPMN, không phải sửa luồng chính: View Published Designation Based Template Library → Configure Template Library or its Rubric → Send for Approval (Waiting Approval) → Approve Change Request (Approved, rồi Campus HR bấm Apply Template Library to Employee) hoặc Reject Change Request (Rejected, quay lại xem library). Revoke, Withdrawn, version mới và cửa sổ điều chỉnh là luồng ngoại lệ, xử lý bằng business rule (BR-38 đến BR-42).",
+   "Màn hình chi tiết (danh sách, các tab Information, KRA & KPI, Rubric, Campus, History, cách hiện icon thay đổi) sẽ dựng trong prototype để BA lead góp ý tiếp."
+  ],
+  "hash": "fe113487febb1aba"
+ },
+ {
+  "heading": "6. Rubric, cách tính điểm và chuẩn hóa",
+  "level": 1,
+  "text": [
+   "Phương án dưới đây được chọn sau khi research các PMS / HRMS phổ biến, rồi chỉnh theo các lần review của BA lead. File Excel tham khảo của khách hàng chỉ dùng để hiểu bối cảnh. Sheet Sample_Calculation và Calibration_Pool có công thức để thử với số khác."
+  ],
+  "hash": "c49a7de57e826e0a"
+ },
+ {
+  "heading": "6.1. Các hệ thống phổ biến đang làm thế nào",
+  "level": 2,
+  "text": [
+   "Rút ra cho đồ án:",
+   "Điểm tổng là trung bình có trọng số của điểm từng KPI. Đây là cách phổ biến nhất, dễ giải thích cho nhân viên.",
+   "Self rating và manager rating cùng vào điểm cuối năm theo tỷ lệ cấu hình được (nhiều HRMS châu Á cho cấu hình tỷ lệ này); đồ án chốt 30 : 70.",
+   "Calibration chỉnh rating tổng, không sửa rating từng KPI mà L1 đã chấm. Nhờ vậy nhận xét của L1 vẫn khớp với điểm KPI.",
+   "Bell curve / guideline distribution là tham chiếu, không phải quota. Hệ thống chỉ gợi ý và cảnh báo, không ép phân bố.",
+   "Hệ thống gợi ý, con người quyết định. Corporate HR chọn mức và bắt buộc ghi lý do; mọi thay đổi có lịch sử.",
+   "Hiển thị mức đã làm tròn ở mọi tầng (KPI, KRA, điểm tổng) cho dễ đọc; back-end giữ số lẻ và chỉ chốt rating cuối sau khi chuẩn hóa."
+  ],
+  "hash": "115562518de5153c"
+ },
+ {
+  "heading": "6.2. Thang cố định 10 mức (1A - 5B)",
+  "level": 2,
+  "text": [
+   "Thang hard-code, cố định 10 mức, hiển thị nửa số nửa chữ: phần số là nhóm (1 - 5), phần chữ A / B là nửa trên / nửa dưới của nhóm. 1A tốt nhất, 5B thấp nhất.",
+   "Mỗi mức đổi ra điểm từ 10 (1A) đến 1 (5B) để tính trung bình có trọng số.",
+   "Làm tròn: phần lẻ dưới .5 làm tròn xuống, từ .5 trở lên làm tròn lên.",
+   "7.25 → 7 (2B); 7.49 → 7 (2B); 7.50 → 8 (2A).",
+   "Dev nên làm tròn số lẻ về 6 chữ số trước khi làm tròn mức, để tránh sai số dấu phẩy động (7.4999999 thay vì 7.5).",
+   "Cột \"Default achievement range\" là range mặc định khi hệ thống sinh rubric (mục 6.3). Người dùng không sửa thang, chỉ sửa range và description trong rubric."
+  ],
+  "hash": "734a0dea840ee734"
+ },
+ {
+  "heading": "6.3. Rubric: barem chấm của từng KPI",
+  "level": 2,
+  "text": [
+   "Rubric gồm 3 phần cho mỗi mức trong 10 mức:",
+   "Mức điểm (1A … 5B), có toggle Enable Rating để bật / tắt mức.",
+   "Achievement range: khoảng progress ứng với mức đó (trên màn hình cũ gọi là \"Range compare with target\", đổi tên cho dễ hiểu).",
+   "Ví dụ: KPI target là dạy 8 tiết, thực dạy 7 tiết → progress = 7 ÷ 8 = 87.5%. Default rubric có 4A = từ 85% đến dưới 95%, nên KPI này được gợi ý 4A.",
+   "KPI đo bằng Percentage: progress = achievement ÷ target × 100. KPI càng thấp càng tốt (ví dụ chi phí, số lỗi): progress = target ÷ achievement × 100.",
+   "Mỗi KPI có một target cho cả năm. Ở Mid-Year, KPI cộng dồn trong năm (thuộc tính của KPI, chỉ đặt cho KPI Percentage; ví dụ COM-03 số giờ đào tạo, target 30 giờ) so với mốc giữa năm = 50% target: 15 giờ ÷ 15 giờ = 100%, gợi ý 3A; màn hình ghi \"Tiến độ giữa năm 100% · Đạt mốc giữa năm · Cả năm: 15 / 30 giờ (50%)\". Dưới 100% thì nhãn là \"Chưa đạt mốc giữa năm\". KPI không cộng dồn (ví dụ điểm dự giờ ACA-01) và mọi KPI ở Year-End so với target cả năm (BR-17).",
+   "KPI đo bằng Number: progress chính là achievement, range ghi bằng đơn vị của KPI (ví dụ điểm khảo sát / 5).",
+   "Description: diễn giải ý nghĩa của mức và range đó, để L1 chấm thống nhất và nhân viên hiểu vì sao được mức đó.",
+   "Rubric được sinh khi nào và sửa thế nào",
+   "Sinh khi tạo template, không sinh khi tạo KRA / KPI. Khi Corporate HR tạo một designation based template, hệ thống tự sinh rubric chung của template và default rubric cho từng KPI trong template (BR-04).",
+   "Rubric chung: range lấy từ cột Default achievement range ở mục 6.2 (tính theo % so với target); description lấy theo nhãn của mức.",
+   "Default rubric của từng KPI lấy từ rubric chung: KPI Percentage lấy đúng các số %, KPI Number lấy % × target.",
+   "KPI Number: target, achievement và range đều ghi bằng đơn vị của KPI; default range = % của rubric chung × target của KPI. Ví dụ COM-01 target 4.2 điểm → 1A từ 5.46 điểm, không thực tế, nên Corporate HR đã customize (BR-05).",
+   "KRA không có rubric. Điểm KRA tổng hợp từ các KPI con theo trọng số KPI trong KRA (mục 6.5) rồi làm tròn ra mức theo thang 10 mức.",
+   "Sửa rubric: một màn hình sửa chung cho cả achievement range và description. Lưu lại thì rubric thành Customized.",
+   "Rubric chung của template: sửa một lần thì mọi KPI còn Default của template đổi theo và vẫn là Default (đang theo rubric chung); KPI đã sửa riêng (dù chỉ một phần) giữ nguyên. Ví dụ TPL-AST nới range và tắt 1A: ACA-02, COM-02, COM-03, VB-04 đổi theo; ACA-01 (đã sửa description theo chuẩn giảng dạy), COM-01, VB-01, VB-02, VB-03 (đã sửa range) giữ nguyên.",
+   "Từng KPI: sửa rubric của một KPI line; rubric đó thành Customized và từ đó không theo rubric chung nữa.",
+   "KPI thêm vào template sau đó nhận rubric chung hiện tại. Đổi target của KPI ở library: KPI còn range mặc định tính lại theo rubric chung, range đã sửa giữ nguyên.",
+   "Corporate HR sửa trên template Draft, hoặc template đã Revoked để sửa; có hiệu lực khi publish (cấu hình cấp trung ương). Campus HR đề xuất qua bản campus, chỉ có hiệu lực khi Corporate HR duyệt (cấu hình cấp đơn vị).",
+   "Reset To Default: có cách chọn phần cần reset, nên không cần tách hai màn hình như design cũ.",
+   "Nút Reset To Default mở menu 3 lựa chọn: chỉ Achievement range, chỉ Description, cả hai.",
+   "Để làm được, mỗi dòng rubric lưu cờ \"range còn mặc định\" và \"description còn mặc định\" (sheet Data_Dictionary, entity Rubric line, Template rubric line). Reset cả hai thì rubric về Default.",
+   "Rubric của một KPI reset về rubric chung của template; rubric chung reset về thang 10 mức (KPI còn Default đổi theo).",
+   "Quy tắc range (BR-08, BR-09):",
+   "Tính cả \"from\", không tính \"to\". Nếu from = to thì nghĩa là đúng giá trị đó và được ưu tiên: đúng 100% → 3A, 100.5% → 2B.",
+   "Trên màn hình chỉ sửa \"from\"; \"to\" tự lấy theo \"from\" của mức kế trên, nên range luôn liên tục, không chồng lấn, không hở.",
+   "Tắt một mức (Enable Rating = Off): L1 và nhân viên (khi tự chấm) không chọn được mức đó, range của nó gộp vào mức kế dưới. Ví dụ TPL-AST tắt 1A: từ 110% trở lên đều là 1B.",
+   "\"Auto Rating based on Achievement Range\" là thuộc tính của KPI trong library, chỉ Corporate HR đặt; campus không sửa (BR-18, BR-42):",
+   "Bật (Automation): số tự đồng bộ từ hệ thống ngoài (CRM, LMS, chấm công...) vào cả hai ô achievement và mức được gợi ý tự động; nhân viên sửa được ô của mình, L1 sửa được ô của mình.",
+   "Tắt (Manual): nhân viên nhập Achievement (Emp.) khi tự đánh giá; ô Achievement (Manager) của L1 điền sẵn số của nhân viên, L1 sửa được; hệ thống tính progress và gợi ý mức cho từng bên.",
+   "Ở cả hai chế độ, nhân viên và L1 đều chọn được mức khác mức gợi ý của mình, bắt buộc kèm nhận xét. Achievement chỉ để gợi ý mức; điểm tính từ mức hai bên chọn (mục 6.5).",
+   "Bảng trên: ví dụ hai rubric đã customize trong TPL-TCH. Toàn bộ rubric đã sửa ở sheet Rubric_Custom; KPI line nào không có ở đó dùng default rubric."
+  ],
+  "hash": "e36c03e358388819"
+ },
+ {
+  "heading": "6.4. Trọng số",
+  "level": 2,
+  "text": [
+   "Bỏ Group KPI nên Individual KPI = 100% điểm. Không có trọng số section.",
+   "KRA - KPI trong library không có trọng số (BR-03).",
+   "Tạo mới KRA hay KPI để bổ sung vào library thì không có field trọng số. Trọng số chỉ là thuộc tính khi đưa KRA - KPI vào một template cụ thể.",
+   "Cùng một KPI có thể nặng nhẹ khác nhau ở các template. Ví dụ COM-01 chiếm 9% ở TPL-TCH nhưng 15% ở TPL-ADM.",
+   "Trọng số có 2 tầng, đều nhập trong template:",
+   "Tầng 1, trọng số KRA: mỗi KRA trong template có trọng số riêng. Tổng trọng số các KRA của template = 100%.",
+   "Tầng 2, trọng số KPI trong KRA: mỗi KPI nằm trong một KRA có trọng số riêng. Tổng trọng số các KPI của từng KRA = 100%.",
+   "Khi thêm KRA - KPI từ library vào template, hoặc tạo KPI mới ngay trong template, HR bắt buộc nhập trọng số (được nhập 0%).",
+   "Trọng số hiệu lực của KPI = trọng số KRA × trọng số KPI trong KRA. Hệ thống tự tính, chỉ để xem, không nhập.",
+   "Vì nhân 2 tầng nên phần của một KPI trên cả template khá nhỏ. Ví dụ VB-02 trong TPL-TCH: 10% × 20% = 2%.",
+   "Tổng trọng số hiệu lực của mọi KPI trong template luôn = 100% nếu cả 2 tầng đúng 100%.",
+   "Validation (BR-02): mỗi trọng số từ 0 đến 100%, không min - max.",
+   "Corporate HR soạn template Draft (hoặc sửa template đang Revoked) thì cho lưu dù tổng chưa đủ 100% ở tầng nào. Màn hình hiện tổng KRA của template và tổng KPI của từng KRA, tô đỏ chỗ chưa đủ.",
+   "Muốn Publish (Corporate HR) hoặc gửi duyệt bản campus (Campus HR) thì cả 2 tầng phải đúng 100%. Ví dụ TPL-DRAFT tổng KRA 80% chưa publish được; C04 gửi TPL-AST với tổng KPI trong KRA-03 = 110% thì bị chặn, không tạo yêu cầu.",
+   "KRA có trọng số 0%: không giao xuống goal sheet và không kiểm tra tổng KPI bên trong. KPI 0%: không giao, các KPI còn lại của KRA vẫn phải đủ 100%.",
+   "Campus HR đề xuất bỏ / thêm KRA - KPI và chỉnh trọng số KRA, KPI qua bản campus, Corporate HR duyệt (SP2, mục 5.2). Mọi con số trong file Excel là dữ liệu giả định để demo.",
+   "Bảng trên: template TPL-TCH (Teacher). Đủ 7 template Published và TPL-DRAFT ở sheet Template_Library (trọng số KRA) và Template_KPI (trọng số KPI) của file Excel."
+  ],
+  "hash": "c9b72c572e5fa6ce"
+ },
+ {
+  "heading": "6.5. Các bước tính điểm",
+  "level": 2,
+  "text": [
+   "Ký hiệu",
+   "d(mức) = điểm của mức: 1A = 10, 1B = 9 … 5B = 1.",
+   "S = điểm mức nhân viên tự chọn (self). L = điểm mức L1 chọn.",
+   "W = trọng số KRA trong template. w = trọng số KPI trong KRA. Đều tính theo %.",
+   "Công thức, theo 5 bước",
+   "Làm tròn: mỗi tầng (KPI, KRA, điểm Year-End) hiển thị mức đã làm tròn; back-end giữ số lẻ. Chỉ final rating sau chuẩn hóa mới làm tròn để chốt.",
+   "Hai cách tính ra cùng một kết quả: cộng theo KPI (bước 2 → 4) hay tính riêng điểm self tổng, điểm L1 tổng rồi lấy 30 : 70 đều bằng nhau vì mọi phép tính đều tuyến tính. Màn hình nên hiện cả điểm self tổng và điểm L1 tổng để Corporate HR và nhân viên dễ đối chiếu.",
+   "Ai được tính: chỉ người đã được L1 chấm xong Year-End (Submit Manager Rating). Self rating thì hoặc đã Submit, hoặc đã quá hạn gia hạn (tính 5B).",
+   "Ví dụ: Cao Minh Quân (EMP-022, Teacher, C01), template TPL-TCH, L1 là Lâm Thị Thu",
+   "Bước 1. Achievement, mức gợi ý và mức hai bên chọn",
+   "Số trong ngoặc là điểm của mức. Cột Progress và Gợi ý tính theo ô Achievement (Manager). Nhân viên nhập số của mình ở ô Achievement (Emp.) và trong ví dụ này chọn đúng mức hệ thống gợi ý cho mình.",
+   "L1 sửa số ở ACA-01, ACA-04, COM-02, VB-01, VB-02 nên mức của L1 thấp hơn mức self ở các KPI đó.",
+   "COM-02: nhân viên nhập 95 (gợi ý 3A); L1 sửa thành 90, hệ thống gợi ý 4A (94.7%), L1 chọn 3B vì 2 khiếu nại trễ do lỗi hệ thống email. Đây là ví dụ L1 dùng quyền sửa mức.",
+   "KPI Automation (COM-01, COM-03, VB-04): số đồng bộ sẵn vào cả hai ô, nên self và L1 thường cùng mức gợi ý.",
+   "Achievement chỉ để gợi ý mức: điểm ở bước 2 tính từ mức hai bên chọn.",
+   "Bước 2 và 3. Điểm KPI Year-End và điểm KRA",
+   "Bước 4. Điểm Year-End",
+   "Điểm Year-End = 7.38 × 30% + 8.12 × 35% + 6.92 × 15% + 9.00 × 10% + 7.64 × 10% = 7.758 → hiển thị 2A (Exceeds Expectations).",
+   "Kiểm tra bằng cách thứ hai: điểm self tổng 8.08, điểm L1 tổng 7.62 → 0.3 × 8.08 + 0.7 × 7.62 = 2.424 + 5.334 = 7.758. Hai cách ra cùng kết quả.",
+   "Nếu chỉ tính L1 thì được 7.62; nhờ phần self, điểm Year-End nhích lên +0.14 nhưng vẫn cùng mức 2A.",
+   "Bước 5. Chuẩn hóa và final rating",
+   "Pool C01 được áp -15% (mục 6.7): 7.758 × 0.85 = 6.594 → final rating 2B (Exceeds Expectations).",
+   "Mức self và mức L1 của từng KPI giữ nguyên; chuẩn hóa chỉ đổi điểm tổng.",
+   "Trường hợp thiếu self rating (BR-34)",
+   "Giả sử Cao Minh Quân không Submit self rating kể cả sau 5 ngày gia hạn. Phần self tính 5B (1 điểm) ở mọi KPI, nên điểm self tổng = 1.",
+   "Điểm Year-End = 0.3 × 1 + 0.7 × 7.62 = 5.634 → 3A, thay vì 7.758 → 2A. Mất khoảng 2 mức, đủ để nhân viên thấy không thể bỏ qua bước tự đánh giá.",
+   "Vì sao tính điểm tổng từ số lẻ (cách b đã chốt): cùng một bộ điểm KPI, cộng từ KRA đã làm tròn có thể lệch một mức."
+  ],
+  "hash": "1b6e18657d637602"
+ },
+ {
+  "heading": "6.6. Bell curve và guideline distribution",
+  "level": 2,
+  "text": [
+   "Hình 16. Bell curve: đường Ideal (guideline distribution), Actual và Normalized của dữ liệu mô phỏng.",
+   "Bell curve là gì: đường nối tỷ lệ % số người ở từng mức, từ 5B tới 1A.",
+   "Ở một tổ chức bình thường, phần đông nhân viên đạt kỳ vọng (quanh 3A, 3B), ít người rất xuất sắc hoặc rất yếu, nên đường có hình cái chuông.",
+   "Trên Calibration Board có 3 đường:",
+   "Ideal: đường chuẩn mà tập đoàn mong đợi. Standard (guideline) chính là đường Ideal: nối các điểm \"Standard %\" của từng mức thì được đường Ideal.",
+   "Actual: phân bố thật của Year-End Rating trước chuẩn hóa.",
+   "Normalized: phân bố sau khi Corporate HR áp mức chuẩn hóa (xem trước trước khi lưu).",
+   "Guideline distribution có ý nghĩa gì: là câu trả lời cho câu hỏi \"trong 100 người, bình thường có bao nhiêu người ở mỗi mức?\".",
+   "Ví dụ campus 40 người, guideline cho 1A + 1B + 2A là 15%, tức khoảng 6 người. Nếu thực tế có 18 người ở các mức này, có thể các L1 ở campus đó chấm dễ.",
+   "Guideline không phải quota: không bắt buộc đúng số người. Hệ thống chỉ cảnh báo khi tỷ lệ người ở một mức lệch quá ±5 điểm phần trăm so với guideline (BR-27) và dùng guideline để tính mức gợi ý. Cảnh báo tính trên nhóm đang xem và ghi kèm số người lệch: từng pool trên Calibration Board; cả chu kỳ ở Overview và trang D7.",
+   "Corporate HR cấu hình tỷ lệ này (nút Settings ở màn hình Normalization, menu 4). Tỷ lệ trong bảng dưới đã chốt.",
+   "Điểm trung bình của bell curve chuẩn = Σ(tỷ lệ × điểm của mức) = 5.50, nằm giữa 3A (6) và 3B (5). Con số này dùng để tính mức gợi ý ở mục 6.7."
+  ],
+  "hash": "c8ecf6bd0961d3b0"
+ },
+ {
+  "heading": "6.7. Chuẩn hóa (calibration / normalization)",
+  "level": 2,
+  "text": [
+   "Vì sao cần: mỗi L1, mỗi campus chấm khắt khe hoặc dễ dãi khác nhau. Chuẩn hóa kéo mặt bằng về công bằng trước khi công bố.",
+   "A. Ai được chuẩn hóa và chia pool thế nào",
+   "Chỉ chuẩn hóa ở Year-End, trên điểm Year-End (30% self + 70% L1) của những người đã được L1 chấm xong (Goal Sheet ở status Pre-Normalized).",
+   "Pool = toàn bộ nhân viên được đánh giá của một campus trong chu kỳ (ví dụ pool C01). Academic và Non-Academic đều là nhân viên của campus nên chung một pool; mỗi chu kỳ của một campus là một pool.",
+   "Employee Category (Academic / Non-Academic) vẫn giữ để lọc khi xem board và báo cáo, không dùng để chia pool.",
+   "Pool dưới 5 người thì không có gợi ý tự động (quá ít để kết luận). Corporate HR vẫn chỉnh được từng người nếu có lý do.",
+   "L1 chấm trễ (tới 15/12/2026, BR-44): người được chấm trễ vào pool khi L1 Submit, mức gợi ý của pool tính lại. Corporate HR publish một pool khi mọi người đã có L1 rating hoặc đã qua hạn chấm tối đa; người quá hạn mà chưa có L1 rating không vào chuẩn hóa.",
+   "B. Mức chuẩn hóa và công thức",
+   "Mức: -15%, -10%, -5%, 0 (No Change), +5%, +10%, +15%. Tối đa ±15%.",
+   "Điểm sau chuẩn hóa = MIN(10, MAX(1, điểm Year-End số lẻ × (1 + mức %))), rồi làm tròn ra rating cuối cùng.",
+   "Nhân % nên điểm càng cao càng bị tác động nhiều (bảng dưới). BA lead đã chấp nhận điểm này.",
+   "Vì back-end giữ số lẻ, nhân % vào điểm tổng cho kết quả giống nhân % vào từng KPI rồi cộng lại; mức self và mức L1 của từng KPI vẫn giữ nguyên.",
+   "Áp cho cả pool, hoặc riêng từng người (mức theo người ghi đè mức theo pool). Bắt buộc ghi lý do (BR-24).",
+   "Không cộng dồn: chuẩn hóa lại lần nữa luôn tính từ điểm trước chuẩn hóa. Ví dụ vòng 1 chọn -5%, vòng 2 đổi thành -10% thì kết quả là -10%, không phải -15% (BR-23).",
+   "No Change là một nhánh riêng trong BPMN (Keep Rating Score), dùng khi pool đã cân bằng.",
+   "C. Mức gợi ý (Recommended)",
+   "Corporate HR / HRBP có phương pháp nghiệp vụ riêng khi chuẩn hóa; đó là việc của người dùng. Hệ thống chỉ gợi ý mức để bell curve tiến gần đường Ideal nhất có thể.",
+   "Mức gợi ý của pool = (điểm TB bell curve chuẩn ÷ điểm TB pool) - 1, làm tròn tới bước 5%, giới hạn ±15% (BR-26).",
+   "Ý nghĩa: dời \"tâm\" đường Actual của pool về đúng tâm đường Ideal. Đây là cách \"hệ số hiệu chỉnh\" mà nhiều HRMS dùng, hợp với cách nhân % ở trên.",
+   "Ví dụ pool C01: 5.50 ÷ 6.76 - 1 = -18.7% → làm tròn -15% (đã chạm giới hạn).",
+   "Recommended (như \"Recommended 12/40\" trên màn hình mẫu) = số người được gợi ý đổi mức / số người trong phạm vi đang xem. Normalized for = số người Corporate HR đã thực sự áp mức khác 0.",
+   "Hệ thống gợi ý theo pool, không gợi ý từng người theo thứ hạng (cách đó ép phân bố và hai người cùng điểm có thể bị gợi ý khác nhau).",
+   "Trước chuẩn hóa, mức 2B chiếm 30% trong khi Standard chỉ 12%, chủ yếu do C01 chấm dễ. Sau khi áp mức gợi ý, tính trên cả 43 người thì mọi mức nằm trong ±5% so với Standard; tính riêng từng pool thì vẫn còn mức lệch vì pool nhỏ (C02 - C05 mỗi pool 6 người, một người đã là 16.7%): cảnh báo vẫn hiện và không chặn publish.",
+   "Với Cao Minh Quân: pool C01 bị -15% → 7.76 × 0.85 = 6.59 → rating cuối 2B (Exceeds Expectations).",
+   "D. Calibration Board: đối chiếu với màn hình mẫu",
+   "E. Board hiển thị số đã làm tròn, back-end giữ số lẻ: có ổn không?",
+   "Ổn, và là cách phổ biến: người dùng đọc mức (2A, 2B...), hệ thống tính trên số lẻ rồi mới làm tròn để chốt rating cuối.",
+   "Rủi ro duy nhất là \"bất ngờ\": hai người cùng hiện 2A nhưng cùng mức chuẩn hóa lại ra kết quả khác nhau.",
+   "Ví dụ: A có 7.60, B có 8.40, cả hai hiện 2A. Áp -5%: A còn 7.22 → 2B; B còn 7.98 → 2A.",
+   "Cách tránh (BR-28):",
+   "Corporate HR xem được điểm số lẻ (tooltip hoặc cột phụ) ngay trên board.",
+   "Cột Post Norm cập nhật ngay khi chọn mức, trước khi lưu, nên Corporate HR thấy trước ai bị đổi mức.",
+   "Nhân viên chỉ thấy rating cuối cùng sau khi publish, không thấy số lẻ."
+  ],
+  "hash": "ff59105ce8d9b05b"
+ },
+ {
+  "heading": "6.8. Nguồn tham khảo đã đọc",
+  "level": 2,
+  "text": [
+   "SAP: KBA về cách tính Overall Form Rating và calibration (userapps.support.sap.com); khóa học \"SAP SuccessFactors Calibration Administration\" (learning.sap.com).",
+   "Oracle: \"How Performance Ratings Using the Average Method Are Calculated\" (docs.oracle.com/en/cloud/saas/talent-management).",
+   "Workday: tài liệu Talent and Performance Calibration (doc.workday.com) và hướng dẫn calibration của Carnegie Mellon University (cmu.edu/hr).",
+   "Lattice: \"The How and Why of Performance Review Calibration\" (lattice.com); Culture Amp: \"Performance review calibrations\" (cultureamp.com).",
+   "Empxtrack: \"Normalization of Employee Performance Review Scores\" (empxtrack.com); Keka, Zimyo: tài liệu bell curve và normalize rating.",
+   "Odoo Employees / Appraisals (odoo.com/documentation) và SAP SuccessFactors Employee Central (learning.sap.com) cho org chart và phân quyền.",
+   "Đổi template khi đã giao mục tiêu (mục 5.2 E): SAP KBA về goal plan trên form đang chạy (userapps.support.sap.com); Keka Admin Help \"modify settings post review cycle launch\" (help.keka.com); greytHR \"goal setting window locked\" (greythr.freshdesk.com); Oracle \"Options for Updating In Use Performance Templates\" (docs.oracle.com); hướng dẫn sửa mục tiêu đã duyệt trên Workday của Penn State (hr.psu.edu)."
+  ],
+  "hash": "f83b8d4d17d44774"
+ },
+ {
+  "heading": "7. Master data",
+  "level": 1,
+  "text": [
+   "Chi tiết ở file PMS_Master_Data_Mau.xlsx (27 sheet). Phần này chỉ tóm tắt để đọc nhanh."
+  ],
+  "hash": "716caf6a94952d61"
+ },
+ {
+  "heading": "7.1. Danh sách entity",
+  "level": 2,
+  "text": [
+   "Mã do hệ thống sinh. Mọi mã của bản ghi tạo trong PMS do hệ thống sinh khi lưu thành công lần đầu; không ai nhập hay sửa, màn hình chỉ hiện để xem; mã đã cấp không đổi. Dữ liệu từ HRMS (Org Unit, Department, Designation, Employee) giữ mã của HRMS; dữ liệu mẫu trong file Excel giữ mã đang có. \"Số tiếp theo\" = số lớn nhất đang có + 1. Vì mã có năm, năm của policy và của chu kỳ đặt một lần lúc tạo; muốn năm khác thì clone."
+  ],
+  "hash": "d6afe86d03779f63"
+ },
+ {
+  "heading": "7.2. Luồng dữ liệu chính",
+  "level": 2,
+  "text": [
+   "Employee → org chart và L1: Reports To tạo org chart và quyết định L1 Manager của Goal Sheet, luôn theo Reports To hiện tại; L1 nghỉ việc mà chưa có người thay thì backup resource làm thay (BR-29, BR-45).",
+   "Designation → Template và Category: chức danh quyết định template và Academic / Non-Academic (category dùng để lọc báo cáo).",
+   "Org Unit → calibration pool: mỗi campus trong một chu kỳ là một pool.",
+   "KPI (Active, có target và Auto Rating) → Template → Rubric: tạo template thì hệ thống sinh rubric cho từng KPI line; target và Auto Rating đọc từ library.",
+   "Appraisal Policy → Appraisal Cycle: chu kỳ chốt policy lúc kích hoạt; policy cho số ngày của cửa sổ điều chỉnh, số ngày gia hạn, hạn chấm tối đa của L1 và tỷ lệ Self : L1.",
+   "Template (bản đang dùng của campus) → Goal Sheet: KRA, KPI, trọng số 2 tầng, target, rubric được chụp thành Goal Sheet khi giao. Đổi template sau khi giao không làm đổi Goal Sheet, trừ khi bản đang dùng của campus đổi trong cửa sổ điều chỉnh: khi đó mọi Goal Sheet của template ở campus được áp lại.",
+   "Hệ thống ngoài → hai ô achievement của Goal Line: khi Auto Rating bật (CRM, tài chính, LMS, helpdesk, chấm công); nhân viên và L1 mỗi bên sửa được ô của mình.",
+   "Employee, L1 → KPI Attachment: tài liệu tải lên từng KPI khi tự đánh giá / khi chấm, không bắt buộc (BR-46).",
+   "Goal Line (mức self, mức L1 → điểm KPI Year-End) → điểm KRA → Goal Sheet (điểm self, điểm L1, điểm Year-End số lẻ) → Normalization Record → Goal Sheet (điểm sau, rating cuối) → Published.",
+   "Bảng đầy đủ 31 luồng ở sheet Data_Flow."
+  ],
+  "hash": "5f734c0ad77b871e"
+ },
+ {
+  "heading": "7.3. Business rule đáng chú ý",
+  "level": 2,
+  "text": [
+   "Trọng số (BR-02, BR-03): 2 tầng trong template (KRA tổng 100%, KPI trong từng KRA tổng 100%); library không có trọng số; KRA không có rubric.",
+   "Rubric (BR-04 đến BR-09): sinh rubric chung và rubric từng KPI theo template, sửa rubric chung (KPI còn Default đổi theo) hoặc từng KPI, reset từng phần, quy tắc range, Enable Rating.",
+   "Chấm và tính điểm (BR-17 đến BR-21, BR-33, BR-34): hai ô achievement (của nhân viên, của L1), progress, Auto Rating, chọn khác mức gợi ý thì ghi nhận xét, làm tròn; điểm Year-End = 30% self + 70% L1; gia hạn và 5B khi thiếu self.",
+   "Chuẩn hóa (BR-22 đến BR-28): công thức, mức ±15%, không cộng dồn, lý do bắt buộc, pool, mức gợi ý, guideline, hiển thị số lẻ.",
+   "Cấu hình và quyền xem (BR-35, BR-36): Appraisal Policy (năm + campus áp dụng, Active / Inactive), chỉ Corporate HR thao tác, chu kỳ chốt policy lúc kích hoạt, field khóa theo giai đoạn; trước publish Employee không thấy điểm và nhận xét của L1, Campus HR và L1 không thấy dữ liệu chuẩn hóa.",
+   "Mid-Year (BR-16, BR-43): comment chung và trên từng KPI giữa Employee, L1 và HR, khóa khi mở Year-End; hết 31/07 hệ thống tự đóng Mid-Year, thiếu rating thì gắn cờ.",
+   "Year-End (BR-37): chỉ L1 trao đổi với Campus HR / Corporate HR; L1 Submit thì rating khóa.",
+   "L1 (BR-29, BR-44, BR-45): L1 theo org chart hiện tại; chấm trễ tới hạn tối đa của Appraisal Policy; L1 nghỉ việc thì backup resource làm thay.",
+   "Template và goal sheet (BR-38 đến BR-42): Revoke để sửa, status campus, version mới, cửa sổ điều chỉnh mục tiêu, thuộc tính KPI chỉ Corporate HR sửa.",
+   "Tài liệu đính kèm KPI (BR-46): nhân viên và L1 tải được file lên từng KPI, không bắt buộc, không ảnh hưởng điểm; khóa khi bên đó Submit.",
+   "Đủ 46 business rule ở sheet Business_Rules; status ở sheet Status_Catalog."
+  ],
+  "hash": "8287b2c5b42dedf5"
+ },
+ {
+  "heading": "8. Các điểm đã chốt",
+  "level": 1,
+  "text": [
+   "Đã chốt (qua các lần review tới 18/11/2026):",
+   "Không còn điểm mở về nghiệp vụ. Cách hiển thị và hành vi màn hình (tách tab, vị trí nút, cách hiện icon thay đổi…) sẽ chốt qua prototype."
+  ],
+  "hash": "51e161c5493e98e5"
+ },
+ {
+  "heading": "Phụ lục A. Đối chiếu task BPMN với sub-process",
+  "level": 1,
+  "text": [
+   "Liệt kê toàn bộ 58 task trong file BPMN Final_Ver (bản BA lead chỉnh bố cục), nhóm theo sub-process. Cột \"Loại\": System = service task trong BPMN (hệ thống tự chạy); User = người dùng thao tác."
+  ],
+  "hash": "6fc41792efefb24a"
+ },
+ {
+  "heading": "Phụ lục B. Các file trong thư mục đồ án",
+  "level": 1,
+  "text": [
+   "Lưu ý: các file Excel tham khảo của khách hàng thật (KPI, Ratings, danh mục Department - Designation) chỉ để trên máy cá nhân, không đưa vào thư mục chung hay Drive nhóm. Mọi tên, mã và số liệu trong tài liệu này đã được viết lại."
+  ],
+  "hash": "418d4712f6a0f50f"
+ }
+]

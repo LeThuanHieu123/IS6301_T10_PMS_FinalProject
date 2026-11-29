@@ -1,0 +1,477 @@
+[
+ {
+  "row": 1,
+  "key": "PMS Master Data mẫu - VietGrowth Group - Đồ án cuối kỳ PTTK HTTT Nâng cao (Nhóm 3)",
+  "cells": [
+   "PMS Master Data mẫu - VietGrowth Group - Đồ án cuối kỳ PTTK HTTT Nâng cao (Nhóm 3)"
+  ],
+  "hash": "304bb4ea9aa17056"
+ },
+ {
+  "row": 2,
+  "key": "Phiên bản 21 - 28/11/2026 - menu 8.4 Notification: mọi role xem (chỉ đọc), chỉ Corporate HR sửa. Chỉ giữ nội dung đã chốt. Dữ liệu là giả lập, đã ẩn danh; không chứa dữ liệu khách hàng thật.",
+  "cells": [
+   "Phiên bản 21 - 28/11/2026 - menu 8.4 Notification: mọi role xem (chỉ đọc), chỉ Corporate HR sửa. Chỉ giữ nội dung đã chốt. Dữ liệu là giả lập, đã ẩn danh; không chứa dữ liệu khách hàng thật."
+  ],
+  "hash": "7d1d0e5838822be5"
+ },
+ {
+  "row": 4,
+  "key": "Mục",
+  "cells": [
+   "Mục",
+   "Nội dung"
+  ],
+  "hash": "70830f715ddc5281"
+ },
+ {
+  "row": 5,
+  "key": "Mục đích",
+  "cells": [
+   "Mục đích",
+   "Chốt danh mục master data, status, data field, business rule và dữ liệu mẫu để Dev dựng demo, BA viết đặc tả và QC viết test case."
+  ],
+  "hash": "7cc4bcf747bc5ebd"
+ },
+ {
+  "row": 6,
+  "key": "Phạm vi",
+  "cells": [
+   "Phạm vi",
+   "Chỉ điểm cá nhân: Individual KPI = 100% điểm. Không có Group KPI, không có L2 Manager. Áp dụng cho cả Academic và Non-Academic."
+  ],
+  "hash": "33e2142584ceb2cd"
+ },
+ {
+  "row": 7,
+  "key": "Phiên bản 9 (thay đổi so với v8)",
+  "cells": [
+   "Phiên bản 9 (thay đổi so với v8)",
+   "(1) Mid-Year: comment chung và trên từng KPI giữa Employee, L1, Campus HR / Corporate HR, không có nút Yes / No, khóa khi mở Year-End (BR-16); bỏ status MY Self-Rating Feedback, MY Rating Feedback; Feedback bỏ round_no, gộp phase MY. (2) Hết 31/07 hệ thống tự đóng Mid-Year, cờ \"Mid-Year chưa hoàn tất\" (BR-43). (3) Appraisal Policy thêm hạn chấm tối đa của L1 ở Year-End (POL-2026: 15/12/2026; tới hết ngày đó L1 vẫn chấm được, không ai phải bấm gia hạn); quá hạn thì khóa, status YE Manager-Missing (BR-44). (4) L1 luôn theo org chart; sheet Employee thêm Backup resource và Trạng thái; backup resource làm thay L1 đã nghỉ việc (BR-29, BR-30, BR-45). Thêm mốc ngày của chu kỳ và entity Notification Setting (Data_Dictionary). Thêm TS-31 đến TS-33; sửa TS-09, TS-30, TS-32."
+  ],
+  "hash": "c5a99e40454c5c4b"
+ },
+ {
+  "row": 8,
+  "key": "Phiên bản 9.2 (so với 9)",
+  "cells": [
+   "Phiên bản 9.2 (so với 9)",
+   "Hạn chấm tối đa của L1 là một ngày cụ thể, không tính bằng số ngày: field l1_late_last_date kiểu Date (Data_Dictionary), cột H của sheet Appraisal_Cycle; POL-2026 = 15/12/2026; tới hết ngày đó L1 vẫn chấm và Submit được, không ai phải bấm gia hạn. Sửa BR-35, BR-44, TS-30, TS-32."
+  ],
+  "hash": "bfcc7a52c2d25c40"
+ },
+ {
+  "row": 9,
+  "key": "Phiên bản 21 (so với 20)",
+  "cells": [
+   "Phiên bản 21 (so với 20)",
+   "Menu 8.4 Notification: Campus HR, L1 Manager và Employee xem được cả 21 loại thông báo (chỉ đọc); chỉ Corporate HR bật / tắt, sửa mẫu nội dung và lịch nhắc (Menu_Structure: dòng 8.4 và bảng menu theo role; Role_Permission: dòng Cấu hình thông báo; docx mục 8 dòng 48). Không đổi business rule, status, dữ liệu mẫu hay test scenario."
+  ],
+  "hash": "e8d7206d517e8109"
+ },
+ {
+  "row": 10,
+  "key": "Phiên bản 20 (so với 19)",
+  "cells": [
+   "Phiên bản 20 (so với 19)",
+   "(1) Thêm 16 chức danh, chưa có nhân viên mẫu: 40 chức danh (Designation; chức danh ở campus nằm trong TPL-COOR, TPL-TCH, TPL-NAS, TPL-ADM, TPL-NAM). (2) Cấp lãnh đạo có PMS eligible = N, không thuộc template nào: Principal, Vice Principal (Academic); Director, Vice Director mọi loại (Non-Academic) (docx mục 8 dòng 71). (3) Bỏ TPL-LDR (không còn chức danh nào): 7 template Published + TPL-DRAFT (Template_Library, Template_KRA, Template_KPI, Rubric_Custom). (4) 43 người được đánh giá (bỏ 5 Principal và Vice Principal C01; User_Account, Calibration_Pool). Điểm giả lập của EMP-041, EMP-049, EMP-065 đổi để mức gợi ý 5 pool và độ lệch sau chuẩn hóa giữ như cũ. (5) TS-33 biến thể mới: backup của L1 đã nghỉ trước (không có backup dùng được)."
+  ],
+  "hash": "81c50f76edd34a10"
+ },
+ {
+  "row": 11,
+  "key": "Phiên bản 19 (so với 18)",
+  "cells": [
+   "Phiên bản 19 (so với 18)",
+   "(1) Một nút Apply ở menu 2.2: Campus HR bấm Apply thì hệ thống tự giao mục tiêu (SP2 → SP3); menu 3 chỉ xem kết quả giao và giao lại khi trùng (Menu_Structure, Data_Flow 10, 26). (2) Template ở campus theo chu kỳ: kích hoạt chu kỳ thì mọi template Published áp cho campus về New, mang sẵn bản đang dùng của chu kỳ trước (Entity_Overview E14, Data_Dictionary Campus Template, Campus Request, BR-40, BR-41, TS-40). (3) Corporate HR duyệt thì template ở campus thành Approved (chờ Apply), Campus HR bấm Apply mới có hiệu lực; Applied = đang dùng bản đã Apply, nguyên bản gốc hoặc có phần riêng (Status_Catalog, BR-39, Local_Config_CR: TPL-TCH C02 và TPL-AST C04 Apply 14/01, TS-07, TS-26, TS-39). (4) Chưa có template thì báo cả Corporate HR và Campus HR (BR-14, Data_Flow 10, TS-08). (5) Danh mục thông báo 8.4 có 21 loại: thêm Nhắc nộp mục tiêu, Yêu cầu được duyệt, Nhắc Apply template (docx mục 8 dòng 48). (6) Sau review 28/11: lần Apply đầu của template ở campus được tới hết ngày đóng Mid-Year, còn người chưa được giao thì nhắc Campus HR (BR-39, TS-41); goal sheet của Campus HR chưa có template chỉ báo Corporate HR (BR-14)."
+  ],
+  "hash": "f76ee6f401bb40ac"
+ },
+ {
+  "row": 12,
+  "key": "Phiên bản 18 (so với 16.1; bản 17 đã hủy)",
+  "cells": [
+   "Phiên bản 18 (so với 16.1; bản 17 đã hủy)",
+   "(1) Template có Cơ sở áp dụng (các campus dùng template): publish chỉ tạo status New cho campus áp dụng, Campus HR chỉ thấy template áp cho campus mình; trùng template = cùng chức danh và cùng campus (Template_Library cột Cơ sở áp dụng, Data_Dictionary Template.applicable_campus_codes, BR-10, BR-14, BR-38, Data_Flow 6). (2) Template ở campus có 6 status (bỏ Withdrawn); yêu cầu có status riêng Waiting Approval / Approved / Rejected / Withdrawn; Corporate HR revoke thì mọi campus Revoked, yêu cầu đang chờ Withdrawn (Status_Catalog, Entity_Overview E14, E24, Data_Dictionary Campus Template.status, Campus Request.status thay result, BR-41, Data_Flow 25, TS-24). (3) Danh sách 2.2 có tab Template và Yêu cầu sửa đổi cho cả Corporate HR và Campus HR; tab History: Corporate HR thấy thay đổi của bản gốc, Campus HR thấy các lần bản đang dùng của campus mình đổi (Menu_Structure 2.2, Local_Config_CR). (4) Mã yêu cầu mẫu theo thứ tự ngày gửi (DR-44): REQ-004 = C05 gửi 20/03, REQ-005 = C03 gửi 20/04 (Local_Config_CR, BR-10, BR-39, BR-41, TS-24). Thêm TS-38, TS-39. (5) Version của template chỉ có khi publish: Draft chưa publish thì trống, publish lần đầu là 1, publish lại sau Revoke cộng 1 (Data_Dictionary Template.version, Template_Library TPL-DRAFT). Thuật ngữ Global Version áp dụng: version bản gốc mà bản campus hoặc yêu cầu dựa vào (Data_Dictionary Campus Template.base_version, Campus Request.base_version)."
+  ],
+  "hash": "2f318e31adb15536"
+ },
+ {
+  "row": 13,
+  "key": "Phiên bản 16.1 (so với 16; chỉ đổi xlsx)",
+  "cells": [
+   "Phiên bản 16.1 (so với 16; chỉ đổi xlsx)",
+   "KPI_Library: ACA-06 (Inactive) có Target 80 điểm / 100, COM-04 (Draft) có Target 4 sự kiện. Trước đây 2 ô này để trống, trái với Data_Dictionary (KPI.target bắt buộc). Không đổi business rule, status hay test scenario."
+  ],
+  "hash": "57e55e9bebe2a266"
+ },
+ {
+  "row": 14,
+  "key": "Phiên bản 16 (so với 15)",
+  "cells": [
+   "Phiên bản 16 (so với 15)",
+   "Chiều tốt Lower (càng thấp càng tốt) chỉ đặt được với KPI cách đo Percentage; KPI Number luôn là Higher, lưu Number + Lower thì bị chặn (Business_Rules BR-42, Data_Dictionary KPI.direction, KPI_Library, Menu_Structure 2.1, Test_Scenarios TS-29). Dữ liệu mẫu không đổi: OPS-02, FIN-01 là Lower và Percentage."
+  ],
+  "hash": "0bc69378b2c6917a"
+ },
+ {
+  "row": 15,
+  "key": "Phiên bản 15 (so với 14)",
+  "cells": [
+   "Phiên bản 15 (so với 14)",
+   "(1) Tạo template thì hệ thống sinh rubric chung của template (thang 10 mức) và rubric từng KPI lấy từ rubric chung. Corporate HR sửa rubric chung thì mọi KPI còn Default của template đổi theo; KPI đã sửa riêng giữ nguyên; thay cho \"bulk: chọn các KPI\" (Business_Rules BR-04, BR-06, BR-07; Data_Dictionary: Template.rubric_status, entity mới Template rubric line; Entity_Overview E27; Status_Catalog Rubric; Role_Permission; Rubric_Custom: dòng Rubric chung TPL-AST; Template_KPI: ACA-02, COM-02, COM-03, VB-04 của TPL-AST là Default, theo rubric chung; Test_Scenarios TS-03, TS-05). (2) Data_Dictionary Template.designation_codes ghi đúng BR-14 (ngoại lệ trùng template)."
+  ],
+  "hash": "ca29861ac0bfd7fc"
+ },
+ {
+  "row": 16,
+  "key": "Phiên bản 14 (so với 13)",
+  "cells": [
+   "Phiên bản 14 (so với 13)",
+   "(1) Menu 8.3: Campus HR tạo tài khoản, gán / bỏ role Campus HR, khóa / mở khóa tài khoản của nhân viên campus mình; không khóa / mở khóa, không sửa role của tài khoản Corporate HR và nhân sự cấp cao (CEO, Director, Finance Controller, Principal, Vice Principal); không gán role Corporate HR, không đặt campus phụ trách (Role_Permission, Menu_Structure 8.3, Status_Catalog User Account, Functional_Role ROLE-CAHR)."
+  ],
+  "hash": "50f3635c156f5cb8"
+ },
+ {
+  "row": 17,
+  "key": "Phiên bản 13 (so với 11; bản 12 chỉ đổi docx)",
+  "cells": [
+   "Phiên bản 13 (so với 11; bản 12 chỉ đổi docx)",
+   "(1) Mọi mã của bản ghi tạo trong PMS do hệ thống sinh khi lưu lần đầu, không ai nhập hay sửa: POL-<năm>(-02), CYC-<năm>(-02) theo campus, KRA-<số>, KPI <tiền tố>-<số>, TPL-<số>, REQ-<số>, GS-<năm>-<số nhân viên>; năm của policy và chu kỳ đặt một lần lúc tạo (Data_Dictionary, BR-35). cycle_code, cloned_from đổi thành Text(12). (2) Corporate HR tạo, clone, sửa, kích hoạt chu kỳ của mọi campus (Role_Permission PM-09, Menu_Structure 8.2, Entity_Overview, Status_Catalog, Appraisal_Cycle)."
+  ],
+  "hash": "4711a0a09ce9de03"
+ },
+ {
+  "row": 18,
+  "key": "Phiên bản 11 (so với 10)",
+  "cells": [
+   "Phiên bản 11 (so với 10)",
+   "(1) Campus HR không xem và không làm gì trên goal sheet của Campus HR khác, kể cả cùng campus (không xem mục tiêu, tự đánh giá, rating, điểm, nhận xét, tài liệu; không comment, không trao đổi với L1); với goal sheet của chính mình vẫn chỉ có quyền Employee; mọi việc HR trên goal sheet của Campus HR do Corporate HR làm; số liệu Dashboard của Campus HR không tính goal sheet của Campus HR (BR-36, Role_Permission, Menu_Structure, TS-37). (2) \"Cộng dồn trong năm\" = Y chỉ đặt được với KPI cách đo Percentage; KPI Number luôn là N (BR-42, Data_Dictionary, KPI_Library, TS-29). (3) Sửa chữ: Status_Catalog (Assigned → MY Completed: hệ thống nộp thay), ghi chú đầu sheet Role_Permission."
+  ],
+  "hash": "0e7dd6db8ba87083"
+ },
+ {
+  "row": 19,
+  "key": "Phiên bản 10 (so với 9.5)",
+  "cells": [
+   "Phiên bản 10 (so với 9.5)",
+   "(1) Mỗi campus có 2 - 3 Campus HR (C01: 3, C02 - C05: 2): thêm 6 hồ sơ EMP-074 - EMP-079 ở cuối sheet Employee và User_Account (mã EMP-073 để dành cho hồ sơ Coordinator mới của kịch bản HRMS giả lập); 78 hồ sơ, 62 tài khoản, 49 người được đánh giá; mức gợi ý của 5 pool không đổi (Calibration_Pool, Normalization, BR-25, BR-27, TS-13). (2) KPI có thêm thuộc tính \"Cộng dồn trong năm\" (KPI_Library, Data_Dictionary, BR-42); ở Mid-Year KPI cộng dồn so với mốc giữa năm = 50% target, màn hình ghi \"Đạt / Chưa đạt mốc giữa năm\" (BR-17, TS-36). Mỗi KPI một target cho cả năm; người vào giữa năm không chia target (BR-13). (3) Hết 31/07 goal sheet chưa nộp mục tiêu thì hệ thống nộp thay (BR-43, TS-31). (4) Việc HR (giao lại, gia hạn) trên goal sheet của mọi Campus HR do Corporate HR làm (Role_Permission, TS-18). (5) Số ngày gia hạn tự đánh giá tối đa ghi theo Appraisal Policy (Role_Permission, Menu_Structure)."
+  ],
+  "hash": "43222822553ebf59"
+ },
+ {
+  "row": 20,
+  "key": "Phiên bản 9.5 (so với 9.4)",
+  "cells": [
+   "Phiên bản 9.5 (so với 9.4)",
+   "(1) 6 chức danh chỉ có ở HQ đổi PMS eligible = N và không thuộc template nào (sheet Designation, Template_Library); vẫn 43 người được đánh giá. (2) Mỗi KPI có hai ô achievement: Achievement (Emp.) do nhân viên nhập, Achievement (Manager) do L1 nhập (BR-17, BR-18, BR-36; Data_Dictionary; Sample_Calculation cột T). (3) Nhân viên và L1 tải được tài liệu lên từng KPI (BR-46, TS-34, entity KPI Attachment). (4) Cảnh báo lệch guideline tính trên nhóm đang xem, kèm số người (BR-27, TS-13); điểm bị tính 5B vẫn vào điểm trung bình pool (BR-26). (5) Menu 1 chỉ còn Overview; trang D1 - D10 mở từ Overview (Menu_Structure). (6) Việc HR trên goal sheet của chính Campus HR do Corporate HR làm (BR-14, BR-34, Role_Permission). (7) Chép các điểm đã chốt ở docx mục 8 vào BR-14, BR-17, BR-18, BR-26, BR-34, BR-36, BR-44; sửa TS-08, TS-10, TS-12, TS-13, TS-18, TS-20, TS-22, TS-32; Status_Catalog thêm New → Revoked. (8) Người vào giữa chu kỳ tới hết ngày đóng Mid-Year (31/07) vẫn được giao goal sheet và đánh giá Year-End; vào sau 31/07 hoặc nghỉ việc trước khi publish thì không có rating của chu kỳ (BR-13, BR-45, TS-35)."
+  ],
+  "hash": "a37252bc44e9916b"
+ },
+ {
+  "row": 21,
+  "key": "Dữ liệu chu kỳ 2025",
+  "cells": [
+   "Dữ liệu chu kỳ 2025",
+   "Chu kỳ 2025 (5 chu kỳ CYC-2025, Closed, POL-2025 tỷ lệ 20 : 80) là chu kỳ đã xong. Bản demo dựng đủ mục tiêu, Mid-Year, Year-End, chuẩn hóa và publish của chu kỳ này cho cùng 43 người được đánh giá, với bộ KRA - KPI hiện tại; điểm 2025 do hệ thống tự tính từ mức chấm sinh sẵn nên không ghi trong workbook này. Mọi con số mẫu trong workbook là của chu kỳ 2026."
+  ],
+  "hash": "c537c3215cd96a50"
+ },
+ {
+  "row": 22,
+  "key": "Phiên bản 9.4 (so với 9.3)",
+  "cells": [
+   "Phiên bản 9.4 (so với 9.3)",
+   "HQ là văn phòng tập đoàn, không phải campus: người làm ở HQ xem org chart theo người và Employee Directory của mọi campus; L1 xem thêm direct report của mình. Ở 7.2, Corporate HR / Campus HR thấy tên L1 đã nghỉ kèm \"(đã nghỉ)\". Sửa Role_Permission, Menu_Structure."
+  ],
+  "hash": "4d09f519b28d2409"
+ },
+ {
+  "row": 23,
+  "key": "Phiên bản 9.3 (so với 9.2)",
+  "cells": [
+   "Phiên bản 9.3 (so với 9.2)",
+   "Department, Designation từ HRMS, chỉ xem; Corporate HR chỉ bật / tắt PMS eligible. Template lưu danh sách chức danh áp dụng (bỏ Designation.template_code). Nhân viên nghỉ việc: tài khoản tự khóa, org chart không hiện, vị trí L1 trống hiện backup. Xem org chart theo phạm vi. Corporate HR đóng chu kỳ ở 8.2. Employee sau publish không thấy điểm Year-End trước chuẩn hóa. Sửa BR-30, TS-33, Role_Permission, Status_Catalog, Data_Dictionary, Calibration_Pool (EMP-022 = 7.758)."
+  ],
+  "hash": "a8114069ec7e648a"
+ },
+ {
+  "row": 24,
+  "key": "Nguồn tham khảo",
+  "cells": [
+   "Nguồn tham khảo",
+   "Cấu trúc department, designation, KRA - KPI và rubric tham khảo dữ liệu của dự án thực tế (chỉ lưu ở máy cá nhân). Toàn bộ tên, mã, người và số liệu đã viết lại."
+  ],
+  "hash": "f095b828ea3b18c1"
+ },
+ {
+  "row": 25,
+  "key": "Ô màu vàng",
+  "cells": [
+   "Ô màu vàng",
+   "Ô nhập liệu được phép đổi (Achievement (Manager), Achievement (Emp.), mức self chọn, mức L1 chọn, tỷ lệ Self : L1, mức chuẩn hóa, trọng số)."
+  ],
+  "hash": "08cda02685b0e040"
+ },
+ {
+  "row": 26,
+  "key": "Ô xanh lá",
+  "cells": [
+   "Ô xanh lá",
+   "Kết quả tính / kiểm tra hợp lệ."
+  ],
+  "hash": "2cbec5afc4f13c91"
+ },
+ {
+  "row": 27,
+  "key": "Tài liệu đi kèm",
+  "cells": [
+   "Tài liệu đi kèm",
+   "Buiness Docs/PMS_Dinh_huong_Do_an_PTTK_HTTT_NC.docx (giải thích nghiệp vụ, khung sườn hệ thống, org chart, sub-process, rubric, cách tính điểm và chuẩn hóa)."
+  ],
+  "hash": "bfa9170cf90e1a24"
+ },
+ {
+  "row": 29,
+  "key": "Sheet",
+  "cells": [
+   "Sheet",
+   "Nội dung"
+  ],
+  "hash": "4928e1c6b5da0cfc"
+ },
+ {
+  "row": 30,
+  "key": "Menu_Structure",
+  "cells": [
+   "Menu_Structure",
+   "Khung sườn hệ thống: menu item, sub menu item, ai dùng, sub-process; Dashboard theo actor và 10 trang báo cáo"
+  ],
+  "hash": "60edbc95bb209a29"
+ },
+ {
+  "row": 31,
+  "key": "Entity_Overview",
+  "cells": [
+   "Entity_Overview",
+   "Danh sách entity, ý nghĩa, ai tạo, ở sub-process nào"
+  ],
+  "hash": "932dd921536f360b"
+ },
+ {
+  "row": 32,
+  "key": "Data_Flow",
+  "cells": [
+   "Data_Flow",
+   "Luồng dữ liệu giữa các entity theo sub-process"
+  ],
+  "hash": "09f1ec19adb129db"
+ },
+ {
+  "row": 33,
+  "key": "Status_Catalog",
+  "cells": [
+   "Status_Catalog",
+   "Status của từng entity và task BPMN làm đổi status"
+  ],
+  "hash": "2683275853dc787d"
+ },
+ {
+  "row": 34,
+  "key": "Data_Dictionary",
+  "cells": [
+   "Data_Dictionary",
+   "Data field của từng entity"
+  ],
+  "hash": "507dd9886e92acd6"
+ },
+ {
+  "row": 35,
+  "key": "Business_Rules",
+  "cells": [
+   "Business_Rules",
+   "Business rule"
+  ],
+  "hash": "4bc7cac239f18372"
+ },
+ {
+  "row": 36,
+  "key": "Role_Permission",
+  "cells": [
+   "Role_Permission",
+   "Ma trận quyền theo functional role"
+  ],
+  "hash": "46d8d294aca49369"
+ },
+ {
+  "row": 37,
+  "key": "Org_Unit",
+  "cells": [
+   "Org_Unit",
+   "Tập đoàn, HQ và 5 campus"
+  ],
+  "hash": "3cc4acd5471c0ead"
+ },
+ {
+  "row": 38,
+  "key": "Department",
+  "cells": [
+   "Department",
+   "9 phòng ban (danh mục chung cho HQ và campus)"
+  ],
+  "hash": "1ef81893d90fecb2"
+ },
+ {
+  "row": 39,
+  "key": "Designation",
+  "cells": [
+   "Designation",
+   "Chức danh (từ HRMS): thuộc phòng ban nào, Academic hay Non-Academic, PMS eligible; template áp dụng suy ra từ Template_Library (Designation không lưu template)"
+  ],
+  "hash": "b8c8256c74cb6c19"
+ },
+ {
+  "row": 40,
+  "key": "Employee",
+  "cells": [
+   "Employee",
+   "Hồ sơ 78 nhân viên: nguồn dữ liệu của organization chart, kèm backup resource và trạng thái (từ HRMS)"
+  ],
+  "hash": "9a4c24378bc7a835"
+ },
+ {
+  "row": 41,
+  "key": "User_Account",
+  "cells": [
+   "User_Account",
+   "62 tài khoản demo, role và campus phụ trách của Corporate HR"
+  ],
+  "hash": "2ebae8a7e5d10089"
+ },
+ {
+  "row": 42,
+  "key": "Functional_Role",
+  "cells": [
+   "Functional_Role",
+   "Role trong PMS và phạm vi dữ liệu"
+  ],
+  "hash": "6788f68c40798ad2"
+ },
+ {
+  "row": 43,
+  "key": "KRA",
+  "cells": [
+   "KRA",
+   "Nhóm KPI (Key Result Area): không có trọng số trong library, không có rubric"
+  ],
+  "hash": "e6a571a2b40ba2e3"
+ },
+ {
+  "row": 44,
+  "key": "KPI_Library",
+  "cells": [
+   "KPI_Library",
+   "Thư viện KPI, kèm target và Auto Rating (chỉ Corporate HR sửa)"
+  ],
+  "hash": "365dfd9efcdae56c"
+ },
+ {
+  "row": 45,
+  "key": "Rating_Scale",
+  "cells": [
+   "Rating_Scale",
+   "Thang cố định 10 mức, điểm quy đổi, default achievement range và description, quy tắc làm tròn"
+  ],
+  "hash": "001eef0f79f1c883"
+ },
+ {
+  "row": 46,
+  "key": "Template_Library",
+  "cells": [
+   "Template_Library",
+   "Template theo chức danh và cơ sở áp dụng"
+  ],
+  "hash": "dea6b6d64cbd2c07"
+ },
+ {
+  "row": 47,
+  "key": "Template_KRA",
+  "cells": [
+   "Template_KRA",
+   "Trọng số KRA trong từng template; kiểm tra tổng KRA = 100% và tổng KPI trong từng KRA = 100%"
+  ],
+  "hash": "d68a8b52707ca817"
+ },
+ {
+  "row": 48,
+  "key": "Template_KPI",
+  "cells": [
+   "Template_KPI",
+   "KPI trong template: trọng số trong KRA, trọng số hiệu lực, target và auto rating (đọc từ KPI library), trạng thái rubric"
+  ],
+  "hash": "0533aeda678172ef"
+ },
+ {
+  "row": 49,
+  "key": "Rubric_Custom",
+  "cells": [
+   "Rubric_Custom",
+   "Chi tiết các rubric đã customize (rubric chung của template, từng KPI, theo campus)"
+  ],
+  "hash": "1983340a2e3be722"
+ },
+ {
+  "row": 50,
+  "key": "Local_Config_CR",
+  "cells": [
+   "Local_Config_CR",
+   "Bản campus: status của từng template ở từng campus, và các yêu cầu duyệt cùng status của yêu cầu (dữ liệu mẫu)"
+  ],
+  "hash": "3a22bcfab12c417d"
+ },
+ {
+  "row": 51,
+  "key": "Appraisal_Cycle",
+  "cells": [
+   "Appraisal_Cycle",
+   "Appraisal Policy theo năm (Corporate HR), chu kỳ của từng campus (Campus HR), ngày khóa điều chỉnh mục tiêu và mốc thời gian"
+  ],
+  "hash": "156ee51d04da7154"
+ },
+ {
+  "row": 52,
+  "key": "Normalization",
+  "cells": [
+   "Normalization",
+   "Mức chuẩn hóa, guideline distribution (bell curve chuẩn), bảng tác động"
+  ],
+  "hash": "aaf34ccd7779e902"
+ },
+ {
+  "row": 53,
+  "key": "Calibration_Pool",
+  "cells": [
+   "Calibration_Pool",
+   "Mô phỏng điểm trước chuẩn hóa của 43 người, gợi ý mức theo pool (mỗi campus một pool, có công thức)"
+  ],
+  "hash": "a73f50e874f2f725"
+ },
+ {
+  "row": 54,
+  "key": "Sample_Calculation",
+  "cells": [
+   "Sample_Calculation",
+   "Ví dụ tính điểm một giáo viên: self và L1 → điểm KPI Year-End → KRA → điểm Year-End → chuẩn hóa (có công thức)"
+  ],
+  "hash": "d1fb4c3f334ffaa4"
+ },
+ {
+  "row": 55,
+  "key": "Test_Scenarios",
+  "cells": [
+   "Test_Scenarios",
+   "Kịch bản test dùng master data này"
+  ],
+  "hash": "2ccecd097e25614c"
+ }
+]

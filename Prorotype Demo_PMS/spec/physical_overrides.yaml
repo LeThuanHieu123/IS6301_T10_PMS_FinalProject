@@ -1,0 +1,83 @@
+# Every place where the physical model differs from xlsx Data_Dictionary (field_map.yaml), with the reason (design 02, ADR-09/10/11).
+# spec_check (P3) reads this file: a column may differ from field_map only if it is listed here. check_drift tracks this file.
+
+types:
+  - {columns: [goal_sheet.ye_self_score, goal_sheet.ye_l1_score, goal_sheet.pre_norm_score, goal_sheet.final_score, goal_line.ye_kpi_score], dd: "Decimal(6,4)", physical: "Numeric(12,6)", reason: "ADR-09: giữ số lẻ xuyên suốt (BR-21.1); hiển thị 4 chữ số"}
+  - {columns: [goal_line.target, goal_line.ye_self_achievement, goal_line.ye_l1_achievement, goal_line.my_self_achievement, goal_line.my_l1_achievement, kpi.target, template_kpi_line.target, rubric_line.range_from, rubric_line.range_to, template_rubric_line.range_from, template_rubric_line.range_to, rating_scale.default_from, rating_scale.default_to], dd: "Decimal", physical: "Numeric(14,4)", reason: "Data_Dictionary không ghi độ chính xác"}
+  - {columns: [goal_sheet.norm_pct], dd: "Decimal", physical: "Numeric(6,4)", reason: "-0.1500 … 0.1500"}
+  - {columns: [appraisal_policy.updated_at], dd: "Text", physical: "timestamptz", reason: "ADR-10: thời điểm nghiệp vụ = ngày hệ thống + giờ thật"}
+  - {columns: [campus_request.requested_at, template.revoked_at, appraisal_cycle.policy_fixed_at, feedback.created_at], dd: "Datetime", physical: "timestamptz (ngày hệ thống + giờ thật)", reason: "ADR-10"}
+  - {columns: [kpi.description, appraisal_policy.description], dd: "Text(500)", physical: "Text", reason: "Mô tả giữ định dạng (đậm, nghiêng, gạch chân, danh sách): giới hạn 500 tính theo chữ người đọc thấy, không tính phần định dạng (app.core.rich_text). BA lead yêu cầu 20/11/2026 (decision 0015 B4, CR-015 mục 4)"}
+
+nullable:
+  - {column: goal_sheet.template_code, dd_required: "Y", reason: "Goal sheet Exception chưa có template (BR-14); kèm exception_reason"}
+  - {column: goal_sheet.source_version, dd_required: "Y", reason: "Goal sheet Exception chưa có bản đang dùng (BR-14)"}
+  - {column: goal_sheet.l1_emp_code, dd_required: "Y", reason: "L1 = Reports To hiện tại (BR-29.2); hồ sơ HRMS thiếu Reports To thì goal sheet vẫn giao, ô L1 để trống thay vì ghi sai người (brief INC-05). Dữ liệu mẫu: mọi người được đánh giá đều có Reports To"}
+
+extra_columns:
+  - {table: campus_template, columns: [cycle_id, carried_snapshot_id], reason: "Chu kỳ của dòng và bản mang sang từ chu kỳ trước (Data_Dictionary cycle_code, carried_from; v19 decision 0022 B2)"}
+  - {table: campus_request, columns: [cycle_id], reason: "Chu kỳ của yêu cầu (Data_Dictionary cycle_code; v19)"}
+  - {table: "*", column: id, reason: "Khóa tự tăng cho bảng có khóa ghép; UNIQUE theo khóa phân tích (02 mục 2)"}
+  - {table: goal_sheet, columns: [cycle_id, source_snapshot_id, previous_snapshot_id, exception_reason], reason: "02 mục 2, 3"}
+  - {table: goal_line, columns: [unit, progress_type, direction, cumulative, auto_rating, rubric], reason: "Snapshot lúc giao (BR-39.1), 02 mục 3; cumulative = thuộc tính Cộng dồn trong năm (BR-17.5)"}
+  - {table: campus_template, columns: [current_snapshot_id], reason: "Bản đang dùng (BR-40.2), 02 mục 3"}
+  - {table: normalization_record, columns: [cycle_id], reason: "Chu kỳ theo campus"}
+  - {table: appraisal_cycle, columns: [cloned_from_id], reason: "cloned_from trỏ chu kỳ cùng campus"}
+  - {table: feedback, columns: [on_behalf_of], reason: "Backup làm thay cho L1 cũ (BR-45.2); Data_Dictionary ghi trong from_emp_code / from_role"}
+  - {table: goal_line, columns: [my_self_ach_edited, my_l1_ach_edited, ye_self_ach_edited, ye_l1_ach_edited], reason: "Một cờ cho từng ô achievement (bên nhân viên / L1, Mid-Year / Year-End): Y khi người nhập đã tự sửa ô đó; đồng bộ achievement giả lập không ghi đè ô đã sửa (BR-18.1, BR-18.2, design 04 §6; CR004_1 finding 1)"}
+  - {table: goal_sheet, columns: [goal_submitted_by], reason: "Người nộp mục tiêu: emp_code, hoặc SYS khi hệ thống nộp thay lúc đóng Mid-Year (BR-43.6)"}
+  - {table: goal_sheet, columns: [goal_submitted_at], reason: "Thời điểm Submit mục tiêu (ADR-10), cột Nộp mục tiêu của menu 3; áp lại thì xóa, lần Submit cũ còn ở audit_log (brief INC-05)"}
+  - {table: goal_sheet, columns: [goal_due], reason: "Hạn nhắc nộp mục tiêu của từng goal sheet = max(hạn nộp của chu kỳ, ngày giao + goal_resubmit_days), không quá ngày đóng Mid-Year (BR-13.2; brief INC-05: dùng cho mọi lần giao)"}
+  - {table: goal_sheet, columns: [revision], reason: "Số lần đổi của goal sheet: Submit / giao lại mang revision cũ (ví dụ goal sheet vừa được áp lại) thì bị chặn, người dùng tải lại (DR-05)"}
+  - {table: goal_sheet, columns: [created_by, created_at, updated_by, updated_at], reason: "Như kra (decision 0015 B3): tạo = người có thao tác làm hệ thống giao (Campus HR bấm Apply, người tạo tài khoản ở 8.3), Hệ thống khi HRMS đưa người mới vào; cập nhật = người Submit, người giao lại thủ công, hoặc người làm bản đang dùng của campus đổi (Apply, duyệt yêu cầu) khi goal sheet được áp lại hoặc chỉ ghi bản mới (decision 0021 B2), Corporate HR xóa template khi goal sheet về Exception (decision 0021 B1), như publish / revoke ghi Corporate HR bấm ở bản campus (decision 0015 B3)"}
+  - {table: goal_sheet, columns: [my_self_submitted_at, my_l1_submitted_at], reason: "Thời điểm nhân viên / người chấm Submit Mid-Year (ADR-10): cột Tự đánh giá MY, L1 chấm MY của menu 5 và từ lúc nào người khác thấy phần đó (BR-36.7, brief INC-06)"}
+  - {table: kpi_attachment, columns: [content], reason: "Nội dung file lưu trong DB của prototype (bytea, tối đa 5 MB mỗi file, BR-46.3); hệ thống thật dùng kho file riêng (brief INC-06)"}
+  - {table: goal_line, columns: [kra_name, kpi_name, kra_order, kpi_order], reason: "Tên và thứ tự KRA / KPI chép từ bản đang dùng lúc giao (BR-39.1: goal sheet không đọc lại library)"}
+  - {table: goal_line, columns: [rubric_viewed_at], reason: "Lúc chính nhân viên mở rubric của KPI: nút Submit chỉ bật khi mọi KPI đã có (BR-15.1); áp lại thì xóa ở KPI có thay đổi (decision 0020 B4)"}
+  - {table: template, columns: [description], reason: "Mô tả của template, tối đa 1.500 chữ, có định dạng, không bắt buộc: BA lead yêu cầu 19/11/2026 (decision 0014 B4, CR-014 mục 3, form như UI mẫu; định dạng: decision 0015 B4); Data_Dictionary chưa có field này"}
+  - {table: kra, columns: [description], reason: "Mô tả của KRA, tối đa 1.000 chữ, có định dạng, không bắt buộc: BA lead yêu cầu 20/11/2026 (decision 0015 B4, CR-015 mục 4); Data_Dictionary chưa có field này"}
+  - {table: appraisal_cycle, columns: [description], reason: "Mô tả của chu kỳ, tối đa 1.000 chữ, có định dạng, không bắt buộc (decision 0015 B4, CR-015 mục 4); Data_Dictionary chưa có field này"}
+  - {table: user_account, columns: [note], reason: "Ghi chú của tài khoản, tối đa 500 chữ, có định dạng, không bắt buộc (decision 0015 B4, CR-015 mục 4); Data_Dictionary chưa có field này"}
+  - {table: kra, columns: [created_by, created_at, updated_by, updated_at], reason: "Người / thời gian tạo, cập nhật do hệ thống ghi khi lưu thành công, như ô mã; hiện ở bảng, bộ lọc, form, trang chi tiết (decision 0015 B3, CR-015 mục 3, app.core.stamps). Mã nhân viên, SYS = Hệ thống"}
+  - {table: kpi, columns: [created_by, created_at, updated_by, updated_at], reason: "Như kra (decision 0015 B3)"}
+  - {table: template, columns: [created_by, created_at, updated_by, updated_at], reason: "Như kra (decision 0015 B3)"}
+  - {table: appraisal_cycle, columns: [created_by, created_at, updated_by, updated_at], reason: "Như kra (decision 0015 B3); job đổi giai đoạn không đổi người / thời gian cập nhật"}
+  - {table: user_account, columns: [created_by, created_at, updated_by, updated_at], reason: "Như kra (decision 0015 B3); sửa role (bảng nối) cũng là một lần cập nhật"}
+  - {table: appraisal_policy, columns: [created_at], reason: "Data_Dictionary có created_by / updated_by / updated_at; thêm thời gian tạo cho đủ 4 thông tin (decision 0015 B3)"}
+  - {table: notification_setting, columns: [updated_at], reason: "Data_Dictionary có updated_by; thêm thời gian cập nhật (decision 0015 B3). Danh mục cố định, không có người / thời gian tạo"}
+  - {table: template, columns: [revision], reason: "Số lần lưu của bản gốc: lệnh ghi mang revision cũ thì bị chặn, người lưu sau phải tải lại (DR-05); khác version (số lần publish, Data_Dictionary)"}
+  - {table: campus_template, columns: [revision], reason: "Số lần đổi của bản campus: lệnh ghi của Campus HR mang revision cũ thì bị chặn, người sau phải tải lại (DR-05@INC-4; C01 có 3 Campus HR)"}
+  - {table: campus_template, columns: [created_by, created_at, updated_by, updated_at], reason: "Như kra (decision 0015 B3, brief INC-04): tạo = người publish lần đầu; cập nhật = Campus HR (Apply, gửi, rút) hoặc Corporate HR (duyệt, từ chối, revoke, publish lại); job tự từ chối không đổi"}
+  - {table: campus_request, columns: [proposal], reason: "Toàn bộ nội dung đề xuất (cùng dạng template_version.content): thành bản đang dùng khi được duyệt (BR-10.3, BR-11.2: duyệt cả yêu cầu); change_lines chỉ là các dòng New / Old để xem"}
+  - {table: campus_request, columns: [status_before], reason: "Status của bản campus lúc gửi, để Withdraw quay về đúng status đó (BR-41.3); campus_template.status_before_request bị xóa khi yêu cầu xong"}
+  - {table: campus_request, columns: [reviewed_at], reason: "Thời điểm duyệt / từ chối / rút (ADR-10); để báo 'đã được xử lý bởi … ngày …' (DR-06)"}
+  - {table: campus_request, columns: [note], reason: "Ghi chú của Campus HR khi gửi duyệt, tối đa 1.000 chữ, có định dạng, không bắt buộc (decision 0015 B4: mọi bản ghi có Mô tả / Ghi chú; brief INC-04)"}
+  - {table: campus_request, columns: [created_by, created_at, updated_by, updated_at], reason: "Như kra (decision 0015 B3); tạo = requested_by / requested_at; cập nhật = người duyệt, từ chối, rút, hoặc Corporate HR revoke template (yêu cầu bị rút); job tự từ chối không đổi"}
+
+computed_fields:
+  - {fields: [campus_template.cycle_code, campus_request.cycle_code], reason: "Lưu cycle_id (khóa appraisal_cycle.id, như goal_sheet.cycle_id), mã chu kỳ đọc qua khóa đó: CYC-2026 có ở mỗi campus nên mã một mình không chỉ ra chu kỳ (v19, decision 0022 B2)"}
+  - {fields: [campus_template.carried_from], reason: "Lưu carried_snapshot_id (→ campus_snapshot): bản đang dùng của chu kỳ trước là một snapshot không đổi; dòng của chu kỳ trước đọc lại qua snapshot đó (BR-40.7, decision 0022 B2)"}
+  - {fields: [template.has_submitted_goal], reason: "Tự tính khi đọc (Data_Dictionary: 'Tự tính'): có goal sheet giao từ template đã được Submit; INC-3 chưa có goal sheet nên là N, INC-5 tính từ goal sheet, kể cả goal sheet đã Submit rồi bị áp lại (History có submit_goal; BR-38.7, BR-38.8, decision 0021 B1)"}
+  - {fields: [goal_line.progress, goal_line.suggested_level], reason: "Tính khi hiển thị, không lưu: mỗi ô achievement (nhân viên / L1) của mỗi đợt (Mid-Year / Year-End) có progress và mức gợi ý riêng, tính từ achievement, target, cumulative, direction và rubric snapshot (BR-17.1, BR-17.2, BR-17.5). CR004_1 finding 1"}
+
+foreign_keys:
+  - {table: campus_template, references: "cycle_id → appraisal_cycle; carried_snapshot_id → campus_snapshot", reason: "Một dòng cho mỗi template + campus + chu kỳ (unique), v19 decision 0022 B2"}
+  - {table: campus_request, references: "cycle_id → appraisal_cycle", reason: "Yêu cầu thuộc template ở campus trong một chu kỳ (v19)"}
+  - {table: rubric_line, when: "scope = 'Global'", references: "(template_code, kpi_code) → template_kpi_line"}
+  - {table: rubric_line, when: "scope = mã campus", references: "(template_code, scope) → campus_template (template_code, org_code); kpi_code → kpi", reason: "KPI do campus thêm có rubric riêng (BR-10.1, BR-40.1). v19: rubric riêng của lần Apply gần nhất của campus (mọi chu kỳ); bản của từng chu kỳ nằm trong campus_snapshot. Postgres không có khóa ngoại có điều kiện: kiểm ở service (services/campus/current.py), test bất biến test_campus_rubrics_always_belong_to_a_bản_campus"}
+
+list_fields:
+  - {field: user_account.role_codes, physical: "bảng nối user_account_role (chỉ role gán tay CHR / CAHR)"}
+  - {field: user_account.assigned_campus, physical: "bảng nối user_account_campus ('Tất cả' = 5 dòng)"}
+  - {field: appraisal_policy.applicable_campus, physical: "bảng nối appraisal_policy_campus"}
+  - {field: template.designation_codes, physical: "bảng nối template_designation"}
+  - {field: template.applicable_campus_codes, physical: "bảng nối template_applicable_campus (v18, BR-38.9); bản đã publish chép vào template_version.content để campus thấy đúng bản đã publish (BR-38.10)"}
+  - {field: campus_template.override_lines, physical: "JSONB [{key, item, value}]: key = mục (kra:, kpi:, rubric:), value = giá trị campus so với bản gốc (BR-40.1)"}
+  - {field: campus_request.change_lines, physical: "JSONB [{key, item, old, new, note, reject_reason}]: note = Mới đề xuất / Giữ giá trị đang dùng / Đã duyệt trước"}
+  - {field: notification_setting.offset_days, physical: "JSONB mảng số"}
+  - {field: notification_setting.recipients, physical: "JSONB mảng tên role"}
+
+enum_values:
+  - {field: feedback.phase, dd: [MY, YE-L1, YE-HR], extra: [YE-SELF, MY-SELF, MY-L1], reason: "DR-18, DR-22 (Q-21 chốt 10/11/2026). MY-SELF, MY-L1: nhận xét khi chọn khác mức gợi ý ở Mid-Year, nhân viên và L1 (DR-18: Mid-Year làm giống Year-End; brief INC-06; chữ thường, decision 0026 B3)"}
+
+extra_tables: [role, user_account_role, user_account_campus, appraisal_policy_campus, template_designation, normalization_level, normalization_setting, template_version, campus_snapshot, appraisal_policy_version, notification, audit_log, system_clock, job_run, hrms_change, achievement_feed]

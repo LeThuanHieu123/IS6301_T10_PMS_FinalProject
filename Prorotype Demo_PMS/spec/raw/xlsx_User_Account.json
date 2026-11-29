@@ -1,0 +1,1026 @@
+[
+ {
+  "row": 1,
+  "key": "User Account (tài khoản demo)",
+  "cells": [
+   "User Account (tài khoản demo)"
+  ],
+  "hash": "c6a3be61ce2e0404"
+ },
+ {
+  "row": 2,
+  "key": "62 tài khoản: 12 Corporate HR (2 - 3 người phụ trách mỗi campus, ai cũng quản lý được mọi campus) + Director Academics + đủ 21 người C01 + 7 người mỗi campus C02 - C05 (mỗi campus 2 - 3 Campus HR). Mã EMP-073 để dành cho hồ sơ Coordinator mới trong kịch bản HRMS giả lập của bản demo.",
+  "cells": [
+   "62 tài khoản: 12 Corporate HR (2 - 3 người phụ trách mỗi campus, ai cũng quản lý được mọi campus) + Director Academics + đủ 21 người C01 + 7 người mỗi campus C02 - C05 (mỗi campus 2 - 3 Campus HR). Mã EMP-073 để dành cho hồ sơ Coordinator mới trong kịch bản HRMS giả lập của bản demo."
+  ],
+  "hash": "5bdf4a38734dbe81"
+ },
+ {
+  "row": 4,
+  "key": "Username (email)",
+  "cells": [
+   "Username (email)",
+   "Emp code",
+   "Họ tên",
+   "Org Unit",
+   "Designation",
+   "Role trong PMS",
+   "Campus phụ trách (Corporate HR)",
+   "Được đánh giá (CYC-2026)",
+   "L1 Manager"
+  ],
+  "hash": "a8c87d9a5e06378b"
+ },
+ {
+  "row": 5,
+  "key": "bao.tq.002@growthgroup.demo",
+  "cells": [
+   "bao.tq.002@growthgroup.demo",
+   "EMP-002",
+   "Trần Quốc Bảo",
+   "HQ",
+   "Director, Academics",
+   "",
+   "",
+   "N",
+   "EMP-001"
+  ],
+  "hash": "eda390ed6c971b5c"
+ },
+ {
+  "row": 6,
+  "key": "tuan.lm.003@growthgroup.demo",
+  "cells": [
+   "tuan.lm.003@growthgroup.demo",
+   "EMP-003",
+   "Lê Minh Tuấn",
+   "HQ",
+   "Director, Human Resources",
+   "Corporate HR",
+   "Tất cả",
+   "N",
+   "EMP-001"
+  ],
+  "hash": "126f8d132ccd9315"
+ },
+ {
+  "row": 7,
+  "key": "long.pd.004@growthgroup.demo",
+  "cells": [
+   "long.pd.004@growthgroup.demo",
+   "EMP-004",
+   "Phạm Đức Long",
+   "HQ",
+   "Manager, Corporate HR (HRBP)",
+   "Corporate HR",
+   "C01",
+   "N",
+   "EMP-003"
+  ],
+  "hash": "bfa84ad1369fb769"
+ },
+ {
+  "row": 8,
+  "key": "anh.htm.005@growthgroup.demo",
+  "cells": [
+   "anh.htm.005@growthgroup.demo",
+   "EMP-005",
+   "Hoàng Thị Mai Anh",
+   "HQ",
+   "Executive, Corporate HR (HRBP)",
+   "Corporate HR",
+   "C01",
+   "N",
+   "EMP-004"
+  ],
+  "hash": "523e8dc363c187c0"
+ },
+ {
+  "row": 9,
+  "key": "ha.ht.006@growthgroup.demo",
+  "cells": [
+   "ha.ht.006@growthgroup.demo",
+   "EMP-006",
+   "Huỳnh Thu Hà",
+   "HQ",
+   "Executive, Corporate HR (HRBP)",
+   "Corporate HR",
+   "C01",
+   "N",
+   "EMP-004"
+  ],
+  "hash": "fb5637b758dbbb76"
+ },
+ {
+  "row": 10,
+  "key": "nam.pv.007@growthgroup.demo",
+  "cells": [
+   "nam.pv.007@growthgroup.demo",
+   "EMP-007",
+   "Phan Văn Nam",
+   "HQ",
+   "Manager, Corporate HR (HRBP)",
+   "Corporate HR",
+   "C02",
+   "N",
+   "EMP-003"
+  ],
+  "hash": "249862adaa538198"
+ },
+ {
+  "row": 11,
+  "key": "lan.vt.008@growthgroup.demo",
+  "cells": [
+   "lan.vt.008@growthgroup.demo",
+   "EMP-008",
+   "Vũ Thị Lan",
+   "HQ",
+   "Executive, Corporate HR (HRBP)",
+   "Corporate HR",
+   "C02",
+   "N",
+   "EMP-007"
+  ],
+  "hash": "f6291b50ac73ddcd"
+ },
+ {
+  "row": 12,
+  "key": "khanh.vq.009@growthgroup.demo",
+  "cells": [
+   "khanh.vq.009@growthgroup.demo",
+   "EMP-009",
+   "Võ Quốc Khánh",
+   "HQ",
+   "Manager, Corporate HR (HRBP)",
+   "Corporate HR",
+   "C03",
+   "N",
+   "EMP-003"
+  ],
+  "hash": "61465e71d04784b9"
+ },
+ {
+  "row": 13,
+  "key": "hong.dt.010@growthgroup.demo",
+  "cells": [
+   "hong.dt.010@growthgroup.demo",
+   "EMP-010",
+   "Đặng Thị Hồng",
+   "HQ",
+   "Executive, Corporate HR (HRBP)",
+   "Corporate HR",
+   "C03",
+   "N",
+   "EMP-009"
+  ],
+  "hash": "5edf6defb478b1c8"
+ },
+ {
+  "row": 14,
+  "key": "thao.bt.011@growthgroup.demo",
+  "cells": [
+   "thao.bt.011@growthgroup.demo",
+   "EMP-011",
+   "Bùi Thị Thảo",
+   "HQ",
+   "Manager, Corporate HR (HRBP)",
+   "Corporate HR",
+   "C04",
+   "N",
+   "EMP-003"
+  ],
+  "hash": "3280280163c2a0f2"
+ },
+ {
+  "row": 15,
+  "key": "huong.dt.012@growthgroup.demo",
+  "cells": [
+   "huong.dt.012@growthgroup.demo",
+   "EMP-012",
+   "Đỗ Thị Hương",
+   "HQ",
+   "Executive, Corporate HR (HRBP)",
+   "Corporate HR",
+   "C04",
+   "N",
+   "EMP-011"
+  ],
+  "hash": "126196db6b309b4b"
+ },
+ {
+  "row": 16,
+  "key": "phuc.hv.013@growthgroup.demo",
+  "cells": [
+   "phuc.hv.013@growthgroup.demo",
+   "EMP-013",
+   "Hồ Văn Phúc",
+   "HQ",
+   "Manager, Corporate HR (HRBP)",
+   "Corporate HR",
+   "C05",
+   "N",
+   "EMP-003"
+  ],
+  "hash": "2bf1226aa521b049"
+ },
+ {
+  "row": 17,
+  "key": "ngoc.nt.014@growthgroup.demo",
+  "cells": [
+   "ngoc.nt.014@growthgroup.demo",
+   "EMP-014",
+   "Ngô Thị Ngọc",
+   "HQ",
+   "Executive, Corporate HR (HRBP)",
+   "Corporate HR",
+   "C05",
+   "N",
+   "EMP-013"
+  ],
+  "hash": "a2cd06c6636bb86e"
+ },
+ {
+  "row": 18,
+  "key": "kim.dt.017@growthgroup.demo",
+  "cells": [
+   "kim.dt.017@growthgroup.demo",
+   "EMP-017",
+   "Đinh Thị Kim",
+   "C01",
+   "Principal",
+   "L1 Manager",
+   "",
+   "N",
+   "EMP-002"
+  ],
+  "hash": "83b93ed92a094f4b"
+ },
+ {
+  "row": 19,
+  "key": "phat.th.018@growthgroup.demo",
+  "cells": [
+   "phat.th.018@growthgroup.demo",
+   "EMP-018",
+   "Trương Hoàng Phát",
+   "C01",
+   "Vice Principal",
+   "L1 Manager",
+   "",
+   "N",
+   "EMP-017"
+  ],
+  "hash": "37c6e639c4091b03"
+ },
+ {
+  "row": 20,
+  "key": "diem.mt.019@growthgroup.demo",
+  "cells": [
+   "diem.mt.019@growthgroup.demo",
+   "EMP-019",
+   "Mai Thị Diễm",
+   "C01",
+   "EA to Principal",
+   "Employee",
+   "",
+   "Y",
+   "EMP-017"
+  ],
+  "hash": "53595b7245e4d338"
+ },
+ {
+  "row": 21,
+  "key": "thu.lt.020@growthgroup.demo",
+  "cells": [
+   "thu.lt.020@growthgroup.demo",
+   "EMP-020",
+   "Lâm Thị Thu",
+   "C01",
+   "Segment Coordinator",
+   "L1 Manager; Employee",
+   "",
+   "Y",
+   "EMP-018"
+  ],
+  "hash": "8bdafd04dc771eed"
+ },
+ {
+  "row": 22,
+  "key": "nhung.tt.021@growthgroup.demo",
+  "cells": [
+   "nhung.tt.021@growthgroup.demo",
+   "EMP-021",
+   "Tô Thị Nhung",
+   "C01",
+   "Senior Teacher",
+   "Employee",
+   "",
+   "Y",
+   "EMP-020"
+  ],
+  "hash": "2f4dc159fd91ee21"
+ },
+ {
+  "row": 23,
+  "key": "quan.cm.022@growthgroup.demo",
+  "cells": [
+   "quan.cm.022@growthgroup.demo",
+   "EMP-022",
+   "Cao Minh Quân",
+   "C01",
+   "Teacher",
+   "Employee",
+   "",
+   "Y",
+   "EMP-020"
+  ],
+  "hash": "309939a0abca12c2"
+ },
+ {
+  "row": 24,
+  "key": "van.tt.023@growthgroup.demo",
+  "cells": [
+   "van.tt.023@growthgroup.demo",
+   "EMP-023",
+   "Tạ Thị Vân",
+   "C01",
+   "Assistant Teacher",
+   "Employee",
+   "",
+   "Y",
+   "EMP-020"
+  ],
+  "hash": "18ce5290650c56fa"
+ },
+ {
+  "row": 25,
+  "key": "loi.lv.024@growthgroup.demo",
+  "cells": [
+   "loi.lv.024@growthgroup.demo",
+   "EMP-024",
+   "Lưu Văn Lợi",
+   "C01",
+   "Segment Coordinator",
+   "L1 Manager; Employee",
+   "",
+   "Y",
+   "EMP-018"
+  ],
+  "hash": "c3046668b9e96d8c"
+ },
+ {
+  "row": 26,
+  "key": "my.cth.025@growthgroup.demo",
+  "cells": [
+   "my.cth.025@growthgroup.demo",
+   "EMP-025",
+   "Châu Thị Hà My",
+   "C01",
+   "Senior Teacher",
+   "Employee",
+   "",
+   "Y",
+   "EMP-024"
+  ],
+  "hash": "36ba2c8cc838c8e9"
+ },
+ {
+  "row": 27,
+  "key": "bich.kt.026@growthgroup.demo",
+  "cells": [
+   "bich.kt.026@growthgroup.demo",
+   "EMP-026",
+   "Kiều Thị Bích",
+   "C01",
+   "Teacher",
+   "Employee",
+   "",
+   "Y",
+   "EMP-024"
+  ],
+  "hash": "172cd9a652d9c60f"
+ },
+ {
+  "row": 28,
+  "key": "phuong.qt.027@growthgroup.demo",
+  "cells": [
+   "phuong.qt.027@growthgroup.demo",
+   "EMP-027",
+   "Quách Thị Phương",
+   "C01",
+   "Executive, Human Resources (Campus)",
+   "Campus HR; Employee",
+   "",
+   "Y",
+   "EMP-017"
+  ],
+  "hash": "29004f9e58eb4f10"
+ },
+ {
+  "row": 29,
+  "key": "duc.tm.028@growthgroup.demo",
+  "cells": [
+   "duc.tm.028@growthgroup.demo",
+   "EMP-028",
+   "Thái Minh Đức",
+   "C01",
+   "Manager, Admin (Campus)",
+   "L1 Manager; Employee",
+   "",
+   "Y",
+   "EMP-017"
+  ],
+  "hash": "6c58aaea93774ef2"
+ },
+ {
+  "row": 30,
+  "key": "xuan.lt.029@growthgroup.demo",
+  "cells": [
+   "xuan.lt.029@growthgroup.demo",
+   "EMP-029",
+   "La Thị Xuân",
+   "C01",
+   "Executive, Finance (School Accountant)",
+   "Employee",
+   "",
+   "Y",
+   "EMP-028"
+  ],
+  "hash": "6884b7af32dec610"
+ },
+ {
+  "row": 31,
+  "key": "vinh.hq.030@growthgroup.demo",
+  "cells": [
+   "vinh.hq.030@growthgroup.demo",
+   "EMP-030",
+   "Hà Quang Vinh",
+   "C01",
+   "Support Executive, IT",
+   "Employee",
+   "",
+   "Y",
+   "EMP-028"
+  ],
+  "hash": "81a8393939eacab3"
+ },
+ {
+  "row": 32,
+  "key": "tai.tv.031@growthgroup.demo",
+  "cells": [
+   "tai.tv.031@growthgroup.demo",
+   "EMP-031",
+   "Từ Văn Tài",
+   "C01",
+   "Executive, Facilities Management",
+   "Employee",
+   "",
+   "Y",
+   "EMP-028"
+  ],
+  "hash": "70ead78cb6d32fde"
+ },
+ {
+  "row": 33,
+  "key": "tram.ln.032@growthgroup.demo",
+  "cells": [
+   "tram.ln.032@growthgroup.demo",
+   "EMP-032",
+   "Lục Ngọc Trâm",
+   "C01",
+   "Student Health Executive (Nurse)",
+   "Employee",
+   "",
+   "Y",
+   "EMP-028"
+  ],
+  "hash": "127dafe8d6644708"
+ },
+ {
+  "row": 34,
+  "key": "khoa.nm.033@growthgroup.demo",
+  "cells": [
+   "khoa.nm.033@growthgroup.demo",
+   "EMP-033",
+   "Nguyễn Minh Khoa",
+   "C01",
+   "Sr Counsellor, Admissions",
+   "L1 Manager; Employee",
+   "",
+   "Y",
+   "EMP-017"
+  ],
+  "hash": "65b73f0d2208b741"
+ },
+ {
+  "row": 35,
+  "key": "tam.tt.034@growthgroup.demo",
+  "cells": [
+   "tam.tt.034@growthgroup.demo",
+   "EMP-034",
+   "Trần Thanh Tâm",
+   "C01",
+   "Counselor, Admissions",
+   "Employee",
+   "",
+   "Y",
+   "EMP-033"
+  ],
+  "hash": "52ecb41890719e95"
+ },
+ {
+  "row": 36,
+  "key": "linh.lk.035@growthgroup.demo",
+  "cells": [
+   "linh.lk.035@growthgroup.demo",
+   "EMP-035",
+   "Lê Khánh Linh",
+   "C01",
+   "Executive, Marketing",
+   "Employee",
+   "",
+   "Y",
+   "EMP-033"
+  ],
+  "hash": "fe386ded006f382e"
+ },
+ {
+  "row": 37,
+  "key": "toan.pv.036@growthgroup.demo",
+  "cells": [
+   "toan.pv.036@growthgroup.demo",
+   "EMP-036",
+   "Phạm Văn Toàn",
+   "C02",
+   "Principal",
+   "L1 Manager",
+   "",
+   "N",
+   "EMP-002"
+  ],
+  "hash": "a85108e75e9688c8"
+ },
+ {
+  "row": 38,
+  "key": "huy.hg.037@growthgroup.demo",
+  "cells": [
+   "huy.hg.037@growthgroup.demo",
+   "EMP-037",
+   "Hoàng Gia Huy",
+   "C02",
+   "Segment Coordinator",
+   "L1 Manager; Employee",
+   "",
+   "Y",
+   "EMP-036"
+  ],
+  "hash": "15f94bfcbc78f5cd"
+ },
+ {
+  "row": 39,
+  "key": "chau.hm.038@growthgroup.demo",
+  "cells": [
+   "chau.hm.038@growthgroup.demo",
+   "EMP-038",
+   "Huỳnh Minh Châu",
+   "C02",
+   "Senior Teacher",
+   "Employee",
+   "",
+   "Y",
+   "EMP-037"
+  ],
+  "hash": "3b53bc16ab197ae2"
+ },
+ {
+  "row": 40,
+  "key": "nghia.pt.039@growthgroup.demo",
+  "cells": [
+   "nghia.pt.039@growthgroup.demo",
+   "EMP-039",
+   "Phan Trọng Nghĩa",
+   "C02",
+   "Teacher",
+   "Employee",
+   "",
+   "Y",
+   "EMP-037"
+  ],
+  "hash": "a8db7c08bd1643d5"
+ },
+ {
+  "row": 41,
+  "key": "dung.vt.040@growthgroup.demo",
+  "cells": [
+   "dung.vt.040@growthgroup.demo",
+   "EMP-040",
+   "Vũ Thùy Dung",
+   "C02",
+   "Assistant Teacher",
+   "Employee",
+   "",
+   "Y",
+   "EMP-037"
+  ],
+  "hash": "6cf93cc1cce8dcf5"
+ },
+ {
+  "row": 42,
+  "key": "thao.vp.041@growthgroup.demo",
+  "cells": [
+   "thao.vp.041@growthgroup.demo",
+   "EMP-041",
+   "Võ Phương Thảo",
+   "C02",
+   "Executive, Human Resources (Campus)",
+   "Campus HR; Employee",
+   "",
+   "Y",
+   "EMP-036"
+  ],
+  "hash": "339e40fbc8f05ebc"
+ },
+ {
+  "row": 43,
+  "key": "danh.hc.045@growthgroup.demo",
+  "cells": [
+   "danh.hc.045@growthgroup.demo",
+   "EMP-045",
+   "Hồ Công Danh",
+   "C03",
+   "Principal",
+   "L1 Manager",
+   "",
+   "N",
+   "EMP-002"
+  ],
+  "hash": "5dfc7767b8403b82"
+ },
+ {
+  "row": 44,
+  "key": "kiet.nt.046@growthgroup.demo",
+  "cells": [
+   "kiet.nt.046@growthgroup.demo",
+   "EMP-046",
+   "Ngô Tuấn Kiệt",
+   "C03",
+   "Segment Coordinator",
+   "L1 Manager; Employee",
+   "",
+   "Y",
+   "EMP-045"
+  ],
+  "hash": "bc782e1525d544f9"
+ },
+ {
+  "row": 45,
+  "key": "hanh.dt.047@growthgroup.demo",
+  "cells": [
+   "hanh.dt.047@growthgroup.demo",
+   "EMP-047",
+   "Dương Thị Hạnh",
+   "C03",
+   "Senior Teacher",
+   "Employee",
+   "",
+   "Y",
+   "EMP-046"
+  ],
+  "hash": "089b2d8433e26ccf"
+ },
+ {
+  "row": 46,
+  "key": "minh.ln.048@growthgroup.demo",
+  "cells": [
+   "minh.ln.048@growthgroup.demo",
+   "EMP-048",
+   "Lý Nhật Minh",
+   "C03",
+   "Teacher",
+   "Employee",
+   "",
+   "Y",
+   "EMP-046"
+  ],
+  "hash": "1938bdf888c45e0a"
+ },
+ {
+  "row": 47,
+  "key": "loan.dt.049@growthgroup.demo",
+  "cells": [
+   "loan.dt.049@growthgroup.demo",
+   "EMP-049",
+   "Đinh Thị Loan",
+   "C03",
+   "Assistant Teacher",
+   "Employee",
+   "",
+   "Y",
+   "EMP-046"
+  ],
+  "hash": "2a5765b3e8a3b302"
+ },
+ {
+  "row": 48,
+  "key": "nhung.th.050@growthgroup.demo",
+  "cells": [
+   "nhung.th.050@growthgroup.demo",
+   "EMP-050",
+   "Trương Hồng Nhung",
+   "C03",
+   "Executive, Human Resources (Campus)",
+   "Campus HR; Employee",
+   "",
+   "Y",
+   "EMP-045"
+  ],
+  "hash": "e0d826755fa49828"
+ },
+ {
+  "row": 49,
+  "key": "ngoc.tb.055@growthgroup.demo",
+  "cells": [
+   "ngoc.tb.055@growthgroup.demo",
+   "EMP-055",
+   "Tạ Bảo Ngọc",
+   "C04",
+   "Principal",
+   "L1 Manager",
+   "",
+   "N",
+   "EMP-002"
+  ],
+  "hash": "c1c80e869bfadbeb"
+ },
+ {
+  "row": 50,
+  "key": "oanh.lt.056@growthgroup.demo",
+  "cells": [
+   "oanh.lt.056@growthgroup.demo",
+   "EMP-056",
+   "Lưu Thị Oanh",
+   "C04",
+   "Segment Coordinator",
+   "L1 Manager; Employee",
+   "",
+   "Y",
+   "EMP-055"
+  ],
+  "hash": "7864402e55f386f1"
+ },
+ {
+  "row": 51,
+  "key": "duyen.cm.057@growthgroup.demo",
+  "cells": [
+   "duyen.cm.057@growthgroup.demo",
+   "EMP-057",
+   "Châu Mỹ Duyên",
+   "C04",
+   "Senior Teacher",
+   "Employee",
+   "",
+   "Y",
+   "EMP-056"
+  ],
+  "hash": "5e3430439527d6ea"
+ },
+ {
+  "row": 52,
+  "key": "hai.kv.058@growthgroup.demo",
+  "cells": [
+   "hai.kv.058@growthgroup.demo",
+   "EMP-058",
+   "Kiều Văn Hải",
+   "C04",
+   "Teacher",
+   "Employee",
+   "",
+   "Y",
+   "EMP-056"
+  ],
+  "hash": "2e06da6d13bbb8c8"
+ },
+ {
+  "row": 53,
+  "key": "lien.qt.059@growthgroup.demo",
+  "cells": [
+   "lien.qt.059@growthgroup.demo",
+   "EMP-059",
+   "Quách Thị Liên",
+   "C04",
+   "Assistant Teacher",
+   "Employee",
+   "",
+   "Y",
+   "EMP-056"
+  ],
+  "hash": "3758619d2e01e8ab"
+ },
+ {
+  "row": 54,
+  "key": "han.tn.060@growthgroup.demo",
+  "cells": [
+   "han.tn.060@growthgroup.demo",
+   "EMP-060",
+   "Thái Ngọc Hân",
+   "C04",
+   "Executive, Human Resources (Campus)",
+   "Campus HR; Employee",
+   "",
+   "Y",
+   "EMP-055"
+  ],
+  "hash": "157db802ebea7cf9"
+ },
+ {
+  "row": 55,
+  "key": "khoa.ld.064@growthgroup.demo",
+  "cells": [
+   "khoa.ld.064@growthgroup.demo",
+   "EMP-064",
+   "Lục Đăng Khoa",
+   "C05",
+   "Principal",
+   "L1 Manager",
+   "",
+   "N",
+   "EMP-002"
+  ],
+  "hash": "14accaa21f285b1c"
+ },
+ {
+  "row": 56,
+  "key": "hang.nt.065@growthgroup.demo",
+  "cells": [
+   "hang.nt.065@growthgroup.demo",
+   "EMP-065",
+   "Nguyễn Thanh Hằng",
+   "C05",
+   "Segment Coordinator",
+   "L1 Manager; Employee",
+   "",
+   "Y",
+   "EMP-064"
+  ],
+  "hash": "9eea02e1df20c3f0"
+ },
+ {
+  "row": 57,
+  "key": "quyen.tt.066@growthgroup.demo",
+  "cells": [
+   "quyen.tt.066@growthgroup.demo",
+   "EMP-066",
+   "Trần Thị Quyên",
+   "C05",
+   "Senior Teacher",
+   "Employee",
+   "",
+   "Y",
+   "EMP-065"
+  ],
+  "hash": "30c788f10f9920e2"
+ },
+ {
+  "row": 58,
+  "key": "thinh.lv.067@growthgroup.demo",
+  "cells": [
+   "thinh.lv.067@growthgroup.demo",
+   "EMP-067",
+   "Lê Văn Thịnh",
+   "C05",
+   "Teacher",
+   "Employee",
+   "",
+   "Y",
+   "EMP-065"
+  ],
+  "hash": "777733591afbb876"
+ },
+ {
+  "row": 59,
+  "key": "linh.pd.068@growthgroup.demo",
+  "cells": [
+   "linh.pd.068@growthgroup.demo",
+   "EMP-068",
+   "Phạm Diệu Linh",
+   "C05",
+   "Assistant Teacher",
+   "Employee",
+   "",
+   "Y",
+   "EMP-065"
+  ],
+  "hash": "6c55248a9d6209cd"
+ },
+ {
+  "row": 60,
+  "key": "anh.htm.069@growthgroup.demo",
+  "cells": [
+   "anh.htm.069@growthgroup.demo",
+   "EMP-069",
+   "Hoàng Thị Mai Anh",
+   "C05",
+   "Executive, Human Resources (Campus)",
+   "Campus HR; Employee",
+   "",
+   "Y",
+   "EMP-064"
+  ],
+  "hash": "2dd8d788830579a8"
+ },
+ {
+  "row": 61,
+  "key": "anh.ttn.074@growthgroup.demo",
+  "cells": [
+   "anh.ttn.074@growthgroup.demo",
+   "EMP-074",
+   "Tạ Thị Ngọc Ánh",
+   "C01",
+   "Executive, Human Resources (Campus)",
+   "Campus HR; Employee",
+   "",
+   "Y",
+   "EMP-017"
+  ],
+  "hash": "0fa46f7fbb434bca"
+ },
+ {
+  "row": 62,
+  "key": "tuyen.ltt.075@growthgroup.demo",
+  "cells": [
+   "tuyen.ltt.075@growthgroup.demo",
+   "EMP-075",
+   "Lưu Thị Thanh Tuyền",
+   "C01",
+   "Executive, Human Resources (Campus)",
+   "Campus HR; Employee",
+   "",
+   "Y",
+   "EMP-017"
+  ],
+  "hash": "d7fd8f5a2af9cc57"
+ },
+ {
+  "row": 63,
+  "key": "hanh.ctm.076@growthgroup.demo",
+  "cells": [
+   "hanh.ctm.076@growthgroup.demo",
+   "EMP-076",
+   "Châu Thị Mỹ Hạnh",
+   "C02",
+   "Executive, Human Resources (Campus)",
+   "Campus HR; Employee",
+   "",
+   "Y",
+   "EMP-036"
+  ],
+  "hash": "44f2bc91e0f66f8e"
+ },
+ {
+  "row": 64,
+  "key": "ngan.ktb.077@growthgroup.demo",
+  "cells": [
+   "ngan.ktb.077@growthgroup.demo",
+   "EMP-077",
+   "Kiều Thị Bảo Ngân",
+   "C03",
+   "Executive, Human Resources (Campus)",
+   "Campus HR; Employee",
+   "",
+   "Y",
+   "EMP-045"
+  ],
+  "hash": "424f011226160f9d"
+ },
+ {
+  "row": 65,
+  "key": "thu.ltm.078@growthgroup.demo",
+  "cells": [
+   "thu.ltm.078@growthgroup.demo",
+   "EMP-078",
+   "La Thị Minh Thư",
+   "C04",
+   "Executive, Human Resources (Campus)",
+   "Campus HR; Employee",
+   "",
+   "Y",
+   "EMP-055"
+  ],
+  "hash": "537a00e8a6dc8427"
+ },
+ {
+  "row": 66,
+  "key": "trang.ttt.079@growthgroup.demo",
+  "cells": [
+   "trang.ttt.079@growthgroup.demo",
+   "EMP-079",
+   "Từ Thị Thu Trang",
+   "C05",
+   "Executive, Human Resources (Campus)",
+   "Campus HR; Employee",
+   "",
+   "Y",
+   "EMP-064"
+  ],
+  "hash": "c03ea403105b92c5"
+ }
+]

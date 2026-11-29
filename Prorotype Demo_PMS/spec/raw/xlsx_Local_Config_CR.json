@@ -1,0 +1,256 @@
+[
+ {
+  "row": 1,
+  "key": "Bản campus (Campus Template) và yêu cầu duyệt (dữ liệu mẫu)",
+  "cells": [
+   "Bản campus (Campus Template) và yêu cầu duyệt (dữ liệu mẫu)"
+  ],
+  "hash": "3ff2caddec4556fc"
+ },
+ {
+  "row": 2,
+  "key": "A: status của từng template ở từng campus (các template / campus không liệt kê đều Applied). B: các yêu cầu và status của yêu cầu, hiện ở tab Yêu cầu sửa đổi. Campus không sửa target, cách đo, Auto Rating (BR-10, BR-40, BR-41).",
+  "cells": [
+   "A: status của từng template ở từng campus (các template / campus không liệt kê đều Applied). B: các yêu cầu và status của yêu cầu, hiện ở tab Yêu cầu sửa đổi. Campus không sửa target, cách đo, Auto Rating (BR-10, BR-40, BR-41)."
+  ],
+  "hash": "6110a3e1920beaa1"
+ },
+ {
+  "row": 4,
+  "key": "A. Campus Template: status của từng template ở từng campus (chu kỳ CYC-2026, ngày 25/04/2026)",
+  "cells": [
+   "A. Campus Template: status của từng template ở từng campus (chu kỳ CYC-2026, ngày 25/04/2026)"
+  ],
+  "hash": "f7d7459424517b06"
+ },
+ {
+  "row": 5,
+  "key": "Template | Campus",
+  "cells": [
+   "Template",
+   "Campus",
+   "Version nền",
+   "Status",
+   "Bản đang dùng",
+   "Ghi chú"
+  ],
+  "hash": "58db684fde754c58"
+ },
+ {
+  "row": 6,
+  "key": "TPL-TCH | C01",
+  "cells": [
+   "TPL-TCH",
+   "C01",
+   "1",
+   "Applied",
+   "Bản gốc v1, không có phần riêng"
+  ],
+  "hash": "e4b0caee48746513"
+ },
+ {
+  "row": 7,
+  "key": "TPL-TCH | C02",
+  "cells": [
+   "TPL-TCH",
+   "C02",
+   "1",
+   "Applied",
+   "Bản gốc v1 + rubric COM-01 riêng (REQ-001)",
+   "REQ-001 duyệt 10/01/2026; Campus HR C02 bấm Apply 14/01/2026"
+  ],
+  "hash": "99aee35e9aeaf7bd"
+ },
+ {
+  "row": 8,
+  "key": "TPL-TCH | C03",
+  "cells": [
+   "TPL-TCH",
+   "C03",
+   "1",
+   "Rejected",
+   "Bản gốc v1",
+   "REQ-005 bị hệ thống tự từ chối ngày 02/05/2026 (ngày khóa); C03 gửi lại được khi CYC-2026 Closed"
+  ],
+  "hash": "854a69c2fd00b6f4"
+ },
+ {
+  "row": 9,
+  "key": "TPL-TCH | C04",
+  "cells": [
+   "TPL-TCH",
+   "C04",
+   "1",
+   "Applied",
+   "Bản gốc v1"
+  ],
+  "hash": "d9eda454598f1d82"
+ },
+ {
+  "row": 10,
+  "key": "TPL-TCH | C05",
+  "cells": [
+   "TPL-TCH",
+   "C05",
+   "1",
+   "Applied",
+   "Bản gốc v1"
+  ],
+  "hash": "69a191d862c203ce"
+ },
+ {
+  "row": 11,
+  "key": "TPL-AST | C04",
+  "cells": [
+   "TPL-AST",
+   "C04",
+   "1",
+   "Applied",
+   "Bản gốc v1 + trọng số KPI trong KRA-03 riêng (REQ-003)",
+   "REQ-002 bị từ chối trước đó; REQ-003 duyệt 14/01/2026, Campus HR C04 bấm Apply cùng ngày"
+  ],
+  "hash": "6e581f150c210dfd"
+ },
+ {
+  "row": 12,
+  "key": "TPL-NAS | C05",
+  "cells": [
+   "TPL-NAS",
+   "C05",
+   "1",
+   "Applied",
+   "Bản gốc v1",
+   "REQ-004 đã được Campus HR rút (REQ-004 Withdrawn), status quay về Applied"
+  ],
+  "hash": "d921e2a6352b574f"
+ },
+ {
+  "row": 14,
+  "key": "B. Campus Request: các lần gửi duyệt",
+  "cells": [
+   "B. Campus Request: các lần gửi duyệt"
+  ],
+  "hash": "594c1e329265f3b1"
+ },
+ {
+  "row": 15,
+  "key": "Request | Template",
+  "cells": [
+   "Request",
+   "Template",
+   "Campus",
+   "Version nền",
+   "Loại thay đổi",
+   "Nội dung (New / Old)",
+   "Goal sheet phải Submit lại?",
+   "Người gửi",
+   "Ngày gửi",
+   "Status",
+   "Người duyệt",
+   "Lý do / nhận xét"
+  ],
+  "hash": "bc5df0497fff8cfa"
+ },
+ {
+  "row": 16,
+  "key": "REQ-001 | TPL-TCH",
+  "cells": [
+   "REQ-001",
+   "TPL-TCH",
+   "C02",
+   "1",
+   "Rubric",
+   "COM-01: hạ achievement range (1A từ 4.6, 3A = 4.0) vì khảo sát C02 mới triển khai năm đầu",
+   "Không: C02 bấm Apply bản đã duyệt ngày 14/01/2026, lúc giao mục tiêu lần đầu",
+   "EMP-041",
+   "10/01/2026",
+   "Approved",
+   "EMP-007",
+   "Đồng ý cho năm 2026"
+  ],
+  "hash": "2b2bfed59c23b20b"
+ },
+ {
+  "row": 17,
+  "key": "REQ-002 | TPL-AST",
+  "cells": [
+   "REQ-002",
+   "TPL-AST",
+   "C04",
+   "1",
+   "Trọng số KRA",
+   "KRA-03 tăng từ 30% lên 40%, KRA-01 giảm từ 50% xuống 40% (tổng KRA 100%)",
+   "Không: bị từ chối",
+   "EMP-060",
+   "12/01/2026",
+   "Rejected",
+   "EMP-011",
+   "Teaching Quality là trọng tâm của trợ giảng, không giảm dưới 50%"
+  ],
+  "hash": "cfc9c8fe3dfca219"
+ },
+ {
+  "row": 18,
+  "key": "REQ-003 | TPL-AST",
+  "cells": [
+   "REQ-003",
+   "TPL-AST",
+   "C04",
+   "1",
+   "Trọng số KPI",
+   "Giữ trọng số KRA; trong KRA-03: COM-02 60%, COM-01 40% (gửi lại sau khi sửa, cả 2 tầng đủ 100%)",
+   "Không: C04 bấm Apply bản đã duyệt ngày 14/01/2026, lúc giao mục tiêu lần đầu",
+   "EMP-060",
+   "14/01/2026",
+   "Approved",
+   "EMP-012"
+  ],
+  "hash": "7e29e5547815533c"
+ },
+ {
+  "row": 19,
+  "key": "REQ-004 | TPL-NAS",
+  "cells": [
+   "REQ-004",
+   "TPL-NAS",
+   "C05",
+   "1",
+   "Bỏ chọn KPI",
+   "Bỏ chọn OPS-02 (Work Errors) trong KRA-07: OPS-01 60%, OPS-03 40%",
+   "Không: Campus HR tự rút",
+   "EMP-069",
+   "20/03/2026",
+   "Withdrawn",
+   "",
+   "Campus HR tự rút ngày 25/03/2026 để rà lại số liệu; status quay về Applied"
+  ],
+  "hash": "92abc16fbd165bd2"
+ },
+ {
+  "row": 20,
+  "key": "REQ-005 | TPL-TCH",
+  "cells": [
+   "REQ-005",
+   "TPL-TCH",
+   "C03",
+   "1",
+   "Thêm KPI",
+   "Thêm ACA-05 (New Academic Initiatives, KPI Active của KRA-01) vào KRA-01: ACA-01 50%, ACA-02 20%, ACA-05 30%",
+   "Không: tới ngày khóa 02/05/2026 chưa được duyệt",
+   "EMP-050",
+   "20/04/2026",
+   "Rejected",
+   "Hệ thống",
+   "Tự từ chối ngày 02/05/2026: đã tới ngày khóa điều chỉnh mục tiêu của CYC-2026 (C03); gửi lại được khi chu kỳ Closed"
+  ],
+  "hash": "8e0761570d6cf221"
+ },
+ {
+  "row": 21,
+  "key": "C04 từng thử gửi TPL-AST với COM-02 60% nhưng chưa giảm COM-01 (tổng KPI trong KRA-03 = 110%): hệ thống chặn ngay khi gửi, không tạo yêu cầu, không lưu nháp (BR-02).",
+  "cells": [
+   "C04 từng thử gửi TPL-AST với COM-02 60% nhưng chưa giảm COM-01 (tổng KPI trong KRA-03 = 110%): hệ thống chặn ngay khi gửi, không tạo yêu cầu, không lưu nháp (BR-02)."
+  ],
+  "hash": "f2d551d926066b92"
+ }
+]

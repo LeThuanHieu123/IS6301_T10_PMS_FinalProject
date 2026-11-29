@@ -1,0 +1,200 @@
+# Test scenarios, normalized by hand from xlsx Test_Scenarios (v11). Plan 3.2 and 7.
+# A TS that needs data of a later increment is split into steps; each step has exactly ONE owner.
+# Owners: INC-1 .. INC-9, P5 (full-cycle regression). No faked state just to pass a gate.
+
+TS-01:
+  source: {sheet: Test_Scenarios, key: TS-01}
+  steps:
+    - {id: TS-01.1, owner: P5, do: "Chạy trọn SP1 - SP8 cho EMP-022 (Cao Minh Quân), L1 EMP-020.", expect: "Goal sheet tới Published; điểm Year-End 7.758 → 2A; sau chuẩn hóa pool C01 -15% → 6.594 → 2B."}
+TS-02:
+  source: {sheet: Test_Scenarios, key: TS-02}
+  steps:
+    - {id: TS-02.1, owner: P5, do: "Như TS-01 cho EMP-029 (La Thị Xuân), TPL-NAS; OPS-01 lấy từ helpdesk (giả lập).", expect: "Giao đúng TPL-NAS; L1 là EMP-028 (Admin Manager), không phải Finance Controller."}
+TS-03:
+  source: {sheet: Test_Scenarios, key: TS-03}
+  steps:
+    - {id: TS-03.1, owner: INC-3, do: "Tạo template mới với 3 KPI, lưu.", expect: "Template có rubric chung Default; mỗi KPI line có rubric 10 mức Default lấy từ rubric chung; KRA không có rubric."}
+TS-04:
+  source: {sheet: Test_Scenarios, key: TS-04}
+  steps:
+    - {id: TS-04.1, owner: INC-3, given: "Scenario trước ngày publish v1 (05/01/2026): TPL-TCH còn Draft.", do: "TPL-TCH, ACA-01: sửa description, lưu; Reset chỉ range; Reset cả hai.", expect: "Customized; reset range giữ description đã sửa; reset cả hai về Default."}
+TS-05:
+  source: {sheet: Test_Scenarios, key: TS-05}
+  steps:
+    - {id: TS-05.1, owner: INC-3, given: "Scenario trước ngày publish v1 (05/01/2026): TPL-AST còn Draft.", do: "TPL-AST: sửa rubric chung (nới range, tắt 1A), lưu.", expect: "ACA-02, COM-02, COM-03, VB-04 (còn Default) đổi theo, vẫn Default; ACA-01, COM-01, VB-01, VB-02, VB-03 (đã sửa riêng) giữ nguyên; 1A tắt, range gộp xuống 1B."}
+    - {id: TS-05.2, owner: INC-7, do: "Chấm một KPI của goal sheet TPL-AST.", expect: "Không chọn được 1A."}
+TS-06:
+  source: {sheet: Test_Scenarios, key: TS-06}
+  steps:
+    - {id: TS-06.1, owner: INC-3, do: "Corporate HR lưu TPL-DRAFT (tổng KRA 80%) rồi bấm Publish.", expect: "Lưu Draft được; Publish bị chặn, báo tổng KRA chưa đủ."}
+    - {id: TS-06.2, owner: INC-4, do: "Campus HR C04 sửa TPL-AST: tổng KPI trong KRA-03 = 110%, bấm gửi duyệt.", expect: "Bị chặn; không tạo yêu cầu, không lưu nháp; báo tổng KPI của KRA-03 chưa đúng."}
+TS-07:
+  source: {sheet: Test_Scenarios, key: TS-07}
+  steps:
+    - {id: TS-07.1, owner: INC-4, do: "REQ-002 (C04, TPL-AST) bị từ chối kèm lý do; Campus HR sửa, gửi lại REQ-003; Corporate HR duyệt; Campus HR C04 bấm Apply.", expect: "REQ-002 Rejected có lý do; REQ-003 Approved, TPL-AST tại C04 = Approved, Campus HR C04 nhận thông báo Yêu cầu được duyệt; bấm Apply thì Applied, bản campus có hiệu lực và hệ thống giao mục tiêu (v19)."}
+TS-08:
+  source: {sheet: Test_Scenarios, key: TS-08}
+  steps:
+    - {id: TS-08.1, owner: INC-5, given: "Dữ liệu kiểm thử đúng như TS-08 ghi: Corporate HR thêm DES-SRT vào chức danh áp dụng của TPL-TCH (DES-SRT thuộc 2 template Published) và gỡ DES-AST khỏi TPL-AST (DES-AST không còn template); xét nhân viên DES-SRT của C03 và DES-AST của C05. Mapping lưu ở template (designation_codes, DR-20).", do: "Campus HR C03, C05 bấm Apply ở 2.2; hệ thống chạy Automatically Assign Goal; Campus HR C03 giao lại thủ công.", expect: "Trùng → goal sheet Exception, Campus HR giao lại thủ công được; thiếu → goal sheet Exception, Corporate HR và Campus HR nhận thông báo; template của campus chưa Apply → chưa giao, menu 3 vẫn hiện người đó (v19)."}
+    - {id: TS-08.2, owner: INC-5, do: "Để goal sheet Exception của C05 qua hết 31/07 rồi thử giao.", expect: "Sau 31/07 không giao được nữa; goal sheet giữ Exception và người đó không được đánh giá trong chu kỳ."}
+TS-09:
+  source: {sheet: Test_Scenarios, key: TS-09}
+  steps:
+    - {id: TS-09.1, owner: INC-6, do: "C02: L1 EMP-037 comment ở ACA-01 và một comment chung cho EMP-039; nhân viên trả lời ở ACA-01; Campus HR EMP-041 comment chung; sau khi L1 Submit Mid-Year nhân viên comment tiếp; ngày 01/10/2026 thử comment.", expect: "Comment lưu theo KPI hoặc chung, có người viết, role, thời điểm; không có nút Yes / No; status không đổi khi comment; người còn lại nhận thông báo; từ 01/10 chỉ xem."}
+TS-10:
+  source: {sheet: Test_Scenarios, key: TS-10}
+  steps:
+    - {id: TS-10.1, owner: INC-7, do: "EMP-022 mở menu 6: COM-03 (Automation) đã đồng bộ 36 giờ ở ô Achievement (Emp.), COM-02 (Manual) nhập 95%; thử chọn mức khác mức gợi ý mà không ghi nhận xét; chọn mức theo gợi ý rồi Submit.", expect: "COM-03 gợi ý 1B, COM-02 gợi ý 3A; chọn khác mức gợi ý mà thiếu nhận xét thì bị chặn; trước publish ô Achievement (Manager) ghi 'Hiện sau khi công bố'."}
+    - {id: TS-10.2, owner: INC-7, do: "L1 EMP-020 mở menu 5: COM-03 đã có 36 giờ, COM-02 điền sẵn 95%; L1 sửa COM-02 thành 90%, đổi 4A → 3B kèm nhận xét.", expect: "COM-03 gợi ý 1B; COM-02 sau khi sửa gợi ý 4A, lưu mức 3B kèm nhận xét; điểm tính từ mức chọn, không từ achievement."}
+TS-11:
+  source: {sheet: Test_Scenarios, key: TS-11}
+  steps:
+    - {id: TS-11.1, owner: INC-7, do: "Default rubric: achievement đúng 100%, 100.5%, 130%.", expect: "3A, 2B, 1A."}
+TS-12:
+  source: {sheet: Test_Scenarios, key: TS-12}
+  steps:
+    - {id: TS-12.1, owner: INC-7, do: "Theo Sample_Calculation: đổi mức self chọn và mức L1 chọn để điểm tổng = 7.49 và 7.50.", expect: "7.49 → 2B, 7.50 → 2A; điểm tổng tính từ số lẻ, không từ KRA đã làm tròn."}
+TS-13:
+  source: {sheet: Test_Scenarios, key: TS-13}
+  steps:
+    - {id: TS-13.1, owner: INC-8, do: "Calibration_Pool: xem gợi ý C01 -15%, C04 +15%; áp dụng; xem bell curve và cảnh báo lệch guideline của từng pool trên Calibration Board; lọc Academic / Non-Academic.", expect: "Điểm sau = điểm × (1 + mức); KPI không đổi; cảnh báo ghi kèm số người lệch và tính trên pool đang xem; từng pool trước và sau chuẩn hóa đều còn mức lệch (pool C02 - C05 có 6 người, một người = 16.7%); cảnh báo không chặn publish; lọc category không đổi mức gợi ý của pool."}
+    - {id: TS-13.2, owner: INC-9, do: "Mở Overview và D7 trước và sau khi áp mức gợi ý cho 5 pool.", expect: "Cảnh báo tính trên cả chu kỳ, kèm số người lệch: trước chuẩn hóa lệch quá 5 điểm phần trăm ở 2B (+18.23), 3A (-11.37), 4A (-5.02); 1B lệch đúng -5.00 không bị cảnh báo; sau khi áp mức gợi ý cho 5 pool không còn mức nào."}
+TS-14:
+  source: {sheet: Test_Scenarios, key: TS-14}
+  steps:
+    - {id: TS-14.1, owner: INC-8, do: "Pool C01: vòng 1 -5% → vòng 2 -10%; chỉnh riêng EMP-022 về 0% kèm lý do; thử không ghi lý do.", expect: "Vòng 2 tính từ điểm trước chuẩn hóa; mức theo người ghi đè; thiếu lý do thì chặn."}
+TS-15:
+  source: {sheet: Test_Scenarios, key: TS-15}
+  steps:
+    - {id: TS-15.1, owner: INC-8, do: "Pool C02 (gợi ý 0%): chọn No Change rồi publish.", expect: "Điểm sau = điểm trước; vẫn ghi Normalization Record 0%."}
+TS-16:
+  source: {sheet: Test_Scenarios, key: TS-16}
+  steps:
+    - {id: TS-16.1, owner: INC-1, do: "Corporate HR phụ trách C02 mở dữ liệu C04; người không có tài khoản thử đăng nhập.", expect: "Corporate HR xem được C04; người không có tài khoản không đăng nhập được."}
+TS-17:
+  source: {sheet: Test_Scenarios, key: TS-17}
+  steps:
+    - {id: TS-17.1, owner: INC-7, do: "Theo Sample_Calculation: đổi mức self của ACA-01 từ 1B xuống 2A; đổi tỷ lệ self sang 0%.", expect: "Điểm KPI = 0.3 × S + 0.7 × L; mặc định 7.758; self 0% thì Year-End = điểm L1 tổng 7.62.", note: "Kiểm ở mức engine tính điểm với tỷ lệ là tham số (như ô vàng của Sample_Calculation); không sửa POL-2026 đang khóa."}
+TS-18:
+  source: {sheet: Test_Scenarios, key: TS-18}
+  steps:
+    - {id: TS-18.1, owner: INC-7, do: "Campus HR EMP-027 gia hạn EMP-022 tới 04/11 kèm lý do, rồi gia hạn tiếp tới 06/11; thử gia hạn tới 09/11; Campus HR thử gia hạn goal sheet của chính mình và của Campus HR thứ hai của C01 (EMP-074), rồi Corporate HR EMP-004 gia hạn hai goal sheet đó; để hết hạn không Submit (đã lưu nháp); hạn đã qua thì thử gia hạn lần nữa.", expect: "Gia hạn hai lần được vì tổng không quá 5 ngày làm việc (số ngày tối đa của POL-2026); không cho quá 5 ngày làm việc; Campus HR không gia hạn được goal sheet của chính mình và của Campus HR khác, Corporate HR gia hạn được; hạn đã qua thì không gia hạn được; hết hạn: khóa, YE Self-Missing, self = 5B, cờ Thiếu self-rating; Year-End 5.634 → 3A; ô Achievement (Manager) để trống cho L1 nhập."}
+    - {id: TS-18.2, owner: INC-8, do: "Chuẩn hóa pool C01 khi EMP-022 bị tính 5B phần self.", expect: "Điểm 5.634 của EMP-022 vẫn tính vào điểm trung bình pool C01."}
+TS-19:
+  source: {sheet: Test_Scenarios, key: TS-19}
+  steps:
+    - {id: TS-19.1, owner: INC-3, do: "Template mới: thêm KRA-07 không nhập trọng số; thêm OPS-03 vào KRA-07 không nhập trọng số; tạo KPI mới ngay trong template.", expect: "Bắt buộc nhập trọng số (cho phép 0%); trọng số hiệu lực tự tính; KPI mới có trong library, không kèm trọng số."}
+TS-20:
+  source: {sheet: Test_Scenarios, key: TS-20}
+  steps:
+    - {id: TS-20.1, owner: INC-9, do: "Campus HR C02 EMP-041, L1 EMP-020, Employee EMP-022 mở Overview; từ thẻ, biểu đồ và danh sách 'Tất cả báo cáo' mở D1, D5, D7 trước và sau publish; ở D7, D9 đổi ô chọn chu kỳ sang 2025.", expect: "Thanh menu của Dashboard chỉ có Overview, các trang D1 - D10 mở từ Overview; D7 so sánh được chu kỳ 2025 (đã Closed) với 2026, D9 có final rating của 2025; Campus HR chỉ thấy C02; L1 chỉ thấy team; Employee không mở được D5; trước publish D7 của Campus HR, L1 chỉ có phân bố trước chuẩn hóa."}
+TS-21:
+  source: {sheet: Test_Scenarios, key: TS-21}
+  steps:
+    - {id: TS-21.1, owner: INC-2, do: "Campus HR C01 EMP-027 clone CYC-2025 thành CYC-2026 và kích hoạt.", expect: "Chốt POL-2026 (30 : 70), không dùng POL-2025; chu kỳ chỉ hiện tham số chỉ đọc."}
+    - {id: TS-21.2, owner: INC-2, do: "Thử kích hoạt chu kỳ 2028 (chưa có policy).", expect: "Không kích hoạt được; Corporate HR nhận thông báo."}
+    - {id: TS-21.3, owner: INC-5, do: "Sau khi chu kỳ đã giao mục tiêu: Corporate HR sửa số ngày khóa; Campus HR sửa ngày mở Mid-Year.", expect: "Cả hai đã khóa."}
+    - {id: TS-21.4, owner: INC-2, do: "Corporate HR EMP-011 sửa tỷ lệ trước 01/10 và sau 01/10 (đồng hồ demo).", expect: "Trước 01/10 sửa được, bắt buộc lý do, lên version mới; sau 01/10 bị khóa."}
+    - {id: TS-21.5, owner: INC-2, do: "Thử tắt POL-2026.", expect: "Bị chặn (còn chu kỳ chưa Closed đã chốt)."}
+TS-22:
+  source: {sheet: Test_Scenarios, key: TS-22}
+  steps:
+    - {id: TS-22.1, owner: INC-8, do: "Corporate HR thử -15% cho pool C01 (chưa publish); Campus HR EMP-027, L1 EMP-020, Employee EMP-022 mở D7, D9, D10 / màn hình tương ứng; L1 thử sửa rating đã Submit; rồi publish.", expect: "Campus HR, L1 thấy 7.758 (2A), không thấy 2B hay mức %; Employee chưa thấy điểm L1; L1 không sửa được; sau publish cả 3 thấy 2B; Employee thấy thêm ghi chú 'đã điều chỉnh khi chuẩn hóa' và số ở ô Achievement (Manager).", note: "D7, D9, D10 là màn hình Dashboard (INC-9); ở INC-8 kiểm bằng API và màn hình menu 4, 5, 6; INC-9 chạy lại trên Dashboard (TS-20)."}
+TS-23:
+  source: {sheet: Test_Scenarios, key: TS-23}
+  steps:
+    - {id: TS-23.1, owner: INC-2, do: "Corporate HR EMP-011 clone POL-2026 rồi bật bản clone; bật POL-2027 và POL-2027-C05; sửa POL-2027 thêm C05 rồi lưu.", expect: "Bật bản clone bị chặn (trùng C01 - C05 với POL-2026); POL-2027 và POL-2027-C05 bật được; lưu POL-2027 có C05 bị chặn (trùng POL-2027-C05)."}
+TS-24:
+  source: {sheet: Test_Scenarios, key: TS-24}
+  steps:
+    - {id: TS-24.1, owner: INC-4, do: "Dựng trạng thái 25/04/2026, REQ-005 của C03 đang chờ; Corporate HR EMP-011 revoke TPL-TCH; Campus HR C01 thử gửi duyệt.", expect: "REQ-005 Withdrawn, lý do 'Corporate HR đã revoke template', Campus HR C03 có thông báo; C01 - C05 đều Revoked; gửi duyệt bị chặn."}
+    - {id: TS-24.2, owner: INC-5, do: "Campus HR C01 thử Apply cho người mới; Corporate HR thử xóa TPL-TCH.", expect: "Apply bị chặn; goal sheet đã giao giữ nguyên; xóa bị chặn (đã có goal sheet được Submit)."}
+    - {id: TS-24.3, owner: INC-4, do: "Corporate HR sửa rubric ACA-02 rồi Publish TPL-TCH.", expect: "Thành v2; mọi campus về New."}
+TS-25:
+  source: {sheet: Test_Scenarios, key: TS-25}
+  steps:
+    - {id: TS-25.1, owner: INC-3, do: "TPL-DRAFT sửa trọng số KRA đủ 100%; Publish; Revoke ngay khi chưa giao cho ai; Xóa.", expect: "Publish được; xóa được."}
+TS-26:
+  source: {sheet: Test_Scenarios, key: TS-26}
+  steps:
+    - {id: TS-26.1, owner: INC-4, do: "TPL-TCH v2 (đổi rubric ACA-02): C01 (Applied) chọn Theo; C02 (Applied, rubric COM-01 riêng) chọn Theo ở ACA-02; biến thể v2 cũng đổi COM-01 và C02 chọn Giữ.", expect: "Chỉ ACA-02 có icon; C01, C02 bấm Apply thành Applied (C02 giữ rubric COM-01 riêng), không cần duyệt (v19); biến thể: C02 phải gửi duyệt (Waiting Approval), bản đang dùng vẫn hiệu lực."}
+TS-27:
+  source: {sheet: Test_Scenarios, key: TS-27}
+  steps:
+    - {id: TS-27.1, owner: INC-5, do: "Dựng trạng thái 15/03/2026 (một số người C01 đã Submit goal TPL-NAS); Corporate HR publish TPL-NAS v2 (sửa description OPS-01); Campus HR C01 chọn Theo, Apply ngày 15/03.", expect: "Không cần duyệt; hệ thống báo trước số người phải Submit lại; cả 8 goal sheet TPL-NAS của C01 về Assigned (kể cả người đã Submit), có New / Old ở OPS-01, hạn Submit lại 22/03/2026."}
+    - {id: TS-27.2, owner: INC-4, do: "C02 gửi yêu cầu giữ rubric OPS-01 cũ ngày 25/04, để chờ tới 02/05/2026.", expect: "Hệ thống tự Rejected ngày 02/05/2026, lý do tự điền, báo Campus HR."}
+    - {id: TS-27.3, owner: INC-4, do: "C03 thử Apply và thử gửi duyệt ngày 02/05/2026.", expect: "Bị chặn; bản đang dùng giữ v1 tới khi CYC-2026 Closed."}
+TS-28:
+  source: {sheet: Test_Scenarios, key: TS-28}
+  steps:
+    - {id: TS-28.1, owner: INC-7, do: "L1 EMP-020 nhận xét COM-02 của EMP-022 rồi Submit; Campus HR EMP-027 hỏi về COM-02; L1 trả lời; L1 thử sửa mức COM-02; Employee mở tab Year-End.", expect: "L1 không sửa được rating sau Submit; trước publish Employee không thấy nhận xét và trao đổi."}
+    - {id: TS-28.2, owner: INC-8, do: "Sau publish, Employee EMP-022 mở tab Year-End.", expect: "Thấy nhận xét của L1 ở COM-02; không thấy đoạn trao đổi L1 ↔ HR."}
+TS-29:
+  source: {sheet: Test_Scenarios, key: TS-29}
+  steps:
+    - {id: TS-29.1, owner: INC-3, do: "Corporate HR sửa target ACA-01 (trong 4 template Published) từ 80 lên 85; thử Inactive ACA-01; Campus HR mở ACA-01.", expect: "Sửa target và Inactive bị chặn, liệt kê template đang dùng; Campus HR chỉ xem."}
+    - {id: TS-29.2, owner: INC-3, do: "Corporate HR tạo KPI mới cách đo Number, chọn Cộng dồn trong năm = Y rồi lưu.", expect: "Bị chặn khi lưu: chỉ KPI Percentage được cộng dồn (BR-42.3)."}
+    - {id: TS-29.3, owner: INC-3, do: "Corporate HR tạo KPI mới cách đo Number, chiều tốt Lower rồi lưu; đổi sang Percentage rồi lưu lại.", expect: "Lần đầu bị chặn: chỉ KPI Percentage được chiều Lower (BR-42.4); chọn Percentage thì lưu được."}
+TS-30:
+  source: {sheet: Test_Scenarios, key: TS-30}
+  steps:
+    - {id: TS-30.1, owner: INC-2, do: "POL-2027: Submit lại = 30 khi khóa = 30; tỷ lệ self 105%; khóa = 0; để trống hạn chấm tối đa của L1.", expect: "Cả bốn bị chặn khi lưu, mỗi ca báo đúng lý do."}
+TS-31:
+  source: {sheet: Test_Scenarios, key: TS-31}
+  steps:
+    - {id: TS-31.1, owner: INC-6, do: "C02: EMP-038 không tự đánh giá Mid-Year; EMP-040 tự đánh giá 25/07, L1 EMP-037 chấm 30/07; C03: EMP-048 còn Assigned; qua hết 31/07; tới 30/09 vẫn comment.", expect: "Nhắc theo lịch 8.4; EMP-040 và L1 Submit được trước 31/07; 01/08: EMP-038 MY Completed có cờ, EMP-040 không cờ, EMP-048: hệ thống nộp mục tiêu thay (người nộp 'Hệ thống nộp thay', đúng mục tiêu đang được giao) rồi MY Completed có cờ; không sửa được rating Mid-Year; comment viết được tới 30/09."}
+    - {id: TS-31.2, owner: INC-7, do: "Ngày 01/10/2026 mở Year-End; EMP-038 (có cờ Mid-Year chưa hoàn tất) và EMP-040 tự đánh giá Year-End.", expect: "Cả hai tự đánh giá Year-End bình thường; cờ Mid-Year không chặn."}
+TS-32:
+  source: {sheet: Test_Scenarios, key: TS-32}
+  steps:
+    - {id: TS-32.1, owner: INC-7, do: "C04: L1 EMP-056 chưa chấm tới 30/11; 10/12 Submit EMP-057, EMP-058; để EMP-059 tới hết 15/12/2026.", expect: "Từ 01/12 nhắc L1, báo Campus HR C04 theo lịch 8.4; 16/12 EMP-059 sang YE Manager-Missing (cờ Thiếu L1 rating), L1 không chấm được nữa."}
+    - {id: TS-32.2, owner: INC-8, do: "Board pool C04 sau 10/12; Corporate HR thử publish pool C04 ngày 12/12 và 16/12; EMP-059 mở menu 6 sau publish.", expect: "2 người Submit 10/12 vào board ở Pre-Normalized, mức gợi ý tính lại (pool đã có mức thì 2 người này không tự nhận mức của pool, Corporate HR áp mức kèm lý do rồi mới publish được); publish 12/12 bị chặn, 16/12 được; EMP-059 không có final rating, thấy 'Chưa có kết quả: thiếu L1 rating'.", note: "publish_start 21/12 chỉ là mốc kế hoạch (Q-01 chốt 10/11/2026, DR-21)."}
+TS-33:
+  source: {sheet: Test_Scenarios, key: TS-33}
+  steps:
+    - {id: TS-33.1, owner: INC-1, do: "Import HRMS giả lập: EMP-037 (L1 C02) sang Inactive, Reports To của EMP-038/039/040 chưa đổi; bấm vào ô vị trí trống, backup EMP-036 trên org chart; rồi import Reports To mới sang Coordinator mới.", expect: "Tài khoản EMP-037 tự Locked. Trước khi có người thay: org chart không hiện EMP-037, vị trí đó ghi 'Vị trí trống · Backup đang làm thay' kèm tên backup; panel hiện backup của từng người; sau khi đổi: org chart hiện Coordinator mới ở vị trí đó."}
+    - {id: TS-33.2, owner: INC-7, do: "Dựng trạng thái 05/11/2026 (L1 đã chấm dở 1 người); EMP-037 Inactive; backup EMP-036 mở menu 5, làm tiếp bản dở, Submit 2 người; HRMS đổi Reports To sang Coordinator mới; Coordinator mới mở menu 5.", expect: "Backup thấy 3 giáo viên với nhãn 'Làm thay cho' L1 cũ, thấy bản dở, Submit được; rating lưu người Submit là backup; sau khi đổi: backup thôi thấy, Coordinator mới thấy cả 3 và chấm người còn lại; 2 rating đã Submit giữ nguyên."}
+    - {id: TS-33.3, owner: INC-7, do: "Biến thể: HRMS chuyển EMP-002 (backup của 5 Principal) sang Inactive, rồi chuyển Principal C02 EMP-036 (L1 của EMP-037, EMP-041, EMP-076; backup EMP-002) sang Inactive.", expect: "Backup EMP-002 đã nghỉ (tài khoản Locked) nên không ai làm thay được 3 goal sheet của EMP-037, EMP-041, EMP-076.", note: "v20 (decision 0024 B7): Principal không được đánh giá, ví dụ cũ (5 goal sheet của Principal) không còn."}
+    - {id: TS-33.4, owner: INC-9, do: "Biến thể trên, mở D1.", expect: "3 goal sheet của EMP-037, EMP-041, EMP-076 hiện 'chưa có người chấm'."}
+TS-34:
+  source: {sheet: Test_Scenarios, key: TS-34}
+  steps:
+    - {id: TS-34.1, owner: INC-7, do: "EMP-022 mở menu 6, tab Year-End: tải file PDF 1 MB lên ACA-01; thử tải file 6 MB, file .exe và file thứ 6 trên cùng KPI; xóa một file; Submit khi KPI khác không có file; thử thêm / xóa file sau Submit.", expect: "Tải được file đúng loại, tối đa 5 MB, tối đa 5 file mỗi KPI mỗi đợt; file sai loại, quá dung lượng hoặc quá số lượng bị chặn kèm lý do; không có file vẫn Submit được; sau Submit (hoặc quá hạn) không thêm / xóa được."}
+    - {id: TS-34.2, owner: INC-7, do: "L1 EMP-020 mở menu 5: xem và tải về file của nhân viên, tải một file lên ACA-01, Submit, thử xóa file. Campus HR C01 EMP-027 mở goal sheet ở menu 3.", expect: "L1 và Campus HR thấy file của nhân viên từ lúc nhân viên Submit; sau khi L1 Submit, L1 không thêm / xóa được; Campus HR thấy file của L1 từ lúc L1 Submit; điểm không đổi."}
+    - {id: TS-34.3, owner: INC-8, do: "EMP-022 mở lại tab Year-End trước và sau publish.", expect: "Nhân viên chỉ thấy file của L1 sau publish."}
+TS-35:
+  source: {sheet: Test_Scenarios, key: TS-35}
+  steps:
+    - {id: TS-35.1, owner: INC-5, given: "Dựng 2 hồ sơ HRMS minh họa (không có trong dữ liệu mẫu), chức danh Teacher ở C03, có tài khoản: giáo viên A vào ngày 15/06/2026, giáo viên B vào ngày 05/08/2026. Thứ tự: HRMS đưa hồ sơ vào, rồi Corporate HR tạo tài khoản ở menu 8.3 cùng ngày.", do: "HRMS đưa hồ sơ A vào PMS ngày 15/06; A mở menu 3, Submit mục tiêu ngày 20/06; HRMS đưa hồ sơ B vào ngày 05/08.", expect: "A được giao goal sheet theo bản đang dùng của C03, hạn nhắc nộp mục tiêu 22/06; B không có goal sheet 2026 (menu 3 không có dòng của B).", note: "Biến thể (CR004_2 finding 1): tài khoản của A tạo ngày 16/06 thì A được giao lúc tạo tài khoản, hạn nhắc 23/06; tài khoản của B tạo ngày 06/08 thì vẫn không giao (sau 31/07)."}
+    - {id: TS-35.2, owner: INC-6, do: "A tự đánh giá Mid-Year, L1 chấm (trước khi hết 31/07).", expect: "Mid-Year của A làm như mọi người."}
+    - {id: TS-35.3, owner: INC-8, do: "Tới Year-End A tự đánh giá, L1 chấm; ngày 10/12 HRMS chuyển EMP-048 (đã có L1 rating Year-End, pool C03 chưa publish) sang Inactive; Corporate HR mở board pool C03 rồi publish.", expect: "A vào pool C03 và có final rating; B không được rating; EMP-048 ra khỏi pool C03, mức gợi ý tính lại, goal sheet giữ status lúc nghỉ, không có final rating, tài khoản tự Locked."}
+TS-36:
+  source: {sheet: Test_Scenarios, key: TS-36}
+  steps:
+    - {id: TS-36.1, owner: INC-6, do: "Mid-Year: LMS đồng bộ 15 giờ cho COM-03 (cộng dồn, target 30) của EMP-022; EMP-022 nhập 80 cho ACA-01 (không cộng dồn, target 80) rồi Submit tự đánh giá.", expect: "COM-03: 'Tiến độ giữa năm 100% · Đạt mốc giữa năm · Cả năm: 15 / 30 giờ (50%)', gợi ý 3A; ACA-01 so với target cả năm: 100%, gợi ý 3A, không có nhãn mốc giữa năm."}
+    - {id: TS-36.2, owner: INC-6, do: "L1 EMP-020 mở menu 5, sửa ô Achievement (Manager) của COM-03 thành 12 giờ.", expect: "80%, nhãn 'Chưa đạt mốc giữa năm', gợi ý 4B."}
+    - {id: TS-36.3, owner: INC-7, do: "Year-End: COM-03 có 36 giờ.", expect: "So với target cả năm: 36 giờ = 120%, gợi ý 1B."}
+TS-37:
+  source: {sheet: Test_Scenarios, key: TS-37}
+  steps:
+    - {id: TS-37.1, owner: INC-5, given: "C01 có 3 Campus HR: EMP-027, EMP-074, EMP-075 (L1 của cả 3 là EMP-017). CYC-2026 sau khi giao mục tiêu.", do: "EMP-027 mở menu 3; mở thẳng đường dẫn goal sheet của EMP-075.", expect: "Danh sách của EMP-027 không có goal sheet của EMP-074, EMP-075; mở thẳng bị chặn; goal sheet của chính EMP-027 chỉ mở được với quyền Employee; Corporate HR thấy cả 3."}
+    - {id: TS-37.2, owner: INC-7, given: "Year-End, L1 EMP-017 đã Submit rating của EMP-075 (điểm trước chuẩn hóa 8.10).", do: "EMP-027 mở thẳng đường dẫn goal sheet của EMP-075 và thử viết trao đổi Year-End; Corporate HR mở goal sheet đó và viết trao đổi Year-End với L1.", expect: "EMP-027 bị chặn, không thấy 8.10 (2A), không viết được; Corporate HR thấy 8.10 (2A) và viết được."}
+    - {id: TS-37.3, owner: INC-9, do: "EMP-027 và Corporate HR mở Dashboard, thẻ '% đã tự đánh giá Year-End' của C01.", expect: "Thẻ của Campus HR tính trên 16 người (không tính 3 Campus HR), của Corporate HR tính trên 19 người."}
+TS-38:
+  source: {sheet: Test_Scenarios, key: TS-38}
+  steps:
+    - {id: TS-38.1, owner: INC-3, given: "TPL-DRAFT (Cơ sở áp dụng C01, C03) sau khi sửa trọng số KRA đủ 100%.", do: "Corporate HR EMP-004 bỏ trống Cơ sở áp dụng rồi bấm Publish; chọn lại C01, C03 rồi Publish.", expect: "Bỏ trống thì Publish bị chặn; Publish được với C01, C03: chỉ C01, C03 nhận status New."}
+    - {id: TS-38.2, owner: INC-4, do: "Campus HR C01 EMP-027 và Campus HR C02 EMP-041 mở menu 2.2; Corporate HR mở menu 2.2.", expect: "Campus HR C01 thấy TPL-DRAFT, Campus HR C02 không thấy; Corporate HR thấy cả 8 template."}
+TS-39:
+  source: {sheet: Test_Scenarios, key: TS-39}
+  steps:
+    - {id: TS-39.1, owner: INC-4, given: "Ngày 25/04/2026 (S-REQ2026): REQ-001 (C02, TPL-TCH, Approved), REQ-002 (C04, TPL-AST, Rejected), REQ-003 (C04, TPL-AST, Approved), REQ-004 (C05, TPL-NAS, Withdrawn), REQ-005 (C03, TPL-TCH, Waiting Approval).", do: "Corporate HR EMP-011 mở tab Yêu cầu sửa đổi rồi mở REQ-005; Campus HR C04 EMP-060 mở tab Yêu cầu sửa đổi.", expect: "Corporate HR: số trên tab là 1; 3 dòng template TPL-TCH (REQ-001, REQ-005), TPL-AST (REQ-002, REQ-003), TPL-NAS (REQ-004); REQ-005 hiện cả TPL-TCH, phần đổi ở KRA-01 (thêm ACA-05, trọng số ACA-01, ACA-02) có New / Old. Campus HR C04: chỉ TPL-AST với REQ-002, REQ-003; số trên tab là 0."}
+    - {id: TS-39.2, owner: INC-4, do: "Corporate HR và Campus HR C02 EMP-041 mở tab History của TPL-TCH.", expect: "Corporate HR thấy dòng publish v1, không có yêu cầu; Campus HR C02 thấy dòng nhận v1, dòng REQ-001 được duyệt (10/01/2026) và dòng Apply bản đã duyệt (14/01/2026) (v19)."}
+TS-40:
+  source: {sheet: Test_Scenarios, key: TS-40}
+  steps:
+    - {id: TS-40.1, owner: INC-4, given: "POL-2027 Active cho C02; năm 2026 TPL-TCH ở C02 Applied (v1 + rubric COM-01 riêng, REQ-001).", do: "Campus HR C02 kích hoạt CYC-2027; mở 2.2, chọn chu kỳ 2027, mở TPL-TCH, bấm Apply; chọn lại chu kỳ 2026.", expect: "Kích hoạt xong mọi template Published áp cho C02 là New trong CYC-2027; TPL-TCH mang sẵn v1 + rubric COM-01; Apply không cần duyệt, thành Applied, hệ thống giao goal sheet 2027 cho giáo viên C02; chu kỳ 2026 vẫn thấy TPL-TCH Applied (chỉ xem)."}
+TS-41:
+  source: {sheet: Test_Scenarios, key: TS-41}
+  steps:
+    - {id: TS-41.1, owner: INC-5, given: "7 template Published 05/01/2026; 14/01 Campus HR C03 Apply mọi template trừ TPL-NAS (2 nhân viên TPL-NAS của C03 chưa được giao).", do: "Đẩy ngày tới 25/02/2026, Campus HR C03 mở chuông và 2.2; đẩy ngày tới 10/05/2026 (sau ngày khóa 02/05), mở TPL-NAS bấm Apply; mở menu 3.", expect: "25/02: Campus HR C03 nhận Nhắc Apply template (TPL-NAS: 2 nhân viên), 2.2 có dải báo TPL-NAS chưa Apply: 2 nhân viên chưa được giao. 10/05: TPL-NAS vẫn Apply được (lần đầu), thành Applied; 2 nhân viên có goal sheet, hạn nộp 17/05; menu 3 không còn dòng Chưa giao."}

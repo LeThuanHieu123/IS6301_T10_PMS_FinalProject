@@ -1,0 +1,95 @@
+import { useEffect, useState } from 'react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { Link } from 'react-router'
+import { toast } from 'sonner'
+import { api, errorText } from '@/data/api'
+import { useAuth } from '@/data/auth'
+import { fmt } from '@/lib/format'
+import PageHeader from '@/components/PageHeader'
+import Combobox from '@/components/ds/Combobox'
+import FormField from '@/components/ds/FormField'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+
+/** Demo tools (approved zone, only in demo mode): system clock, scenarios, reset, switch user. */
+export default function DemoTools() {
+  const { me, signIn } = useAuth()
+  const qc = useQueryClient()
+  const [date, setDate] = useState(me?.today ?? '')
+  useEffect(() => {
+    if (me?.today) setDate(me.today)
+  }, [me?.today])
+  const [busy, setBusy] = useState(false)
+  const [who, setWho] = useState('')
+  const scenarios = useQuery({ queryKey: ['scenarios'], queryFn: async () => (await api.GET('/api/demo/scenarios')).data ?? [] })
+  const accounts = useQuery({ queryKey: ['demo-accounts'], queryFn: async () => (await api.GET('/api/demo/accounts')).data ?? [] })
+
+  const refresh = () => qc.invalidateQueries()
+  const run = async (label: string, fn: () => Promise<{ error?: unknown }>) => {
+    setBusy(true)
+    const { error } = await fn()
+    setBusy(false)
+    if (error) toast.error(errorText(error))
+    else {
+      toast.success(label)
+      refresh()
+    }
+  }
+
+  const switchTo = async () => {
+    const { data, error } = await api.POST('/api/demo/switch-user', { body: { username: who } })
+    if (error || !data) return toast.error(errorText(error))
+    await signIn(data.token)
+    toast.success('Đã đổi người dùng')
+  }
+
+  return (
+    <div className="max-w-5xl space-y-5">
+      <PageHeader title="Demo tools" description="Vùng riêng ngoài 8 menu, chỉ có khi bật demo mode (bro đã duyệt, plan mục 13 câu 7)." />
+      <div className="grid gap-4 md:grid-cols-2">
+        <Card>
+          <CardHeader><CardTitle>Đồng hồ demo</CardTitle><CardDescription>Chỉ chạy tới; muốn lùi thì reset-demo. Mỗi ngày đi qua đều chạy job theo thứ tự.</CardDescription></CardHeader>
+          <CardContent className="space-y-3">
+            <Label htmlFor="d">Ngày hệ thống mới</Label>
+            <Input id="d" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+            <Button disabled={busy || !date} onClick={() => run(`Đã chạy tới ${fmt(date)}`, () => api.POST('/api/demo/clock', { body: { date } }))}>Chạy tới ngày này</Button>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader><CardTitle>Đổi người dùng</CardTitle><CardDescription>Đăng nhập thẳng bằng tài khoản khác (chỉ ở demo mode).</CardDescription></CardHeader>
+          <CardContent className="space-y-3">
+            <FormField id="demo-who" label="Tài khoản">
+              <Combobox id="demo-who" value={who} onChange={setWho} placeholder="Chọn tài khoản" searchLabel="Tìm tên, mã, campus"
+                options={(accounts.data ?? []).map((a) => ({ value: a.username, label: `${a.full_name} · ${a.emp_code}`, sub: `${a.org_code} · ${a.designation}` }))} />
+            </FormField>
+            <Button disabled={!who} onClick={switchTo}>Đổi sang tài khoản này</Button>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader><CardTitle>Scenario</CardTitle><CardDescription>Luôn bắt đầu bằng reset-demo, rồi chạy thao tác thật tới ngày đích.</CardDescription></CardHeader>
+          <CardContent className="space-y-2">
+            {(scenarios.data ?? []).map((s) => (
+              <div key={s.code} className="flex items-center justify-between gap-3 rounded-lg border p-3">
+                <div className="text-sm"><div className="font-medium">{s.code}</div><div className="text-muted-foreground">{s.title}</div></div>
+                <Button size="sm" variant="outline" disabled={busy}
+                  onClick={() => run(`Đã dựng ${s.code}`, () => api.POST('/api/demo/scenarios/{code}', { params: { path: { code: s.code } } }))}>Chạy</Button>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader><CardTitle>Reset demo</CardTitle><CardDescription>Xóa dữ liệu, dựng lại schema, nạp dữ liệu mẫu từ xlsx v9.3, đồng hồ về 01/01/2026.</CardDescription></CardHeader>
+          <CardContent className="space-y-3">
+            <Button variant="destructive" disabled={busy} onClick={() => window.confirm('Reset demo sẽ xóa mọi dữ liệu đã thao tác và đưa đồng hồ về 01/01/2026. Tiếp tục?') && run('Đã reset demo', () => api.POST('/api/demo/reset'))}>Reset demo</Button>
+            <div><Link className="inline-flex min-h-6 items-center text-sm font-medium text-primary hover:underline" to="/demo/layouts">Xem 4 khuôn trang (wireframe)</Link></div>
+            <div><Link className="inline-flex min-h-6 items-center text-sm font-medium text-primary hover:underline" to="/demo/design-system">Design system (màu, chữ, nút, bộ lọc, bảng, trạng thái)</Link></div>
+            <div><Link className="inline-flex min-h-6 items-center text-sm font-medium text-primary hover:underline" to="/demo/hrms">HRMS giả lập (nghỉ việc, đổi Reports To, TS-33)</Link></div>
+            <div><Link className="inline-flex min-h-6 items-center text-sm font-medium text-primary hover:underline" to="/demo/achievements">Achievement giả lập (số của KPI Automation, nút Đồng bộ)</Link></div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  )
+}

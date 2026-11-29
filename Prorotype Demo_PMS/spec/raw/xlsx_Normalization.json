@@ -1,0 +1,442 @@
+[
+ {
+  "row": 1,
+  "key": "Normalization Level, Guideline Distribution (bell curve chuẩn) và tác động",
+  "cells": [
+   "Normalization Level, Guideline Distribution (bell curve chuẩn) và tác động"
+  ],
+  "hash": "17bbfe66b4b2f151"
+ },
+ {
+  "row": 2,
+  "key": "Điểm sau chuẩn hóa = MIN(10, MAX(1, điểm tổng số lẻ × (1 + mức %))). Rating cuối = làm tròn (dưới .5 xuống, từ .5 lên).",
+  "cells": [
+   "Điểm sau chuẩn hóa = MIN(10, MAX(1, điểm tổng số lẻ × (1 + mức %))). Rating cuối = làm tròn (dưới .5 xuống, từ .5 lên)."
+  ],
+  "hash": "8b969f0538e05631"
+ },
+ {
+  "row": 4,
+  "key": "Level code | Tên",
+  "cells": [
+   "Level code",
+   "Tên",
+   "Mức %",
+   "Hệ số nhân"
+  ],
+  "hash": "d08dd30fab08f643"
+ },
+ {
+  "row": 5,
+  "key": "NL-M15 | Scale Down 15%",
+  "cells": [
+   "NL-M15",
+   "Scale Down 15%",
+   "-0.15",
+   "0.85"
+  ],
+  "hash": "1da2ea7814a0b893"
+ },
+ {
+  "row": 6,
+  "key": "NL-M10 | Scale Down 10%",
+  "cells": [
+   "NL-M10",
+   "Scale Down 10%",
+   "-0.1",
+   "0.9"
+  ],
+  "hash": "841af86e3d8a128f"
+ },
+ {
+  "row": 7,
+  "key": "NL-M05 | Scale Down 5%",
+  "cells": [
+   "NL-M05",
+   "Scale Down 5%",
+   "-0.05",
+   "0.95"
+  ],
+  "hash": "bc4b1b951a7f6b1d"
+ },
+ {
+  "row": 8,
+  "key": "NL-000 | No Change",
+  "cells": [
+   "NL-000",
+   "No Change",
+   "0",
+   "1"
+  ],
+  "hash": "83a04ca3a1612e8b"
+ },
+ {
+  "row": 9,
+  "key": "NL-P05 | Scale Up 5%",
+  "cells": [
+   "NL-P05",
+   "Scale Up 5%",
+   "0.05",
+   "1.05"
+  ],
+  "hash": "fb782da14f60bac0"
+ },
+ {
+  "row": 10,
+  "key": "NL-P10 | Scale Up 10%",
+  "cells": [
+   "NL-P10",
+   "Scale Up 10%",
+   "0.1",
+   "1.1"
+  ],
+  "hash": "5359b44578dfcd08"
+ },
+ {
+  "row": 11,
+  "key": "NL-P15 | Scale Up 15%",
+  "cells": [
+   "NL-P15",
+   "Scale Up 15%",
+   "0.15",
+   "1.15"
+  ],
+  "hash": "d23628997d3b1622"
+ },
+ {
+  "row": 14,
+  "key": "Guideline distribution = bell curve chuẩn (đường Ideal / cột Standard). Tham chiếu, không phải quota",
+  "cells": [
+   "Guideline distribution = bell curve chuẩn (đường Ideal / cột Standard). Tham chiếu, không phải quota"
+  ],
+  "hash": "1f1ef3d961c89445"
+ },
+ {
+  "row": 15,
+  "key": "Mức | Điểm",
+  "cells": [
+   "Mức",
+   "Điểm",
+   "Tỷ lệ chuẩn",
+   "Dung sai",
+   "Tỷ lệ × điểm"
+  ],
+  "hash": "4db6166add03df7b"
+ },
+ {
+  "row": 16,
+  "key": "1A | 10",
+  "cells": [
+   "1A",
+   "10",
+   "0.02",
+   "0.05",
+   "0.2"
+  ],
+  "hash": "9de129d4941d6004"
+ },
+ {
+  "row": 17,
+  "key": "1B | 9",
+  "cells": [
+   "1B",
+   "9",
+   "0.05",
+   "0.05",
+   "0.45"
+  ],
+  "hash": "64377733f59072ad"
+ },
+ {
+  "row": 18,
+  "key": "2A | 8",
+  "cells": [
+   "2A",
+   "8",
+   "0.08",
+   "0.05",
+   "0.64"
+  ],
+  "hash": "74365af060d262ab"
+ },
+ {
+  "row": 19,
+  "key": "2B | 7",
+  "cells": [
+   "2B",
+   "7",
+   "0.12",
+   "0.05",
+   "0.84"
+  ],
+  "hash": "747d4f2753fd9bd1"
+ },
+ {
+  "row": 20,
+  "key": "3A | 6",
+  "cells": [
+   "3A",
+   "6",
+   "0.23",
+   "0.05",
+   "1.38"
+  ],
+  "hash": "ed53a11b50802a4c"
+ },
+ {
+  "row": 21,
+  "key": "3B | 5",
+  "cells": [
+   "3B",
+   "5",
+   "0.23",
+   "0.05",
+   "1.15"
+  ],
+  "hash": "ae40273863b9ab08"
+ },
+ {
+  "row": 22,
+  "key": "4A | 4",
+  "cells": [
+   "4A",
+   "4",
+   "0.12",
+   "0.05",
+   "0.48"
+  ],
+  "hash": "1cdb92fea146a235"
+ },
+ {
+  "row": 23,
+  "key": "4B | 3",
+  "cells": [
+   "4B",
+   "3",
+   "0.08",
+   "0.05",
+   "0.24"
+  ],
+  "hash": "ce86917438aedf8a"
+ },
+ {
+  "row": 24,
+  "key": "5A | 2",
+  "cells": [
+   "5A",
+   "2",
+   "0.05",
+   "0.05",
+   "0.1"
+  ],
+  "hash": "bfbcdc17c6280a23"
+ },
+ {
+  "row": 25,
+  "key": "5B | 1",
+  "cells": [
+   "5B",
+   "1",
+   "0.02",
+   "0.05",
+   "0.02"
+  ],
+  "hash": "f1360028553bafc9"
+ },
+ {
+  "row": 26,
+  "key": "row26",
+  "cells": [
+   "",
+   "",
+   "1",
+   "Điểm TB bell curve chuẩn →",
+   "5.5"
+  ],
+  "hash": "93ceb4e3c0a1aa54"
+ },
+ {
+  "row": 29,
+  "key": "Tác động của từng mức lên một số điểm tổng (ô cam = rating bị đổi). Nhân % nên điểm càng cao thì càng bị tác động nhiều",
+  "cells": [
+   "Tác động của từng mức lên một số điểm tổng (ô cam = rating bị đổi). Nhân % nên điểm càng cao thì càng bị tác động nhiều"
+  ],
+  "hash": "19472d88f955ec9a"
+ },
+ {
+  "row": 30,
+  "key": "Điểm trước | Rating trước",
+  "cells": [
+   "Điểm trước",
+   "Rating trước",
+   "Scale Down 15% (-15%)",
+   "Scale Down 10% (-10%)",
+   "Scale Down 5% (-5%)",
+   "No Change",
+   "Scale Up 5% (+5%)",
+   "Scale Up 10% (+10%)",
+   "Scale Up 15% (+15%)"
+  ],
+  "hash": "a0448d3fc9c3ce37"
+ },
+ {
+  "row": 31,
+  "key": "9.6 | 1A",
+  "cells": [
+   "9.6",
+   "1A",
+   "8.16 → 2A",
+   "8.64 → 1B",
+   "9.12 → 1B",
+   "9.60 → 1A",
+   "10.00 → 1A",
+   "10.00 → 1A",
+   "10.00 → 1A"
+  ],
+  "hash": "48e4f368ae474369"
+ },
+ {
+  "row": 32,
+  "key": "8.7 | 1B",
+  "cells": [
+   "8.7",
+   "1B",
+   "7.40 → 2B",
+   "7.83 → 2A",
+   "8.27 → 2A",
+   "8.70 → 1B",
+   "9.14 → 1B",
+   "9.57 → 1A",
+   "10.00 → 1A"
+  ],
+  "hash": "09ec81c26412b27a"
+ },
+ {
+  "row": 33,
+  "key": "7.69 | 2A",
+  "cells": [
+   "7.69",
+   "2A",
+   "6.54 → 2B",
+   "6.92 → 2B",
+   "7.31 → 2B",
+   "7.69 → 2A",
+   "8.07 → 2A",
+   "8.46 → 2A",
+   "8.84 → 1B"
+  ],
+  "hash": "d45c457b8fae59f1"
+ },
+ {
+  "row": 34,
+  "key": "7.2 | 2B",
+  "cells": [
+   "7.2",
+   "2B",
+   "6.12 → 3A",
+   "6.48 → 3A",
+   "6.84 → 2B",
+   "7.20 → 2B",
+   "7.56 → 2A",
+   "7.92 → 2A",
+   "8.28 → 2A"
+  ],
+  "hash": "682ad0bb2b9d88d1"
+ },
+ {
+  "row": 35,
+  "key": "6.4 | 3A",
+  "cells": [
+   "6.4",
+   "3A",
+   "5.44 → 3B",
+   "5.76 → 3A",
+   "6.08 → 3A",
+   "6.40 → 3A",
+   "6.72 → 2B",
+   "7.04 → 2B",
+   "7.36 → 2B"
+  ],
+  "hash": "9c61c96b1a25ae65"
+ },
+ {
+  "row": 36,
+  "key": "5.6 | 3A",
+  "cells": [
+   "5.6",
+   "3A",
+   "4.76 → 3B",
+   "5.04 → 3B",
+   "5.32 → 3B",
+   "5.60 → 3A",
+   "5.88 → 3A",
+   "6.16 → 3A",
+   "6.44 → 3A"
+  ],
+  "hash": "8244ff1bf0470c75"
+ },
+ {
+  "row": 37,
+  "key": "5 | 3B",
+  "cells": [
+   "5",
+   "3B",
+   "4.25 → 4A",
+   "4.50 → 3B",
+   "4.75 → 3B",
+   "5.00 → 3B",
+   "5.25 → 3B",
+   "5.50 → 3A",
+   "5.75 → 3A"
+  ],
+  "hash": "71a5ae3fc916eaaa"
+ },
+ {
+  "row": 38,
+  "key": "4.3 | 4A",
+  "cells": [
+   "4.3",
+   "4A",
+   "3.66 → 4A",
+   "3.87 → 4A",
+   "4.09 → 4A",
+   "4.30 → 4A",
+   "4.52 → 3B",
+   "4.73 → 3B",
+   "4.95 → 3B"
+  ],
+  "hash": "f6c1ee2aa4673e6b"
+ },
+ {
+  "row": 39,
+  "key": "3.2 | 4B",
+  "cells": [
+   "3.2",
+   "4B",
+   "2.72 → 4B",
+   "2.88 → 4B",
+   "3.04 → 4B",
+   "3.20 → 4B",
+   "3.36 → 4B",
+   "3.52 → 4A",
+   "3.68 → 4A"
+  ],
+  "hash": "ac0c014066b5202d"
+ },
+ {
+  "row": 40,
+  "key": "2 | 5A",
+  "cells": [
+   "2",
+   "5A",
+   "1.70 → 5A",
+   "1.80 → 5A",
+   "1.90 → 5A",
+   "2.00 → 5A",
+   "2.10 → 5A",
+   "2.20 → 5A",
+   "2.30 → 5A"
+  ],
+  "hash": "a829473c9b6da5a2"
+ }
+]

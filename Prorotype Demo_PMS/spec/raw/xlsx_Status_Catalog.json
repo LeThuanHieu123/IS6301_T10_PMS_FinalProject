@@ -1,0 +1,603 @@
+[
+ {
+  "row": 1,
+  "key": "Status Catalog",
+  "cells": [
+   "Status Catalog"
+  ],
+  "hash": "c2ee54de8a66ce76"
+ },
+ {
+  "row": 2,
+  "key": "Status đổi khi task BPMN ở cột \"Task làm đổi status\" hoàn thành. Dev có thể đặt mã riêng nhưng giữ đúng ý nghĩa.",
+  "cells": [
+   "Status đổi khi task BPMN ở cột \"Task làm đổi status\" hoàn thành. Dev có thể đặt mã riêng nhưng giữ đúng ý nghĩa."
+  ],
+  "hash": "b136c5a44ed41a0b"
+ },
+ {
+  "row": 4,
+  "key": "Entity | Status",
+  "cells": [
+   "Entity",
+   "Status",
+   "Ý nghĩa",
+   "Task làm đổi status",
+   "Status kế tiếp",
+   "Sub-process"
+  ],
+  "hash": "cb093a60a8049c56"
+ },
+ {
+  "row": 5,
+  "key": "KPI | Draft",
+  "cells": [
+   "KPI",
+   "Draft",
+   "Đang soạn, chưa dùng được trong template",
+   "Create KPI parameter library",
+   "Active",
+   "SP1"
+  ],
+  "hash": "95e6330fb7af08d3"
+ },
+ {
+  "row": 6,
+  "key": "KPI | Active",
+  "cells": [
+   "KPI",
+   "Active",
+   "Được chọn vào template",
+   "Create KPI parameter library",
+   "Inactive",
+   "SP1"
+  ],
+  "hash": "eef7750e5db54f3a"
+ },
+ {
+  "row": 7,
+  "key": "KPI | Inactive",
+  "cells": [
+   "KPI",
+   "Inactive",
+   "Ngưng dùng; giữ lại để xem lịch sử",
+   "Corporate HR cập nhật",
+   "-",
+   "SP1"
+  ],
+  "hash": "03b23c75b5f6335a"
+ },
+ {
+  "row": 8,
+  "key": "Template | Draft",
+  "cells": [
+   "Template",
+   "Draft",
+   "Template mới, chưa publish lần nào; được lưu dù tổng trọng số chưa đủ 100%; campus không thấy; xóa được",
+   "Create Designation Based Template Library",
+   "Published",
+   "SP1"
+  ],
+  "hash": "96fdcb8e57f05a0f"
+ },
+ {
+  "row": 9,
+  "key": "Template | Published",
+  "cells": [
+   "Template",
+   "Published",
+   "Đã công bố xuống campus; không sửa trực tiếp",
+   "Publish Library for Campus Level (hệ thống kiểm tra đủ điều kiện, BR-38)",
+   "Revoked",
+   "SP1"
+  ],
+  "hash": "2da586cd0987361e"
+ },
+ {
+  "row": 10,
+  "key": "Template | Revoked",
+  "cells": [
+   "Template",
+   "Revoked",
+   "Đã thu hồi để sửa hoặc ngừng dùng; sửa được trong lúc vẫn Revoked; xóa được nếu chưa có nhân viên nào Submit goal từ template; campus không gửi duyệt, không apply cho nhân viên mới",
+   "Corporate HR bấm Revoke (BR-38)",
+   "Published (version mới, mọi campus áp dụng về New) / xóa",
+   "SP1"
+  ],
+  "hash": "b2476e45bf9325e3"
+ },
+ {
+  "row": 11,
+  "key": "Rubric | Default",
+  "cells": [
+   "Rubric",
+   "Default",
+   "Rubric chung của template: hệ thống tự sinh từ thang 10 mức, chưa ai sửa. Rubric của KPI: lấy từ rubric chung, chưa sửa riêng, đổi theo khi rubric chung đổi",
+   "Create Designation Based Template Library",
+   "Customized",
+   "SP1"
+  ],
+  "hash": "94b3eca5f4b9b01b"
+ },
+ {
+  "row": 12,
+  "key": "Rubric | Customized",
+  "cells": [
+   "Rubric",
+   "Customized",
+   "Đã sửa range hoặc description (rubric chung hoặc rubric của KPI; cấp trung ương: Corporate HR sửa; cấp đơn vị: khi Campus HR Apply bản đã được duyệt). Rubric của KPI đã sửa riêng không theo rubric chung nữa",
+   "Customize Rubric's Score Range or Description / Apply Template Library to Employee (bản đã duyệt)",
+   "Default (khi Reset To Default cả hai phần)",
+   "SP1, SP2"
+  ],
+  "hash": "b9ca8c9d4b52dc87"
+ },
+ {
+  "row": 13,
+  "key": "Campus Template | New",
+  "cells": [
+   "Campus Template",
+   "New",
+   "Corporate HR vừa publish (lần đầu hoặc version mới), hoặc chu kỳ mới vừa kích hoạt (mang sẵn bản đang dùng của chu kỳ trước); campus chưa xử lý; bản đang dùng (nếu có) vẫn có hiệu lực, item đổi có icon",
+   "Publish Library for Campus Level; kích hoạt chu kỳ",
+   "Applied / Waiting Approval / Revoked",
+   "SP2"
+  ],
+  "hash": "32f4e850909630ad"
+ },
+ {
+  "row": 14,
+  "key": "Campus Template | Applied",
+  "cells": [
+   "Campus Template",
+   "Applied",
+   "Campus đang dùng bản đã Apply (nguyên bản gốc hoặc có phần riêng đã duyệt); hệ thống đã giao mục tiêu theo bản này",
+   "Campus HR bấm Apply (Apply Template Library to Employee): bản gốc, theo version mới, bản mang sang hoặc bản đã duyệt",
+   "Waiting Approval / New / Revoked",
+   "SP2"
+  ],
+  "hash": "de08b099be22084f"
+ },
+ {
+  "row": 15,
+  "key": "Campus Template | Waiting Approval",
+  "cells": [
+   "Campus Template",
+   "Waiting Approval",
+   "Đã gửi, chờ Corporate HR; bản đang dùng vẫn có hiệu lực",
+   "Send for Approval (chặn nếu sai tổng trọng số hoặc sai quy tắc range)",
+   "Approved / Rejected / status trước khi gửi (Withdraw) / Revoked",
+   "SP2"
+  ],
+  "hash": "155a139f54cb7cc6"
+ },
+ {
+  "row": 16,
+  "key": "Campus Template | Approved",
+  "cells": [
+   "Campus Template",
+   "Approved",
+   "Corporate HR đã duyệt yêu cầu, chờ Campus HR bấm Apply; bản đang dùng (nếu có) vẫn có hiệu lực tới khi Apply",
+   "Approve Change Request (hệ thống báo Campus HR)",
+   "Applied (Campus HR bấm Apply) / Waiting Approval / New / Revoked",
+   "SP2"
+  ],
+  "hash": "daa41c7a0c7c7768"
+ },
+ {
+  "row": 17,
+  "key": "Campus Template | Rejected",
+  "cells": [
+   "Campus Template",
+   "Rejected",
+   "Yêu cầu bị từ chối, có lý do (hệ thống tự từ chối nếu tới ngày khóa mà chưa duyệt); bản đang dùng (nếu có) vẫn có hiệu lực",
+   "Reject Change Request; hoặc hệ thống, tại ngày khóa (BR-39)",
+   "Waiting Approval / Applied / New / Revoked",
+   "SP2"
+  ],
+  "hash": "6e57d6c30cb64156"
+ },
+ {
+  "row": 18,
+  "key": "Campus Template | Revoked",
+  "cells": [
+   "Campus Template",
+   "Revoked",
+   "Corporate HR revoke template (campus đang chờ duyệt thì yêu cầu bị rút tự động, thành Withdrawn); chỉ xem",
+   "Corporate HR bấm Revoke (BR-38, BR-41)",
+   "New (khi publish lại, nếu campus còn trong Cơ sở áp dụng)",
+   "SP2"
+  ],
+  "hash": "39f5cf2aff5a5f9e"
+ },
+ {
+  "row": 19,
+  "key": "Campus Request | Waiting Approval",
+  "cells": [
+   "Campus Request",
+   "Waiting Approval",
+   "Campus HR vừa gửi; template ở campus cũng Waiting Approval. Mỗi template ở mỗi campus chỉ có một yêu cầu đang chờ",
+   "Send for Approval",
+   "Approved / Rejected / Withdrawn",
+   "SP2"
+  ],
+  "hash": "cec702c4d2d9447a"
+ },
+ {
+  "row": 20,
+  "key": "Campus Request | Approved",
+  "cells": [
+   "Campus Request",
+   "Approved",
+   "Corporate HR duyệt; phần đổi thành bản đang dùng của campus",
+   "Approve Change Request",
+   "-",
+   "SP2"
+  ],
+  "hash": "3f303dedf0b4644c"
+ },
+ {
+  "row": 21,
+  "key": "Campus Request | Rejected",
+  "cells": [
+   "Campus Request",
+   "Rejected",
+   "Corporate HR từ chối (bắt buộc lý do), hoặc hệ thống tự từ chối tại ngày khóa (BR-39)",
+   "Reject Change Request; hoặc hệ thống",
+   "-",
+   "SP2"
+  ],
+  "hash": "d2a9b7fa64e807df"
+ },
+ {
+  "row": 22,
+  "key": "Campus Request | Withdrawn",
+  "cells": [
+   "Campus Request",
+   "Withdrawn",
+   "Yêu cầu bị rút: Campus HR bấm Withdraw (template ở campus về status trước khi gửi), hoặc hệ thống rút khi Corporate HR revoke template (lý do tự điền)",
+   "Campus HR bấm Withdraw; hoặc Corporate HR bấm Revoke (BR-41)",
+   "-",
+   "SP2"
+  ],
+  "hash": "75eaf9e8cc5b375f"
+ },
+ {
+  "row": 23,
+  "key": "Appraisal Cycle | Draft",
+  "cells": [
+   "Appraisal Cycle",
+   "Draft",
+   "Mới tạo / clone, chưa mở",
+   "Create / Clone new Appraisal Cycle",
+   "Active",
+   "SP2"
+  ],
+  "hash": "3389fe802d09a6bb"
+ },
+ {
+  "row": 24,
+  "key": "Appraisal Cycle | Active",
+  "cells": [
+   "Appraisal Cycle",
+   "Active",
+   "Đã kích hoạt và chốt Appraisal Policy; giao và đặt mục tiêu; cửa sổ điều chỉnh mục tiêu tới ngày khóa",
+   "Campus HR hoặc Corporate HR kích hoạt (chặn nếu chưa có policy Active cho campus + năm, BR-35)",
+   "Mid-Year",
+   "SP2 - SP4"
+  ],
+  "hash": "f58f21b9001dc156"
+ },
+ {
+  "row": 25,
+  "key": "Appraisal Cycle | Mid-Year",
+  "cells": [
+   "Appraisal Cycle",
+   "Mid-Year",
+   "Đang đánh giá giữa năm",
+   "Mốc 01/06",
+   "Year-End",
+   "SP5, SP6"
+  ],
+  "hash": "57f4d6ebfa14c6ef"
+ },
+ {
+  "row": 26,
+  "key": "Appraisal Cycle | Year-End",
+  "cells": [
+   "Appraisal Cycle",
+   "Year-End",
+   "Đang đánh giá cuối năm",
+   "Mốc 01/10",
+   "Normalization",
+   "SP7"
+  ],
+  "hash": "e495be7ef0048944"
+ },
+ {
+  "row": 27,
+  "key": "Appraisal Cycle | Normalization",
+  "cells": [
+   "Appraisal Cycle",
+   "Normalization",
+   "Corporate HR đang calibration / chuẩn hóa",
+   "Notify Corp HR to start Normalization",
+   "Published",
+   "SP8"
+  ],
+  "hash": "ec2e0361775bd12d"
+ },
+ {
+  "row": 28,
+  "key": "Appraisal Cycle | Published",
+  "cells": [
+   "Appraisal Cycle",
+   "Published",
+   "Đã công bố điểm",
+   "Publish Final Rating Score & Feedback",
+   "Closed",
+   "SP8"
+  ],
+  "hash": "0c2181de90262a19"
+ },
+ {
+  "row": 29,
+  "key": "Appraisal Cycle | Closed",
+  "cells": [
+   "Appraisal Cycle",
+   "Closed",
+   "Khóa chu kỳ, chỉ xem",
+   "Corporate HR đóng chu kỳ",
+   "-",
+   "-"
+  ],
+  "hash": "408ae272808c5418"
+ },
+ {
+  "row": 30,
+  "key": "Appraisal Policy | Inactive",
+  "cells": [
+   "Appraisal Policy",
+   "Inactive",
+   "Mặc định khi tạo / clone; chu kỳ không dùng được. Corporate HR soạn policy năm sau ở status này",
+   "Corporate HR tạo, clone hoặc tắt toggle (chặn tắt khi còn chu kỳ chưa Closed đã chốt policy)",
+   "Active",
+   "SP2"
+  ],
+  "hash": "cbd6a76a3005f468"
+ },
+ {
+  "row": 31,
+  "key": "Appraisal Policy | Active",
+  "cells": [
+   "Appraisal Policy",
+   "Active",
+   "Chu kỳ của các campus áp dụng trong năm đó dùng policy này; chặn bật nếu trùng campus với policy Active khác cùng năm",
+   "Corporate HR bật toggle (BR-35)",
+   "Inactive",
+   "SP2 - SP8"
+  ],
+  "hash": "6e1fdde27e6be4c4"
+ },
+ {
+  "row": 32,
+  "key": "Goal Sheet | Exception",
+  "cells": [
+   "Goal Sheet",
+   "Exception",
+   "Không có template hoặc bị trùng template",
+   "Check Assigned Goal",
+   "Assigned",
+   "SP3"
+  ],
+  "hash": "8200cecdc44744f2"
+ },
+ {
+  "row": 33,
+  "key": "Goal Sheet | Assigned",
+  "cells": [
+   "Goal Sheet",
+   "Assigned",
+   "Đã có mục tiêu, chờ nhân viên xác nhận; hoặc vừa được áp lại trong cửa sổ điều chỉnh, chờ Submit lại (có New / Old và hạn Submit lại)",
+   "Automatically Assign Goal / Manually Re-Assign Goal / áp lại (BR-39)",
+   "Goal Submitted / MY Completed (hết 31/07 hệ thống nộp thay rồi đóng Mid-Year, BR-43)",
+   "SP3"
+  ],
+  "hash": "2dd8ae552c0c6037"
+ },
+ {
+  "row": 34,
+  "key": "Goal Sheet | Goal Submitted",
+  "cells": [
+   "Goal Sheet",
+   "Goal Submitted",
+   "Nhân viên đã nộp mục tiêu",
+   "Submit Goal",
+   "MY Self-Rated / MY Completed (hệ thống đóng Mid-Year, BR-43) / Assigned (áp lại trong cửa sổ điều chỉnh)",
+   "SP4"
+  ],
+  "hash": "f1f13e3fe3362f20"
+ },
+ {
+  "row": 35,
+  "key": "Goal Sheet | MY Self-Rated",
+  "cells": [
+   "Goal Sheet",
+   "MY Self-Rated",
+   "Đã tự đánh giá giữa năm. Comment Mid-Year không làm đổi status (BR-16)",
+   "Submit Self-Rating (Mid-Year)",
+   "MY Manager-Rated / MY Completed (hệ thống đóng Mid-Year, BR-43)",
+   "SP5"
+  ],
+  "hash": "3d8001496182131c"
+ },
+ {
+  "row": 36,
+  "key": "Goal Sheet | MY Manager-Rated",
+  "cells": [
+   "Goal Sheet",
+   "MY Manager-Rated",
+   "L1 đã chấm giữa năm",
+   "Submit Manager Rating (Mid-Year)",
+   "MY Completed",
+   "SP6"
+  ],
+  "hash": "8364a5feba174355"
+ },
+ {
+  "row": 37,
+  "key": "Goal Sheet | MY Completed",
+  "cells": [
+   "Goal Sheet",
+   "MY Completed",
+   "Kết thúc Mid-Year: rating Mid-Year khóa; thiếu self hoặc L1 rating (kể cả goal sheet còn Assigned) thì có cờ \"Mid-Year chưa hoàn tất\". Comment Mid-Year còn mở tới khi mở Year-End (BR-16)",
+   "System tự đóng Mid-Year khi hết 31/07 (BR-43)",
+   "YE Self-Rated / YE Self-Missing",
+   "SP6"
+  ],
+  "hash": "0eaeafb749c124b5"
+ },
+ {
+  "row": 38,
+  "key": "Goal Sheet | YE Self-Rated",
+  "cells": [
+   "Goal Sheet",
+   "YE Self-Rated",
+   "Đã tự đánh giá cuối năm (khóa, chiếm 30% điểm Year-End)",
+   "Submit Self-Rating (Year-End)",
+   "YE Manager-Rated / YE Manager-Missing",
+   "SP7"
+  ],
+  "hash": "724b8bbd09e2d48e"
+ },
+ {
+  "row": 39,
+  "key": "Goal Sheet | YE Self-Missing",
+  "cells": [
+   "Goal Sheet",
+   "YE Self-Missing",
+   "Quá hạn gia hạn mà chưa Submit tự đánh giá; phần self tính 5B ở mọi KPI, có cờ \"Thiếu self-rating\"",
+   "System khóa khi hết hạn (BR-34)",
+   "YE Manager-Rated / YE Manager-Missing",
+   "SP7"
+  ],
+  "hash": "973de14ab163d059"
+ },
+ {
+  "row": 40,
+  "key": "Goal Sheet | YE Manager-Rated",
+  "cells": [
+   "Goal Sheet",
+   "YE Manager-Rated",
+   "L1 đã chấm xong mọi KPI; rating khóa; nhân viên chưa xem được điểm và nhận xét của L1",
+   "Submit Manager Rating (Year-End)",
+   "Pre-Normalized",
+   "SP7"
+  ],
+  "hash": "9e0a293eb9a8f193"
+ },
+ {
+  "row": 41,
+  "key": "Goal Sheet | YE Manager-Missing",
+  "cells": [
+   "Goal Sheet",
+   "YE Manager-Missing",
+   "Quá hạn chấm tối đa của L1 ghi ở Appraisal Policy (POL-2026: 15/12/2026) mà L1 chưa Submit; phần chấm khóa; cờ \"Thiếu L1 rating\"; không vào chuẩn hóa, không có final rating",
+   "System khóa khi hết hạn chấm tối đa (BR-44)",
+   "-",
+   "SP7"
+  ],
+  "hash": "70a0a81218f167f8"
+ },
+ {
+  "row": 42,
+  "key": "Goal Sheet | Pre-Normalized",
+  "cells": [
+   "Goal Sheet",
+   "Pre-Normalized",
+   "Đã có điểm số lẻ và rating trước chuẩn hóa; vào được Calibration Board",
+   "Calculate Score pre Normalization",
+   "Normalized",
+   "SP8"
+  ],
+  "hash": "03c7510e1b09affe"
+ },
+ {
+  "row": 43,
+  "key": "Goal Sheet | Normalized",
+  "cells": [
+   "Goal Sheet",
+   "Normalized",
+   "Đã áp mức chuẩn hóa (kể cả No Change 0%), có thể làm lại",
+   "Re-Calculate Rating Score",
+   "Published",
+   "SP8"
+  ],
+  "hash": "b953639eeeeee8d1"
+ },
+ {
+  "row": 44,
+  "key": "Goal Sheet | Published",
+  "cells": [
+   "Goal Sheet",
+   "Published",
+   "Đã công bố, khóa chỉnh sửa",
+   "Publish Final Rating Score & Feedback",
+   "-",
+   "SP8"
+  ],
+  "hash": "9bf96c1155ca7442"
+ },
+ {
+  "row": 45,
+  "key": "Normalization Record | Draft",
+  "cells": [
+   "Normalization Record",
+   "Draft",
+   "Đã chọn mức nhưng chưa tính",
+   "Scale Up / Keep Rating Score (No Change) / Scale Down",
+   "Applied",
+   "SP8"
+  ],
+  "hash": "add4a3de1235bc0c"
+ },
+ {
+  "row": 46,
+  "key": "Normalization Record | Applied",
+  "cells": [
+   "Normalization Record",
+   "Applied",
+   "Đã tính lại điểm, chờ Corporate HR xem",
+   "Re-Calculate Rating Score",
+   "Confirmed / Draft (làm lại)",
+   "SP8"
+  ],
+  "hash": "362aa27c6ac4602b"
+ },
+ {
+  "row": 47,
+  "key": "Normalization Record | Confirmed",
+  "cells": [
+   "Normalization Record",
+   "Confirmed",
+   "Mức đã chốt: hệ thống tự đặt khi Corporate HR publish pool, không có nút riêng (Satisfied? = Yes là sự hài lòng của Corporate HR)",
+   "Publish Final Rating Score & Feedback",
+   "-",
+   "SP8"
+  ],
+  "hash": "cd21ee484e3a6a91"
+ },
+ {
+  "row": 48,
+  "key": "User Account | Active / Locked",
+  "cells": [
+   "User Account",
+   "Active / Locked",
+   "Tài khoản dùng được / bị khóa: hệ thống tự khóa khi HRMS chuyển nhân viên sang Inactive; Corporate HR (mọi tài khoản), Campus HR (tài khoản campus mình, trừ Corporate HR và nhân sự cấp cao) khóa / mở tay ở 8.3",
+   "Ngoài BPMN",
+   "-",
+   "Nền"
+  ],
+  "hash": "d5b3a3dd4361824f"
+ }
+]

@@ -1,0 +1,225 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource/be-vietnam-pro/400.css";
+@import "@fontsource/be-vietnam-pro/500.css";
+@import "@fontsource/be-vietnam-pro/600.css";
+@import "@fontsource/be-vietnam-pro/700.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Be Vietnam Pro', system-ui, sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --color-brand: var(--brand-emerald);
+    --color-tertiary: var(--brand-indigo);
+    --color-ink: var(--brand-ink);
+    --color-ink-muted: var(--ink-muted);
+    --text-nav: 0.9375rem;              /* menu text 15 / 22 px (CR-008 round 6, standard section 3) */
+    --text-nav--line-height: 1.375rem;
+    --text-value: 0.9375rem;            /* data content 15 / 22 px: text in a form input, value of a detail page or card (CR-014) */
+    --text-value--line-height: 1.375rem;
+    --color-sidebar-muted: var(--sidebar-muted);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    /* CR-008 round 5 (BA lead 18/11/2026, decision 0009 P1, replaces C8): 3 colours Rose - Emerald - Indigo.
+       Every other shade below is a tint / shade of these three; ink is the deepest shade of indigo.
+       Who uses which colour: docs/design/06_UI_Standard.md section 2.
+       Status colours keep their meaning and live only in src/lib/status.ts. */
+    --brand-rose: #BE185D;          /* primary: main buttons, links, selected menu / tab / filter chip, focus ring */
+    --brand-emerald: #047857;       /* secondary: logo tile, count next to page titles, brand touches; never a status */
+    --brand-indigo: #3730A3;        /* tertiary: charts, stat cards */
+    --brand-ink: #1B1934;           /* deepest indigo: text, sign-in brand panel */
+    --ink-muted: #ADA9C9;           /* quiet text on ink: 7.5 : 1 */
+
+    --background: #F6F5FA;                  /* page */
+    --foreground: var(--brand-ink);         /* 17 : 1 on card, 15.7 : 1 on page */
+    --card: #FFFFFF;                        /* cards, tables, top bar, dialogs */
+    --card-foreground: var(--brand-ink);
+    --popover: #FFFFFF;
+    --popover-foreground: var(--brand-ink);
+    --primary: var(--brand-rose);
+    --primary-foreground: #FFFFFF;          /* 6.0 : 1 */
+    --secondary: #EFEEF6;                   /* quiet button, avatar fill */
+    --secondary-foreground: var(--brand-ink); /* 14.8 : 1 */
+    --muted: #F3F2F8;                       /* table header, quiet fills */
+    --muted-foreground: #6B6785;            /* titles of data fields, quiet text (CR-014): 5.4 : 1 on card, 4.8 : 1 on muted, 5.0 : 1 on page */
+    --accent: #F1F0F7;                      /* hover fill */
+    --accent-foreground: var(--brand-ink);  /* 15 : 1 */
+    --destructive: #B91C1C;                 /* error red: 6.5 : 1 on card; delete / lock buttons are tinted, never solid like rose */
+    --border: #E3E1EC;                      /* card and table lines (decorative) */
+    --input: #8A86A3;                       /* input / select outline: 3.5 : 1 on card (WCAG 1.4.11) */
+    --ring: var(--brand-rose);
+    --chart-1: var(--brand-indigo);
+    --chart-2: var(--brand-emerald);
+    --chart-3: var(--brand-rose);
+    --chart-4: #8B87C9;                     /* indigo tint */
+    --chart-5: #5C5878;
+    --radius: 0.5rem;
+    --sidebar: #FFFFFF;                     /* light menu (round 6: "tối quá ... chỉnh cho nhẹ hơn") */
+    --sidebar-foreground: #2A2747;          /* parent rows: 14.2 : 1 */
+    --sidebar-muted: #5C5878;               /* child rows, company name: 6.7 : 1 */
+    --sidebar-primary: var(--brand-rose);   /* parent of the current screen (white text 6.0 : 1), selected child text */
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #F3F2F8;              /* hover fill */
+    --sidebar-accent-foreground: var(--brand-ink);
+    --sidebar-border: #E3E1EC;
+    --sidebar-ring: var(--brand-rose);      /* selected child bar, focus ring on the menu (6.0 : 1) */
+}
+
+.dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-muted: oklch(0.708 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  html {
+    @apply font-sans;
+  }
+  h1 {
+    color: var(--brand-ink);
+  }
+  /* CR-008: every clickable thing shows the hand cursor; numbers in tables line up. */
+  button:not(:disabled), [role="button"]:not([aria-disabled="true"]), a[href], select:not(:disabled), summary, label[for] {
+    cursor: pointer;
+  }
+  td, th, [data-slot="badge"] {
+    font-variant-numeric: tabular-nums;
+  }
+  /* CR-008, standard section 9: the OS "reduce motion" setting turns every animation off. */
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* CR-016 mục 4: DataTable columns that stay in view while the table frame scrolls sideways (`useStickyColumns`).
+   A locked cell needs its own fill (the row fill sits behind it), and its edge shows a line while part is hidden. */
+@layer components {
+  .cell-lock {
+    position: sticky;
+    z-index: 1;
+    background-color: var(--card);
+  }
+  thead .cell-lock {
+    background-color: var(--muted);
+  }
+  tbody tr:hover > .cell-lock,
+  tbody tr:has([aria-expanded="true"]) > .cell-lock {
+    background-color: color-mix(in oklab, var(--accent) 60%, var(--card));
+  }
+  tbody tr[data-state="selected"] > .cell-lock {
+    background-color: var(--accent);
+  }
+  [data-scrolled-left] .cell-lock-l {
+    box-shadow: inset -1px 0 0 var(--border);
+  }
+  [data-scrolled-right] .cell-lock-r {
+    box-shadow: inset 1px 0 0 var(--border);
+  }
+  /* the name column: at least 9rem; when the table scrolls anyway, 14rem, so a long name keeps to 2 lines */
+  .cell-name {
+    min-width: 9rem;
+  }
+  [data-overflow] .cell-name {
+    min-width: 14rem;
+  }
+  /* decision 0024 B5: the frame of a DataTable hides its own sideways bar; StickyScrollbar shows one at the bottom of the
+     screen instead. The sticky bar is always drawn (also with overlay scrollbars on macOS), thin, in the border colour. */
+  [data-own-bar] {
+    scrollbar-width: none;
+  }
+  [data-own-bar]::-webkit-scrollbar {
+    display: none;
+  }
+  [data-sticky-bar] {
+    scrollbar-width: thin;
+    scrollbar-color: var(--muted-foreground) transparent;
+  }
+  [data-sticky-bar]::-webkit-scrollbar {
+    height: 10px;
+  }
+  [data-sticky-bar]::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background-color: color-mix(in oklab, var(--muted-foreground) 55%, transparent);
+  }
+}

@@ -1,0 +1,504 @@
+[
+ {
+  "row": 1,
+  "key": "Appraisal Cycle và mốc thời gian",
+  "cells": [
+   "Appraisal Cycle và mốc thời gian"
+  ],
+  "hash": "37aab743b15a8b65"
+ },
+ {
+  "row": 2,
+  "key": "Mốc đã chốt; không có mốc của L2 Manager; có cửa sổ điều chỉnh mục tiêu và khoảng cho Corporate HR chuẩn hóa.",
+  "cells": [
+   "Mốc đã chốt; không có mốc của L2 Manager; có cửa sổ điều chỉnh mục tiêu và khoảng cho Corporate HR chuẩn hóa."
+  ],
+  "hash": "f973204ec6bde6a3"
+ },
+ {
+  "row": 4,
+  "key": "A. Appraisal Policy (menu 8.1, chỉ Corporate HR tạo / sửa / bật tắt; Active / Inactive; một campus chỉ thuộc một policy Active trong cùng năm, BR-35)",
+  "cells": [
+   "A. Appraisal Policy (menu 8.1, chỉ Corporate HR tạo / sửa / bật tắt; Active / Inactive; một campus chỉ thuộc một policy Active trong cùng năm, BR-35)"
+  ],
+  "hash": "0b280f7d7f33933e"
+ },
+ {
+  "row": 5,
+  "key": "Policy code | Tên policy",
+  "cells": [
+   "Policy code",
+   "Tên policy",
+   "Năm",
+   "Campus áp dụng",
+   "Self %",
+   "L1 %",
+   "Gia hạn tối đa (ngày làm việc)",
+   "Hạn chấm tối đa của L1 (Year-End)",
+   "Khóa điều chỉnh mục tiêu (ngày trước Mid-Year)",
+   "Submit lại mục tiêu (ngày)",
+   "Clone từ",
+   "Active",
+   "Ghi chú"
+  ],
+  "hash": "aed816f1c501a689"
+ },
+ {
+  "row": 6,
+  "key": "POL-2025 | Appraisal Policy 2025",
+  "cells": [
+   "POL-2025",
+   "Appraisal Policy 2025",
+   "2025",
+   "C01, C02, C03, C04, C05",
+   "0.2",
+   "0.8",
+   "5",
+   "15/12/2025",
+   "30",
+   "7",
+   "",
+   "Inactive",
+   "Năm 2025 dùng 20 : 80; tắt sau khi 5 chu kỳ 2025 Closed"
+  ],
+  "hash": "d872882db3f2f21c"
+ },
+ {
+  "row": 7,
+  "key": "POL-2026 | Appraisal Policy 2026",
+  "cells": [
+   "POL-2026",
+   "Appraisal Policy 2026",
+   "2026",
+   "C01, C02, C03, C04, C05",
+   "0.3",
+   "0.7",
+   "5",
+   "15/12/2026",
+   "30",
+   "7",
+   "POL-2025",
+   "Active",
+   "Tăng phần self lên 30%; 5 chu kỳ 2026 chốt lúc kích hoạt 02/01/2026"
+  ],
+  "hash": "ff497409ca01f931"
+ },
+ {
+  "row": 8,
+  "key": "POL-2027 | Appraisal Policy 2027",
+  "cells": [
+   "POL-2027",
+   "Appraisal Policy 2027",
+   "2027",
+   "C01, C02, C03, C04",
+   "0.3",
+   "0.7",
+   "5",
+   "15/12/2027",
+   "30",
+   "7",
+   "POL-2026",
+   "Inactive",
+   "Corporate HR đang chuẩn bị cho năm sau"
+  ],
+  "hash": "beb4b95862bb2f60"
+ },
+ {
+  "row": 9,
+  "key": "POL-2027-C05 | Appraisal Policy 2027 - Campus Cần Thơ (thí điểm)",
+  "cells": [
+   "POL-2027-C05",
+   "Appraisal Policy 2027 - Campus Cần Thơ (thí điểm)",
+   "2027",
+   "C05",
+   "0.4",
+   "0.6",
+   "5",
+   "15/12/2027",
+   "30",
+   "7",
+   "POL-2027",
+   "Inactive",
+   "Minh họa campus áp dụng: C05 thí điểm 40 : 60"
+  ],
+  "hash": "351edb8120e15676"
+ },
+ {
+  "row": 11,
+  "key": "B. Appraisal Cycle của từng campus (menu 8.2, Campus HR hoặc Corporate HR tạo / clone / kích hoạt; hệ thống chốt policy lúc kích hoạt, clone không chép policy)",
+  "cells": [
+   "B. Appraisal Cycle của từng campus (menu 8.2, Campus HR hoặc Corporate HR tạo / clone / kích hoạt; hệ thống chốt policy lúc kích hoạt, clone không chép policy)"
+  ],
+  "hash": "9f122fb8b507f0c0"
+ },
+ {
+  "row": 12,
+  "key": "Cycle code | Campus",
+  "cells": [
+   "Cycle code",
+   "Campus",
+   "Tên",
+   "Bắt đầu",
+   "Kết thúc",
+   "Clone từ",
+   "Ngày kích hoạt",
+   "Policy (chốt lúc kích hoạt)",
+   "Ngày mở Mid-Year",
+   "Ngày khóa điều chỉnh mục tiêu",
+   "Status"
+  ],
+  "hash": "9a26360362503683"
+ },
+ {
+  "row": 13,
+  "key": "CYC-2025 | C01",
+  "cells": [
+   "CYC-2025",
+   "C01",
+   "Appraisal Year 2025",
+   "01/01/2025",
+   "31/12/2025",
+   "",
+   "02/01/2025",
+   "POL-2025",
+   "01/06/2025",
+   "02/05/2025",
+   "Closed"
+  ],
+  "hash": "bc9512d6fb132464"
+ },
+ {
+  "row": 14,
+  "key": "CYC-2025 | C02",
+  "cells": [
+   "CYC-2025",
+   "C02",
+   "Appraisal Year 2025",
+   "01/01/2025",
+   "31/12/2025",
+   "",
+   "02/01/2025",
+   "POL-2025",
+   "01/06/2025",
+   "02/05/2025",
+   "Closed"
+  ],
+  "hash": "3e0c990f14e78969"
+ },
+ {
+  "row": 15,
+  "key": "CYC-2025 | C03",
+  "cells": [
+   "CYC-2025",
+   "C03",
+   "Appraisal Year 2025",
+   "01/01/2025",
+   "31/12/2025",
+   "",
+   "02/01/2025",
+   "POL-2025",
+   "01/06/2025",
+   "02/05/2025",
+   "Closed"
+  ],
+  "hash": "bdda4f9a5c2ffd72"
+ },
+ {
+  "row": 16,
+  "key": "CYC-2025 | C04",
+  "cells": [
+   "CYC-2025",
+   "C04",
+   "Appraisal Year 2025",
+   "01/01/2025",
+   "31/12/2025",
+   "",
+   "02/01/2025",
+   "POL-2025",
+   "01/06/2025",
+   "02/05/2025",
+   "Closed"
+  ],
+  "hash": "6295b3e3c9fc1f81"
+ },
+ {
+  "row": 17,
+  "key": "CYC-2025 | C05",
+  "cells": [
+   "CYC-2025",
+   "C05",
+   "Appraisal Year 2025",
+   "01/01/2025",
+   "31/12/2025",
+   "",
+   "02/01/2025",
+   "POL-2025",
+   "01/06/2025",
+   "02/05/2025",
+   "Closed"
+  ],
+  "hash": "df737932a699e131"
+ },
+ {
+  "row": 18,
+  "key": "CYC-2026 | C01",
+  "cells": [
+   "CYC-2026",
+   "C01",
+   "Appraisal Year 2026",
+   "01/01/2026",
+   "31/12/2026",
+   "CYC-2025",
+   "02/01/2026",
+   "POL-2026",
+   "01/06/2026",
+   "02/05/2026",
+   "Year-End"
+  ],
+  "hash": "14ca19af32c72863"
+ },
+ {
+  "row": 19,
+  "key": "CYC-2026 | C02",
+  "cells": [
+   "CYC-2026",
+   "C02",
+   "Appraisal Year 2026",
+   "01/01/2026",
+   "31/12/2026",
+   "CYC-2025",
+   "02/01/2026",
+   "POL-2026",
+   "01/06/2026",
+   "02/05/2026",
+   "Year-End"
+  ],
+  "hash": "0e2675a7442accb8"
+ },
+ {
+  "row": 20,
+  "key": "CYC-2026 | C03",
+  "cells": [
+   "CYC-2026",
+   "C03",
+   "Appraisal Year 2026",
+   "01/01/2026",
+   "31/12/2026",
+   "CYC-2025",
+   "02/01/2026",
+   "POL-2026",
+   "01/06/2026",
+   "02/05/2026",
+   "Year-End"
+  ],
+  "hash": "ce8e4c5126fd3e69"
+ },
+ {
+  "row": 21,
+  "key": "CYC-2026 | C04",
+  "cells": [
+   "CYC-2026",
+   "C04",
+   "Appraisal Year 2026",
+   "01/01/2026",
+   "31/12/2026",
+   "CYC-2025",
+   "02/01/2026",
+   "POL-2026",
+   "01/06/2026",
+   "02/05/2026",
+   "Year-End"
+  ],
+  "hash": "e65cc370696311e4"
+ },
+ {
+  "row": 22,
+  "key": "CYC-2026 | C05",
+  "cells": [
+   "CYC-2026",
+   "C05",
+   "Appraisal Year 2026",
+   "01/01/2026",
+   "31/12/2026",
+   "CYC-2025",
+   "02/01/2026",
+   "POL-2026",
+   "01/06/2026",
+   "02/05/2026",
+   "Year-End"
+  ],
+  "hash": "40caa37cb93a0804"
+ },
+ {
+  "row": 23,
+  "key": "Cả 5 chu kỳ 2026 chốt POL-2026 lúc kích hoạt 02/01/2026. Ngày khóa = ngày mở Mid-Year − 30 ngày = 02/05/2026. Số ngày khóa và Submit lại của POL-2026 khóa từ khi giao mục tiêu (tháng 1); tỷ lệ, số ngày gia hạn và hạn chấm tối đa của L1 khóa từ 01/10/2026 (sang Year-End); POL-2026 không tắt được tới khi các chu kỳ Closed. Tỷ lệ 2026 là 30 : 70 dù chu kỳ clone từ 2025 (20 : 80). 5 chu kỳ CYC-2025 đã Closed: bản demo dựng đủ dữ liệu của chu kỳ này (tính theo POL-2025, 20 : 80) cho cùng 43 người được đánh giá để xem lại và so sánh ở D7, D9; điểm 2025 do hệ thống tự tính, không ghi trong workbook.",
+  "cells": [
+   "Cả 5 chu kỳ 2026 chốt POL-2026 lúc kích hoạt 02/01/2026. Ngày khóa = ngày mở Mid-Year − 30 ngày = 02/05/2026. Số ngày khóa và Submit lại của POL-2026 khóa từ khi giao mục tiêu (tháng 1); tỷ lệ, số ngày gia hạn và hạn chấm tối đa của L1 khóa từ 01/10/2026 (sang Year-End); POL-2026 không tắt được tới khi các chu kỳ Closed. Tỷ lệ 2026 là 30 : 70 dù chu kỳ clone từ 2025 (20 : 80). 5 chu kỳ CYC-2025 đã Closed: bản demo dựng đủ dữ liệu của chu kỳ này (tính theo POL-2025, 20 : 80) cho cùng 43 người được đánh giá để xem lại và so sánh ở D7, D9; điểm 2025 do hệ thống tự tính, không ghi trong workbook."
+  ],
+  "hash": "b6e9f2b66933c673"
+ },
+ {
+  "row": 25,
+  "key": "C. Mốc thời gian 2026 (đã chốt, giống nhau ở 5 campus)",
+  "cells": [
+   "C. Mốc thời gian 2026 (đã chốt, giống nhau ở 5 campus)"
+  ],
+  "hash": "9bc938989cb4aa92"
+ },
+ {
+  "row": 26,
+  "key": "Mốc | Từ ngày",
+  "cells": [
+   "Mốc",
+   "Từ ngày",
+   "Đến ngày (hạn)",
+   "Actor",
+   "Sub-process",
+   "Ghi chú"
+  ],
+  "hash": "a45fdbe92a9d4060"
+ },
+ {
+  "row": 27,
+  "key": "Thiết lập master data và mở chu kỳ | 01/01/2026",
+  "cells": [
+   "Thiết lập master data và mở chu kỳ",
+   "01/01/2026",
+   "31/01/2026",
+   "Corporate HR, Campus HR",
+   "SP1, SP2, SP3",
+   "Kích hoạt chu kỳ thì template về New; campus bấm Apply ở 2.2 thì hệ thống giao mục tiêu ngay"
+  ],
+  "hash": "fd2075c5668e1a1d"
+ },
+ {
+  "row": 28,
+  "key": "Nhân viên xem và nộp mục tiêu | 01/02/2026",
+  "cells": [
+   "Nhân viên xem và nộp mục tiêu",
+   "01/02/2026",
+   "28/02/2026",
+   "Employee",
+   "SP4",
+   "Hạn nộp mục tiêu 28/02"
+  ],
+  "hash": "918ea16754a3cb9f"
+ },
+ {
+  "row": 29,
+  "key": "Cửa sổ điều chỉnh mục tiêu (campus còn đổi được bản đang dùng; mọi nhân viên của template Submit lại) | 01/02/2026",
+  "cells": [
+   "Cửa sổ điều chỉnh mục tiêu (campus còn đổi được bản đang dùng; mọi nhân viên của template Submit lại)",
+   "01/02/2026",
+   "01/05/2026",
+   "Campus HR, Corporate HR, Employee",
+   "SP2, SP3, SP4",
+   "Khóa từ 02/05 (30 ngày trước ngày mở Mid-Year, theo Appraisal Policy); nhân viên Submit lại trong 7 ngày (BR-39)"
+  ],
+  "hash": "9f83a6b1e6d3d618"
+ },
+ {
+  "row": 30,
+  "key": "Mid-Year: tự đánh giá | 01/06/2026",
+  "cells": [
+   "Mid-Year: tự đánh giá",
+   "01/06/2026",
+   "20/06/2026",
+   "Employee",
+   "SP5",
+   "Hạn để hệ thống nhắc; Submit trễ được tới hết 31/07 (BR-43)"
+  ],
+  "hash": "f6b6c64078823d56"
+ },
+ {
+  "row": 31,
+  "key": "Mid-Year: L1 chấm | 21/06/2026",
+  "cells": [
+   "Mid-Year: L1 chấm",
+   "21/06/2026",
+   "15/07/2026",
+   "L1 Manager",
+   "SP6",
+   "Hạn để hệ thống nhắc; L1 chấm trễ được tới hết 31/07 (BR-43)"
+  ],
+  "hash": "e0d9c6639ac9e47d"
+ },
+ {
+  "row": 32,
+  "key": "Mid-Year: Submit trễ, hết 31/07 hệ thống tự đóng Mid-Year | 16/07/2026",
+  "cells": [
+   "Mid-Year: Submit trễ, hết 31/07 hệ thống tự đóng Mid-Year",
+   "16/07/2026",
+   "31/07/2026",
+   "Employee, L1 Manager, System",
+   "SP5, SP6",
+   "Hết 31/07: rating Mid-Year khóa, goal sheet sang MY Completed; thiếu rating thì có cờ \"Mid-Year chưa hoàn tất\"; không chặn Year-End (BR-43)"
+  ],
+  "hash": "6134f7aa3ad07c26"
+ },
+ {
+  "row": 33,
+  "key": "Mid-Year: trao đổi bằng comment (chung và trên từng KPI) | 01/06/2026",
+  "cells": [
+   "Mid-Year: trao đổi bằng comment (chung và trên từng KPI)",
+   "01/06/2026",
+   "30/09/2026",
+   "Employee, L1 Manager, Campus HR, Corporate HR",
+   "SP5, SP6",
+   "Mở Year-End 01/10 thì hệ thống khóa comment, chỉ xem (BR-16)"
+  ],
+  "hash": "6cbd5da1186e9b5f"
+ },
+ {
+  "row": 34,
+  "key": "Year-End: tự đánh giá | 01/10/2026",
+  "cells": [
+   "Year-End: tự đánh giá",
+   "01/10/2026",
+   "31/10/2026",
+   "Employee",
+   "SP7",
+   "Campus HR gia hạn được tối đa số ngày làm việc của Appraisal Policy (POL-2026: 5 ngày, tới 06/11); quá hạn thì phần self tính 5B (BR-34)"
+  ],
+  "hash": "b35f2d8f232c5d77"
+ },
+ {
+  "row": 35,
+  "key": "Year-End: L1 chấm điểm | 01/11/2026",
+  "cells": [
+   "Year-End: L1 chấm điểm",
+   "01/11/2026",
+   "30/11/2026",
+   "L1 Manager",
+   "SP7",
+   "Chấm trễ được tới hết 15/12/2026 (hạn chấm tối đa của L1 ghi ở Appraisal Policy), không ai phải bấm gia hạn; hệ thống chỉ báo hạn và nhắc theo menu 8.4; quá hạn thì khóa (BR-44)"
+  ],
+  "hash": "af7d8ad4f3adb97e"
+ },
+ {
+  "row": 36,
+  "key": "Tính điểm và chuẩn hóa (calibration) | 01/12/2026",
+  "cells": [
+   "Tính điểm và chuẩn hóa (calibration)",
+   "01/12/2026",
+   "20/12/2026",
+   "System, Corporate HR",
+   "SP8",
+   "Chỉ chuẩn hóa người đã được L1 chấm xong; publish pool khi đủ người hoặc đã qua 15/12 (BR-44)"
+  ],
+  "hash": "f073ae31fdca3c9d"
+ },
+ {
+  "row": 37,
+  "key": "Công bố điểm cuối cùng | 21/12/2026",
+  "cells": [
+   "Công bố điểm cuối cùng",
+   "21/12/2026",
+   "31/12/2026",
+   "Corporate HR, Employee",
+   "SP8",
+   "Công bố trước 31/12"
+  ],
+  "hash": "cb04ca91aebf3780"
+ }
+]

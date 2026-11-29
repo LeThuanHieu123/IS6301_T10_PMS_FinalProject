@@ -1,0 +1,700 @@
+[
+ {
+  "row": 1,
+  "key": "Ví dụ tính điểm: Cao Minh Quân (EMP-022, Teacher, C01), template TPL-TCH",
+  "cells": [
+   "Ví dụ tính điểm: Cao Minh Quân (EMP-022, Teacher, C01), template TPL-TCH"
+  ],
+  "hash": "13f1b10519228b8e"
+ },
+ {
+  "row": 2,
+  "key": "Đổi ô vàng: tỷ lệ self (B5), Achievement (Manager) (cột I), mức self chọn (cột M), mức L1 chọn (cột O), mức chuẩn hóa (B4). Cột T là Achievement (Emp.), số nhân viên nhập khi tự đánh giá: chỉ để hệ thống gợi ý mức cho nhân viên, không vào công thức điểm. Cột U - AD là achievement range của rubric (để công thức gợi ý mức).",
+  "cells": [
+   "Đổi ô vàng: tỷ lệ self (B5), Achievement (Manager) (cột I), mức self chọn (cột M), mức L1 chọn (cột O), mức chuẩn hóa (B4). Cột T là Achievement (Emp.), số nhân viên nhập khi tự đánh giá: chỉ để hệ thống gợi ý mức cho nhân viên, không vào công thức điểm. Cột U - AD là achievement range của rubric (để công thức gợi ý mức)."
+  ],
+  "hash": "f007bf525a078f03"
+ },
+ {
+  "row": 4,
+  "key": "Mức chuẩn hóa áp dụng | Scale Down 15%",
+  "cells": [
+   "Mức chuẩn hóa áp dụng",
+   "Scale Down 15%",
+   "-0.15",
+   "(pool C01 được gợi ý -15%)"
+  ],
+  "hash": "a6dc37065a16ebff"
+ },
+ {
+  "row": 5,
+  "key": "Tỷ lệ Self : L1 | 0.3",
+  "cells": [
+   "Tỷ lệ Self : L1",
+   "0.3",
+   "0.7",
+   "(self : L1, lấy từ Appraisal Policy POL-2026, chỉ Corporate HR đặt ở menu 8.1; mặc định 30% : 70%)"
+  ],
+  "hash": "32e1ad900d3e2ad1"
+ },
+ {
+  "row": 7,
+  "key": "KRA | Trọng số KRA (W)",
+  "cells": [
+   "KRA",
+   "Trọng số KRA (W)",
+   "KPI",
+   "Tên KPI",
+   "Progress type",
+   "Trọng số KPI trong KRA (w)",
+   "Trọng số hiệu lực",
+   "Target",
+   "Achievement (Manager)",
+   "Progress",
+   "Rubric",
+   "Mức gợi ý (theo ô của L1)",
+   "Mức self chọn",
+   "Điểm self (S)",
+   "Mức L1 chọn",
+   "Điểm L1 (L)",
+   "Điểm KPI Year-End = S × self% + L × L1%",
+   "Y × w",
+   "Nhận xét L1",
+   "Achievement (Emp.)",
+   "From 5B",
+   "From 5A",
+   "From 4B",
+   "From 4A",
+   "From 3B",
+   "From 2B",
+   "From 2A",
+   "From 1B",
+   "From 1A",
+   "3A (đúng)"
+  ],
+  "hash": "81467e77ab932c81"
+ },
+ {
+  "row": 8,
+  "key": "Teaching Quality | 0.3",
+  "cells": [
+   "Teaching Quality",
+   "0.3",
+   "ACA-01",
+   "Classroom Observation Score",
+   "Percentage",
+   "0.6",
+   "0.18",
+   "80",
+   "86",
+   "107.5",
+   "Customized (Global)",
+   "2A",
+   "1B",
+   "9",
+   "2A",
+   "8",
+   "8.3",
+   "4.98",
+   "",
+   "93",
+   "-1000000000",
+   "70",
+   "75",
+   "85",
+   "95",
+   "100",
+   "105",
+   "115",
+   "130",
+   "100"
+  ],
+  "hash": "dca8e2829c78dc2b"
+ },
+ {
+  "row": 9,
+  "key": "Teaching Quality | 0.3 #2",
+  "cells": [
+   "Teaching Quality",
+   "0.3",
+   "ACA-02",
+   "Lesson Plan & Assessment On-time",
+   "Percentage",
+   "0.4",
+   "0.12",
+   "95",
+   "95",
+   "100",
+   "Default (Global)",
+   "3A",
+   "3A",
+   "6",
+   "3A",
+   "6",
+   "6.0",
+   "2.4",
+   "",
+   "95",
+   "-1000000000",
+   "70",
+   "75",
+   "85",
+   "95",
+   "100",
+   "105",
+   "115",
+   "130",
+   "100"
+  ],
+  "hash": "8b67a7ab091e9460"
+ },
+ {
+  "row": 10,
+  "key": "Student Outcomes | 0.35",
+  "cells": [
+   "Student Outcomes",
+   "0.35",
+   "ACA-03",
+   "Average Score Improvement",
+   "Number",
+   "0.6",
+   "0.21",
+   "0.5",
+   "0.9",
+   "0.9",
+   "Customized (Global)",
+   "2A",
+   "2A",
+   "8",
+   "2A",
+   "8",
+   "8",
+   "4.8",
+   "",
+   "0.9",
+   "-1000000000",
+   "-0.3",
+   "0",
+   "0.2",
+   "0.4",
+   "0.5",
+   "0.8",
+   "1",
+   "1.2",
+   "0.5"
+  ],
+  "hash": "152840066a17c107"
+ },
+ {
+  "row": 11,
+  "key": "Student Outcomes | 0.35 #2",
+  "cells": [
+   "Student Outcomes",
+   "0.35",
+   "ACA-04",
+   "Students in Top Band",
+   "Percentage",
+   "0.4",
+   "0.14",
+   "30",
+   "33",
+   "110.0",
+   "Default (Global)",
+   "2A",
+   "1B",
+   "9",
+   "2A",
+   "8",
+   "8.3",
+   "3.32",
+   "",
+   "35",
+   "-1000000000",
+   "70",
+   "75",
+   "85",
+   "95",
+   "100",
+   "105",
+   "115",
+   "130",
+   "100"
+  ],
+  "hash": "be5f629de8ab4240"
+ },
+ {
+  "row": 12,
+  "key": "Parent & Student Engagement | 0.15",
+  "cells": [
+   "Parent & Student Engagement",
+   "0.15",
+   "COM-01",
+   "Parent Satisfaction",
+   "Number",
+   "0.6",
+   "0.09",
+   "4.2",
+   "4.5",
+   "4.5",
+   "Customized (Global)",
+   "2A",
+   "2A",
+   "8",
+   "2A",
+   "8",
+   "8",
+   "4.8",
+   "",
+   "4.5",
+   "-1000000000",
+   "3.2",
+   "3.5",
+   "3.8",
+   "4",
+   "4.2",
+   "4.4",
+   "4.6",
+   "4.8",
+   "4.2"
+  ],
+  "hash": "db3a49853466ae6d"
+ },
+ {
+  "row": 13,
+  "key": "Parent & Student Engagement | 0.15 #2",
+  "cells": [
+   "Parent & Student Engagement",
+   "0.15",
+   "COM-02",
+   "Parent Complaint Resolution",
+   "Percentage",
+   "0.4",
+   "0.06",
+   "95",
+   "90",
+   "94.736842",
+   "Default (Global)",
+   "4A",
+   "3A",
+   "6",
+   "3B",
+   "5",
+   "5.3",
+   "2.12",
+   "L1 đổi từ 4A lên 3B: 2 khiếu nại trễ do lỗi hệ thống email, không do giáo viên",
+   "95",
+   "-1000000000",
+   "70",
+   "75",
+   "85",
+   "95",
+   "100",
+   "105",
+   "115",
+   "130",
+   "100"
+  ],
+  "hash": "fb840359d339cd98"
+ },
+ {
+  "row": 14,
+  "key": "Professional Development | 0.1",
+  "cells": [
+   "Professional Development",
+   "0.1",
+   "COM-03",
+   "Professional Development Hours",
+   "Percentage",
+   "1",
+   "0.1",
+   "30",
+   "36",
+   "120",
+   "Default (Global)",
+   "1B",
+   "1B",
+   "9",
+   "1B",
+   "9",
+   "9",
+   "9",
+   "",
+   "36",
+   "-1000000000",
+   "70",
+   "75",
+   "85",
+   "95",
+   "100",
+   "105",
+   "115",
+   "130",
+   "100"
+  ],
+  "hash": "cb556b45d022d88f"
+ },
+ {
+  "row": 15,
+  "key": "Values & Behaviour (V&B) | 0.1",
+  "cells": [
+   "Values & Behaviour (V&B)",
+   "0.1",
+   "VB-01",
+   "Accountability",
+   "Number",
+   "0.4",
+   "0.04",
+   "4",
+   "4.5",
+   "4.5",
+   "Customized (Global)",
+   "2A",
+   "1B",
+   "9",
+   "2A",
+   "8",
+   "8.3",
+   "3.32",
+   "",
+   "4.8",
+   "-1000000000",
+   "2.5",
+   "3",
+   "3.5",
+   "3.75",
+   "4",
+   "4.5",
+   "4.75",
+   "5",
+   "4"
+  ],
+  "hash": "6d81177998919a19"
+ },
+ {
+  "row": 16,
+  "key": "Values & Behaviour (V&B) | 0.1 #2",
+  "cells": [
+   "Values & Behaviour (V&B)",
+   "0.1",
+   "VB-02",
+   "Communication & Teamwork",
+   "Number",
+   "0.2",
+   "0.02",
+   "4",
+   "4",
+   "4",
+   "Customized (Global)",
+   "3A",
+   "2A",
+   "8",
+   "3A",
+   "6",
+   "6.6",
+   "1.32",
+   "",
+   "4.5",
+   "-1000000000",
+   "2.5",
+   "3",
+   "3.5",
+   "3.75",
+   "4",
+   "4.5",
+   "4.75",
+   "5",
+   "4"
+  ],
+  "hash": "ebbb29e838d1ca23"
+ },
+ {
+  "row": 17,
+  "key": "Values & Behaviour (V&B) | 0.1 #3",
+  "cells": [
+   "Values & Behaviour (V&B)",
+   "0.1",
+   "VB-03",
+   "Respect & Integrity",
+   "Number",
+   "0.2",
+   "0.02",
+   "4",
+   "5",
+   "5",
+   "Customized (Global)",
+   "1A",
+   "1A",
+   "10",
+   "1A",
+   "10",
+   "10",
+   "2",
+   "",
+   "5",
+   "-1000000000",
+   "2.5",
+   "3",
+   "3.5",
+   "3.75",
+   "4",
+   "4.5",
+   "4.75",
+   "5",
+   "4"
+  ],
+  "hash": "0d851689eca0982b"
+ },
+ {
+  "row": 18,
+  "key": "Values & Behaviour (V&B) | 0.1 #4",
+  "cells": [
+   "Values & Behaviour (V&B)",
+   "0.1",
+   "VB-04",
+   "Punctuality",
+   "Percentage",
+   "0.2",
+   "0.02",
+   "97",
+   "95",
+   "97.938144",
+   "Default (Global)",
+   "3B",
+   "3B",
+   "5",
+   "3B",
+   "5",
+   "5",
+   "1",
+   "",
+   "95",
+   "-1000000000",
+   "70",
+   "75",
+   "85",
+   "95",
+   "100",
+   "105",
+   "115",
+   "130",
+   "100"
+  ],
+  "hash": "2d10ed3496133fc6"
+ },
+ {
+  "row": 20,
+  "key": "Điểm KRA = Σ(điểm KPI × trọng số KPI trong KRA). Hiển thị đã làm tròn, back-end giữ số lẻ",
+  "cells": [
+   "Điểm KRA = Σ(điểm KPI × trọng số KPI trong KRA). Hiển thị đã làm tròn, back-end giữ số lẻ"
+  ],
+  "hash": "36e236b2f9901026"
+ },
+ {
+  "row": 21,
+  "key": "KRA | Trọng số KRA (W) #2",
+  "cells": [
+   "KRA",
+   "Trọng số KRA (W)",
+   "Tổng w trong KRA",
+   "Điểm self KRA",
+   "Điểm L1 KRA",
+   "Điểm KRA Year-End",
+   "Rating KRA hiển thị",
+   "Điểm KRA × W"
+  ],
+  "hash": "66c09ae42ab139d1"
+ },
+ {
+  "row": 22,
+  "key": "Teaching Quality | 0.3 #3",
+  "cells": [
+   "Teaching Quality",
+   "0.3",
+   "1",
+   "7.8",
+   "7.2",
+   "7.38",
+   "2B",
+   "2.214"
+  ],
+  "hash": "ee617390dab0bf3e"
+ },
+ {
+  "row": 23,
+  "key": "Student Outcomes | 0.35 #3",
+  "cells": [
+   "Student Outcomes",
+   "0.35",
+   "1",
+   "8.4",
+   "8",
+   "8.12",
+   "2A",
+   "2.842"
+  ],
+  "hash": "7fa6e16fd4cf496f"
+ },
+ {
+  "row": 24,
+  "key": "Parent & Student Engagement | 0.15 #3",
+  "cells": [
+   "Parent & Student Engagement",
+   "0.15",
+   "1",
+   "7.2",
+   "6.8",
+   "6.92",
+   "2B",
+   "1.038"
+  ],
+  "hash": "dd5e2ec635034ad2"
+ },
+ {
+  "row": 25,
+  "key": "Professional Development | 0.1 #2",
+  "cells": [
+   "Professional Development",
+   "0.1",
+   "1",
+   "9",
+   "9",
+   "9",
+   "1B",
+   "0.9"
+  ],
+  "hash": "93961bec48537b29"
+ },
+ {
+  "row": 26,
+  "key": "Values & Behaviour (V&B) | 0.1 #5",
+  "cells": [
+   "Values & Behaviour (V&B)",
+   "0.1",
+   "1",
+   "8.2",
+   "7.4",
+   "7.64",
+   "2A",
+   "0.764"
+  ],
+  "hash": "3cf3999dfcac7ffb"
+ },
+ {
+  "row": 28,
+  "key": "Tổng trọng số KRA (phải = 100%)",
+  "cells": [
+   "Tổng trọng số KRA (phải = 100%)",
+   "",
+   "1.0"
+  ],
+  "hash": "47851fc7fdf27041"
+ },
+ {
+  "row": 29,
+  "key": "Điểm self tổng = Σ(điểm self KRA × W)",
+  "cells": [
+   "Điểm self tổng = Σ(điểm self KRA × W)",
+   "",
+   "8.08"
+  ],
+  "hash": "20e93e8ac2eb8504"
+ },
+ {
+  "row": 30,
+  "key": "Điểm L1 tổng = Σ(điểm L1 KRA × W)",
+  "cells": [
+   "Điểm L1 tổng = Σ(điểm L1 KRA × W)",
+   "",
+   "7.62"
+  ],
+  "hash": "48478920854c670d"
+ },
+ {
+  "row": 31,
+  "key": "Điểm Year-End trước chuẩn hóa = Σ(điểm KRA Year-End × W)",
+  "cells": [
+   "Điểm Year-End trước chuẩn hóa = Σ(điểm KRA Year-End × W)",
+   "",
+   "7.758"
+  ],
+  "hash": "8146e2dcfa706e88"
+ },
+ {
+  "row": 32,
+  "key": "Kiểm tra: self% × điểm self tổng + L1% × điểm L1 tổng (phải bằng dòng trên)",
+  "cells": [
+   "Kiểm tra: self% × điểm self tổng + L1% × điểm L1 tổng (phải bằng dòng trên)",
+   "",
+   "7.758"
+  ],
+  "hash": "d5ae097699e87bed"
+ },
+ {
+  "row": 33,
+  "key": "Rating Year-End trước chuẩn hóa (hiển thị)",
+  "cells": [
+   "Rating Year-End trước chuẩn hóa (hiển thị)",
+   "",
+   "2A"
+  ],
+  "hash": "154999fc3d646d51"
+ },
+ {
+  "row": 34,
+  "key": "Mức chuẩn hóa",
+  "cells": [
+   "Mức chuẩn hóa",
+   "",
+   "-0.15"
+  ],
+  "hash": "5646928a65473d98"
+ },
+ {
+  "row": 35,
+  "key": "Điểm sau chuẩn hóa (số lẻ) = MIN(10, MAX(1, điểm Year-End × (1 + mức)))",
+  "cells": [
+   "Điểm sau chuẩn hóa (số lẻ) = MIN(10, MAX(1, điểm Year-End × (1 + mức)))",
+   "",
+   "6.5943"
+  ],
+  "hash": "038ddb6f8e39aff2"
+ },
+ {
+  "row": 36,
+  "key": "Final rating (làm tròn để chốt)",
+  "cells": [
+   "Final rating (làm tròn để chốt)",
+   "",
+   "2B"
+  ],
+  "hash": "037ceda4fa7a3014"
+ },
+ {
+  "row": 37,
+  "key": "Nếu thiếu self rating (BR-34): self% × 1 + L1% × điểm L1 tổng",
+  "cells": [
+   "Nếu thiếu self rating (BR-34): self% × 1 + L1% × điểm L1 tổng",
+   "",
+   "5.634"
+  ],
+  "hash": "5e9448e4c804ef2a"
+ },
+ {
+  "row": 38,
+  "key": "Rating Year-End khi thiếu self rating",
+  "cells": [
+   "Rating Year-End khi thiếu self rating",
+   "",
+   "3A"
+  ],
+  "hash": "7e8f141c269468ac"
+ },
+ {
+  "row": 40,
+  "key": "Kết quả mặc định: self 8.08, L1 7.62 → Year-End 7.758 (2A) → pool C01 -15% → 6.5943 (2B). Thiếu self: 5.634 (3A). Điểm tổng luôn cộng từ số lẻ, không từ KRA đã làm tròn (BR-21).",
+  "cells": [
+   "Kết quả mặc định: self 8.08, L1 7.62 → Year-End 7.758 (2A) → pool C01 -15% → 6.5943 (2B). Thiếu self: 5.634 (3A). Điểm tổng luôn cộng từ số lẻ, không từ KRA đã làm tròn (BR-21)."
+  ],
+  "hash": "e83c26f304307166"
+ }
+]

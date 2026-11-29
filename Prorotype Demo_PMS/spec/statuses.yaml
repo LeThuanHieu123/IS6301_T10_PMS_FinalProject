@@ -1,0 +1,139 @@
+# Status machines, normalized by hand from xlsx Status_Catalog (v9.2) and the BR they cite. Plan 3.2, 4 (state_machine).
+# The backend state machine is generated from / checked against this file: a transition that is not listed here is an error.
+# Every state lists its Status_Catalog row as source (key "Entity | Status"); check_drift stamps the hashes.
+# actor: CHR = Corporate HR, CAHR = Campus HR, L1 = L1 Manager (or backup / new L1, BR-45), EMP = Employee, SYS = System (job / system task).
+# `note` = interpretation not written literally in the source.
+
+KPI:
+  states: [Draft, Active, Inactive]
+  source_keys: ["KPI | Draft", "KPI | Active", "KPI | Inactive"]
+  transitions:
+    - {from: "-", to: Draft, event: create_kpi, actor: CHR, owner: INC-3, br: [BR-42.1]}
+    - {from: [Draft, Inactive], to: Active, event: activate_kpi, actor: CHR, owner: INC-3, br: [BR-42.1], note: "Inactive → Active: bật / tắt KPI là thao tác thường của Corporate HR khi quản lý library (decision 0014 B2, CR-014 mục 1). Status_Catalog ghi Status kế tiếp của Inactive là '-'; BA lead chốt vẫn bật lại được, không đổi docx / xlsx. Ví dụ ACA-06."}
+    - {from: Active, to: Inactive, event: inactivate_kpi, actor: CHR, owner: INC-3, br: [BR-42.2], guard: "KPI không nằm trong template Published nào"}
+
+KRA:
+  states: [Active, Inactive]
+  source_keys: []      # Status_Catalog không có dòng KRA; status Active / Inactive ở Entity_Overview E07 và Data_Dictionary KRA.status
+  transitions:
+    - {from: "-", to: Active, event: create_kra, actor: CHR, owner: INC-3, br: [BR-42.1], note: "KRA mới luôn Active (Data_Dictionary KRA.status, ví dụ Active)."}
+    - {from: Active, to: Inactive, event: inactivate_kra, actor: CHR, owner: INC-3, br: [BR-42.1, BR-42.2], guard: "không KPI nào của KRA nằm trong template Published", note: "Bật / tắt KRA là thao tác thường (decision 0014 B2). Tự diễn giải (CR-014 mục 1): chặn như KPI (BR-42.2); KRA Inactive không thêm được vào template, không tạo KPI mới trong đó, template có KRA Inactive chưa Publish được."}
+    - {from: Inactive, to: Active, event: activate_kra, actor: CHR, owner: INC-3, br: [BR-42.1], note: "Decision 0014 B2."}
+
+Template:
+  states: [Draft, Published, Revoked]
+  source_keys: ["Template | Draft", "Template | Published", "Template | Revoked"]
+  transitions:
+    - {from: "-", to: Draft, event: create_template, actor: CHR, owner: INC-3, br: [BR-38.1, BR-04.1]}
+    - {from: Draft, to: Published, event: publish_template, actor: CHR, owner: INC-3, br: [BR-38.6, BR-02.2], guard: "2 tầng trọng số 100%, mọi KPI Active, rubric đúng quy tắc range"}
+    - {from: Published, to: Revoked, event: revoke_template, actor: CHR, owner: INC-3, br: [BR-38.2, BR-41.4]}
+    - {from: Revoked, to: Published, event: publish_template, actor: CHR, owner: INC-3, br: [BR-38.6], guard: "như publish lần đầu; version + 1; mọi campus về New"}
+    - {from: Draft, to: "(xóa)", event: delete_template, actor: CHR, owner: INC-3, br: [BR-38.7], guard: "chưa có goal sheet được Submit (BR-38.8)", note: "Chỉ gặp ở dữ liệu seed: trước S-TPL2026, 7 template Draft đã có goal sheet 2025 giao từ đó (decision 0009 F3), nên không xóa được để giữ lịch sử (G4.5)."}
+    - {from: Revoked, to: "(xóa)", event: delete_template, actor: CHR, owner: INC-3, br: [BR-38.7, BR-38.8], guard: "chưa có nhân viên nào Submit goal giao từ template, kể cả goal sheet đã Submit rồi bị áp lại về Assigned", note: "Goal sheet Assigned giao từ template về Exception chưa có template (Goal Sheet delete_template; decision 0021 B1)."}
+
+Rubric:
+  states: [Default, Customized]
+  source_keys: ["Rubric | Default", "Rubric | Customized"]
+  transitions:
+    - {from: "-", to: Default, event: create_template_line, actor: SYS, owner: INC-3, br: [BR-04.1]}
+    - {from: "-", to: Default, event: create_template, actor: SYS, owner: INC-3, br: [BR-04.1], note: "Rubric chung của template, sinh cùng template (CR-011, DR-47). Sửa / reset rubric chung dùng các bước dưới như rubric của KPI."}
+    - {from: Default, to: Customized, event: save_rubric_edit, actor: CHR, owner: INC-3, br: [BR-06.1]}
+    - {from: Customized, to: Customized, event: reset_partial, actor: CHR, owner: INC-3, br: [BR-07.1]}
+    - {from: Customized, to: Default, event: reset_both, actor: CHR, owner: INC-3, br: [BR-07.1]}
+    - {from: Default, to: Customized, event: apply_campus_version, actor: CAHR, owner: INC-4, br: [BR-06.2, BR-10.3], note: "Rubric của bản campus thành Customized khi Campus HR Apply bản đã được duyệt (v19, decision 0022 B2; v18: lúc duyệt)."}
+
+Campus Template:
+  states: [New, Applied, Waiting Approval, Approved, Rejected, Revoked]
+  source_keys: ["Campus Template | New", "Campus Template | Applied", "Campus Template | Waiting Approval", "Campus Template | Approved", "Campus Template | Rejected", "Campus Template | Revoked"]
+  note: "v18 (CR-018, decision 0018 B2): bỏ Withdrawn; Withdrawn là status của Campus Request. v19 (CR-020, decision 0022 B2): một bản ghi cho mỗi template + campus + chu kỳ; Applied = đang dùng bản đã Apply (nguyên bản gốc hoặc có phần riêng), Approved = đã duyệt, chờ Apply."
+  transitions:
+    - {from: "-", to: New, event: publish_template, actor: SYS, owner: INC-3, br: [BR-38.6, BR-38.9], note: "Publish lần đầu tạo bản ghi campus status New cho mọi campus trong Cơ sở áp dụng (v18), trong chu kỳ mới nhất đang chạy của campus (v19). Campus được thêm vào Cơ sở áp dụng lúc Revoked cũng đi đường này ở lần publish sau."}
+    - {from: "-", to: New, event: activate_cycle, actor: SYS, owner: INC-4, br: [BR-40.7], note: "v19 (decision 0022 B2): kích hoạt chu kỳ (chốt policy) thì mọi template Published áp cho campus có bản ghi New trong chu kỳ đó, mang sẵn bản đang dùng của chu kỳ trước (chưa có thì bắt đầu từ bản gốc mới nhất)."}
+    - {from: Revoked, to: New, event: publish_template, actor: SYS, owner: INC-4, br: [BR-41.5, BR-38.10], guard: "campus còn trong Cơ sở áp dụng; campus đã bị bỏ thì giữ Revoked (BR-38.10)", note: "Publish lại chỉ làm được khi template đang Revoked (BR-38.2), lúc đó mọi campus đang Revoked. Status_Catalog còn ghi Applied / Approved / Rejected → New: đó là đi qua Revoked rồi về New."}
+    - {from: [New, Applied, Approved, Rejected], to: Applied, event: apply_campus_version, actor: CAHR, owner: INC-4, br: [BR-39.2, BR-39.10, BR-40.4, BR-40.6, BR-40.7], guard: "trước ngày khóa; New: theo hết version mới, Apply nguyên bản gốc hoặc bản mang sang; Applied có phần riêng: Apply nguyên bản gốc (bỏ phần riêng); Approved: Apply bản đã duyệt hoặc nguyên bản gốc; Rejected: Apply nguyên bản gốc", note: "v19 (decision 0022 B1, B2): nút Apply ở menu 2.2 chính là Apply Template Library to Employee (SP2); bản đó thành bản đang dùng và hệ thống tự giao mục tiêu (Goal Sheet auto_assign_goal, reapply_template). Bỏ đường New → Approved của v18."}
+    - {from: [New, Applied, Approved, Rejected], to: Waiting Approval, event: send_for_approval, actor: CAHR, owner: INC-4, br: [BR-02.3, BR-40.5, BR-39.6, BR-41.6], guard: "2 tầng 100%, range đúng quy tắc; trước ngày khóa; chưa có yêu cầu đang chờ (đang Waiting Approval thì không có bước này)"}
+    - {from: Waiting Approval, to: Approved, event: approve_request, actor: CHR, owner: INC-4, br: [BR-10.3, BR-39.6, BR-39.2], guard: "trước ngày khóa", note: "v19 (decision 0022 B2, B5): bản đang dùng chưa đổi; hệ thống báo Campus HR (REQUEST_APPROVED); Campus HR bấm Apply mới dùng."}
+    - {from: Waiting Approval, to: Rejected, event: reject_request, actor: CHR, owner: INC-4, br: [BR-11.1], guard: "bắt buộc lý do"}
+    - {from: Waiting Approval, to: Rejected, event: lock_date_reached, actor: SYS, owner: INC-4, br: [BR-39.7], note: "Lý do tự điền, báo Campus HR."}
+    - {from: Waiting Approval, to: "(status trước khi gửi)", event: withdraw_request, actor: CAHR, owner: INC-4, br: [BR-41.3]}
+    - {from: [New, Applied, Waiting Approval, Approved, Rejected], to: Revoked, event: revoke_template, actor: SYS, owner: INC-4, br: [BR-41.4], note: "v18: mọi campus thành Revoked, kể cả campus đang chờ (yêu cầu đang chờ thành Withdrawn, xem Campus Request)."}
+
+Campus Request:
+  states: [Waiting Approval, Approved, Rejected, Withdrawn]
+  source_keys: ["Campus Request | Waiting Approval", "Campus Request | Approved", "Campus Request | Rejected", "Campus Request | Withdrawn"]
+  note: "v18 (CR-018, decision 0018 B2): status riêng của yêu cầu. Ba status đầu trùng tên với status của template ở campus."
+  transitions:
+    - {from: "-", to: Waiting Approval, event: send_for_approval, actor: CAHR, owner: INC-4, br: [BR-41.1, BR-41.6], guard: "template ở campus chưa có yêu cầu đang chờ"}
+    - {from: Waiting Approval, to: Approved, event: approve_request, actor: CHR, owner: INC-4, br: [BR-10.3, BR-39.6]}
+    - {from: Waiting Approval, to: Rejected, event: reject_request, actor: CHR, owner: INC-4, br: [BR-11.1]}
+    - {from: Waiting Approval, to: Rejected, event: lock_date_reached, actor: SYS, owner: INC-4, br: [BR-39.7], note: "Lý do tự điền 'Đã tới ngày khóa điều chỉnh mục tiêu'."}
+    - {from: Waiting Approval, to: Withdrawn, event: withdraw_request, actor: CAHR, owner: INC-4, br: [BR-41.3]}
+    - {from: Waiting Approval, to: Withdrawn, event: revoke_template, actor: SYS, owner: INC-4, br: [BR-41.4], note: "Lý do tự điền 'Corporate HR đã revoke template', báo Campus HR."}
+
+Appraisal Cycle:
+  states: [Draft, Active, Mid-Year, Year-End, Normalization, Published, Closed]
+  source_keys: ["Appraisal Cycle | Draft", "Appraisal Cycle | Active", "Appraisal Cycle | Mid-Year", "Appraisal Cycle | Year-End", "Appraisal Cycle | Normalization", "Appraisal Cycle | Published", "Appraisal Cycle | Closed"]
+  transitions:
+    - {from: "-", to: Draft, event: create_or_clone_cycle, actor: "CAHR, CHR", owner: INC-2, br: [BR-35.5], note: "v13 (CR-009, DR-45): Corporate HR cũng tạo / clone cho mọi campus."}
+    - {from: Draft, to: Active, event: activate_cycle, actor: "CAHR, CHR", owner: INC-2, br: [BR-35.5], guard: "có policy Active cho campus + năm; chốt policy_code; campus chưa có chu kỳ khác đang chạy cùng năm (DR-41)"}
+    - {from: Active, to: Mid-Year, event: date_my_start, actor: SYS, owner: INC-2, br: [], note: "Job theo mốc ngày mở Mid-Year của chu kỳ (01/06/2026)."}
+    - {from: Mid-Year, to: Year-End, event: date_ye_start, actor: SYS, owner: INC-2, br: [BR-16.4], note: "Job 01/10; đồng thời khóa comment Mid-Year (INC-6 gắn hành vi)."}
+    - {from: Year-End, to: Normalization, event: date_norm_start, actor: SYS, owner: INC-2, br: [], note: "Job 01/12 (Notify Corp HR to start Normalization). Thông báo một lần ngày 01/12 (Q-09 chốt 10/11/2026, DR-26)."}
+    - {from: Normalization, to: Published, event: publish_pool, actor: CHR, owner: INC-8, br: [BR-24.1, BR-44.5], note: "Một pool = một campus = một chu kỳ."}
+    - {from: Published, to: Closed, event: close_cycle, actor: CHR, owner: INC-8, br: [BR-39.9], note: "Q-06 (chốt 10/11/2026): Corporate HR bấm Đóng chu kỳ ở menu 8.2 khi mọi pool đã publish (PM-41)."}
+
+Appraisal Policy:
+  states: [Inactive, Active]
+  source_keys: ["Appraisal Policy | Inactive", "Appraisal Policy | Active"]
+  transitions:
+    - {from: "-", to: Inactive, event: create_or_clone_policy, actor: CHR, owner: INC-2, br: [BR-35.2]}
+    - {from: Inactive, to: Active, event: toggle_on, actor: CHR, owner: INC-2, br: [BR-35.3], guard: "không trùng campus với policy Active khác cùng năm"}
+    - {from: Active, to: Inactive, event: toggle_off, actor: CHR, owner: INC-2, br: [BR-35.8], guard: "không còn chu kỳ chưa Closed đã chốt policy"}
+    - {from: [Inactive, Active], to: "(xóa)", event: delete_policy, actor: CHR, owner: INC-2, br: [BR-35.8], guard: "chưa chu kỳ nào chốt policy (docx 5.1.2: chỉ xóa policy chưa chu kỳ nào dùng)"}
+
+Goal Sheet:
+  states: [Exception, Assigned, Goal Submitted, MY Self-Rated, MY Manager-Rated, MY Completed, YE Self-Rated, YE Self-Missing, YE Manager-Rated, YE Manager-Missing, Pre-Normalized, Normalized, Published]
+  source_keys: ["Goal Sheet | Exception", "Goal Sheet | Assigned", "Goal Sheet | Goal Submitted", "Goal Sheet | MY Self-Rated", "Goal Sheet | MY Manager-Rated", "Goal Sheet | MY Completed", "Goal Sheet | YE Self-Rated", "Goal Sheet | YE Self-Missing", "Goal Sheet | YE Manager-Rated", "Goal Sheet | YE Manager-Missing", "Goal Sheet | Pre-Normalized", "Goal Sheet | Normalized", "Goal Sheet | Published"]
+  flags: ["Mid-Year chưa hoàn tất (BR-43.4)", "Thiếu self-rating (BR-34.2)", "Thiếu L1 rating (BR-44.3)"]
+  transitions:
+    - {from: "-", to: Assigned, event: auto_assign_goal, actor: SYS, owner: INC-5, br: [BR-13.1, BR-39.1, BR-39.10], note: "Chạy ngay khi Campus HR bấm Apply ở menu 2.2 (Apply Template Library to Employee, docx Phụ lục A: SP2 Apply → SP3 Automatically Assign Goal; v19, decision 0022 B1). Người mà template của campus chưa Apply thì chưa giao (không goal sheet)."}
+    - {from: "-", to: Exception, event: auto_assign_goal, actor: SYS, owner: INC-5, br: [BR-14.1, BR-14.2, BR-39.10], guard: "không có template hoặc trùng template", note: "Mỗi lần campus Apply, hệ thống rà cả campus trong chu kỳ; chưa có template thì báo Corporate HR và Campus HR (v19, decision 0022 B4)."}
+    - {from: "-", to: Assigned, event: hrms_new_employee, actor: SYS, owner: INC-5, br: [BR-13.2, BR-13.3, BR-39.1], guard: "sau lần giao đầu của campus; HRMS đưa hồ sơ mới vào PMS tới hết ngày đóng Mid-Year (31/07); Active, pms_eligible = Y, đã có tài khoản; chưa có goal sheet của chu kỳ; khớp đúng một template", note: "Không cần Campus HR bấm Apply; người vào sau 31/07 không có goal sheet (BR-13.3). CR004_1 finding 2."}
+    - {from: "-", to: Exception, event: hrms_new_employee, actor: SYS, owner: INC-5, br: [BR-13.2, BR-14.1, BR-14.2], guard: "như dòng trên nhưng không có template hoặc trùng template"}
+    - {from: "-", to: Assigned, event: create_account, actor: SYS, owner: INC-5, br: [BR-13.2, BR-13.3, BR-39.1], guard: "sau lần giao đầu của campus; Corporate HR tạo tài khoản (menu 8.3) tới hết 31/07 cho người đã Active, pms_eligible = Y; chưa có goal sheet của chu kỳ; khớp đúng một template", note: "Tự diễn giải (CR004_2 finding 1): hồ sơ từ HRMS vào trước, tài khoản tạo sau, nên người mới được giao goal sheet vào ngày đủ cả ba điều kiện lần đầu (Active, eligible, có tài khoản), miễn là tới hết 31/07. Ví dụ: HRMS đưa giáo viên A vào 15/06, tài khoản tạo 16/06 → giao 16/06, hạn nhắc 23/06."}
+    - {from: "-", to: Exception, event: create_account, actor: SYS, owner: INC-5, br: [BR-13.2, BR-14.1, BR-14.2], guard: "như dòng trên nhưng không có template hoặc trùng template"}
+    - {from: "-", to: Assigned, event: becomes_eligible, actor: SYS, owner: INC-5, br: [BR-13.1, BR-13.2, BR-39.1], guard: "sau lần giao đầu của campus, tới hết 31/07: tài khoản được mở khóa (menu 8.3) hoặc chức danh bật PMS eligible = Y (menu 7) làm người đó đủ điều kiện; chưa có goal sheet của chu kỳ; khớp đúng một template đã Apply", note: "v19 (decision 0022 B1): menu 3 không còn nút Apply để giao người này, hệ thống tự giao (G4.5 F6)."}
+    - {from: "-", to: Exception, event: becomes_eligible, actor: SYS, owner: INC-5, br: [BR-13.2, BR-14.1, BR-14.2], guard: "như dòng trên nhưng không có template hoặc trùng template"}
+    - {from: Exception, to: Assigned, event: manual_reassign_goal, actor: "CAHR, CHR", owner: INC-5, br: [BR-14.1], note: "Chỉ giao được tới hết 31/07 (Q-07 chốt 10/11/2026, DR-24). Corporate HR giao lại goal sheet của Campus HR (PM-16, DR-29, BR-14.1 vế Corporate HR); Campus HR giao lại các goal sheet khác của campus mình."}
+    - {from: Exception, to: Assigned, event: auto_assign_goal, actor: SYS, owner: INC-5, br: [BR-14.2, BR-39.10], note: "Chạy khi campus Apply ở 2.2 một template khớp người đó (sau khi Corporate HR bổ sung template, docx 4.2: quay lại SP1; v19, decision 0022 B1)."}
+    - {from: Assigned, to: Goal Submitted, event: submit_goal, actor: EMP, owner: INC-5, br: [BR-15.1], guard: "đã mở rubric của mọi KPI"}
+    - {from: [Assigned, Goal Submitted], to: Assigned, event: reapply_template, actor: SYS, owner: INC-5, br: [BR-39.4], guard: "trong cửa sổ điều chỉnh; bản đang dùng của campus đổi và mục tiêu trên goal sheet đổi (KRA, KPI, trọng số, target, thuộc tính, rubric, tên)", note: "Bản mới mà mục tiêu không đổi: chỉ ghi bản mới vào goal sheet và History, giữ status, không phải Submit lại (decision 0021 B2)."}
+    - {from: Assigned, to: Exception, event: delete_template, actor: SYS, owner: INC-5, br: [BR-38.7, BR-14.2], guard: "Corporate HR xóa template Revoked mà goal sheet được giao từ đó (chưa ai Submit)", note: "Bỏ dòng mục tiêu, template, bản lúc giao, hạn nộp; báo Corporate HR và Campus HR (NO_TEMPLATE); hết Exception khi campus Apply ở 2.2 một template khớp (decision 0021 B1, 0022 B6)."}
+    - {from: Goal Submitted, to: MY Self-Rated, event: submit_my_self, actor: EMP, owner: INC-6, br: [BR-43.1], guard: "chu kỳ Mid-Year, tới hết 31/07"}
+    - {from: MY Self-Rated, to: MY Manager-Rated, event: submit_my_l1, actor: L1, owner: INC-6, br: [BR-43.1, BR-43.2, BR-45.2], guard: "tới hết 31/07"}
+    - {from: [Assigned, Goal Submitted, MY Self-Rated, MY Manager-Rated], to: MY Completed, event: date_my_close, actor: SYS, owner: INC-6, br: [BR-43.3, BR-43.4, BR-43.6], note: "Hết 31/07; goal sheet còn Assigned thì hệ thống nộp mục tiêu thay (người nộp 'Hệ thống nộp thay') rồi sang MY Completed; thiếu self hoặc L1 rating thì gắn cờ; Exception giữ nguyên."}
+    - {from: MY Completed, to: YE Self-Rated, event: submit_ye_self, actor: EMP, owner: INC-7, br: [BR-19.1, BR-34.1], guard: "chu kỳ Year-End, tới hết hạn (31/10 hoặc hạn đã gia hạn)"}
+    - {from: MY Completed, to: YE Self-Missing, event: date_self_due_passed, actor: SYS, owner: INC-7, br: [BR-34.2], note: "Hết hạn của từng người (31/10 hoặc hạn gia hạn); self = 5B mọi KPI."}
+    - {from: [YE Self-Rated, YE Self-Missing], to: YE Manager-Rated, event: submit_ye_l1, actor: L1, owner: INC-7, br: [BR-19.1, BR-44.1, BR-45.3], guard: "tới hết hạn chấm tối đa của policy", note: "L1 chấm Year-End sau khi self đã Submit hoặc đã bị tính 5B (theo thứ tự status của Status_Catalog)."}
+    - {from: YE Manager-Rated, to: Pre-Normalized, event: calculate_score_pre_normalization, actor: SYS, owner: INC-7, br: [BR-32.3, BR-20.2, BR-33.1], note: "Căn cứ docx 4.10: hai system task ở lane L1 vì được kích hoạt ngay khi L1 nộp điểm. YE Manager-Rated chỉ tồn tại thoáng qua; D1 đếm người L1 đã chấm theo Pre-Normalized trở đi."}
+    - {from: [YE Self-Rated, YE Self-Missing], to: YE Manager-Missing, event: date_l1_max_passed, actor: SYS, owner: INC-7, br: [BR-44.3]}
+    - {from: [Pre-Normalized, Normalized], to: Normalized, event: recalculate_rating_score, actor: SYS, owner: INC-8, br: [BR-32.4, BR-22.1, BR-23.1]}
+    - {from: Normalized, to: Published, event: publish_pool, actor: CHR, owner: INC-8, br: [BR-24.1, BR-44.5], note: "Pre-Normalized chỉ đi tiếp sang Normalized (Status_Catalog); muốn giữ nguyên điểm thì chọn No Change 0% (TS-15)."}
+
+Normalization Record:
+  states: [Draft, Applied, Confirmed]
+  source_keys: ["Normalization Record | Draft", "Normalization Record | Applied", "Normalization Record | Confirmed"]
+  transitions:
+    - {from: "-", to: Draft, event: choose_level, actor: CHR, owner: INC-8, br: [BR-23.1, BR-24.2]}
+    - {from: Draft, to: Applied, event: recalculate_rating_score, actor: SYS, owner: INC-8, br: [BR-32.4]}
+    - {from: Applied, to: Draft, event: redo, actor: CHR, owner: INC-8, br: [BR-23.1]}
+    - {from: Applied, to: Confirmed, event: publish_pool, actor: SYS, owner: INC-8, br: [], note: "Status_Catalog: Satisfied? = Yes. Theo nguyên tắc của BA lead, Yes / No ở BPMN là sự hài lòng của con người, không phải nút. Q-05 chốt 10/11/2026 (DR-23): hệ thống đặt Confirmed khi Corporate HR publish pool."}
+
+User Account:
+  states: [Active, Locked]
+  source_keys: ["User Account | Active / Locked"]
+  transitions:
+    - {from: "-", to: Active, event: create_account, actor: "CHR, CAHR", owner: INC-1, br: [BR-30.2], note: "Menu 8.3: tạo tài khoản. Campus HR: nhân viên campus mình (DR-46)."}
+    - {from: Active, to: Locked, event: lock_account, actor: "CHR, CAHR", owner: INC-1, br: [BR-30.2], note: "Menu 8.3: Corporate HR khóa tài khoản; Campus HR khóa tài khoản campus mình, trừ Corporate HR và nhân sự cấp cao (DR-46)."}
+    - {from: Active, to: Locked, event: employee_inactive, actor: SYS, owner: INC-1, br: [BR-30.3], note: "Q-12 (BA lead 10/11/2026): hệ thống tự khóa khi HRMS chuyển nhân viên sang Inactive."}
+    - {from: Locked, to: Active, event: unlock_account, actor: "CHR, CAHR", owner: INC-1, br: [BR-30.2], note: "Q-12: Corporate HR mở khóa tay ở 8.3; chỉ khi nhân viên còn Active. Campus HR: như khóa (DR-46)."}

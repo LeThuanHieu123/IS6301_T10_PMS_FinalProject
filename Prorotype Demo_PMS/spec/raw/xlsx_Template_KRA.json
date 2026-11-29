@@ -1,0 +1,543 @@
+[
+ {
+  "row": 1,
+  "key": "Template KRA line: trọng số KRA trong template",
+  "cells": [
+   "Template KRA line: trọng số KRA trong template"
+  ],
+  "hash": "5a627d5ec9ed1932"
+ },
+ {
+  "row": 2,
+  "key": "Tầng 1 của trọng số. Tổng trọng số KRA của template phải = 100% và tổng trọng số KPI trong từng KRA (sheet Template_KPI) phải = 100% mới publish / apply được (BR-02). Ô vàng sửa được.",
+  "cells": [
+   "Tầng 1 của trọng số. Tổng trọng số KRA của template phải = 100% và tổng trọng số KPI trong từng KRA (sheet Template_KPI) phải = 100% mới publish / apply được (BR-02). Ô vàng sửa được."
+  ],
+  "hash": "c34b934bed3cf792"
+ },
+ {
+  "row": 4,
+  "key": "Template | KRA",
+  "cells": [
+   "Template",
+   "KRA",
+   "Tên KRA",
+   "Trọng số KRA",
+   "Số KPI",
+   "Tổng KPI trong KRA",
+   "Tổng KRA của template",
+   "Publish được?"
+  ],
+  "hash": "0fb74e13cc33a525"
+ },
+ {
+  "row": 5,
+  "key": "TPL-AST | KRA-01",
+  "cells": [
+   "TPL-AST",
+   "KRA-01",
+   "Teaching Quality",
+   "0.5",
+   "2",
+   "1",
+   "1",
+   "Có"
+  ],
+  "hash": "aab1b5db1dfa8cdf"
+ },
+ {
+  "row": 6,
+  "key": "TPL-AST | KRA-03",
+  "cells": [
+   "TPL-AST",
+   "KRA-03",
+   "Parent & Student Engagement",
+   "0.3",
+   "2",
+   "1",
+   "1",
+   "Có"
+  ],
+  "hash": "4a66e92514b620b1"
+ },
+ {
+  "row": 7,
+  "key": "TPL-AST | KRA-04",
+  "cells": [
+   "TPL-AST",
+   "KRA-04",
+   "Professional Development",
+   "0.1",
+   "1",
+   "1",
+   "1",
+   "Có"
+  ],
+  "hash": "3c0550b4b45f7a62"
+ },
+ {
+  "row": 8,
+  "key": "TPL-AST | KRA-09",
+  "cells": [
+   "TPL-AST",
+   "KRA-09",
+   "Values & Behaviour (V&B)",
+   "0.1",
+   "4",
+   "1",
+   "1",
+   "Có"
+  ],
+  "hash": "004128f32f6cd171"
+ },
+ {
+  "row": 9,
+  "key": "TPL-TCH | KRA-01",
+  "cells": [
+   "TPL-TCH",
+   "KRA-01",
+   "Teaching Quality",
+   "0.3",
+   "2",
+   "1",
+   "1.0",
+   "Có"
+  ],
+  "hash": "3f9f26a1e0bc9d93"
+ },
+ {
+  "row": 10,
+  "key": "TPL-TCH | KRA-02",
+  "cells": [
+   "TPL-TCH",
+   "KRA-02",
+   "Student Outcomes",
+   "0.35",
+   "2",
+   "1",
+   "1.0",
+   "Có"
+  ],
+  "hash": "662449e8e95c023f"
+ },
+ {
+  "row": 11,
+  "key": "TPL-TCH | KRA-03",
+  "cells": [
+   "TPL-TCH",
+   "KRA-03",
+   "Parent & Student Engagement",
+   "0.15",
+   "2",
+   "1",
+   "1.0",
+   "Có"
+  ],
+  "hash": "0aa65ad3cc5e63e0"
+ },
+ {
+  "row": 12,
+  "key": "TPL-TCH | KRA-04",
+  "cells": [
+   "TPL-TCH",
+   "KRA-04",
+   "Professional Development",
+   "0.1",
+   "1",
+   "1",
+   "1.0",
+   "Có"
+  ],
+  "hash": "2a634f6b1fade0a4"
+ },
+ {
+  "row": 13,
+  "key": "TPL-TCH | KRA-09",
+  "cells": [
+   "TPL-TCH",
+   "KRA-09",
+   "Values & Behaviour (V&B)",
+   "0.1",
+   "4",
+   "1",
+   "1.0",
+   "Có"
+  ],
+  "hash": "8f192bfa537448cb"
+ },
+ {
+  "row": 14,
+  "key": "TPL-SRT | KRA-01",
+  "cells": [
+   "TPL-SRT",
+   "KRA-01",
+   "Teaching Quality",
+   "0.3",
+   "2",
+   "1",
+   "1.0",
+   "Có"
+  ],
+  "hash": "59d3fb6f24fc422f"
+ },
+ {
+  "row": 15,
+  "key": "TPL-SRT | KRA-02",
+  "cells": [
+   "TPL-SRT",
+   "KRA-02",
+   "Student Outcomes",
+   "0.35",
+   "2",
+   "1",
+   "1.0",
+   "Có"
+  ],
+  "hash": "19e7f6b9db802257"
+ },
+ {
+  "row": 16,
+  "key": "TPL-SRT | KRA-03",
+  "cells": [
+   "TPL-SRT",
+   "KRA-03",
+   "Parent & Student Engagement",
+   "0.1",
+   "1",
+   "1",
+   "1.0",
+   "Có"
+  ],
+  "hash": "0c2d45a850f7aa63"
+ },
+ {
+  "row": 17,
+  "key": "TPL-SRT | KRA-04",
+  "cells": [
+   "TPL-SRT",
+   "KRA-04",
+   "Professional Development",
+   "0.15",
+   "1",
+   "1",
+   "1.0",
+   "Có"
+  ],
+  "hash": "4e655109412efc1f"
+ },
+ {
+  "row": 18,
+  "key": "TPL-SRT | KRA-09",
+  "cells": [
+   "TPL-SRT",
+   "KRA-09",
+   "Values & Behaviour (V&B)",
+   "0.1",
+   "4",
+   "1",
+   "1.0",
+   "Có"
+  ],
+  "hash": "c361144d363b848a"
+ },
+ {
+  "row": 19,
+  "key": "TPL-COOR | KRA-01",
+  "cells": [
+   "TPL-COOR",
+   "KRA-01",
+   "Teaching Quality",
+   "0.25",
+   "2",
+   "1",
+   "1.0",
+   "Có"
+  ],
+  "hash": "93e115eef08ad23c"
+ },
+ {
+  "row": 20,
+  "key": "TPL-COOR | KRA-02",
+  "cells": [
+   "TPL-COOR",
+   "KRA-02",
+   "Student Outcomes",
+   "0.15",
+   "1",
+   "1",
+   "1.0",
+   "Có"
+  ],
+  "hash": "004a91c42a4f9569"
+ },
+ {
+  "row": 21,
+  "key": "TPL-COOR | KRA-05",
+  "cells": [
+   "TPL-COOR",
+   "KRA-05",
+   "Team Leadership",
+   "0.3",
+   "2",
+   "1",
+   "1.0",
+   "Có"
+  ],
+  "hash": "6b6540f13699087e"
+ },
+ {
+  "row": 22,
+  "key": "TPL-COOR | KRA-03",
+  "cells": [
+   "TPL-COOR",
+   "KRA-03",
+   "Parent & Student Engagement",
+   "0.1",
+   "1",
+   "1",
+   "1.0",
+   "Có"
+  ],
+  "hash": "e782c0ef65e8f540"
+ },
+ {
+  "row": 23,
+  "key": "TPL-COOR | KRA-04",
+  "cells": [
+   "TPL-COOR",
+   "KRA-04",
+   "Professional Development",
+   "0.1",
+   "1",
+   "1",
+   "1.0",
+   "Có"
+  ],
+  "hash": "9a055871096853e6"
+ },
+ {
+  "row": 24,
+  "key": "TPL-COOR | KRA-09",
+  "cells": [
+   "TPL-COOR",
+   "KRA-09",
+   "Values & Behaviour (V&B)",
+   "0.1",
+   "4",
+   "1",
+   "1.0",
+   "Có"
+  ],
+  "hash": "80102bfd651a1b24"
+ },
+ {
+  "row": 25,
+  "key": "TPL-ADM | KRA-06",
+  "cells": [
+   "TPL-ADM",
+   "KRA-06",
+   "Admissions & Growth",
+   "0.6",
+   "2",
+   "1",
+   "1",
+   "Có"
+  ],
+  "hash": "b3cf2a579d5b5592"
+ },
+ {
+  "row": 26,
+  "key": "TPL-ADM | KRA-03",
+  "cells": [
+   "TPL-ADM",
+   "KRA-03",
+   "Parent & Student Engagement",
+   "0.15",
+   "1",
+   "1",
+   "1",
+   "Có"
+  ],
+  "hash": "41d8f57a81c140bb"
+ },
+ {
+  "row": 27,
+  "key": "TPL-ADM | KRA-07",
+  "cells": [
+   "TPL-ADM",
+   "KRA-07",
+   "Operational Excellence",
+   "0.1",
+   "1",
+   "1",
+   "1",
+   "Có"
+  ],
+  "hash": "d7505ac7e7828faa"
+ },
+ {
+  "row": 28,
+  "key": "TPL-ADM | KRA-04",
+  "cells": [
+   "TPL-ADM",
+   "KRA-04",
+   "Professional Development",
+   "0.05",
+   "1",
+   "1",
+   "1",
+   "Có"
+  ],
+  "hash": "93a8fa93fcd181e8"
+ },
+ {
+  "row": 29,
+  "key": "TPL-ADM | KRA-09",
+  "cells": [
+   "TPL-ADM",
+   "KRA-09",
+   "Values & Behaviour (V&B)",
+   "0.1",
+   "4",
+   "1",
+   "1",
+   "Có"
+  ],
+  "hash": "05138fa774fdbe59"
+ },
+ {
+  "row": 30,
+  "key": "TPL-NAS | KRA-07",
+  "cells": [
+   "TPL-NAS",
+   "KRA-07",
+   "Operational Excellence",
+   "0.8",
+   "3",
+   "1",
+   "1",
+   "Có"
+  ],
+  "hash": "c6426da3320cb7c0"
+ },
+ {
+  "row": 31,
+  "key": "TPL-NAS | KRA-04",
+  "cells": [
+   "TPL-NAS",
+   "KRA-04",
+   "Professional Development",
+   "0.1",
+   "1",
+   "1",
+   "1",
+   "Có"
+  ],
+  "hash": "0978bc37767dc4d4"
+ },
+ {
+  "row": 32,
+  "key": "TPL-NAS | KRA-09",
+  "cells": [
+   "TPL-NAS",
+   "KRA-09",
+   "Values & Behaviour (V&B)",
+   "0.1",
+   "4",
+   "1",
+   "1",
+   "Có"
+  ],
+  "hash": "28017aa314259966"
+ },
+ {
+  "row": 33,
+  "key": "TPL-NAM | KRA-07",
+  "cells": [
+   "TPL-NAM",
+   "KRA-07",
+   "Operational Excellence",
+   "0.4",
+   "2",
+   "1",
+   "1.0",
+   "Có"
+  ],
+  "hash": "c11425dacec2cb93"
+ },
+ {
+  "row": 34,
+  "key": "TPL-NAM | KRA-08",
+  "cells": [
+   "TPL-NAM",
+   "KRA-08",
+   "Financial Discipline",
+   "0.2",
+   "1",
+   "1",
+   "1.0",
+   "Có"
+  ],
+  "hash": "98b1d6f8a6e90e1e"
+ },
+ {
+  "row": 35,
+  "key": "TPL-NAM | KRA-05",
+  "cells": [
+   "TPL-NAM",
+   "KRA-05",
+   "Team Leadership",
+   "0.3",
+   "2",
+   "1",
+   "1.0",
+   "Có"
+  ],
+  "hash": "5eb696fccf4f1272"
+ },
+ {
+  "row": 36,
+  "key": "TPL-NAM | KRA-09",
+  "cells": [
+   "TPL-NAM",
+   "KRA-09",
+   "Values & Behaviour (V&B)",
+   "0.1",
+   "4",
+   "1",
+   "1.0",
+   "Có"
+  ],
+  "hash": "50cb2956ffad49a5"
+ },
+ {
+  "row": 37,
+  "key": "TPL-DRAFT | KRA-07",
+  "cells": [
+   "TPL-DRAFT",
+   "KRA-07",
+   "Operational Excellence",
+   "0.7",
+   "2",
+   "1",
+   "0.8",
+   "Chưa: tổng KRA 80%"
+  ],
+  "hash": "f8a4807c80b5dc99"
+ },
+ {
+  "row": 38,
+  "key": "TPL-DRAFT | KRA-09",
+  "cells": [
+   "TPL-DRAFT",
+   "KRA-09",
+   "Values & Behaviour (V&B)",
+   "0.1",
+   "1",
+   "1",
+   "0.8",
+   "Chưa: tổng KRA 80%"
+  ],
+  "hash": "ff073d53a9d20ef2"
+ }
+]

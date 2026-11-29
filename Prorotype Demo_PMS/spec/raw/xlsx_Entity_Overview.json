@@ -1,0 +1,438 @@
+[
+ {
+  "row": 1,
+  "key": "Entity Overview",
+  "cells": [
+   "Entity Overview"
+  ],
+  "hash": "485d201b1fa6e383"
+ },
+ {
+  "row": 2,
+  "key": "Master = dữ liệu nền dùng lại nhiều chu kỳ; Config = tham số; Transaction = dữ liệu phát sinh khi chạy quy trình.",
+  "cells": [
+   "Master = dữ liệu nền dùng lại nhiều chu kỳ; Config = tham số; Transaction = dữ liệu phát sinh khi chạy quy trình."
+  ],
+  "hash": "5633f04190dafe7c"
+ },
+ {
+  "row": 4,
+  "key": "ID",
+  "cells": [
+   "ID",
+   "Entity",
+   "Loại",
+   "Ý nghĩa / vai trò",
+   "Ai tạo / bảo trì",
+   "Sub-process",
+   "Status",
+   "Quan hệ chính"
+  ],
+  "hash": "d8ecdafa0e4739b3"
+ },
+ {
+  "row": 5,
+  "key": "E01",
+  "cells": [
+   "E01",
+   "Org Unit",
+   "Master",
+   "Cây đơn vị: tập đoàn (cấp 0) → HQ (cấp 1) → campus (cấp 2)",
+   "HRMS (chỉ xem; Dev seed)",
+   "Nền",
+   "Active / Inactive",
+   "Phạm vi dữ liệu kế thừa theo cây: HQ thấy mọi campus, campus chỉ thấy mình"
+  ],
+  "hash": "55744711bb0807c6"
+ },
+ {
+  "row": 6,
+  "key": "E02",
+  "cells": [
+   "E02",
+   "Department",
+   "Master",
+   "Phòng ban (danh mục chung). Nhân viên = Org Unit + Department + Designation",
+   "HRMS (chỉ xem)",
+   "Nền",
+   "Active / Inactive",
+   "Chứa Designation"
+  ],
+  "hash": "1a965fb2b6af43a4"
+ },
+ {
+  "row": 7,
+  "key": "E03",
+  "cells": [
+   "E03",
+   "Designation",
+   "Master",
+   "Chức danh (từ HRMS, chỉ xem); quyết định Employee Category; template áp dụng lưu ở Template",
+   "HRMS (Corporate HR chỉ bật / tắt PMS eligible)",
+   "Nền, SP3",
+   "Active / Inactive",
+   "Thuộc Department; nằm trong designation_codes của template; thuộc hai template Published là ngoại lệ"
+  ],
+  "hash": "42c3541db82a1e85"
+ },
+ {
+  "row": 8,
+  "key": "E04",
+  "cells": [
+   "E04",
+   "Employee",
+   "Master",
+   "Hồ sơ nhân viên (từ HRMS). Reports To tạo ra organization chart và L1 Manager; có backup resource và trạng thái Active / Inactive (nghỉ việc)",
+   "Corporate HR (import từ HRMS)",
+   "Nền",
+   "Active / Inactive",
+   "Thuộc Org Unit, Department, Designation"
+  ],
+  "hash": "f222488525ca9447"
+ },
+ {
+  "row": 9,
+  "key": "E05",
+  "cells": [
+   "E05",
+   "User Account",
+   "Master",
+   "Tài khoản đăng nhập PMS của một Employee, kèm role; Corporate HR có campus phụ trách",
+   "Corporate HR",
+   "Nền",
+   "Active / Locked",
+   "1 Employee : 0..1 User Account"
+  ],
+  "hash": "73b6bab7665a6d54"
+ },
+ {
+  "row": 10,
+  "key": "E06",
+  "cells": [
+   "E06",
+   "Functional Role",
+   "Master",
+   "Role quyết định người dùng được làm gì và thấy dữ liệu nào",
+   "Dev (hard-code)",
+   "Nền",
+   "-",
+   "Gán cho User Account (nhiều role)"
+  ],
+  "hash": "7302dfab3fa68784"
+ },
+ {
+  "row": 11,
+  "key": "E07",
+  "cells": [
+   "E07",
+   "KRA",
+   "Master",
+   "Nhóm KPI cùng chủ đề. Không có trọng số trong library, không có rubric; điểm KRA tổng hợp từ KPI con",
+   "Corporate HR",
+   "SP1",
+   "Active / Inactive",
+   "Chứa KPI"
+  ],
+  "hash": "bcfb5f30b6f29acb"
+ },
+ {
+  "row": 12,
+  "key": "E08",
+  "cells": [
+   "E08",
+   "KPI (KPI parameter)",
+   "Master",
+   "Chỉ số đo lường: đơn vị, cách đo progress (Percentage / Number), chiều tốt, target, nguồn achievement (Auto Rating). Chỉ Corporate HR sửa; campus không sửa",
+   "Corporate HR",
+   "SP1",
+   "Draft / Active / Inactive",
+   "Thuộc KRA; nằm trong Template"
+  ],
+  "hash": "9cb3b57d8634cf17"
+ },
+ {
+  "row": 13,
+  "key": "E09",
+  "cells": [
+   "E09",
+   "Rating Scale",
+   "Config (hard-code)",
+   "Thang cố định 10 mức 1A - 5B, điểm 10 - 1, default range và description",
+   "Dev (hard-code)",
+   "SP1, SP7, SP8",
+   "-",
+   "Nguồn để sinh default rubric; dùng khi làm tròn điểm"
+  ],
+  "hash": "b0da114efa99fbbd"
+ },
+ {
+  "row": 14,
+  "key": "E10",
+  "cells": [
+   "E10",
+   "Template (Designation Based)",
+   "Master",
+   "Bản gốc (cấu hình cấp trung ương): bộ KRA - KPI + trọng số 2 tầng + rubric, áp cho một nhóm chức danh; có version. Target và Auto Rating đọc từ KPI",
+   "Corporate HR",
+   "SP1",
+   "Draft / Published / Revoked",
+   "Chứa Template KRA line và Template KPI line; có nhiều Campus Template"
+  ],
+  "hash": "b841d62f14a79d3b"
+ },
+ {
+  "row": 15,
+  "key": "E11",
+  "cells": [
+   "E11",
+   "Template KPI line",
+   "Master",
+   "Một KPI trong template: trọng số trong KRA (tổng 100% mỗi KRA); target và Auto Rating lấy từ KPI",
+   "Corporate HR",
+   "SP1",
+   "-",
+   "Thuộc Template; tham chiếu KPI; có đúng 1 Rubric"
+  ],
+  "hash": "71ad1278ad5a9aa4"
+ },
+ {
+  "row": 16,
+  "key": "E27",
+  "cells": [
+   "E27",
+   "Template rubric line (rubric chung của template)",
+   "Master",
+   "10 dòng mức điểm của rubric chung: enable, achievement range (% so với target), description. Sinh tự động khi tạo template; sửa thì mọi KPI còn Default của template đổi theo",
+   "System (sinh), Corporate HR (sửa bản gốc)",
+   "SP1",
+   "Default / Customized",
+   "Thuộc Template; là nguồn của default rubric từng KPI line"
+  ],
+  "hash": "3dfad49336b66ba3"
+ },
+ {
+  "row": 17,
+  "key": "E12",
+  "cells": [
+   "E12",
+   "Rubric (barem chấm)",
+   "Master",
+   "10 dòng mức điểm: enable, achievement range, description. Sinh tự động khi tạo template, lấy từ rubric chung của template",
+   "System (sinh), Corporate HR (sửa bản gốc), Campus HR (đề xuất)",
+   "SP1, SP2",
+   "Default / Customized",
+   "Thuộc Template KPI line; có thể có bản riêng của campus"
+  ],
+  "hash": "bf709d61a0307cac"
+ },
+ {
+  "row": 18,
+  "key": "E13",
+  "cells": [
+   "E13",
+   "Appraisal Cycle",
+   "Config",
+   "Chu kỳ đánh giá một năm của một campus, có các mốc hạn. Không có field tỷ lệ: chốt Appraisal Policy lúc kích hoạt",
+   "Campus HR (campus mình), Corporate HR (mọi campus): tạo / clone / kích hoạt",
+   "SP2",
+   "Draft / Active / Mid-Year / Year-End / Normalization / Published / Closed",
+   "Chứa Goal Sheet; tham chiếu Appraisal Policy"
+  ],
+  "hash": "9dff5375ed70a92c"
+ },
+ {
+  "row": 19,
+  "key": "E14",
+  "cells": [
+   "E14",
+   "Campus Template (bản campus, cấu hình cấp đơn vị)",
+   "Transaction",
+   "Một template ở một campus trong một chu kỳ: version bản gốc làm nền, phần campus đổi (chọn / bỏ / thêm KRA - KPI, trọng số, rubric) và status của template ở campus",
+   "Campus HR; Corporate HR duyệt",
+   "SP2",
+   "New / Applied / Waiting Approval / Approved / Rejected / Revoked",
+   "Template + Org Unit + Appraisal Cycle (theo chu kỳ; kích hoạt chu kỳ thì tạo New, mang sang bản đang dùng của chu kỳ trước); có nhiều Campus Request"
+  ],
+  "hash": "22cca35f7a2b127e"
+ },
+ {
+  "row": 20,
+  "key": "E15",
+  "cells": [
+   "E15",
+   "Goal Sheet",
+   "Transaction",
+   "Bộ mục tiêu của 1 nhân viên trong 1 cycle; lưu điểm self, điểm L1, điểm Year-End (trước chuẩn hóa) và điểm sau chuẩn hóa",
+   "System / Campus HR",
+   "SP3 - SP8",
+   "Xem sheet Status_Catalog",
+   "Thuộc Cycle, Employee; snapshot bản đang dùng của campus lúc giao"
+  ],
+  "hash": "fdb699f119ad83c7"
+ },
+ {
+  "row": 21,
+  "key": "E16",
+  "cells": [
+   "E16",
+   "Goal Line",
+   "Transaction",
+   "Từng KPI: trọng số 2 tầng, target, hai ô achievement (của nhân viên và của L1; Mid-Year và Year-End lưu riêng), progress, mức gợi ý, mức self chọn, mức L1 chọn",
+   "Employee, L1, System",
+   "SP4 - SP8",
+   "-",
+   "Thuộc Goal Sheet; có nhiều KPI Attachment"
+  ],
+  "hash": "18dfbcfa65b30b32"
+ },
+ {
+  "row": 22,
+  "key": "E17",
+  "cells": [
+   "E17",
+   "Feedback / Comment",
+   "Transaction",
+   "Mid-Year: comment chung và trên từng KPI giữa Employee, L1, Campus HR, Corporate HR (khóa khi mở Year-End). Year-End: nhận xét của L1 trên KPI (Employee thấy sau publish) và trao đổi nội bộ L1 ↔ Campus HR / Corporate HR (Employee không thấy)",
+   "Employee, L1, Campus HR, Corporate HR",
+   "SP5, SP6, SP7",
+   "-",
+   "Thuộc Goal Sheet / Goal Line"
+  ],
+  "hash": "21f0acdd8ab0fbe1"
+ },
+ {
+  "row": 23,
+  "key": "E18",
+  "cells": [
+   "E18",
+   "Normalization Level",
+   "Config",
+   "Danh mục mức chuẩn hóa -15% đến +15%, bước 5%",
+   "Corporate HR",
+   "SP8",
+   "Active",
+   "Dùng trong Normalization Record"
+  ],
+  "hash": "771b37b50a1681b3"
+ },
+ {
+  "row": 24,
+  "key": "E19",
+  "cells": [
+   "E19",
+   "Guideline Distribution",
+   "Config",
+   "Bell curve chuẩn: tỷ lệ mong đợi của từng mức (không phải quota)",
+   "Corporate HR",
+   "SP8",
+   "Active",
+   "Dùng để vẽ đường Ideal và tính mức gợi ý"
+  ],
+  "hash": "3590dfeec8688e4c"
+ },
+ {
+  "row": 25,
+  "key": "E20",
+  "cells": [
+   "E20",
+   "Normalization Record",
+   "Transaction",
+   "Một lần chuẩn hóa: phạm vi (pool hoặc từng người), mức, lý do, lần thứ mấy",
+   "Corporate HR",
+   "SP8",
+   "Draft / Applied / Confirmed",
+   "Áp lên Goal Sheet"
+  ],
+  "hash": "1c771323a1d5d300"
+ },
+ {
+  "row": 26,
+  "key": "E21",
+  "cells": [
+   "E21",
+   "Notification",
+   "Transaction",
+   "Thông báo do system task gửi",
+   "System",
+   "SP3, SP5 - SP8",
+   "Sent / Read",
+   "Gửi tới User Account"
+  ],
+  "hash": "ef00166d81d12159"
+ },
+ {
+  "row": 27,
+  "key": "E25",
+  "cells": [
+   "E25",
+   "Notification Setting",
+   "Config",
+   "Cấu hình từng loại thông báo ở menu 8.4: bật / tắt, mẫu nội dung, lịch nhắc trước / sau hạn (gồm nhắc hạn Mid-Year và nhắc L1 chấm trễ)",
+   "Corporate HR",
+   "Tất cả",
+   "Bật / Tắt",
+   "Dùng khi System gửi Notification"
+  ],
+  "hash": "3afa1bb47b6b20c3"
+ },
+ {
+  "row": 28,
+  "key": "E22",
+  "cells": [
+   "E22",
+   "Template KRA line",
+   "Master",
+   "Một KRA trong template: trọng số KRA (tổng các KRA của template = 100%)",
+   "Corporate HR",
+   "SP1",
+   "-",
+   "Thuộc Template; chứa Template KPI line"
+  ],
+  "hash": "5054f5dcdf7a6653"
+ },
+ {
+  "row": 29,
+  "key": "E23",
+  "cells": [
+   "E23",
+   "Appraisal Policy",
+   "Config",
+   "Tham số đánh giá của một năm cho một nhóm campus: tỷ lệ Self : L1 của điểm Year-End, số ngày gia hạn tự đánh giá tối đa, hạn chấm tối đa của L1 ở Year-End, số ngày khóa điều chỉnh mục tiêu, số ngày Submit lại",
+   "Corporate HR",
+   "SP2 - SP4, SP7, SP8",
+   "Active / Inactive (toggle)",
+   "1 policy : n campus; một campus chỉ thuộc 1 policy Active trong cùng năm; Appraisal Cycle chốt policy lúc kích hoạt (BR-35)"
+  ],
+  "hash": "18a96489444961d8"
+ },
+ {
+  "row": 30,
+  "key": "E24",
+  "cells": [
+   "E24",
+   "Campus Request (yêu cầu duyệt)",
+   "Transaction",
+   "Một lần campus gửi bản chỉnh: phần đổi (New / Old), người duyệt, lý do",
+   "Campus HR; Corporate HR duyệt",
+   "SP2",
+   "Waiting Approval / Approved / Rejected / Withdrawn (xem ở tab Yêu cầu sửa đổi)",
+   "Thuộc Campus Template"
+  ],
+  "hash": "93670b7a988f8ef7"
+ },
+ {
+  "row": 31,
+  "key": "E26",
+  "cells": [
+   "E26",
+   "KPI Attachment",
+   "Transaction",
+   "File tài liệu nhân viên hoặc L1 tải lên một KPI khi đánh giá (không bắt buộc, không ảnh hưởng điểm); Mid-Year và Year-End mỗi đợt một bộ file riêng",
+   "Employee, L1",
+   "SP5 - SP7",
+   "-",
+   "Thuộc Goal Line (BR-46)"
+  ],
+  "hash": "b11b453612f60994"
+ }
+]

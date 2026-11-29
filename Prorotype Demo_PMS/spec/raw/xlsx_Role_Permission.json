@@ -1,0 +1,586 @@
+[
+ {
+  "row": 1,
+  "key": "Role Permission Matrix",
+  "cells": [
+   "Role Permission Matrix"
+  ],
+  "hash": "3b59b01db932cdda"
+ },
+ {
+  "row": 2,
+  "key": "C = Create, R = Read, U = Update, A = Approve, X = Execute. Corporate HR có quyền trên mọi campus vì HQ là đơn vị cha của mọi campus. Campus HR với goal sheet của chính mình chỉ có quyền Employee, với goal sheet của Campus HR khác (kể cả cùng campus) không có quyền nào; mọi việc HR trên goal sheet của Campus HR do Corporate HR làm (BR-36). Apply, giao tự động, áp lại cho cả campus vẫn gồm các goal sheet này.",
+  "cells": [
+   "C = Create, R = Read, U = Update, A = Approve, X = Execute. Corporate HR có quyền trên mọi campus vì HQ là đơn vị cha của mọi campus. Campus HR với goal sheet của chính mình chỉ có quyền Employee, với goal sheet của Campus HR khác (kể cả cùng campus) không có quyền nào; mọi việc HR trên goal sheet của Campus HR do Corporate HR làm (BR-36). Apply, giao tự động, áp lại cho cả campus vẫn gồm các goal sheet này."
+  ],
+  "hash": "63d4cff2bab9e178"
+ },
+ {
+  "row": 4,
+  "key": "Chức năng | Sub-process",
+  "cells": [
+   "Chức năng",
+   "Sub-process",
+   "Corporate HR",
+   "Campus HR",
+   "L1 Manager",
+   "Employee",
+   "System"
+  ],
+  "hash": "4dde042aa0058c32"
+ },
+ {
+  "row": 5,
+  "key": "Xem org structure / organization chart | Nền",
+  "cells": [
+   "Xem org structure / organization chart",
+   "Nền",
+   "R (tất cả)",
+   "R (tổng quan: tất cả; org chart theo người: campus mình)",
+   "R (tổng quan: tất cả; org chart theo người: đơn vị mình, người làm ở HQ xem mọi campus; thêm direct report)",
+   "R (tổng quan: tất cả; org chart theo người: đơn vị mình, người làm ở HQ xem mọi campus)"
+  ],
+  "hash": "2dca678273d63bfd"
+ },
+ {
+  "row": 6,
+  "key": "Xem hồ sơ nhân viên, department, designation (dữ liệu từ HRMS, PMS chỉ xem) | Nền",
+  "cells": [
+   "Xem hồ sơ nhân viên, department, designation (dữ liệu từ HRMS, PMS chỉ xem)",
+   "Nền",
+   "R (mọi campus, cả người đã nghỉ)",
+   "R (campus mình, cả người đã nghỉ)",
+   "R (đơn vị mình + direct report, chỉ người Active; người làm ở HQ xem mọi campus)",
+   "R (đơn vị mình, chỉ người Active; người làm ở HQ xem mọi campus)",
+   "X (nhận dữ liệu từ HRMS)"
+  ],
+  "hash": "64b9ed8e0150e651"
+ },
+ {
+  "row": 7,
+  "key": "Quản lý tài khoản, gán role, gán campus phụ trách | Nền",
+  "cells": [
+   "Quản lý tài khoản, gán role, gán campus phụ trách",
+   "Nền",
+   "C R U",
+   "C R U (nhân viên campus mình; chỉ role Campus HR; không khóa / mở khóa, không sửa role của tài khoản Corporate HR và nhân sự cấp cao: CEO, Director, Finance Controller, Principal, Vice Principal)",
+   "",
+   "",
+   "X (tự khóa khi HRMS chuyển nhân viên sang Inactive)"
+  ],
+  "hash": "bb70f9e65fc2bf26"
+ },
+ {
+  "row": 8,
+  "key": "Quản lý KRA - KPI library (kèm target, cách đo, Auto Rating) | SP1",
+  "cells": [
+   "Quản lý KRA - KPI library (kèm target, cách đo, Auto Rating)",
+   "SP1",
+   "C R U",
+   "R"
+  ],
+  "hash": "4428fa1e7ec420ba"
+ },
+ {
+  "row": 9,
+  "key": "Tạo template, trọng số KRA và KPI trong KRA; lưu Draft; publish | SP1",
+  "cells": [
+   "Tạo template, trọng số KRA và KPI trong KRA; lưu Draft; publish",
+   "SP1",
+   "C R U A",
+   "R"
+  ],
+  "hash": "a9161e59d863b356"
+ },
+ {
+  "row": 10,
+  "key": "Revoke template, sửa khi Revoked, publish lại (version mới), xóa khi chưa có dữ liệu | SP1",
+  "cells": [
+   "Revoke template, sửa khi Revoked, publish lại (version mới), xóa khi chưa có dữ liệu",
+   "SP1",
+   "X",
+   "R",
+   "",
+   "",
+   "X (kiểm tra điều kiện publish / xóa)"
+  ],
+  "hash": "4de53a31c22c65e8"
+ },
+ {
+  "row": 11,
+  "key": "Sinh rubric chung của template và default rubric cho KPI line | SP1",
+  "cells": [
+   "Sinh rubric chung của template và default rubric cho KPI line",
+   "SP1",
+   "",
+   "",
+   "",
+   "",
+   "X"
+  ],
+  "hash": "12aef797bc6b8d00"
+ },
+ {
+  "row": 12,
+  "key": "Sửa rubric (rubric chung của template hoặc từng KPI), Reset To Default | SP1",
+  "cells": [
+   "Sửa rubric (rubric chung của template hoặc từng KPI), Reset To Default",
+   "SP1",
+   "U"
+  ],
+  "hash": "92be41769ebcbf10"
+ },
+ {
+  "row": 13,
+  "key": "Tạo / clone / kích hoạt appraisal cycle | SP2",
+  "cells": [
+   "Tạo / clone / kích hoạt appraisal cycle",
+   "SP2",
+   "C R U",
+   "C R U (campus mình)",
+   "",
+   "",
+   "X (chốt policy lúc kích hoạt)"
+  ],
+  "hash": "4713189ff7a6d34b"
+ },
+ {
+  "row": 14,
+  "key": "Appraisal Policy: tạo / sửa / clone / bật tắt (menu 8.1) | SP2",
+  "cells": [
+   "Appraisal Policy: tạo / sửa / clone / bật tắt (menu 8.1)",
+   "SP2",
+   "C R U",
+   "R (policy Active / đã chốt của campus mình)",
+   "R",
+   "R (tỷ lệ, ở tab Year-End)",
+   "X (khóa field theo giai đoạn)"
+  ],
+  "hash": "242694db0ef033eb"
+ },
+ {
+  "row": 15,
+  "key": "Đề xuất chọn / bỏ / thêm KRA - KPI, trọng số, rubric cho campus; gửi duyệt; Withdraw | SP2",
+  "cells": [
+   "Đề xuất chọn / bỏ / thêm KRA - KPI, trọng số, rubric cho campus; gửi duyệt; Withdraw",
+   "SP2",
+   "R",
+   "C R U (campus mình)"
+  ],
+  "hash": "55366aac20edbe04"
+ },
+ {
+  "row": 16,
+  "key": "Duyệt / từ chối yêu cầu của campus | SP2",
+  "cells": [
+   "Duyệt / từ chối yêu cầu của campus",
+   "SP2",
+   "A",
+   "R"
+  ],
+  "hash": "805bc2ff028f1c1f"
+ },
+ {
+  "row": 17,
+  "key": "Apply template (bản đang dùng của campus) cho nhân viên | SP2",
+  "cells": [
+   "Apply template (bản đang dùng của campus) cho nhân viên",
+   "SP2",
+   "R",
+   "X"
+  ],
+  "hash": "aa3f63dfca047caa"
+ },
+ {
+  "row": 18,
+  "key": "Áp lại mọi goal sheet của template khi bản đang dùng của campus đổi (trong cửa sổ điều chỉnh) | SP2, SP3",
+  "cells": [
+   "Áp lại mọi goal sheet của template khi bản đang dùng của campus đổi (trong cửa sổ điều chỉnh)",
+   "SP2, SP3",
+   "A (khi duyệt yêu cầu)",
+   "X (Apply, campus mình)",
+   "R",
+   "R, Submit lại",
+   "X (áp lại cho mọi nhân viên; kiểm tra ngày khóa)"
+  ],
+  "hash": "af1073b3102bbd45"
+ },
+ {
+  "row": 19,
+  "key": "Giao mục tiêu tự động | SP3",
+  "cells": [
+   "Giao mục tiêu tự động",
+   "SP3",
+   "",
+   "R",
+   "",
+   "",
+   "X"
+  ],
+  "hash": "5c03b7a8f78489aa"
+ },
+ {
+  "row": 20,
+  "key": "Giao lại mục tiêu thủ công (tới hết 31/07) | SP3",
+  "cells": [
+   "Giao lại mục tiêu thủ công (tới hết 31/07)",
+   "SP3",
+   "X (goal sheet của Campus HR)",
+   "X (campus mình, trừ goal sheet của Campus HR)"
+  ],
+  "hash": "1c939b69577203cf"
+ },
+ {
+  "row": 21,
+  "key": "Xem mục tiêu và rubric; nộp mục tiêu | SP4",
+  "cells": [
+   "Xem mục tiêu và rubric; nộp mục tiêu",
+   "SP4",
+   "R",
+   "R (campus mình, trừ goal sheet của Campus HR)",
+   "R",
+   "X"
+  ],
+  "hash": "35712acee3dd7055"
+ },
+ {
+  "row": 22,
+  "key": "Tự đánh giá (Mid-Year, Year-End): nhập Achievement (Emp.), chọn mức, ghi nhận xét | SP5, SP7",
+  "cells": [
+   "Tự đánh giá (Mid-Year, Year-End): nhập Achievement (Emp.), chọn mức, ghi nhận xét",
+   "SP5, SP7",
+   "",
+   "",
+   "",
+   "C U (tới khi Submit hoặc hết hạn)"
+  ],
+  "hash": "03b2a97b602f15d1"
+ },
+ {
+  "row": 23,
+  "key": "Tải / xóa tài liệu trên KPI khi tự đánh giá (BR-46) | SP5, SP7",
+  "cells": [
+   "Tải / xóa tài liệu trên KPI khi tự đánh giá (BR-46)",
+   "SP5, SP7",
+   "",
+   "",
+   "",
+   "C U (tới khi Submit hoặc hết hạn)"
+  ],
+  "hash": "0b85590cf81ae758"
+ },
+ {
+  "row": 24,
+  "key": "Tải / xóa tài liệu trên KPI khi chấm (BR-46) | SP6, SP7",
+  "cells": [
+   "Tải / xóa tài liệu trên KPI khi chấm (BR-46)",
+   "SP6, SP7",
+   "",
+   "",
+   "C U (tới khi Submit)"
+  ],
+  "hash": "56083f3bc80b88ee"
+ },
+ {
+  "row": 25,
+  "key": "Xem, tải về tài liệu trên KPI (BR-46) | SP5 - SP8",
+  "cells": [
+   "Xem, tải về tài liệu trên KPI (BR-46)",
+   "SP5 - SP8",
+   "R (file của bên nào thì từ lúc bên đó Submit)",
+   "R (campus mình, trừ goal sheet của Campus HR; file của bên nào thì từ lúc bên đó Submit)",
+   "R (file của mình; file của nhân viên từ lúc nhân viên Submit)",
+   "R (file của mình; file của L1 khi được thấy rating của L1)"
+  ],
+  "hash": "d0ff39b5d7e3f1a4"
+ },
+ {
+  "row": 26,
+  "key": "Xem tự đánh giá của nhân viên | SP5, SP7",
+  "cells": [
+   "Xem tự đánh giá của nhân viên",
+   "SP5, SP7",
+   "R",
+   "R (campus mình, trừ goal sheet của Campus HR)",
+   "R"
+  ],
+  "hash": "6748e6910bcac6af"
+ },
+ {
+  "row": 27,
+  "key": "Comment Mid-Year (chung và trên từng KPI) | SP5, SP6",
+  "cells": [
+   "Comment Mid-Year (chung và trên từng KPI)",
+   "SP5, SP6",
+   "C R",
+   "C R (campus mình, trừ goal sheet của Campus HR)",
+   "C R (direct report)",
+   "C R (bản thân)",
+   "X (khóa khi mở Year-End, BR-16)"
+  ],
+  "hash": "cc7c6d0c394ea599"
+ },
+ {
+  "row": 28,
+  "key": "Nhận xét của L1 trên từng KPI (Year-End) | SP7",
+  "cells": [
+   "Nhận xét của L1 trên từng KPI (Year-End)",
+   "SP7",
+   "R",
+   "R (campus mình, trừ goal sheet của Campus HR)",
+   "C U (tới khi Submit)",
+   "R (sau publish)"
+  ],
+  "hash": "cc663332321c3fd1"
+ },
+ {
+  "row": 29,
+  "key": "Trao đổi Year-End nội bộ L1 ↔ HR | SP7, SP8",
+  "cells": [
+   "Trao đổi Year-End nội bộ L1 ↔ HR",
+   "SP7, SP8",
+   "C R",
+   "C R (campus mình, trừ goal sheet của Campus HR)",
+   "C R (direct report)"
+  ],
+  "hash": "cda31a97f1b6c51c"
+ },
+ {
+  "row": 30,
+  "key": "Gia hạn tự đánh giá Year-End (tối đa số ngày làm việc của Appraisal Policy) | SP7",
+  "cells": [
+   "Gia hạn tự đánh giá Year-End (tối đa số ngày làm việc của Appraisal Policy)",
+   "SP7",
+   "R; X (goal sheet của Campus HR)",
+   "X (campus mình, trừ goal sheet của Campus HR)",
+   "R",
+   "R (bản thân)"
+  ],
+  "hash": "2a79c900dce98768"
+ },
+ {
+  "row": 31,
+  "key": "Khóa tự đánh giá quá hạn, ghi 5B phần self | SP7",
+  "cells": [
+   "Khóa tự đánh giá quá hạn, ghi 5B phần self",
+   "SP7",
+   "",
+   "",
+   "",
+   "",
+   "X"
+  ],
+  "hash": "4d7b87bf71bdd231"
+ },
+ {
+  "row": 32,
+  "key": "Tự đóng Mid-Year hết 31/07, gắn cờ \"Mid-Year chưa hoàn tất\" | SP5, SP6",
+  "cells": [
+   "Tự đóng Mid-Year hết 31/07, gắn cờ \"Mid-Year chưa hoàn tất\"",
+   "SP5, SP6",
+   "",
+   "",
+   "",
+   "",
+   "X (BR-43)"
+  ],
+  "hash": "24faed3dd1eca81e"
+ },
+ {
+  "row": 33,
+  "key": "Khóa phần chấm của L1 quá hạn chấm tối đa | SP7",
+  "cells": [
+   "Khóa phần chấm của L1 quá hạn chấm tối đa",
+   "SP7",
+   "",
+   "",
+   "",
+   "",
+   "X (BR-44)"
+  ],
+  "hash": "dde0517874407805"
+ },
+ {
+  "row": 34,
+  "key": "Làm thay L1 đã nghỉ việc (backup resource) | SP5 - SP7",
+  "cells": [
+   "Làm thay L1 đã nghỉ việc (backup resource)",
+   "SP5 - SP7",
+   "R",
+   "R (campus mình, trừ goal sheet của Campus HR)",
+   "X (khi là backup của L1 đã nghỉ việc)",
+   "",
+   "X (gán quyền theo dữ liệu HRMS, BR-45)"
+  ],
+  "hash": "4810b412b7fd4a9d"
+ },
+ {
+  "row": 35,
+  "key": "Nhập / sửa Achievement (Manager), chọn mức điểm KPI | SP6, SP7",
+  "cells": [
+   "Nhập / sửa Achievement (Manager), chọn mức điểm KPI",
+   "SP6, SP7",
+   "",
+   "",
+   "C U (tới khi Submit)",
+   "R (khi được thấy rating của L1, BR-36)"
+  ],
+  "hash": "643d1fc317bf697d"
+ },
+ {
+  "row": 36,
+  "key": "Đồng bộ achievement vào hai ô, gợi ý mức (Auto Rating = On) | SP5 - SP7",
+  "cells": [
+   "Đồng bộ achievement vào hai ô, gợi ý mức (Auto Rating = On)",
+   "SP5 - SP7",
+   "",
+   "",
+   "R",
+   "R",
+   "X"
+  ],
+  "hash": "e1231c5f7ffffdc3"
+ },
+ {
+  "row": 37,
+  "key": "Tính điểm trước / sau chuẩn hóa, gợi ý mức chuẩn hóa | SP8",
+  "cells": [
+   "Tính điểm trước / sau chuẩn hóa, gợi ý mức chuẩn hóa",
+   "SP8",
+   "R",
+   "",
+   "",
+   "",
+   "X"
+  ],
+  "hash": "50d33a8728d59176"
+ },
+ {
+  "row": 38,
+  "key": "Xem L1 rating đã Submit và điểm Year-End trước chuẩn hóa | SP7, SP8",
+  "cells": [
+   "Xem L1 rating đã Submit và điểm Year-End trước chuẩn hóa",
+   "SP7, SP8",
+   "R (mọi campus)",
+   "R (campus mình, trừ goal sheet của Campus HR; mọi lúc)",
+   "R (direct report, mọi lúc)",
+   "Sau publish: mức L1, điểm L1 tổng, số ở ô Achievement (Manager); không thấy điểm Year-End trước chuẩn hóa"
+  ],
+  "hash": "2711b37e20938080"
+ },
+ {
+  "row": 39,
+  "key": "Calibration Board (bell curve, pool, mức gợi ý, Post Norm) trước publish | SP8",
+  "cells": [
+   "Calibration Board (bell curve, pool, mức gợi ý, Post Norm) trước publish",
+   "SP8",
+   "R U"
+  ],
+  "hash": "99921a4e7b30ca93"
+ },
+ {
+  "row": 40,
+  "key": "Chuẩn hóa (Scale Up / No Change / Scale Down) | SP8",
+  "cells": [
+   "Chuẩn hóa (Scale Up / No Change / Scale Down)",
+   "SP8",
+   "X"
+  ],
+  "hash": "761f5a12e666798e"
+ },
+ {
+  "row": 41,
+  "key": "Công bố điểm cuối cùng | SP8",
+  "cells": [
+   "Công bố điểm cuối cùng",
+   "SP8",
+   "X"
+  ],
+  "hash": "57e24685ad53ffd1"
+ },
+ {
+  "row": 42,
+  "key": "Xem điểm cuối cùng | SP8",
+  "cells": [
+   "Xem điểm cuối cùng",
+   "SP8",
+   "R",
+   "R (campus mình, trừ goal sheet của Campus HR)",
+   "R (direct reports)",
+   "R (bản thân; có ghi chú \"đã điều chỉnh khi chuẩn hóa\" khi final rating khác mức tự tính)"
+  ],
+  "hash": "388caae793a90d71"
+ },
+ {
+  "row": 43,
+  "key": "Cấu hình guideline distribution, mức chuẩn hóa | SP8",
+  "cells": [
+   "Cấu hình guideline distribution, mức chuẩn hóa",
+   "SP8",
+   "C R U"
+  ],
+  "hash": "7ff5d8e8bd9a1636"
+ },
+ {
+  "row": 44,
+  "key": "Xem Dashboard Overview và trang báo cáo D1 - D10 | Tất cả",
+  "cells": [
+   "Xem Dashboard Overview và trang báo cáo D1 - D10",
+   "Tất cả",
+   "R (mọi campus)",
+   "R (campus mình, trừ goal sheet của Campus HR)",
+   "R (direct report)",
+   "R (bản thân)"
+  ],
+  "hash": "730f8cc03ac123f9"
+ },
+ {
+  "row": 45,
+  "key": "Cấu hình thông báo (menu 8.4: loại, mẫu nội dung, lịch nhắc hạn) | Tất cả",
+  "cells": [
+   "Cấu hình thông báo (menu 8.4: loại, mẫu nội dung, lịch nhắc hạn)",
+   "Tất cả",
+   "C R U",
+   "R (chỉ xem)",
+   "R (chỉ xem)",
+   "R (chỉ xem)"
+  ],
+  "hash": "71241b3af7140301"
+ },
+ {
+  "row": 46,
+  "key": "Gửi thông báo | Tất cả",
+  "cells": [
+   "Gửi thông báo",
+   "Tất cả",
+   "",
+   "",
+   "",
+   "",
+   "X"
+  ],
+  "hash": "9352aa71bff3a3fe"
+ },
+ {
+  "row": 47,
+  "key": "Bật / tắt PMS eligible của designation (menu 7.1, tab Designation) | SP3",
+  "cells": [
+   "Bật / tắt PMS eligible của designation (menu 7.1, tab Designation)",
+   "SP3",
+   "U",
+   "R"
+  ],
+  "hash": "cafa43cb40db5da3"
+ },
+ {
+  "row": 48,
+  "key": "Đóng chu kỳ (Published → Closed, menu 8.2) khi mọi pool của chu kỳ đã publish | SP8",
+  "cells": [
+   "Đóng chu kỳ (Published → Closed, menu 8.2) khi mọi pool của chu kỳ đã publish",
+   "SP8",
+   "X",
+   "R"
+  ],
+  "hash": "5a72b5d23a891613"
+ }
+]

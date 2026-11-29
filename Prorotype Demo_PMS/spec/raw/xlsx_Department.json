@@ -1,0 +1,220 @@
+[
+ {
+  "row": 1,
+  "key": "Department (danh mục chung)",
+  "cells": [
+   "Department (danh mục chung)"
+  ],
+  "hash": "48031bae99f003e2"
+ },
+ {
+  "row": 2,
+  "key": "HQ chỉ dùng Corporate Management, Human Resources, Finance. Các cột HQ ... C05 là số nhân viên mẫu.",
+  "cells": [
+   "HQ chỉ dùng Corporate Management, Human Resources, Finance. Các cột HQ ... C05 là số nhân viên mẫu."
+  ],
+  "hash": "fe6f80b442bec5be"
+ },
+ {
+  "row": 4,
+  "key": "Dept code",
+  "cells": [
+   "Dept code",
+   "Department (EN)",
+   "Tên (VN)",
+   "Dùng ở",
+   "HQ",
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "Tổng",
+   "Ghi chú"
+  ],
+  "hash": "d15bddbc8a3fe395"
+ },
+ {
+  "row": 5,
+  "key": "DEP-MGT",
+  "cells": [
+   "DEP-MGT",
+   "Corporate Management",
+   "Ban Điều hành",
+   "HQ",
+   "2",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "2",
+   "CEO và các Director ở HQ; Director, Academics quản lý trực tiếp các Principal"
+  ],
+  "hash": "53c38fa858e525f9"
+ },
+ {
+  "row": 6,
+  "key": "DEP-HR",
+  "cells": [
+   "DEP-HR",
+   "Human Resources",
+   "Nhân sự",
+   "HQ, Campus",
+   "12",
+   "3",
+   "2",
+   "2",
+   "2",
+   "2",
+   "23",
+   "HQ: đội Corporate HR (actor chính của demo). Campus: Campus HR"
+  ],
+  "hash": "97f7b696b71d553c"
+ },
+ {
+  "row": 7,
+  "key": "DEP-FIN",
+  "cells": [
+   "DEP-FIN",
+   "Finance",
+   "Tài chính - Kế toán",
+   "HQ, Campus",
+   "2",
+   "1",
+   "1",
+   "1",
+   "1",
+   "1",
+   "7"
+  ],
+  "hash": "d82a9d073748cf66"
+ },
+ {
+  "row": 8,
+  "key": "DEP-ACA",
+  "cells": [
+   "DEP-ACA",
+   "Campus Academic",
+   "Học thuật (giáo viên, tổ chuyên môn)",
+   "Campus",
+   "",
+   "7",
+   "4",
+   "4",
+   "4",
+   "4",
+   "23"
+  ],
+  "hash": "2f26c54136c189d6"
+ },
+ {
+  "row": 9,
+  "key": "DEP-SLA",
+  "cells": [
+   "DEP-SLA",
+   "School Leadership & Administration",
+   "Ban Giám hiệu và văn phòng trường",
+   "Campus",
+   "",
+   "4",
+   "1",
+   "1",
+   "1",
+   "1",
+   "8",
+   "Principal, Vice Principal, thư ký, y tế, thủ thư, tâm lý học đường"
+  ],
+  "hash": "278d514c9ebfb9c6"
+ },
+ {
+  "row": 10,
+  "key": "DEP-ADM",
+  "cells": [
+   "DEP-ADM",
+   "Admissions",
+   "Tuyển sinh",
+   "Campus",
+   "",
+   "2",
+   "1",
+   "1",
+   "1",
+   "1",
+   "6"
+  ],
+  "hash": "dd82b849fe99aaa0"
+ },
+ {
+  "row": 11,
+  "key": "DEP-MKT",
+  "cells": [
+   "DEP-MKT",
+   "Marketing & Communications",
+   "Marketing và truyền thông",
+   "Campus",
+   "",
+   "1",
+   "",
+   "1",
+   "",
+   "",
+   "2"
+  ],
+  "hash": "5cd4d35eed1309db"
+ },
+ {
+  "row": 12,
+  "key": "DEP-IT",
+  "cells": [
+   "DEP-IT",
+   "Information Technology",
+   "Công nghệ thông tin",
+   "Campus",
+   "",
+   "1",
+   "",
+   "",
+   "",
+   "",
+   "1"
+  ],
+  "hash": "dac6c85812464610"
+ },
+ {
+  "row": 13,
+  "key": "DEP-OPS",
+  "cells": [
+   "DEP-OPS",
+   "Operations & Administration",
+   "Vận hành và hành chính",
+   "Campus",
+   "",
+   "2",
+   "1",
+   "1",
+   "1",
+   "1",
+   "6"
+  ],
+  "hash": "9a933fd461da95bd"
+ },
+ {
+  "row": 14,
+  "key": "row14",
+  "cells": [
+   "",
+   "",
+   "Tổng",
+   "",
+   "16",
+   "21",
+   "10",
+   "11",
+   "10",
+   "10",
+   "78"
+  ],
+  "hash": "2d2793ccf4bdc4f2"
+ }
+]

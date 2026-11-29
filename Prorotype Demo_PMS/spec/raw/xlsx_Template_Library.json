@@ -1,0 +1,170 @@
+[
+ {
+  "row": 1,
+  "key": "Designation Based Template Library",
+  "cells": [
+   "Designation Based Template Library"
+  ],
+  "hash": "3f7779192e860484"
+ },
+ {
+  "row": 2,
+  "key": "7 template Published (áp cả 5 campus) + 1 template Draft (tổng trọng số KRA 80%, lưu được nhưng chưa publish được). Status: Draft / Published / Revoked (BR-38). Cơ sở áp dụng: các campus dùng template; Campus HR chỉ thấy template áp cho campus mình. Version có từ lần publish đầu (1); Draft chưa publish thì trống.",
+  "cells": [
+   "7 template Published (áp cả 5 campus) + 1 template Draft (tổng trọng số KRA 80%, lưu được nhưng chưa publish được). Status: Draft / Published / Revoked (BR-38). Cơ sở áp dụng: các campus dùng template; Campus HR chỉ thấy template áp cho campus mình. Version có từ lần publish đầu (1); Draft chưa publish thì trống."
+  ],
+  "hash": "5a11198c57576f1b"
+ },
+ {
+  "row": 4,
+  "key": "Template code",
+  "cells": [
+   "Template code",
+   "Tên",
+   "Designation áp dụng",
+   "Cơ sở áp dụng",
+   "Số KRA",
+   "Số KPI",
+   "Version",
+   "Status",
+   "Published by",
+   "Published date"
+  ],
+  "hash": "cf590626bb46a311"
+ },
+ {
+  "row": 5,
+  "key": "TPL-AST",
+  "cells": [
+   "TPL-AST",
+   "Assistant Teacher Template",
+   "DES-AST",
+   "C01, C02, C03, C04, C05",
+   "4",
+   "9",
+   "1",
+   "Published",
+   "EMP-004",
+   "05/01/2026"
+  ],
+  "hash": "59da71c81e888b97"
+ },
+ {
+  "row": 6,
+  "key": "TPL-TCH",
+  "cells": [
+   "TPL-TCH",
+   "Teacher Template",
+   "DES-TCH, DES-SEN",
+   "C01, C02, C03, C04, C05",
+   "5",
+   "11",
+   "1",
+   "Published",
+   "EMP-004",
+   "05/01/2026"
+  ],
+  "hash": "ef00e9c8ce63d031"
+ },
+ {
+  "row": 7,
+  "key": "TPL-SRT",
+  "cells": [
+   "TPL-SRT",
+   "Senior Teacher Template",
+   "DES-SRT",
+   "C01, C02, C03, C04, C05",
+   "5",
+   "10",
+   "1",
+   "Published",
+   "EMP-004",
+   "05/01/2026"
+  ],
+  "hash": "137ff2d4702f00d1"
+ },
+ {
+  "row": 8,
+  "key": "TPL-COOR",
+  "cells": [
+   "TPL-COOR",
+   "Segment Coordinator Template",
+   "DES-COOR, DES-HOD, DES-ECA",
+   "C01, C02, C03, C04, C05",
+   "6",
+   "11",
+   "1",
+   "Published",
+   "EMP-004",
+   "05/01/2026"
+  ],
+  "hash": "fc622f0557e4c355"
+ },
+ {
+  "row": 9,
+  "key": "TPL-ADM",
+  "cells": [
+   "TPL-ADM",
+   "Admissions & Marketing Template",
+   "DES-MKE, DES-SRC, DES-CNS, DES-PRE",
+   "C01, C02, C03, C04, C05",
+   "5",
+   "9",
+   "1",
+   "Published",
+   "EMP-004",
+   "05/01/2026"
+  ],
+  "hash": "9b3cef5b3184374b"
+ },
+ {
+  "row": 10,
+  "key": "TPL-NAS",
+  "cells": [
+   "TPL-NAS",
+   "Non-Academic Staff Template",
+   "DES-EA, DES-NURSE, DES-HRE, DES-ACC, DES-ITS, DES-ADE, DES-FAC, DES-LIB, DES-CSL, DES-EXO, DES-LAB, DES-REC, DES-PUR, DES-TRN, DES-SECM",
+   "C01, C02, C03, C04, C05",
+   "3",
+   "8",
+   "1",
+   "Published",
+   "EMP-004",
+   "05/01/2026"
+  ],
+  "hash": "325e8154c9893cdc"
+ },
+ {
+  "row": 11,
+  "key": "TPL-NAM",
+  "cells": [
+   "TPL-NAM",
+   "Non-Academic Manager Template",
+   "DES-ADMN, DES-ITM, DES-FINM",
+   "C01, C02, C03, C04, C05",
+   "4",
+   "9",
+   "1",
+   "Published",
+   "EMP-004",
+   "05/01/2026"
+  ],
+  "hash": "fe84bdb2e451eec7"
+ },
+ {
+  "row": 12,
+  "key": "TPL-DRAFT",
+  "cells": [
+   "TPL-DRAFT",
+   "Facilities Staff Template (đang soạn)",
+   "(chưa gắn)",
+   "C01, C03",
+   "2",
+   "3",
+   "",
+   "Draft",
+   "EMP-004"
+  ],
+  "hash": "3801ec9e1498539b"
+ }
+]

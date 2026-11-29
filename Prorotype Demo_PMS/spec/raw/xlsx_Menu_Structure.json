@@ -1,0 +1,526 @@
+[
+ {
+  "row": 1,
+  "key": "Khung sườn hệ thống (menu item và sub menu item)",
+  "cells": [
+   "Khung sườn hệ thống (menu item và sub menu item)"
+  ],
+  "hash": "d04797ce133fd4be"
+ },
+ {
+  "row": 2,
+  "key": "Liệt kê từ tính năng lớn nhất (menu item) tới vừa (sub menu item). Chưa đi xuống màn hình con và field.",
+  "cells": [
+   "Liệt kê từ tính năng lớn nhất (menu item) tới vừa (sub menu item). Chưa đi xuống màn hình con và field."
+  ],
+  "hash": "f748ddfb463ffde7"
+ },
+ {
+  "row": 4,
+  "key": "# | Menu item",
+  "cells": [
+   "#",
+   "Menu item",
+   "Sub menu item / màn hình",
+   "Ai dùng",
+   "Sub-process",
+   "Chức năng chính và tab"
+  ],
+  "hash": "ad12e55650f505ac"
+ },
+ {
+  "row": 5,
+  "key": "1 | Dashboard (Tổng quan & báo cáo)",
+  "cells": [
+   "1",
+   "Dashboard (Tổng quan & báo cáo)",
+   "1.1 Overview (trang mặc định)",
+   "Tất cả (nội dung khác nhau theo role)",
+   "Tất cả",
+   "Trang mở ra khi đăng nhập. Mỗi role thấy thẻ số liệu, việc cần làm, tiến độ và cảnh báo của riêng mình (bảng Overview theo role). Bấm vào một thẻ hoặc biểu đồ thì mở trang báo cáo chi tiết tương ứng. 10 trang báo cáo D1 - D10 không là mục menu riêng: mở từ thẻ, biểu đồ hoặc từ danh sách \"Tất cả báo cáo\" ngay trong Overview, theo role và phạm vi dữ liệu. Bộ lọc chung của trang báo cáo: chu kỳ, campus, department, category, L1 (trong phạm vi của role); xem danh sách người và xuất Excel. Thay cho menu Reports"
+  ],
+  "hash": "eb0a1847bc9b64d2"
+ },
+ {
+  "row": 6,
+  "key": "2 | Appraisal Parameter Library (Danh mục tiêu chí đánh giá)",
+  "cells": [
+   "2",
+   "Appraisal Parameter Library (Danh mục tiêu chí đánh giá)",
+   "2.1 KRA - KPI Library",
+   "Corporate HR (tạo, sửa); Campus HR (xem KPI Active)",
+   "SP1",
+   "Tạo KRA, KPI (Draft / Active / Inactive) với đủ thuộc tính: đơn vị, cách đo progress (Percentage hoặc Number), chiều tốt (cao / thấp; thấp chỉ với KPI Percentage), cộng dồn trong năm (Y / N, chỉ KPI Percentage), target, nguồn achievement (Auto Rating). Chỉ Corporate HR sửa; KPI đang nằm trong template Published thì không sửa target, cách đo, chiều tốt, cộng dồn trong năm, Auto Rating (BR-42). Không có trọng số: trọng số chỉ nhập khi đưa KRA - KPI vào template"
+  ],
+  "hash": "e10d07eaa8a4010c"
+ },
+ {
+  "row": 7,
+  "key": "2 | Appraisal Parameter Library (Danh mục tiêu chí đánh giá) #2",
+  "cells": [
+   "2",
+   "Appraisal Parameter Library (Danh mục tiêu chí đánh giá)",
+   "2.2 Designation Based Template Library",
+   "Corporate HR (cấu hình cấp trung ương); Campus HR (cấu hình cấp đơn vị, mục 5.2)",
+   "SP1, SP2",
+   "Danh sách phẳng, mỗi dòng một template (có Cơ sở áp dụng); 2 tab Template và Yêu cầu sửa đổi (danh sách lồng: template rồi các yêu cầu của template đó; số trên tab = số template có yêu cầu chờ duyệt). Corporate HR: thấy mọi template; tạo template (Draft), chọn chức danh và Cơ sở áp dụng, thêm KRA - KPI từ library hoặc tạo mới ngay trong template, nhập trọng số KRA và trọng số KPI trong KRA (mỗi tầng tổng 100%), rubric (default tự sinh; sửa rubric chung của template, KPI còn default đổi theo, hoặc sửa từng KPI), Publish; Revoke để sửa rồi publish lại (version mới); duyệt yêu cầu của campus. Campus HR: chọn chu kỳ (bộ lọc chủ đạo); chỉ thấy template áp cho campus mình và status của campus mình trong chu kỳ (New, Applied, Waiting Approval, Approved, Rejected, Revoked); bấm Apply (bản gốc, theo version mới, bản mang sang hoặc bản đã duyệt) thì hệ thống tự giao mục tiêu cho nhân viên; hoặc đề xuất chọn / bỏ / thêm KRA - KPI, trọng số, rubric rồi gửi duyệt; Withdraw. Màn hình chi tiết theo tab; tab History: Corporate HR thấy thay đổi của bản gốc, Campus HR thấy các lần bản đang dùng của campus mình đổi. Mở một yêu cầu thì thấy cả template, phần đổi có New / Old"
+  ],
+  "hash": "69d826b49a5a904c"
+ },
+ {
+  "row": 8,
+  "key": "3 | Employee Goal Setting (Thiết lập mục tiêu nhân viên)",
+  "cells": [
+   "3",
+   "Employee Goal Setting (Thiết lập mục tiêu nhân viên)",
+   "(một màn hình)",
+   "Campus HR; Corporate HR; L1 Manager; Employee (theo phạm vi dữ liệu)",
+   "SP3 - SP7",
+   "Danh sách nhân viên của chu kỳ (chọn chu kỳ là bộ lọc chủ đạo; Corporate HR chọn thêm campus), kể cả người chưa giao; thẻ số bấm để lọc: Tất cả nhân viên / Chưa giao - Trùng / Assigned / Đã nộp mục tiêu, thêm thẻ Không được giao khi có người tới sau ngày đóng Mid-Year vẫn chưa được giao; lọc theo Academic / Non-Academic, status và kết quả giao (đã giao / chưa giao / không được giao / chưa có template / trùng template). Campus HR: xem kết quả giao (hệ thống tự giao khi campus bấm Apply ở 2.2; menu 3 không có nút Apply), chọn các dòng trùng rồi giao lại thủ công; trong cửa sổ điều chỉnh, campus Apply bản mới thì mọi goal sheet của template được áp lại (BR-39); gia hạn tự đánh giá Year-End (tối đa số ngày làm việc của Appraisal Policy, POL-2026: 5 ngày, BR-34). Corporate HR: thấy mọi campus và danh sách chưa có template. Corporate HR và Campus HR mở một goal sheet ở Mid-Year để comment với nhân viên và L1 (BR-16), ở Year-End để xem rating đã Submit và trao đổi với L1 (BR-37). L1: thấy goal sheet của direct report (chỉ xem). Employee: thấy goal sheet của mình (KRA, trọng số 2 tầng, target), xem rubric từng KPI, Submit Goal (Submit lại nếu mục tiêu được điều chỉnh)"
+  ],
+  "hash": "e40c2f73f3e26af9"
+ },
+ {
+  "row": 9,
+  "key": "4 | Normalization (Chuẩn hóa & Công bố)",
+  "cells": [
+   "4",
+   "Normalization (Chuẩn hóa & Công bố)",
+   "(một màn hình)",
+   "Corporate HR",
+   "SP8",
+   "Chọn chu kỳ và pool (một campus: toàn bộ nhân viên được đánh giá). Bảng điểm Year-End trước chuẩn hóa (30% self + 70% L1; chỉ người L1 đã chấm xong; cờ \"Thiếu self-rating\"; lọc Academic / Non-Academic chỉ để xem); bell curve Ideal / Actual / Normalized; thẻ từng mức; mức gợi ý; chọn Scale Up / No Change / Scale Down cho pool hoặc từng người kèm lý do; xem trước Post Norm; Publish final rating. Nút Settings: guideline distribution, danh mục mức -15% … +15%, số người tối thiểu của pool"
+  ],
+  "hash": "585a80200238f0da"
+ },
+ {
+  "row": 10,
+  "key": "5 | Team Appraisal Review (Đánh giá nhân viên)",
+  "cells": [
+   "5",
+   "Team Appraisal Review (Đánh giá nhân viên)",
+   "(một màn hình, 2 tab)",
+   "L1 Manager (direct report; backup resource làm thay L1 đã nghỉ việc, BR-45)",
+   "SP5 - SP7",
+   "Danh sách direct report và status; người làm thay cho L1 đã nghỉ việc có nhãn \"Làm thay cho …\". Mở một người: tab Mid-Year (xem tự đánh giá, chấm, hai ô achievement và tải tài liệu như tab Year-End; comment chung và trên từng KPI với nhân viên và HR, không giới hạn số lượt; không tính điểm; mở Year-End thì comment khóa); tab Year-End (xem self rating, ô Achievement (Emp.) và tài liệu của nhân viên; ô Achievement (Manager) điền sẵn số của nhân viên (KPI Automation: số đồng bộ), L1 sửa được; hệ thống gợi ý mức, L1 chọn mức, chọn khác mức gợi ý thì ghi nhận xét; nhận xét từng KPI; tải tài liệu lên KPI (không bắt buộc, BR-46); Submit; Submit xong thì khóa; chấm trễ được tới hạn tối đa của Appraisal Policy, BR-44; khung trao đổi nội bộ với Campus HR / Corporate HR, nhân viên không thấy). Sau khi Submit, L1 vẫn xem được điểm L1 và điểm Year-End trước chuẩn hóa của team; kết quả chuẩn hóa chỉ hiện sau publish (BR-36, BR-37)"
+  ],
+  "hash": "a5a43c8bd6a0c61d"
+ },
+ {
+  "row": 11,
+  "key": "6 | My Appraisal Rating & Review (Đánh giá của tôi)",
+  "cells": [
+   "6",
+   "My Appraisal Rating & Review (Đánh giá của tôi)",
+   "Appraisal Review (một màn hình, 2 tab)",
+   "Employee",
+   "SP5 - SP8",
+   "Tab Mid-Year: tự đánh giá (hai ô achievement và tải tài liệu như tab Year-End), xem điểm L1, comment chung và trên từng KPI với L1 và HR (chỉ để định hướng; mở Year-End thì comment khóa). Tab Year-End: tự đánh giá từng KPI: nhập Achievement (Emp.) (KPI Automation: số đồng bộ sẵn, sửa được), hệ thống gợi ý mức, chọn mức (chọn khác mức gợi ý thì ghi nhận xét), tải tài liệu lên KPI (không bắt buộc, BR-46); phần self chiếm 30% điểm Year-End, tỷ lệ lấy từ Appraisal Policy; thấy hạn nộp và hạn gia hạn nếu có; không trao đổi với L1; trước khi publish không thấy mức, điểm, nhận xét của L1 và số ở ô Achievement (Manager) (ô ghi \"Hiện sau khi công bố\"); sau khi Corporate HR publish thì hiện final rating (kèm ghi chú \"đã điều chỉnh khi chuẩn hóa\" khi final rating khác mức tự tính), điểm self, điểm L1, ô Achievement (Manager) và nhận xét của L1 trên từng KPI (BR-36, BR-37); quá hạn chấm tối đa mà L1 chưa Submit thì hiện \"Chưa có kết quả: thiếu L1 rating\" (BR-44)"
+  ],
+  "hash": "32688e396c88c84d"
+ },
+ {
+  "row": 12,
+  "key": "7 | Organization (Tổ chức)",
+  "cells": [
+   "7",
+   "Organization (Tổ chức)",
+   "7.1 Org Structure",
+   "Tất cả (xem tổng quan toàn tập đoàn; org chart theo người: Corporate HR và người làm ở HQ mọi campus, người làm ở campus chỉ campus mình, L1 thêm direct report); Corporate HR (bật / tắt PMS eligible)",
+   "Nền",
+   "Cây HQ → campus → department; \"Show details\" một department mở organization chart; bấm vào một người thì hiện thông tin người đó, gồm backup resource (BR-45). Người đã nghỉ việc không hiện; vị trí L1 trống ghi \"Vị trí trống · Backup đang làm thay\" (BR-30). Tab Designation: danh mục chức danh, Employee Category, cờ PMS eligible (Corporate HR bật / tắt). Dữ liệu tổ chức từ HRMS, chỉ xem"
+  ],
+  "hash": "3b84cd53b5133007"
+ },
+ {
+  "row": 13,
+  "key": "7 | Organization (Tổ chức) #2",
+  "cells": [
+   "7",
+   "Organization (Tổ chức)",
+   "7.2 Employee Directory",
+   "Corporate HR và người làm ở HQ (mọi campus); Campus HR, L1, Employee làm ở campus (campus mình; L1 thêm direct report)",
+   "Nền",
+   "Corporate HR, Campus HR lọc được cả người đã nghỉ việc (mặc định chỉ Active); L1, Employee chỉ thấy người Active; cột Reports To của HR ghi tên L1 đã nghỉ kèm \"(đã nghỉ)\". Hồ sơ nhân viên (từ HRMS, chỉ xem): Org Unit, Department, Designation, Reports To, functional manager, backup resource, trạng thái (Active / Inactive)"
+  ],
+  "hash": "e5fa956034d8fbf0"
+ },
+ {
+  "row": 14,
+  "key": "8 | Configuration (Cấu hình)",
+  "cells": [
+   "8",
+   "Configuration (Cấu hình)",
+   "8.1 Appraisal Policy (chính sách đánh giá, mục 5.1.2)",
+   "Corporate HR (tạo, sửa, clone, bật / tắt); Campus HR (chỉ xem policy của campus mình)",
+   "SP2 - SP4, SP7, SP8",
+   "Danh sách kiểu Leave Policy, toggle Active / Inactive. Mỗi policy có năm, campus áp dụng, tỷ lệ Self : L1 (mặc định 30 : 70), số ngày làm việc gia hạn tự đánh giá tối đa (5), hạn chấm tối đa của L1 ở Year-End (POL-2026: 15/12/2026), số ngày khóa điều chỉnh mục tiêu trước Mid-Year (30), số ngày Submit lại mục tiêu (7); một campus một policy Active mỗi năm. Không có request / duyệt. Field khóa theo giai đoạn của chu kỳ đã chốt policy (BR-35). Tab History: version, lý do, New / Old"
+  ],
+  "hash": "1d80d492e6c40f6c"
+ },
+ {
+  "row": 15,
+  "key": "8 | Configuration (Cấu hình) #2",
+  "cells": [
+   "8",
+   "Configuration (Cấu hình)",
+   "8.2 Appraisal Cycle",
+   "Campus HR (tạo, clone, kích hoạt chu kỳ của campus mình); Corporate HR (tạo, clone, kích hoạt chu kỳ của mọi campus; đóng chu kỳ khi mọi pool đã publish)",
+   "SP2",
+   "Tạo / clone chu kỳ và mốc thời gian. Đồ án cố định 2 đợt Mid-Year và Year-End. Kích hoạt chu kỳ thì hệ thống chốt Appraisal Policy Active của campus + năm (không có thì không kích hoạt được). Chu kỳ chỉ hiện tham số của policy (chỉ đọc) và ngày khóa điều chỉnh mục tiêu; clone chỉ chép mốc thời gian, không chép policy; mốc mở Mid-Year chỉ sửa được trước khi bắt đầu giao mục tiêu"
+  ],
+  "hash": "818a91da98aa61a9"
+ },
+ {
+  "row": 16,
+  "key": "8 | Configuration (Cấu hình) #3",
+  "cells": [
+   "8",
+   "Configuration (Cấu hình)",
+   "8.3 Access Management",
+   "Corporate HR (mọi tài khoản); Campus HR (tài khoản của nhân viên campus mình, trừ tài khoản Corporate HR và nhân sự cấp cao)",
+   "Nền",
+   "Tạo / khóa / mở khóa tài khoản (HRMS chuyển nhân viên sang Inactive thì hệ thống tự khóa), gán role Corporate HR / Campus HR, gán campus phụ trách; xem phạm vi dữ liệu của từng role (hard-code). L1 Manager và Employee hệ thống tự gán. Campus HR chỉ gán role Campus HR, không gán role Corporate HR và campus phụ trách (mục 8 dòng 66)"
+  ],
+  "hash": "ae5e506f4d395722"
+ },
+ {
+  "row": 17,
+  "key": "8 | Configuration (Cấu hình) #4",
+  "cells": [
+   "8",
+   "Configuration (Cấu hình)",
+   "8.4 Notification",
+   "Corporate HR (bật / tắt, sửa); Campus HR, L1 Manager, Employee (chỉ xem)",
+   "Tất cả",
+   "Bật / tắt từng loại thông báo, mẫu nội dung, lịch nhắc hạn (gồm nhắc nộp mục tiêu, nhắc hạn Mid-Year và nhắc L1 chấm trễ tới hạn tối đa, BR-13, BR-43, BR-44). Mọi role xem được 8.4 (loại thông báo, khi nào gửi, người nhận, mẫu nội dung, lịch nhắc, đang bật hay tắt); chỉ Corporate HR sửa (mục 8 dòng 48). Hộp thông báo của từng người là biểu tượng chuông trên thanh tiêu đề"
+  ],
+  "hash": "5bcce0ebab989022"
+ },
+ {
+  "row": 19,
+  "key": "Menu theo role và phạm vi dữ liệu (ô trống: role đó không thấy menu)",
+  "cells": [
+   "Menu theo role và phạm vi dữ liệu (ô trống: role đó không thấy menu)"
+  ],
+  "hash": "5ad265e867b5fa8b"
+ },
+ {
+  "row": 20,
+  "key": "Menu | Corporate HR",
+  "cells": [
+   "Menu",
+   "Corporate HR",
+   "Campus HR",
+   "L1 Manager",
+   "Employee"
+  ],
+  "hash": "905077148397ecba"
+ },
+ {
+  "row": 21,
+  "key": "1. Dashboard | Mọi campus",
+  "cells": [
+   "1. Dashboard",
+   "Mọi campus",
+   "Campus mình, trừ goal sheet của Campus HR (BR-36)",
+   "Direct report (kể cả của L1 đã nghỉ việc mà mình là backup) + bản thân",
+   "Bản thân"
+  ],
+  "hash": "226661ddd4081451"
+ },
+ {
+  "row": 22,
+  "key": "2. Appraisal Parameter Library | Mọi template (Draft, Published, Revoked), duyệt yêu cầu của campus",
+  "cells": [
+   "2. Appraisal Parameter Library",
+   "Mọi template (Draft, Published, Revoked), duyệt yêu cầu của campus",
+   "Template đã publish (kể cả Revoked) áp cho campus mình (Cơ sở áp dụng), với status của campus mình"
+  ],
+  "hash": "f3657655bada73f4"
+ },
+ {
+  "row": 23,
+  "key": "3. Employee Goal Setting | Mọi campus (xem, xử lý chưa có template, comment Mid-Year, trao đổi với L1 ở Year-End; mọi việc HR trên goal sheet của Campus HR: giao lại, gia hạn, comment, trao đổi với L1)",
+  "cells": [
+   "3. Employee Goal Setting",
+   "Mọi campus (xem, xử lý chưa có template, comment Mid-Year, trao đổi với L1 ở Year-End; mọi việc HR trên goal sheet của Campus HR: giao lại, gia hạn, comment, trao đổi với L1)",
+   "Campus mình, trừ goal sheet của Campus HR (xem kết quả giao, giao lại khi trùng, gia hạn, comment Mid-Year, trao đổi với L1 ở Year-End; giao tự động và áp lại khi campus Apply ở 2.2 vẫn gồm goal sheet của Campus HR)",
+   "Direct report (xem)",
+   "Goal sheet của mình (xem, Submit, Submit lại)"
+  ],
+  "hash": "e48e520150d5e459"
+ },
+ {
+  "row": 24,
+  "key": "4. Normalization | Mọi pool",
+  "cells": [
+   "4. Normalization",
+   "Mọi pool"
+  ],
+  "hash": "fa3496ab6610db40"
+ },
+ {
+  "row": 25,
+  "key": "5. Team Appraisal Review",
+  "cells": [
+   "5. Team Appraisal Review",
+   "",
+   "",
+   "Direct report (backup: direct report của L1 đã nghỉ việc)"
+  ],
+  "hash": "1b577aa09bfa1904"
+ },
+ {
+  "row": 26,
+  "key": "6. My Appraisal Rating & Review",
+  "cells": [
+   "6. My Appraisal Rating & Review",
+   "",
+   "Có (Campus HR cũng được đánh giá)",
+   "Có, nếu cũng là Employee",
+   "Bản thân"
+  ],
+  "hash": "72ad971811a9e7cf"
+ },
+ {
+  "row": 27,
+  "key": "7. Organization | Mọi campus (xem); bật / tắt PMS eligible",
+  "cells": [
+   "7. Organization",
+   "Mọi campus (xem); bật / tắt PMS eligible",
+   "Tổng quan toàn tập đoàn; org chart, Employee Directory: campus mình (xem)",
+   "Tổng quan toàn tập đoàn; org chart, Employee Directory: đơn vị mình (người làm ở HQ: mọi campus) và direct report (xem)",
+   "Tổng quan toàn tập đoàn; org chart, Employee Directory: đơn vị mình (người làm ở HQ: mọi campus) (xem)"
+  ],
+  "hash": "4e6b14c889934d40"
+ },
+ {
+  "row": 28,
+  "key": "8. Configuration | Appraisal Policy (tạo, sửa, bật / tắt), Access Management, Notification (bật / tắt, sửa); xem mọi chu kỳ",
+  "cells": [
+   "8. Configuration",
+   "Appraisal Policy (tạo, sửa, bật / tắt), Access Management, Notification (bật / tắt, sửa); xem mọi chu kỳ",
+   "Appraisal Cycle của campus mình (tạo, clone, kích hoạt); Appraisal Policy (chỉ xem); Access Management (tài khoản campus mình, trừ Corporate HR và nhân sự cấp cao); Notification (chỉ xem)",
+   "Notification (chỉ xem)",
+   "Notification (chỉ xem)"
+  ],
+  "hash": "71eb30586383d8a4"
+ },
+ {
+  "row": 30,
+  "key": "Dashboard: Overview theo actor (trang mặc định; bấm vào thẻ / biểu đồ thì mở trang báo cáo)",
+  "cells": [
+   "Dashboard: Overview theo actor (trang mặc định; bấm vào thẻ / biểu đồ thì mở trang báo cáo)"
+  ],
+  "hash": "b527670022d0eb2c"
+ },
+ {
+  "row": 31,
+  "key": "Actor | Thẻ số liệu",
+  "cells": [
+   "Actor",
+   "Thẻ số liệu",
+   "Việc cần làm",
+   "Biểu đồ / danh sách",
+   "Bấm để mở"
+  ],
+  "hash": "a9f21363cc0960a5"
+ },
+ {
+  "row": 32,
+  "key": "Corporate HR | Giai đoạn hiện tại của chu kỳ và số ngày tới hạn; % hoàn thành từng giai đoạn của cả tập đoàn; số yêu cầu campus chờ duyệt; số template đang Revoked; số nhân viên chưa có template; số pool sẵn sàng chuẩn hóa",
+  "cells": [
+   "Corporate HR",
+   "Giai đoạn hiện tại của chu kỳ và số ngày tới hạn; % hoàn thành từng giai đoạn của cả tập đoàn; số yêu cầu campus chờ duyệt; số template đang Revoked; số nhân viên chưa có template; số pool sẵn sàng chuẩn hóa",
+   "Duyệt yêu cầu của campus (ưu tiên campus mình phụ trách); publish lại template đang Revoked; bổ sung template cho chức danh còn thiếu; trả lời trao đổi của L1 ở Year-End; chuẩn hóa và publish các pool đã đủ điểm (mọi người đã có L1 rating, hoặc đã qua hạn chấm tối đa của L1)",
+   "Tiến độ 5 campus đặt cạnh nhau; bell curve toàn tập đoàn (Actual so với Ideal); cảnh báo mức lệch guideline quá ±5% tính trên cả chu kỳ, kèm số người lệch; campus / L1 trễ hạn nhiều nhất",
+   "D1, D2, D3, D5, D6, D7, D8, D10"
+  ],
+  "hash": "c7b7bedfc141dded"
+ },
+ {
+  "row": 33,
+  "key": "Campus HR | Của campus mình (không tính goal sheet của Campus HR, BR-36): % đã giao mục tiêu, % đã nộp mục tiêu, % đã tự đánh giá, % L1 đã chấm; số ngoại lệ khi giao; số template ở status New, Approved và Rejected; số ngày còn lại của cửa sổ điều chỉnh mục tiêu",
+  "cells": [
+   "Campus HR",
+   "Của campus mình (không tính goal sheet của Campus HR, BR-36): % đã giao mục tiêu, % đã nộp mục tiêu, % đã tự đánh giá, % L1 đã chấm; số ngoại lệ khi giao; số template ở status New, Approved và Rejected; số ngày còn lại của cửa sổ điều chỉnh mục tiêu",
+   "Xử lý template New (Apply hoặc gửi duyệt) và template Approved (bấm Apply); xử lý ngoại lệ giao mục tiêu; nhắc nhân viên Submit lại mục tiêu; gia hạn tự đánh giá Year-End cho người xin (tối đa số ngày của Appraisal Policy); nhắc L1 và nhân viên trễ hạn (L1 chấm trễ tối đa tới 15/12); comment Mid-Year; trao đổi với L1 ở Year-End",
+   "Tiến độ theo department và theo L1; danh sách người trễ hạn; phân bố điểm Year-End trước chuẩn hóa của campus (người L1 đã Submit); sau khi publish: phân bố final rating",
+   "D1, D2, D3, D4, D5, D6, D7, D8, D9, D10 (sau publish)"
+  ],
+  "hash": "3ad3053f63eb3b01"
+ },
+ {
+  "row": 34,
+  "key": "L1 Manager | Số direct report; số bản tự đánh giá chờ xem; số người chờ chấm Year-End và hạn chấm; số người đang được gia hạn tự đánh giá",
+  "cells": [
+   "L1 Manager",
+   "Số direct report; số bản tự đánh giá chờ xem; số người chờ chấm Year-End và hạn chấm; số người đang được gia hạn tự đánh giá",
+   "Xem tự đánh giá và comment ở Mid-Year; chấm Mid-Year; xem tự đánh giá Year-End, chấm Year-End trước hạn; trả lời trao đổi của Campus HR / Corporate HR",
+   "Bảng trạng thái từng người trong team; chênh lệch self và L1 của team (sau khi chấm); phân bố điểm Year-End trước chuẩn hóa của team; sau khi publish: final rating của team",
+   "D1 (team), D4 (team), D5 (team), D7 (team), D9 (direct report)"
+  ],
+  "hash": "47ec2db734ba1634"
+ },
+ {
+  "row": 35,
+  "key": "Employee | Giai đoạn hiện tại và hạn của mình; status goal sheet; KRA và trọng số của mình; đã / chưa tự đánh giá; hạn gia hạn nếu có",
+  "cells": [
+   "Employee",
+   "Giai đoạn hiện tại và hạn của mình; status goal sheet; KRA và trọng số của mình; đã / chưa tự đánh giá; hạn gia hạn nếu có",
+   "Nộp mục tiêu (và Submit lại nếu được điều chỉnh); tự đánh giá Mid-Year và Year-End; comment với L1 và HR ở Mid-Year",
+   "Kết quả Mid-Year (để định hướng); self rating Year-End của mình (luôn xem được); sau khi publish: final rating, điểm self, điểm L1, nhận xét của L1",
+   "D9 (bản thân)"
+  ],
+  "hash": "b15041dee788b75b"
+ },
+ {
+  "row": 37,
+  "key": "Dashboard: trang báo cáo chi tiết D1 - D10 và phạm vi dữ liệu (ô trống: role đó không xem được)",
+  "cells": [
+   "Dashboard: trang báo cáo chi tiết D1 - D10 và phạm vi dữ liệu (ô trống: role đó không xem được)"
+  ],
+  "hash": "3550665804c43377"
+ },
+ {
+  "row": 38,
+  "key": "Trang | Tên",
+  "cells": [
+   "Trang",
+   "Tên",
+   "Nội dung",
+   "Corporate HR",
+   "Campus HR",
+   "L1 Manager",
+   "Employee"
+  ],
+  "hash": "ef6383eff57ecba0"
+ },
+ {
+  "row": 39,
+  "key": "D1 | Tiến độ chu kỳ",
+  "cells": [
+   "D1",
+   "Tiến độ chu kỳ",
+   "Phễu theo giai đoạn: giao mục tiêu → nộp mục tiêu → MY tự đánh giá → MY L1 chấm → YE tự đánh giá → YE L1 chấm → chuẩn hóa → publish. % hoàn thành theo campus / department / L1; danh sách trễ hạn; số goal sheet có cờ \"Mid-Year chưa hoàn tất\", \"Thiếu L1 rating\" và goal sheet \"chưa có người chấm\" (L1 đã nghỉ việc, không có backup dùng được)",
+   "Mọi campus, so sánh 5 campus",
+   "Campus mình, theo department và L1",
+   "Direct report"
+  ],
+  "hash": "4c14f0c02453ff07"
+ },
+ {
+  "row": 40,
+  "key": "D2 | Giao mục tiêu và ngoại lệ",
+  "cells": [
+   "D2",
+   "Giao mục tiêu và ngoại lệ",
+   "Số goal sheet đã giao / đã nộp / chưa có template / trùng template / được áp lại và chưa Submit lại; danh sách cần xử lý, theo chức danh",
+   "Mọi campus",
+   "Campus mình"
+  ],
+  "hash": "ff520c143ab7ec91"
+ },
+ {
+  "row": 41,
+  "key": "D3 | Template và phê duyệt",
+  "cells": [
+   "D3",
+   "Template và phê duyệt",
+   "Template theo status (Draft / Published / Revoked); status của từng campus; số yêu cầu chờ duyệt và số ngày chờ; số yêu cầu Withdrawn; KRA - KPI và trọng số campus đổi nhiều nhất",
+   "Mọi campus",
+   "Campus mình"
+  ],
+  "hash": "7833eddc542ed851"
+ },
+ {
+  "row": 42,
+  "key": "D4 | Tự đánh giá Year-End và gia hạn",
+  "cells": [
+   "D4",
+   "Tự đánh giá Year-End và gia hạn",
+   "Ai đã nộp, ai đang được gia hạn (tới ngày nào, lý do), ai quá hạn và bị tính 5B phần self (BR-34)",
+   "Mọi campus",
+   "Campus mình",
+   "Direct report"
+  ],
+  "hash": "d5c5e26bc41b610b"
+ },
+ {
+  "row": 43,
+  "key": "D5 | Chênh lệch Self và L1",
+  "cells": [
+   "D5",
+   "Chênh lệch Self và L1",
+   "Chênh lệch trung bình (theo mức) giữa self rating và L1 rating theo campus / department / L1; KPI chênh nhiều nhất; danh sách người chênh từ 2 mức trở lên",
+   "Mọi campus",
+   "Campus mình",
+   "Direct report (sau khi chấm)"
+  ],
+  "hash": "11ad36871c2bbe15"
+ },
+ {
+  "row": 44,
+  "key": "D6 | Xu hướng chấm của L1",
+  "cells": [
+   "D6",
+   "Xu hướng chấm của L1",
+   "Điểm L1 trung bình của từng L1 so với trung bình campus; phân bố mức theo L1; tỷ lệ L1 đổi mức hệ thống gợi ý. Dùng làm đầu vào cho calibration",
+   "Mọi campus",
+   "Campus mình (xem)"
+  ],
+  "hash": "2c8e8f6f33c82675"
+ },
+ {
+  "row": 45,
+  "key": "D7 | Phân bố rating (bell curve)",
+  "cells": [
+   "D7",
+   "Phân bố rating (bell curve)",
+   "Phân bố trước / sau chuẩn hóa so với Ideal, theo pool (campus), category, department; cảnh báo mức lệch guideline quá ±5% của cả chu kỳ, kèm số người lệch; so sánh 2 chu kỳ 2025 và 2026",
+   "Luôn xem được (cả lúc đang chuẩn hóa)",
+   "Campus mình: phân bố trước chuẩn hóa bất cứ lúc nào; phân bố sau chuẩn hóa chỉ khi đã publish",
+   "Team: như Campus HR"
+  ],
+  "hash": "fb38b55bbb5d8cf6"
+ },
+ {
+  "row": 46,
+  "key": "D8 | Phân tích KPI / KRA",
+  "cells": [
+   "D8",
+   "Phân tích KPI / KRA",
+   "Điểm trung bình từng KPI / KRA giữa các campus; tỷ lệ 1A và 5B của từng KPI; KPI hay bị L1 đổi mức gợi ý. Dùng để chỉnh target và rubric",
+   "Mọi campus",
+   "Campus mình"
+  ],
+  "hash": "723c09e9bf6c753e"
+ },
+ {
+  "row": 47,
+  "key": "D9 | Kết quả và lịch sử cá nhân",
+  "cells": [
+   "D9",
+   "Kết quả và lịch sử cá nhân",
+   "Final rating từng chu kỳ (2025, 2026); điểm self, điểm L1, điểm Year-End, mức chuẩn hóa; điểm KRA; Mid-Year so với Year-End",
+   "Mọi người",
+   "Người trong campus (mức chuẩn hóa, final rating: sau publish)",
+   "Direct report (điểm self, L1, Year-End khi đã Submit; final rating: sau publish)",
+   "Bản thân: self rating luôn xem được; điểm L1 và final rating sau publish"
+  ],
+  "hash": "adc46b6a8e406e44"
+ },
+ {
+  "row": 48,
+  "key": "D10 | Tác động chuẩn hóa",
+  "cells": [
+   "D10",
+   "Tác động chuẩn hóa",
+   "Mức áp cho từng pool / người, số người lên / xuống mức, lý do, người thực hiện, thời điểm",
+   "Mọi pool",
+   "Campus mình, sau khi publish (xem)"
+  ],
+  "hash": "34c0008c40e41c8c"
+ }
+]

@@ -1,0 +1,118 @@
+[
+ {
+  "row": 1,
+  "key": "KRA (Key Result Area)",
+  "cells": [
+   "KRA (Key Result Area)"
+  ],
+  "hash": "df6a50215119f7cb"
+ },
+ {
+  "row": 2,
+  "key": "KRA trong library không có trọng số và không có rubric. Trọng số KRA chỉ đặt trong template (sheet Template_KRA). Điểm KRA tổng hợp từ các KPI con theo trọng số KPI trong KRA.",
+  "cells": [
+   "KRA trong library không có trọng số và không có rubric. Trọng số KRA chỉ đặt trong template (sheet Template_KRA). Điểm KRA tổng hợp từ các KPI con theo trọng số KPI trong KRA."
+  ],
+  "hash": "fc5f4be133435b96"
+ },
+ {
+  "row": 4,
+  "key": "KRA code",
+  "cells": [
+   "KRA code",
+   "KRA",
+   "Thường dùng cho"
+  ],
+  "hash": "e6db752eb48460bf"
+ },
+ {
+  "row": 5,
+  "key": "KRA-01",
+  "cells": [
+   "KRA-01",
+   "Teaching Quality",
+   "Academic"
+  ],
+  "hash": "2b48b698240cb09f"
+ },
+ {
+  "row": 6,
+  "key": "KRA-02",
+  "cells": [
+   "KRA-02",
+   "Student Outcomes",
+   "Academic"
+  ],
+  "hash": "0fd37462fc405056"
+ },
+ {
+  "row": 7,
+  "key": "KRA-03",
+  "cells": [
+   "KRA-03",
+   "Parent & Student Engagement",
+   "Chung"
+  ],
+  "hash": "e06141abc6ec25ef"
+ },
+ {
+  "row": 8,
+  "key": "KRA-04",
+  "cells": [
+   "KRA-04",
+   "Professional Development",
+   "Chung"
+  ],
+  "hash": "769d5bdb142b3c2a"
+ },
+ {
+  "row": 9,
+  "key": "KRA-05",
+  "cells": [
+   "KRA-05",
+   "Team Leadership",
+   "Quản lý"
+  ],
+  "hash": "14ad04dd42a06522"
+ },
+ {
+  "row": 10,
+  "key": "KRA-06",
+  "cells": [
+   "KRA-06",
+   "Admissions & Growth",
+   "Tuyển sinh, quản lý"
+  ],
+  "hash": "bd7eb30ef802b684"
+ },
+ {
+  "row": 11,
+  "key": "KRA-07",
+  "cells": [
+   "KRA-07",
+   "Operational Excellence",
+   "Non-Academic"
+  ],
+  "hash": "e09e8309f500e293"
+ },
+ {
+  "row": 12,
+  "key": "KRA-08",
+  "cells": [
+   "KRA-08",
+   "Financial Discipline",
+   "Tài chính, quản lý"
+  ],
+  "hash": "339d0e54bd6f82c5"
+ },
+ {
+  "row": 13,
+  "key": "KRA-09",
+  "cells": [
+   "KRA-09",
+   "Values & Behaviour (V&B)",
+   "Chung"
+  ],
+  "hash": "4e66456de9370ebe"
+ }
+]

@@ -1,0 +1,89 @@
+// Mid-Year (INC-6): the block of a goal sheet for menu 6 (employee), menu 5 (person rating) and menu 3 (tab Mid-Year),
+// its writes (Lưu nháp / Submit of each side, comments, files) and the lists of menu 5 / 6. Every write carries the
+// revision (DR-05) and answers with the whole block again. Progress and suggested levels come from the backend (suggest).
+import { useQuery, type QueryClient } from '@tanstack/react-query'
+import { api, getToken, unwrap } from '@/data/api'
+import type { components } from '@/data/schema'
+
+type S = components['schemas']
+export type MidYear = S['MidYear']
+export type MyKpi = S['MyKpi']
+export type MyKra = S['MyKra']
+export type SideOut = S['SideOut']
+export type CommentOut = S['CommentOut']
+export type FileOut = S['FileOut']
+export type Suggestion = S['Suggestion']
+export type TeamRow = S['TeamRow']
+export type LineIn = S['LineIn']
+export type Side = 'Employee' | 'L1'
+
+const path = (id: string) => ({ params: { path: { gs_id: id } } })
+
+export const useMidYear = (id: string | null | undefined) => useQuery({
+  queryKey: ['mid-year', id], enabled: !!id, retry: false,
+  queryFn: () => unwrap(api.GET('/api/goal-sheets/{gs_id}/mid-year', path(id!))),
+})
+
+export const useTeamReview = (cycle: string) => useQuery({
+  queryKey: ['team-review', cycle],
+  queryFn: () => unwrap(api.GET('/api/team-review', { params: { query: cycle ? { cycle } : {} } })),
+})
+
+export const useMyAppraisal = (cycle: string) => useQuery({
+  queryKey: ['my-appraisal', cycle],
+  queryFn: () => unwrap(api.GET('/api/my-appraisal', { params: { query: cycle ? { cycle } : {} } })),
+})
+
+/** After a write: the block is the answer; lists that show its dates and counts reload. */
+export function refresh(qc: QueryClient, b: MidYear) {
+  qc.setQueryData(['mid-year', b.goal_sheet_id], b)
+  qc.invalidateQueries({ queryKey: ['team-review'] })
+  qc.invalidateQueries({ queryKey: ['goal-sheet', b.goal_sheet_id] })
+  qc.invalidateQueries({ queryKey: ['goal-sheets'] })
+}
+
+export const suggest = (id: string, side: Side, kpi_code: string, achievement: string) =>
+  api.POST('/api/goal-sheets/{gs_id}/mid-year/suggest', { ...path(id), body: { side, kpi_code, achievement } })
+
+const SIDE_PATH: Record<Side, string> = { Employee: 'self', L1: 'l1' }
+
+export const saveSide = (id: string, side: Side, revision: number, lines: LineIn[]) =>
+  api.PUT('/api/goal-sheets/{gs_id}/mid-year/{side}', { params: { path: { gs_id: id, side: SIDE_PATH[side] } }, body: { revision, lines } })
+
+export const submitSide = (id: string, side: Side, revision: number, lines: LineIn[]) =>
+  api.POST('/api/goal-sheets/{gs_id}/mid-year/{side}/submit', { params: { path: { gs_id: id, side: SIDE_PATH[side] } }, body: { revision, lines } })
+
+export const addComment = (id: string, content: string, kpi_code: string | null) =>
+  api.POST('/api/goal-sheets/{gs_id}/comments', { ...path(id), body: { content, kpi_code } })
+
+export const removeFile = (aid: number) => api.DELETE('/api/attachments/{aid}', { params: { path: { aid } } })
+
+function asBase64(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader()
+    r.onload = () => resolve(String(r.result).split(',')[1] ?? '')
+    r.onerror = () => reject(r.error)
+    r.readAsDataURL(file)
+  })
+}
+
+export async function uploadFile(id: string, kpi_code: string, side: Side, file: File) {
+  const content_base64 = await asBase64(file)
+  return api.POST('/api/goal-sheets/{gs_id}/attachments', { ...path(id), body: { kpi_code, side, file_name: file.name, content_base64 } })
+}
+
+/** The browser saves the file; the request carries the token, so a plain link cannot be used. */
+export async function downloadFile(f: FileOut): Promise<string | null> {
+  const res = await fetch(`/api/attachments/${f.id}`, { headers: { Authorization: `Bearer ${getToken() ?? ''}` } })
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}))
+    return body.message ?? 'Không tải được file'
+  }
+  const url = URL.createObjectURL(await res.blob())
+  const a = document.createElement('a')
+  a.href = url
+  a.download = f.name
+  a.click()
+  URL.revokeObjectURL(url)
+  return null
+}

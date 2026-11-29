@@ -1,0 +1,316 @@
+# Business rules, normalized by hand from xlsx Business_Rules (v11). Plan 3.2.
+# Each BR is split into parts; every part has exactly ONE owner (P3 = core, INC-1 .. INC-9).
+# `source.hash` is stamped by `python tools/check_drift.py --stamp` after the part list was reviewed;
+# when the xlsx row changes, check_drift reports the BR until it is reviewed and stamped again.
+# `note` marks an interpretation that is not literally in the source (to confirm with the BA lead in the module brief).
+
+BR-01:
+  source: {sheet: Business_Rules, key: BR-01}
+  parts:
+    - {id: BR-01.1, owner: INC-3, rule: "Chỉ KPI status Active hiện trong danh sách chọn khi thêm KPI vào template (KPI Draft, Inactive không chọn được)."}
+BR-02:
+  source: {sheet: Business_Rules, key: BR-02}
+  parts:
+    - {id: BR-02.1, owner: INC-3, rule: "Mỗi trọng số KRA / KPI trong template từ 0 tới 100%, không min - max, bắt buộc nhập khi thêm KRA - KPI vào template."}
+    - {id: BR-02.2, owner: INC-3, rule: "Template Draft hoặc Revoked lưu được khi tổng chưa đủ; Publish chỉ được khi tổng KRA = 100% và tổng KPI trong từng KRA = 100%."}
+    - {id: BR-02.3, owner: INC-4, rule: "Campus HR gửi duyệt bản campus mà 2 tầng chưa đúng 100% (KRA 0% thì không kiểm KPI bên trong) thì bị chặn: không tạo yêu cầu, không lưu nháp, báo tổng nào chưa đủ."}
+    - {id: BR-02.4, owner: INC-3, rule: "KRA trọng số 0% thì không kiểm tổng KPI bên trong."}
+    - {id: BR-02.5, owner: INC-5, rule: "KRA trọng số 0% không được giao vào goal sheet."}
+BR-03:
+  source: {sheet: Business_Rules, key: BR-03}
+  parts:
+    - {id: BR-03.1, owner: INC-3, rule: "KRA và KPI trong library không có trọng số; KRA không có rubric."}
+    - {id: BR-03.2, owner: INC-3, rule: "Trọng số hiệu lực của KPI = trọng số KRA × trọng số KPI trong KRA, hệ thống tự tính, chỉ để xem (ACA-03 trong TPL-TCH = 21%)."}
+    - {id: BR-03.3, owner: INC-3, rule: "KPI tạo mới ngay trong template được lưu vào library, không kèm trọng số."}
+BR-04:
+  source: {sheet: Business_Rules, key: BR-04}
+  parts:
+    - {id: BR-04.1, owner: INC-3, rule: "Tạo designation based template thì hệ thống sinh rubric chung của template (10 mức, từ thang cố định Rating_Scale) và default rubric 10 mức cho từng KPI line lấy từ rubric chung (KPI Number: % × target); KPI thêm vào template sau đó nhận rubric chung hiện tại; tạo KRA / KPI thì không sinh rubric."}
+BR-05:
+  source: {sheet: Business_Rules, key: BR-05}
+  parts:
+    - {id: BR-05.1, owner: INC-3, rule: "KPI Number: target, achievement, range ghi theo đơn vị của KPI; default range = % của rubric chung × target; Corporate HR customize range cho phù hợp (COM-01: default 1A từ 5.46 không thực tế nên đã customize)."}
+BR-06:
+  source: {sheet: Business_Rules, key: BR-06}
+  parts:
+    - {id: BR-06.1, owner: INC-3, rule: "Sửa rubric rồi lưu thì rubric thành Customized. Sửa rubric chung của template: mọi KPI line còn Default đổi theo và vẫn Default; KPI đã sửa riêng (dù chỉ một phần) giữ nguyên. Sửa từng KPI: rubric của KPI đó thành Customized, không theo rubric chung nữa. Corporate HR sửa trên template Draft hoặc Revoked."}
+    - {id: BR-06.2, owner: INC-4, rule: "Campus HR chỉ đề xuất sửa rubric qua bản campus."}
+BR-07:
+  source: {sheet: Business_Rules, key: BR-07}
+  parts:
+    - {id: BR-07.1, owner: INC-3, rule: "Reset To Default chọn phần reset: chỉ range, chỉ description, hoặc cả hai; reset cả hai thì rubric về Default. Rubric của KPI reset về rubric chung của template; rubric chung reset về thang 10 mức (KPI còn Default đổi theo)."}
+    - {id: BR-07.2, owner: INC-4, rule: "Reset To Default dùng được khi Campus HR soạn đề xuất rubric của bản campus."}
+BR-08:
+  source: {sheet: Business_Rules, key: BR-08}
+  parts:
+    - {id: BR-08.1, owner: INC-3, rule: "Range tính cả from, không tính to; from = to là đúng giá trị đó và được ưu tiên; chỉ sửa from, to tự lấy theo from của mức kế trên, range luôn liên tục, không chồng lấn."}
+    - {id: BR-08.2, owner: INC-4, rule: "Cùng quy tắc range khi Campus HR soạn đề xuất rubric."}
+    - {id: BR-08.3, owner: INC-7, rule: "Tra mức theo progress dùng đúng quy tắc range: 100% → 3A, 100.5% → 2B, 130% → 1A (default rubric)."}
+BR-09:
+  source: {sheet: Business_Rules, key: BR-09}
+  parts:
+    - {id: BR-09.1, owner: INC-3, rule: "Tắt Enable Rating một mức thì range của mức đó gộp vào mức kế dưới đang bật (TPL-AST tắt 1A: từ 110% là 1B)."}
+    - {id: BR-09.2, owner: INC-7, rule: "Mức đã tắt không chọn được khi L1 chấm; gợi ý mức dùng range đã gộp; khi nhân viên tự chấm cũng không chọn được.", note: "Vế khi nhân viên tự chấm: Q-10a chốt 10/11/2026 (DR-27)."}
+BR-10:
+  source: {sheet: Business_Rules, key: BR-10}
+  parts:
+    - {id: BR-10.1, owner: INC-4, rule: "Campus HR chỉ xem và đề xuất bản campus của campus mình, ở template áp cho campus mình (Cơ sở áp dụng, v18): chọn / bỏ / thêm KRA - KPI (KPI Active từ library), trọng số KRA / KPI, rubric."}
+    - {id: BR-10.2, owner: INC-4, rule: "Campus HR không sửa target, cách đo, chiều tốt, Auto Rating."}
+    - {id: BR-10.3, owner: INC-4, rule: "Mọi thay đổi của campus chỉ có hiệu lực khi Corporate HR duyệt."}
+BR-11:
+  source: {sheet: Business_Rules, key: BR-11}
+  parts:
+    - {id: BR-11.1, owner: INC-4, rule: "Từ chối yêu cầu bắt buộc có lý do (ghi được ở từng dòng); campus sửa rồi gửi lại."}
+    - {id: BR-11.2, owner: INC-4, rule: "Không duyệt từng phần; Corporate HR không sửa trực tiếp yêu cầu của campus."}
+BR-12:
+  source: {sheet: Business_Rules, key: BR-12}
+  parts:
+    - {id: BR-12.1, owner: INC-1, rule: "Corporate HR xem và quản lý mọi campus; campus phụ trách chỉ để chia việc, không giới hạn quyền."}
+BR-13:
+  source: {sheet: Business_Rules, key: BR-13}
+  parts:
+    - {id: BR-13.1, owner: INC-5, rule: "Hệ thống tự giao mục tiêu theo designation cho nhân viên Active có pms_eligible = Y và có tài khoản, lần đầu khi chu kỳ giao mục tiêu (SP3)."}
+    - {id: BR-13.2, owner: INC-5, rule: "Sau lần giao đầu, mỗi khi HRMS đưa hồ sơ người mới vào PMS tới hết ngày đóng Mid-Year (31/07), hệ thống tự giao goal sheet theo bản đang dùng của campus lúc giao (BR-39); người mới xem và Submit mục tiêu được tới hết 31/07; hạn để hệ thống nhắc = max(hạn nộp mục tiêu, ngày giao + goal_resubmit_days), không quá 31/07.", note: "v19 (decision 0022 B5, CR-021): hệ thống nhắc bằng thông báo GOAL_SUBMIT_REMINDER (8.4). BA lead chốt 17/11/2026 (decision 0009 I2, K1). Người mới chưa Submit mục tiêu tới hết 31/07: BR-43.6; target của người vào giữa năm: BR-13.6 (0009 L1, L2). Hồ sơ HRMS vào trước, tài khoản tạo sau: giao vào ngày đủ cả ba điều kiện lần đầu, tới hết 31/07 (tự diễn giải, CR004_2 finding 1; statuses.yaml event create_account)."}
+    - {id: BR-13.3, owner: INC-5, rule: "Người được HRMS đưa vào sau 31/07 không có goal sheet của chu kỳ, không được rating, bắt đầu từ chu kỳ sau; nếu là L1 thì vẫn chấm cho direct report (BR-29)."}
+    - {id: BR-13.4, owner: INC-8, also: [INC-7], rule: "Người vào giữa chu kỳ (tới hết 31/07) được đánh giá Year-End như mọi người và vào calibration pool của campus, vì Mid-Year không tính điểm (BR-33)."}
+    - {id: BR-13.5, owner: INC-8, rule: "Người nghỉ việc (HRMS chuyển Inactive) trước khi pool publish: goal sheet giữ status lúc nghỉ, không vào chuẩn hóa (đang ở trong pool thì ra khỏi pool, mức gợi ý tính lại), không có final rating của chu kỳ; nghỉ sau publish thì giữ kết quả đã công bố.", note: "BA lead chốt 17/11/2026 (decision 0009 A9, I3, K1)."}
+    - {id: BR-13.6, owner: INC-7, also: [INC-6], rule: "Target của KPI không chia theo số tháng làm việc: người vào giữa năm dùng target cả năm như mọi người; L1 cân nhắc thời gian làm việc khi chọn mức (chọn khác mức gợi ý thì ghi nhận xét, BR-18).", note: "BA lead chốt 18/11/2026 (decision 0009 L2)."}
+BR-14:
+  source: {sheet: Business_Rules, key: BR-14}
+  parts:
+    - {id: BR-14.1, owner: INC-5, rule: "Nhân viên khớp hơn một template (cùng chức danh và cùng campus trong Cơ sở áp dụng, v18; publish không chặn) thì vào danh sách ngoại lệ (goal sheet Exception), Campus HR giao lại thủ công; goal sheet của Campus HR (kể cả Campus HR khác cùng campus) thì Corporate HR giao lại.", note: "Vế Corporate HR: cùng DR-29 (0009 L3)."}
+    - {id: BR-14.2, owner: INC-5, rule: "Nhân viên chưa có template thì hệ thống báo Corporate HR bổ sung và báo cả Campus HR của campus; goal sheet của Campus HR thì chỉ báo Corporate HR.", note: "v19 (decision 0022 B4): thêm Campus HR; sau review CR020_1 (decision 0023 B3): goal sheet của Campus HR chỉ báo Corporate HR, như DR-29. Câu 'goal sheet Exception chỉ giao được tới hết ngày đóng Mid-Year (31/07)' của BR-14 đã là DR-24."}
+BR-15:
+  source: {sheet: Business_Rules, key: BR-15}
+  parts:
+    - {id: BR-15.1, owner: INC-5, rule: "Nhân viên nộp mục tiêu trước hạn (28/02); nút Submit chỉ bật khi đã mở rubric của mọi KPI."}
+    - {id: BR-15.2, owner: INC-5, rule: "Goal sheet được áp lại trong cửa sổ điều chỉnh thì Submit lại theo hạn ở BR-39."}
+BR-16:
+  source: {sheet: Business_Rules, key: BR-16}
+  parts:
+    - {id: BR-16.1, owner: INC-6, rule: "Mid-Year: comment chung cho goal sheet và comment trên từng KPI; Employee, L1, Campus HR, Corporate HR (theo phạm vi dữ liệu) xem và viết được, không giới hạn số lượt."}
+    - {id: BR-16.2, owner: INC-6, rule: "Không có nút Yes / No hay nút chốt; comment không làm đổi status."}
+    - {id: BR-16.3, owner: INC-6, rule: "Có comment mới thì hệ thống báo những người còn lại."}
+    - {id: BR-16.4, owner: INC-6, rule: "Comment mở từ khi chu kỳ vào Mid-Year (01/06) tới khi mở Year-End (01/10); từ 01/10 chỉ xem."}
+BR-17:
+  source: {sheet: Business_Rules, key: BR-17}
+  parts:
+    - {id: BR-17.1, owner: INC-7, rule: "Progress của từng ô achievement: Percentage = achievement ÷ target × 100 (KPI càng thấp càng tốt: target ÷ achievement × 100; achievement = 0 thì gợi ý mức cao nhất đang bật của rubric, DR-35); Number = achievement."}
+    - {id: BR-17.2, owner: INC-7, rule: "Hệ thống so progress của từng ô với achievement range để gợi ý mức cho từng bên. Achievement chỉ để gợi ý mức: điểm tính từ mức hai bên chọn (BR-20)."}
+    - {id: BR-17.3, owner: INC-6, also: [INC-7], rule: "Mỗi KPI có hai ô achievement: Achievement (Emp.) do nhân viên nhập khi tự đánh giá (menu 6), Achievement (Manager) do L1 nhập khi chấm (menu 5); Mid-Year và Year-End lưu riêng.", note: "BA lead chốt 16/11/2026 (decision 0009 C4, E6, G1)."}
+    - {id: BR-17.4, owner: INC-7, rule: "Thanh progress trên màn hình tính theo ô của L1 khi người xem thấy được số đó (BR-36), còn không thì theo ô của nhân viên."}
+    - {id: BR-17.5, owner: INC-6, also: [INC-7], rule: "Mỗi KPI có một target cho cả năm, dùng chung cho Mid-Year và Year-End. Ở Mid-Year, KPI có cumulative = Y (cộng dồn trong năm) so với mốc giữa năm = 50% target: progress = achievement ÷ (target × 50%) × 100 (KPI càng thấp càng tốt: (target × 50%) ÷ achievement × 100), áp cho cả hai ô; KPI không cộng dồn và mọi KPI ở Year-End so với target cả năm.", note: "BA lead chốt 18/11/2026 (decision 0009 L2, N1)."}
+    - {id: BR-17.6, owner: INC-6, rule: "Mid-Year, KPI cộng dồn: màn hình ghi 'Tiến độ giữa năm', kèm số so với cả năm và nhãn 'Đạt mốc giữa năm' (progress từ 100% trở lên) hoặc 'Chưa đạt mốc giữa năm'. COM-03 của Cao Minh Quân: 15 giờ ÷ (30 × 50%) = 100%, gợi ý 3A, 'Đạt mốc giữa năm'.", note: "BA lead chốt 18/11/2026 (decision 0009 M3, N1)."}
+BR-18:
+  source: {sheet: Business_Rules, key: BR-18}
+  parts:
+    - {id: BR-18.1, owner: INC-7, rule: "Auto Rating On: hệ thống đồng bộ số từ hệ thống ngoài (giả lập) vào cả hai ô achievement và gợi ý mức; nhân viên sửa được ô của mình, L1 sửa được ô của mình."}
+    - {id: BR-18.2, owner: INC-7, rule: "Auto Rating Off: nhân viên nhập ô của mình; ô của L1 được điền sẵn bằng số của nhân viên và L1 sửa được; nhân viên bị tính 5B vì thiếu self-rating thì ô của L1 để trống cho L1 nhập."}
+    - {id: BR-18.3, owner: INC-7, rule: "Ở cả hai chế độ, nhân viên và L1 đều chọn được mức khác mức gợi ý của mình; chọn khác thì bắt buộc ghi nhận xét. Nhận xét của nhân viên lưu cùng self rating; L1, Campus HR, Corporate HR thấy khi nhân viên Submit.", note: "Chọn mức khác mức gợi ý thì bắt buộc nhận xét: Q-02 chốt 10/11/2026 (DR-22)."}
+BR-19:
+  source: {sheet: Business_Rules, key: BR-19}
+  parts:
+    - {id: BR-19.1, owner: INC-7, rule: "Nhân viên phải tự chấm đủ mọi KPI có trọng số hiệu lực > 0 mới Submit self rating; L1 cũng phải chấm đủ mới Submit."}
+    - {id: BR-19.2, owner: INC-8, rule: "Chỉ người đã có L1 rating Submit (và self đã Submit hoặc đã bị tính 5B) mới vào chuẩn hóa; YE Manager-Missing thì không."}
+BR-20:
+  source: {sheet: Business_Rules, key: BR-20}
+  parts:
+    - {id: BR-20.1, owner: INC-7, rule: "Điểm của mức: 1A = 10, 1B = 9, 2A = 8, 2B = 7, 3A = 6, 3B = 5, 4A = 4, 4B = 3, 5A = 2, 5B = 1."}
+    - {id: BR-20.2, owner: INC-7, rule: "Điểm KPI Year-End = self% × điểm mức self + L1% × điểm mức L1; điểm KRA = Σ(điểm KPI × trọng số KPI trong KRA) ÷ 100; điểm Year-End = Σ(điểm KRA × trọng số KRA) ÷ 100. Cao Minh Quân: 7.758."}
+BR-21:
+  source: {sheet: Business_Rules, key: BR-21}
+  parts:
+    - {id: BR-21.1, owner: INC-7, rule: "Làm tròn half-up (dưới .5 xuống, từ .5 lên) sau khi làm tròn 6 chữ số; backend giữ số lẻ; giao diện hiện mức đã làm tròn ở mọi tầng; điểm tổng tính từ số lẻ. 7.49 → 2B, 7.50 → 2A."}
+BR-22:
+  source: {sheet: Business_Rules, key: BR-22}
+  parts:
+    - {id: BR-22.1, owner: INC-8, rule: "Điểm sau chuẩn hóa = MIN(10, MAX(1, điểm Year-End số lẻ × (1 + mức %))); final rating = làm tròn điểm này; mức self, mức L1 của từng KPI giữ nguyên. 7.758 × 0.85 = 6.594 → 2B."}
+BR-23:
+  source: {sheet: Business_Rules, key: BR-23}
+  parts:
+    - {id: BR-23.1, owner: INC-8, rule: "Mức chuẩn hóa -15% .. +15%, bước 5%, có No Change (0%); chuẩn hóa lại luôn tính từ điểm trước chuẩn hóa, không cộng dồn."}
+    - {id: BR-23.2, owner: INC-8, rule: "Mức theo người ghi đè mức theo pool."}
+BR-24:
+  source: {sheet: Business_Rules, key: BR-24}
+  parts:
+    - {id: BR-24.1, owner: INC-8, rule: "Chỉ Corporate HR được chuẩn hóa và công bố."}
+    - {id: BR-24.2, owner: INC-8, rule: "Chuẩn hóa bắt buộc ghi lý do; chỉnh riêng từng người phải có lý do riêng."}
+BR-25:
+  source: {sheet: Business_Rules, key: BR-25}
+  parts:
+    - {id: BR-25.1, owner: INC-8, rule: "Pool = mọi nhân viên được đánh giá của một campus trong chu kỳ; Academic và Non-Academic chung pool; category chỉ để lọc."}
+    - {id: BR-25.2, owner: INC-8, rule: "Pool có ít người hơn số người tối thiểu của pool (Settings của menu 4, mặc định 5) thì không có mức gợi ý tự động."}
+BR-26:
+  source: {sheet: Business_Rules, key: BR-26}
+  parts:
+    - {id: BR-26.1, owner: INC-8, rule: "Mức gợi ý của pool = (điểm TB của bell curve chuẩn ÷ điểm TB pool) - 1, làm tròn tới bước 5% (rơi đúng giữa hai bước thì làm tròn ra xa 0: -7.5% thành -10%), giới hạn ±15%. Điểm TB của bell curve chuẩn = Σ(tỷ lệ chuẩn × điểm của mức) theo guideline đang cấu hình (mặc định 5.50); điểm TB pool = trung bình điểm Year-End số lẻ của người trong pool (C01: 128.46 ÷ 19 = 6.761 → 5.50 ÷ 6.761 - 1 = -18.7% → -15%).", note: "Rơi đúng giữa hai bước 5%: làm tròn ra xa 0 (Q-10b chốt 10/11/2026, DR-28)."}
+    - {id: BR-26.2, owner: INC-8, rule: "Điểm TB pool tính trên mọi người đang ở trong pool, kể cả người bị tính 5B phần self (BR-34)."}
+BR-27:
+  source: {sheet: Business_Rules, key: BR-27}
+  parts:
+    - {id: BR-27.1, owner: INC-8, rule: "Guideline distribution (Corporate HR cấu hình ở Settings của menu 4) chỉ để tham chiếu: cảnh báo khi tỷ lệ người ở một mức lệch khỏi tỷ lệ chuẩn quá dung sai của mức (tolerance, mặc định 0.05 = 5 điểm phần trăm), không chặn công bố. Trên Calibration Board, cảnh báo tính trên pool đang xem và ghi kèm số người lệch."}
+    - {id: BR-27.2, owner: INC-9, rule: "Ở Overview và trang D7, cảnh báo lệch guideline tính trên cả chu kỳ (mọi pool), ghi kèm số người lệch. Cả 43 người trước chuẩn hóa: 2B +18.23, 3A -11.37, 4A -5.02 điểm phần trăm; 1B lệch đúng -5.00 thì không cảnh báo (chỉ cảnh báo khi lệch quá dung sai); sau khi áp mức gợi ý cho 5 pool không còn mức nào lệch quá 5.", note: "v10 (CR-006): 49 người; v20 (decision 0024 B7): 43 người, mức gợi ý 5 pool không đổi; ranh giới 1B theo CR004_1 finding 4."}
+BR-28:
+  source: {sheet: Business_Rules, key: BR-28}
+  parts:
+    - {id: BR-28.1, owner: INC-8, rule: "Calibration Board hiện rating đã làm tròn; Corporate HR xem được điểm số lẻ (tooltip / cột phụ) và xem trước Post Norm trước khi lưu."}
+    - {id: BR-28.2, owner: INC-8, rule: "Nhân viên chỉ thấy rating cuối cùng."}
+BR-29:
+  source: {sheet: Business_Rules, key: BR-29}
+  parts:
+    - {id: BR-29.1, owner: INC-1, rule: "L1 của nhân viên = reports_to hiện tại trong hồ sơ Employee (HRMS), theo org chart; functional manager không phải L1."}
+    - {id: BR-29.2, owner: INC-5, rule: "Goal sheet luôn theo L1 hiện tại (l1 suy ra từ Reports To, không chép cố định), trừ goal sheet đã Published: giữ L1 lúc publish (lịch sử).", note: "Vế trừ Published: Q-17 chốt 10/11/2026 (DR-31), BR-29 sửa ở v9.3c."}
+    - {id: BR-29.3, owner: INC-7, rule: "Year-End: HRMS đổi Reports To thì người mới làm các bước còn lại; rating, nhận xét của L1 và trao đổi L1 ↔ HR đã có giữ nguyên, lưu người đã làm."}
+    - {id: BR-29.4, owner: INC-6, rule: "Mid-Year: HRMS đổi Reports To thì người mới làm các bước còn lại; rating và comment đã Submit giữ nguyên, lưu người đã làm."}
+BR-30:
+  source: {sheet: Business_Rules, key: BR-30}
+  parts:
+    - {id: BR-30.1, owner: INC-1, rule: "Org chart hiện mọi Employee Active; người Inactive không hiện. Vị trí L1 đã nghỉ mà chưa có người thay hiện ô 'Vị trí trống · Backup đang làm thay: <tên>', direct report vẫn nằm dưới ô đó tới khi HRMS gán L1 mới."}
+    - {id: BR-30.3, owner: INC-1, rule: "HRMS chuyển nhân viên sang Inactive thì User Account tự Locked."}
+    - {id: BR-30.2, owner: INC-1, rule: "Chỉ Employee có User Account Active mới đăng nhập được PMS (78 nhân viên, 62 tài khoản)."}
+BR-31:
+  source: {sheet: Business_Rules, key: BR-31}
+  parts:
+    - {id: BR-31.1, owner: INC-1, rule: "Employee Category (Academic / Non-Academic) lấy theo Designation, không nhập tay."}
+BR-32:
+  source: {sheet: Business_Rules, key: BR-32}
+  parts:
+    - {id: BR-32.1, owner: P3, rule: "System task chạy với actor System, có nhật ký; hạ tầng thông báo (hộp chuông, nhật ký gửi) dùng chung; loại, mẫu, lịch cấu hình ở 8.4 (INC-2)."}
+    - {id: BR-32.2, owner: INC-5, rule: "SP3: Automatically Assign Goal, Notify Employee (đã có mục tiêu), Notify Corporate HR và Campus HR (chưa có template; goal sheet của Campus HR chỉ Corporate HR, BR-14.2) là system task."}
+    - {id: BR-32.5, owner: INC-6, rule: "SP5: Notify to Manager (2 task: nhân viên Submit tự đánh giá Mid-Year; nhân viên phản hồi), Notify to Employee (L1 comment). SP6: Notify to Employee (2 task: L1 Submit rating Mid-Year; L1 phản hồi), Notify Respond to Manager (nhân viên comment).", note: "Diễn giải: Mid-Year không có nút Respond (decision 0001), nên các thông báo phản hồi là thông báo comment mới của BR-16.3."}
+    - {id: BR-32.6, owner: INC-7, rule: "SP7: Notify to Manager khi nhân viên Submit tự đánh giá Year-End."}
+    - {id: BR-32.7, owner: INC-7, rule: "SP8: Notify Corp HR to start Normalization là system task.", note: "Q-09 chốt 10/11/2026 (DR-26): một lần ngày 01/12; L1 Submit trễ sau đó thì báo có người mới vào pool. docx 4.10 sửa ở v9.3."}
+    - {id: BR-32.3, owner: INC-7, rule: "Calculate Score pre Normalization là system task, chạy khi L1 Submit."}
+    - {id: BR-32.4, owner: INC-8, rule: "Re-Calculate Rating Score là system task, chạy khi Corporate HR chọn mức chuẩn hóa."}
+BR-33:
+  source: {sheet: Business_Rules, key: BR-33}
+  parts:
+    - {id: BR-33.1, owner: INC-7, rule: "Final rating chỉ lấy từ Year-End; tỷ lệ Self : L1 lấy từ Appraisal Policy đã chốt vào chu kỳ (POL-2026 30 : 70)."}
+    - {id: BR-33.2, owner: INC-6, rule: "Mid-Year (my_self_level, my_l1_level) chỉ để định hướng: không cộng, không lấy trung bình vào điểm."}
+BR-34:
+  source: {sheet: Business_Rules, key: BR-34}
+  parts:
+    - {id: BR-34.1, owner: INC-7, rule: "Hạn tự đánh giá Year-End 31/10; Campus HR gia hạn cho từng người tối đa self_ext_max_days ngày làm việc của policy (POL-2026: 5, muộn nhất 06/11/2026), bắt buộc lý do; chỉ gia hạn được khi hạn hiện tại chưa qua; gia hạn nhiều lần được nếu tổng không quá số ngày tối đa; ngày làm việc = thứ Hai tới thứ Sáu, chưa tính ngày lễ (DR-30). Goal sheet của Campus HR (kể cả Campus HR khác cùng campus) thì Corporate HR gia hạn (DR-29, 0009 L3)."}
+    - {id: BR-34.2, owner: INC-7, rule: "Hết hạn (kể cả gia hạn) mà chưa Submit (kể cả đã lưu nháp): khóa, phần self = 5B ở mọi KPI, cờ 'Thiếu self-rating', status YE Self-Missing; L1 vẫn chấm bình thường. Cao Minh Quân: 5.634 → 3A."}
+BR-35:
+  source: {sheet: Business_Rules, key: BR-35}
+  parts:
+    - {id: BR-35.1, owner: INC-2, rule: "Appraisal Policy giữ tỷ lệ Self : L1, số ngày làm việc gia hạn tự đánh giá tối đa, hạn chấm tối đa của L1 (Date), số ngày khóa điều chỉnh mục tiêu, số ngày Submit lại; chỉ Corporate HR tạo / sửa / clone / bật tắt; Campus HR chỉ xem policy Active hoặc đã chốt vào chu kỳ của campus mình; không có request / duyệt."}
+    - {id: BR-35.2, owner: INC-2, rule: "Status chỉ Active / Inactive (toggle); tạo mới và clone luôn Inactive."}
+    - {id: BR-35.3, owner: INC-2, rule: "Policy có năm và campus áp dụng; một campus chỉ thuộc một policy Active trong cùng năm: bật hoặc lưu mà trùng thì bị chặn, báo trùng campus nào với policy nào."}
+    - {id: BR-35.4, owner: INC-2, rule: "Kiểm tra khi lưu: tỷ lệ self số nguyên 0 - 100; số ngày gia hạn không âm; hạn chấm tối đa của L1 bắt buộc; số ngày khóa và số ngày Submit lại ít nhất 1; Submit lại < khóa."}
+    - {id: BR-35.5, owner: INC-2, rule: "Chu kỳ chốt mã policy lúc kích hoạt (Draft → Active); chưa có policy Active cho campus + năm thì không kích hoạt được (báo Corporate HR); clone chu kỳ không chép policy; chu kỳ chỉ hiện tham số của policy ở dạng chỉ đọc."}
+    - {id: BR-35.6, owner: INC-2, rule: "Trước khi chu kỳ bắt đầu giao mục tiêu: ngày mở Mid-Year của chu kỳ, số ngày khóa và số ngày Submit lại của policy đã chốt vẫn sửa được."}
+    - {id: BR-35.10, owner: INC-5, rule: "Từ khi chu kỳ bắt đầu giao mục tiêu (đã có goal sheet): ngày mở Mid-Year của chu kỳ, số ngày khóa và số ngày Submit lại của policy đã chốt bị khóa, để ngày khóa không bị dời."}
+    - {id: BR-35.7, owner: INC-2, rule: "Khóa theo giai đoạn: campus đã chốt vào chu kỳ khóa ngay (campus đã có chu kỳ chốt policy thì không bỏ ra được); tỷ lệ, số ngày gia hạn, hạn chấm tối đa của L1 khóa khi chu kỳ sang Year-End; tên, mô tả luôn sửa được."}
+    - {id: BR-35.8, owner: INC-2, rule: "Không tắt được khi còn chu kỳ chưa Closed đã chốt; không xóa được policy đã chốt vào chu kỳ."}
+    - {id: BR-35.11, owner: INC-2, rule: "Mã policy do hệ thống sinh (POL-<năm>, năm đã có thì POL-<năm>-02...); năm đặt một lần lúc tạo, muốn năm khác thì clone.", note: "v13 (CR-009). Ví dụ clone POL-2026 cho năm 2026 thành POL-2026-02."}
+    - {id: BR-35.9, owner: INC-2, rule: "Mỗi lần lưu tạo một version, bắt buộc lý do; tab History so New / Old; bật / tắt không tạo version, chỉ ghi thành sự kiện."}
+BR-36:
+  source: {sheet: Business_Rules, key: BR-36}
+  parts:
+    - {id: BR-36.1, owner: INC-7, rule: "Trước publish, Employee không thấy mức L1, điểm L1, điểm Year-End, final rating; self rating của mình luôn xem được."}
+    - {id: BR-36.2, owner: INC-7, rule: "Campus HR (campus mình) và L1 (direct report) xem L1 rating đã Submit và điểm Year-End trước chuẩn hóa bất cứ lúc nào; L1 rating chưa Submit chỉ người đang chấm thấy (L1, hoặc backup / L1 mới làm thay).", note: "Campus HR mở goal sheet của chính mình thì chỉ có quyền Employee (DR-29); goal sheet của Campus HR khác: BR-36.9."}
+    - {id: BR-36.3, owner: INC-8, rule: "Dữ liệu chuẩn hóa (mức % pool / người, mức gợi ý, Post Norm, phân bố sau chuẩn hóa) chỉ Corporate HR thấy trước publish."}
+    - {id: BR-36.4, owner: INC-7, rule: "Nhận xét của L1 ở Year-End: Campus HR, Corporate HR thấy khi L1 Submit."}
+    - {id: BR-36.5, owner: INC-8, rule: "Sau publish, Employee thấy final rating, điểm self tổng, điểm L1 tổng, mức self / L1 từng KPI, nhận xét của L1 và số ở ô Achievement (Manager); không thấy điểm Year-End số lẻ trước chuẩn hóa và mức % chuẩn hóa.", note: "Q-04 chốt 10/11/2026: thêm mức self / L1 từng KPI; không thấy điểm Year-End trước chuẩn hóa và mức % chuẩn hóa (VIS-4, VIS-8)."}
+    - {id: BR-36.6, owner: INC-9, rule: "Các quy tắc xem trên áp cho Dashboard (Overview, D1 - D10) theo bảng 3 docx 5.1.1."}
+    - {id: BR-36.7, owner: INC-6, also: [INC-7], rule: "Ô Achievement (Manager) đi theo L1 rating: màn hình của nhân viên luôn có cả hai ô achievement; ô của L1 chỉ hiện số khi nhân viên được thấy rating của L1 (Year-End: sau publish; Mid-Year: khi L1 Submit), trước đó ô ghi 'Hiện sau khi công bố'."}
+    - {id: BR-36.8, owner: INC-8, rule: "Sau publish, khi final rating khác mức tính từ điểm self tổng và điểm L1 tổng theo tỷ lệ của policy thì màn hình của nhân viên ghi chú 'đã điều chỉnh khi chuẩn hóa'."}
+    - {id: BR-36.9, owner: INC-5, also: [INC-6, INC-7, INC-8, INC-9], rule: "Goal sheet của Campus HR: Campus HR mở goal sheet của chính mình thì chỉ có quyền Employee; goal sheet của Campus HR khác (kể cả cùng campus) thì Campus HR không xem (mục tiêu, tự đánh giá, rating, điểm, nhận xét, tài liệu), không comment, không trao đổi với L1. Mọi việc HR trên goal sheet của Campus HR do Corporate HR làm. Apply, giao tự động, áp lại trong cửa sổ điều chỉnh cho cả campus vẫn gồm các goal sheet này. Số liệu Dashboard của Campus HR không tính goal sheet của Campus HR.", note: "Decision 0009 O1 (CR004_2 Q1, BA lead 18/11/2026). Ví dụ EMP-027 không thấy điểm trước chuẩn hóa 8.10 (2A) của EMP-075; Corporate HR thấy. TS-37."}
+BR-37:
+  source: {sheet: Business_Rules, key: BR-37}
+  parts:
+    - {id: BR-37.1, owner: INC-7, rule: "Year-End không có trao đổi giữa Employee và L1; L1 ghi nhận xét trên từng KPI."}
+    - {id: BR-37.2, owner: INC-7, rule: "Trao đổi nhiều vòng chỉ giữa L1 và Campus HR / Corporate HR trên goal sheet, trong Year-End tới khi publish; nội bộ, Employee không bao giờ thấy."}
+    - {id: BR-37.3, owner: INC-7, rule: "L1 Submit thì rating khóa; trao đổi không mở lại rating; HR muốn điều chỉnh thì qua chuẩn hóa."}
+    - {id: BR-37.4, owner: INC-8, rule: "Publish thì đóng trao đổi L1 ↔ HR; Employee thấy nhận xét của L1, không thấy đoạn trao đổi."}
+BR-38:
+  source: {sheet: Business_Rules, key: BR-38}
+  parts:
+    - {id: BR-38.1, owner: INC-3, rule: "Template bản gốc: Draft / Published / Revoked. Draft: sửa, xóa, Publish."}
+    - {id: BR-38.2, owner: INC-3, rule: "Published: không sửa trực tiếp; muốn sửa thì Revoke trước."}
+    - {id: BR-38.3, owner: INC-3, rule: "Revoked: Corporate HR sửa trong lúc vẫn giữ Revoked (không về Draft)."}
+    - {id: BR-38.4, owner: INC-4, rule: "Template Revoked: campus không sửa, không gửi duyệt."}
+    - {id: BR-38.5, owner: INC-5, rule: "Template Revoked: không Apply cho nhân viên mới (chức danh vào lọc 'chưa có template'); goal sheet đã giao giữ nguyên."}
+    - {id: BR-38.6, owner: INC-3, rule: "Publish (lần đầu hoặc lại) kiểm Cơ sở áp dụng có ít nhất một campus, 2 tầng trọng số 100%, mọi KPI Active, rubric đúng quy tắc range; publish lại thì version + 1; mọi campus trong Cơ sở áp dụng nhận status New."}
+    - {id: BR-38.7, owner: INC-3, rule: "Xóa: Draft xóa được; Revoked xóa được khi chưa có nhân viên nào Submit goal giao từ template."}
+    - {id: BR-38.9, owner: INC-3, also: [INC-4], rule: "Cơ sở áp dụng (các campus dùng template) chọn ở bản gốc, sửa khi Draft hoặc Revoked; Campus HR chỉ thấy template áp cho campus mình; Corporate HR thấy mọi template.", note: "v18 (CR-018, decision 0018 B1.1, B1.2)."}
+    - {id: BR-38.10, owner: INC-4, also: [INC-5], rule: "Bỏ một campus khỏi template Revoked thì lần publish sau campus đó không nhận New, không thấy template; yêu cầu và bản campus cũ giữ làm lịch sử; goal sheet đã giao giữ nguyên.", note: "v18 (decision 0018 B1.3, BA lead chốt 23/11/2026). Tự diễn giải: campus đã bị bỏ vẫn xem được yêu cầu cũ ở tab Yêu cầu sửa đổi (chỉ xem); thêm lại thì lần publish sau nhận New, bản đang dùng cũ giữ hiệu lực (BR-40.3)."}
+    - {id: BR-38.8, owner: INC-5, rule: "Template Revoked đã có goal sheet được Submit thì không xóa được (chỉ giữ Revoked hoặc publish lại)."}
+BR-39:
+  source: {sheet: Business_Rules, key: BR-39}
+  parts:
+    - {id: BR-39.1, owner: INC-5, rule: "Goal sheet là snapshot bản đang dùng của campus lúc giao."}
+    - {id: BR-39.2, owner: INC-4, rule: "Bản đang dùng (của template ở campus trong chu kỳ) chỉ đổi khi Campus HR bấm Apply ở 2.2: theo hết version mới, Apply nguyên bản gốc hoặc bản mang sang từ chu kỳ trước (không cần duyệt), hoặc bản Corporate HR đã duyệt (Approved rồi mới Apply).", note: "v19 (decision 0022 B2): duyệt xong không tự đổi bản đang dùng."}
+    - {id: BR-39.10, owner: INC-5, rule: "Campus HR bấm Apply thì hệ thống tự giao mục tiêu ngay (SP3, Automatically Assign Goal) cho người của campus trong chu kỳ; menu 3 không có nút Apply riêng, chỉ để xem kết quả giao và giao lại khi trùng.", note: "v19 (decision 0022 B1): người mà template của campus chưa Apply thì chưa giao (không Exception, không thông báo)."}
+    - {id: BR-39.3, owner: INC-2, rule: "Cửa sổ điều chỉnh mục tiêu: từ khi chu kỳ giao mục tiêu tới trước ngày khóa; ngày khóa = ngày mở Mid-Year − goal_lock_days của policy (2026: 02/05/2026), hiện ở chu kỳ."}
+    - {id: BR-39.4, owner: INC-5, rule: "Trong cửa sổ, bản đang dùng đổi thì áp lại cho mọi goal sheet của template đó ở campus trong chu kỳ (Assigned hoặc Goal Submitted), không trừ ai, không có bước duyệt riêng: về Assigned, có New / Old; hạn Submit lại = max(hạn nộp mục tiêu, ngày áp lại + goal_resubmit_days)."}
+    - {id: BR-39.5, owner: INC-5, rule: "Trước khi Apply, hệ thống báo số người sẽ được giao, số người trùng template, số nhân viên phải Submit lại và hạn."}
+    - {id: BR-39.6, owner: INC-4, rule: "Từ ngày khóa: Campus HR không Apply, không gửi duyệt; Corporate HR không duyệt (trừ lần Apply đầu, BR-39.11)."}
+    - {id: BR-39.11, owner: INC-4, rule: "Riêng lần Apply đầu của template ở campus trong chu kỳ (chưa có bản đang dùng) vẫn bấm được tới hết ngày đóng Mid-Year, vì không đổi goal sheet nào đã giao; người chờ được giao ngay, hạn = ngày giao + goal_resubmit_days.", note: "v19 sau review CR020_1 (decision 0023 B1). Ví dụ: C03 quên Apply TPL-NAS, 10/05 vẫn Apply được, 2 nhân viên được giao, hạn 17/05."}
+    - {id: BR-39.12, owner: INC-5, rule: "Còn nhân viên chưa được giao vì template chưa Apply thì hệ thống nhắc Campus HR (Nhắc Apply template, lịch ở 8.4).", note: "decision 0023 B2: TEMPLATE_APPLY_REMINDER, mặc định 3 ngày trước, đúng ngày, 7 và 14 ngày sau hạn nộp mục tiêu; 2.2 có dải báo số người chờ theo template."}
+    - {id: BR-39.9, owner: INC-8, rule: "Chặn của BR-39.6 kéo dài tới khi chu kỳ Closed.", note: "Q-06 chốt 10/11/2026: Corporate HR đóng ở menu 8.2 khi mọi pool đã publish (PM-41)."}
+    - {id: BR-39.7, owner: INC-4, rule: "Yêu cầu còn Waiting Approval tới ngày khóa thì hệ thống tự Rejected, lý do tự điền, báo Campus HR."}
+    - {id: BR-39.8, owner: INC-5, rule: "Quá hạn Submit lại thì hệ thống nhắc nhân viên và Campus HR."}
+BR-40:
+  source: {sheet: Business_Rules, key: BR-40}
+  parts:
+    - {id: BR-40.1, owner: INC-4, rule: "Bản campus chỉ lưu phần khác bản gốc (KRA - KPI bỏ / thêm, trọng số KRA, trọng số KPI, rubric); có hiệu lực khi được duyệt và Campus HR bấm Apply."}
+    - {id: BR-40.2, owner: INC-4, rule: "Bản đang dùng = version bản gốc campus đã nhận + phần đã duyệt."}
+    - {id: BR-40.3, owner: INC-4, rule: "Version mới của bản gốc: bản đang dùng giữ hiệu lực tới khi campus xử lý; item khác bản đang dùng có icon; campus chọn Theo / Giữ từng item (thuộc tính KPI chỉ có Theo)."}
+    - {id: BR-40.4, owner: INC-4, rule: "Theo hết, không sửa thêm: Apply ngay, không cần duyệt (Applied; phần đã duyệt mà version mới không đụng tới giữ nguyên)."}
+    - {id: BR-40.5, owner: INC-4, rule: "Giữ giá trị cũ ở item vừa đổi hoặc sửa thêm: phải gửi duyệt."}
+    - {id: BR-40.6, owner: INC-4, rule: "Apply nguyên bản gốc không cần duyệt; bản gốc không gắn với chu kỳ."}
+    - {id: BR-40.7, owner: INC-4, rule: "Template ở campus theo chu kỳ: kích hoạt chu kỳ thì mọi template Published áp cho campus về New trong chu kỳ đó, mang sẵn bản đang dùng của chu kỳ trước; Apply bản mang sang không cần duyệt.", note: "v19 (decision 0022 B2, BA lead chọn cách (2)). Chu kỳ trước chưa có bản đang dùng thì bắt đầu từ bản gốc mới nhất; Approved chưa Apply không mang sang."}
+BR-41:
+  source: {sheet: Business_Rules, key: BR-41}
+  parts:
+    - {id: BR-41.1, owner: INC-4, rule: "Mỗi template ở mỗi campus trong mỗi chu kỳ có một status: New, Applied (đang dùng bản đã Apply), Waiting Approval, Approved (đã duyệt, chờ Apply), Rejected, Revoked. Mỗi yêu cầu có status riêng: Waiting Approval, Approved, Rejected, Withdrawn."}
+    - {id: BR-41.2, owner: INC-4, rule: "Campus HR không có bản nháp: sửa xong thì gửi duyệt hoặc hủy."}
+    - {id: BR-41.3, owner: INC-4, rule: "Campus HR Withdraw yêu cầu đang chờ thì yêu cầu thành Withdrawn, template ở campus về status ngay trước khi gửi."}
+    - {id: BR-41.4, owner: INC-4, rule: "Corporate HR revoke template: mọi campus áp dụng thành Revoked; yêu cầu đang chờ thành Withdrawn với lý do 'Corporate HR đã revoke template', báo Campus HR."}
+    - {id: BR-41.5, owner: INC-4, rule: "Publish lại thì mọi campus áp dụng về New."}
+    - {id: BR-41.6, owner: INC-4, rule: "Mỗi template ở mỗi campus chỉ có một yêu cầu đang chờ; campus khác vẫn gửi được cho cùng template.", note: "v18 (decision 0018 B3): đã đúng từ INC-4 (đang Waiting Approval thì không gửi thêm), nay ghi thành câu riêng."}
+BR-42:
+  source: {sheet: Business_Rules, key: BR-42}
+  parts:
+    - {id: BR-42.1, owner: INC-3, rule: "Danh mục KRA - KPI và mọi thuộc tính KPI (đơn vị, cách đo, chiều tốt, cộng dồn trong năm, target, Auto Rating, nguồn dữ liệu) chỉ Corporate HR tạo / sửa; campus chỉ xem."}
+    - {id: BR-42.2, owner: INC-3, rule: "KPI nằm trong template Published thì không Inactive được, không sửa target, cách đo, chiều tốt, cộng dồn trong năm, Auto Rating; hệ thống liệt kê template đang dùng KPI đó."}
+    - {id: BR-42.3, owner: INC-3, rule: "Cộng dồn trong năm = Y chỉ đặt được với KPI cách đo Percentage; KPI Number luôn là N, lưu Y thì bị chặn.", note: "Decision 0009 O2 (CR004_2 Q2): mốc giữa năm = 50% target (BR-17.5) chỉ có nghĩa khi so theo %. Ví dụ KPI mới cách đo Number như ACA-03 (target 0.5 điểm). TS-29.2."}
+    - {id: BR-42.4, owner: INC-3, rule: "Chiều tốt Lower (càng thấp càng tốt) chỉ đặt được với KPI cách đo Percentage (progress = target ÷ achievement × 100); KPI Number luôn là Higher, lưu Number + Lower thì bị chặn, kể cả khi đổi cách đo của KPI đang Lower sang Number.", note: "Decision 0012 A1 (G4.3 Q2, CR-012 v16): rubric để 1A ở khoảng số cao nhất (BR-08.1), KPI Number chiều Lower sẽ gợi ý ngược mức. OPS-02, FIN-01 là Lower và Percentage. TS-29.3."}
+BR-43:
+  source: {sheet: Business_Rules, key: BR-43}
+  parts:
+    - {id: BR-43.1, owner: INC-6, rule: "Hạn tự đánh giá Mid-Year 20/06 và hạn L1 chấm 15/07 là hạn để nhắc (lịch ở 8.4); nhân viên và L1 vẫn Submit trễ được tới hết 31/07."}
+    - {id: BR-43.2, owner: INC-6, rule: "L1 chấm Mid-Year sau khi nhân viên đã Submit tự đánh giá Mid-Year."}
+    - {id: BR-43.3, owner: INC-6, rule: "Hết 31/07 hệ thống tự đóng Mid-Year: rating khóa; goal sheet ở Assigned, Goal Submitted, MY Self-Rated, MY Manager-Rated sang MY Completed; Exception giữ nguyên, vẫn ở danh sách ngoại lệ của menu 3."}
+    - {id: BR-43.4, owner: INC-6, rule: "Thiếu self rating hoặc L1 rating Mid-Year thì gắn cờ 'Mid-Year chưa hoàn tất'."}
+    - {id: BR-43.6, owner: INC-6, rule: "Hết 31/07, goal sheet còn Assigned (chưa nộp mục tiêu) thì hệ thống nộp mục tiêu thay nhân viên, dùng đúng mục tiêu đang được giao, ghi người nộp 'Hệ thống nộp thay', rồi sang MY Completed (BR-43.3); áp cho mọi người, kể cả người vào giữa chu kỳ (BR-13.2); hạn nộp mục tiêu 28/02 chỉ để nhắc, không tự nộp.", note: "BA lead chốt 18/11/2026 (decision 0009 L1)."}
+    - {id: BR-43.5, owner: INC-7, rule: "Cờ 'Mid-Year chưa hoàn tất' không chặn Year-End: người đó tự đánh giá và được chấm Year-End bình thường."}
+BR-44:
+  source: {sheet: Business_Rules, key: BR-44}
+  parts:
+    - {id: BR-44.1, owner: INC-7, rule: "Hạn L1 chấm Year-End 30/11; tới hết hạn chấm tối đa của policy (POL-2026: 15/12/2026) L1 vẫn chấm và Submit được, không ai phải bấm gia hạn; tab Year-End của L1 vẫn mở dù chu kỳ đã sang chuẩn hóa."}
+    - {id: BR-44.2, owner: INC-7, rule: "Hệ thống chỉ báo hạn và nhắc (L1, kèm báo Campus HR) theo lịch ở 8.4; không tự chấm thay."}
+    - {id: BR-44.3, owner: INC-7, rule: "Quá hạn tối đa mà L1 chưa Submit: khóa phần chấm, goal sheet sang YE Manager-Missing, cờ 'Thiếu L1 rating', không vào chuẩn hóa, không có final rating."}
+    - {id: BR-44.4, owner: INC-8, rule: "Người được L1 chấm trễ vào pool khi L1 Submit; mức gợi ý của pool tính lại; pool đã có mức chuẩn hóa thì người mới vào ở Pre-Normalized, không tự nhận mức của pool, Corporate HR áp mức (có lý do) rồi mới publish được (DR-25).", note: "Q-08 chốt 10/11/2026 (DR-25): không tự nhận mức; Corporate HR áp mức rồi mới publish."}
+    - {id: BR-44.5, owner: INC-8, rule: "Corporate HR publish một pool khi mọi người trong pool đã có L1 rating hoặc đã qua hạn chấm tối đa."}
+    - {id: BR-44.6, owner: INC-8, rule: "Sau publish, nhân viên YE Manager-Missing thấy 'Chưa có kết quả: thiếu L1 rating' ở menu 6."}
+BR-45:
+  source: {sheet: Business_Rules, key: BR-45}
+  parts:
+    - {id: BR-45.1, owner: INC-1, rule: "Mỗi nhân viên có thể có một backup resource, dữ liệu từ HRMS, PMS chỉ đọc, không có chức năng gán; bấm vào một người trên org chart thì hiện backup resource.", note: "v9.5: câu phạm vi cuối BR-45 chỉ còn chuyển campus, đổi chức danh; người vào hoặc nghỉ giữa chu kỳ theo BR-13."}
+    - {id: BR-45.2, owner: INC-6, rule: "L1 Inactive mà chưa có người thay: backup resource của L1 làm thay mọi việc Mid-Year của L1 với các direct report đó (xem tự đánh giá, comment, chấm, Submit); nhãn 'Làm thay cho <L1 cũ>'; lưu người thực sự làm.", note: "Hệ quả: L1 đã Inactive không còn quyền L1 với các direct report đó. Tài khoản tự khóa khi HRMS chuyển Inactive (Q-12 chốt 10/11/2026, BR-30.3)."}
+    - {id: BR-45.3, owner: INC-7, rule: "Như BR-45.2 ở Year-End, kể cả bản L1 đang chấm dở và trao đổi với HR."}
+    - {id: BR-45.4, owner: INC-6, rule: "Backup phải có tài khoản PMS và không chấm goal sheet của chính mình; không có backup dùng được thì không ai làm thay."}
+    - {id: BR-45.5, owner: INC-9, rule: "Goal sheet không có backup dùng được hiện 'chưa có người chấm' ở D1."}
+    - {id: BR-45.6, owner: INC-7, rule: "Year-End: HRMS đổi Reports To sang L1 mới thì backup thôi quyền, L1 mới làm tiếp."}
+    - {id: BR-45.7, owner: INC-6, rule: "Mid-Year: HRMS đổi Reports To sang L1 mới thì backup thôi quyền, L1 mới làm tiếp."}
+BR-46:
+  source: {sheet: Business_Rules, key: BR-46}
+  parts:
+    - {id: BR-46.1, owner: INC-6, also: [INC-7], rule: "Nhân viên (khi tự đánh giá ở menu 6) tải được file lên từng KPI, không bắt buộc, không ảnh hưởng điểm; Mid-Year và Year-End mỗi đợt một bộ file riêng; thêm / xóa được khi bản tự đánh giá còn nháp và còn hạn, Submit hoặc quá hạn thì khóa.", note: "BA lead chốt 16/11/2026 (decision 0009 E5, G2)."}
+    - {id: BR-46.2, owner: INC-6, also: [INC-7], rule: "L1 hoặc người làm thay (khi chấm ở menu 5) tải được file lên từng KPI, không bắt buộc; thêm / xóa được tới khi Submit rating, Submit thì khóa (BR-37).", note: "BA lead chốt 17/11/2026 (decision 0009 G2, I1)."}
+    - {id: BR-46.3, owner: INC-6, also: [INC-7], rule: "Mỗi bên tối đa 5 file mỗi KPI mỗi đợt, mỗi file tối đa 5 MB; loại file: PDF, Word, Excel, PowerPoint, ảnh JPG / PNG; file sai loại, quá dung lượng hoặc quá số lượng bị chặn kèm lý do."}
+    - {id: BR-46.4, owner: INC-6, also: [INC-7, INC-8], rule: "Ai thấy rating của bên nào thì thấy và tải về được file của bên đó: file của nhân viên theo self rating (L1 hoặc người làm thay, Campus HR của campus, Corporate HR thấy từ lúc nhân viên Submit); file của L1 theo L1 rating (BR-36: Campus HR, Corporate HR thấy khi L1 Submit; nhân viên thấy ở Year-End sau publish, ở Mid-Year khi L1 Submit)."}

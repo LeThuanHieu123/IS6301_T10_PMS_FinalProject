@@ -1,0 +1,35 @@
+# --- Không đưa lên repo (BA lead chốt 29/11/2026; README mục "Không có trong repo") ---
+/archive/
+/PTTK HTTT NC_Cô Nhạn_Nhóm 3_Phân công đồ án cuối kỳ.docx
+/Review and Recommend for Fable - Multi-Agent Audit.md
+/Prorotype Demo_PMS/docs/HANDOVER_Opus_5.5.md
+/Prorotype Demo_PMS/docs/Unfinished Handover_Opus.pdf
+/Prorotype Demo_PMS/docs/reviewer for CR004.pdf
+
+# --- Bản web xem trước (tự sinh bằng tools/web_demo/record.py, khoảng 30 MB) ---
+/Prorotype Demo_PMS/frontend/web-demo/out/
+
+# --- Thư viện, bản build, cache (cài / sinh lại được) ---
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+*.tsbuildinfo
+.vite/
+test-results/
+playwright-report/
+coverage/
+*.log
+
+# --- File tạm của Office / hệ điều hành ---
+~$*
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,42 @@
+{
+ "docx": {
+  "path": "Buiness Docs/PMS_Dinh_huong_Do_an_PTTK_HTTT_NC.docx",
+  "sha256": "61e1fe572be2c8cd1802b8f5e9a0673a0e7e3d75e8caa2b8b2598caa35d28a31"
+ },
+ "xlsx": {
+  "path": "Buiness Docs/Master Data_đồ án/PMS_Master_Data_Mau.xlsx",
+  "sha256": "71ca26540ccb386efb27fb504a1f11c665464bf3783cff39afb28b0131d64e27"
+ },
+ "extracted": "2026-11-28T17:21:42",
+ "sheets": {
+  "README": 53,
+  "Menu_Structure": 44,
+  "Entity_Overview": 30,
+  "Data_Flow": 34,
+  "Status_Catalog": 47,
+  "Data_Dictionary": 205,
+  "Business_Rules": 49,
+  "Role_Permission": 47,
+  "Org_Unit": 10,
+  "Department": 13,
+  "Designation": 43,
+  "Employee": 81,
+  "User_Account": 65,
+  "Functional_Role": 8,
+  "KRA": 12,
+  "KPI_Library": 27,
+  "Rating_Scale": 13,
+  "Template_Library": 11,
+  "Template_KRA": 37,
+  "Template_KPI": 73,
+  "Rubric_Custom": 93,
+  "Local_Config_CR": 19,
+  "Appraisal_Cycle": 34,
+  "Normalization": 35,
+  "Calibration_Pool": 46,
+  "Sample_Calculation": 35,
+  "Test_Scenarios": 44
+ },
+ "docx_sections": 52,
+ "docx_tables": 46
+}

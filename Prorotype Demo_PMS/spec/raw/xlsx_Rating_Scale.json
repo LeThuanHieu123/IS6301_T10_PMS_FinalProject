@@ -1,0 +1,205 @@
+[
+ {
+  "row": 1,
+  "key": "Rating Scale: thang cố định 10 mức (hard-code)",
+  "cells": [
+   "Rating Scale: thang cố định 10 mức (hard-code)"
+  ],
+  "hash": "eac1099a7b241744"
+ },
+ {
+  "row": 2,
+  "key": "Dùng để sinh default rubric và để làm tròn điểm KRA / điểm tổng. Không cho người dùng sửa thang; chỉ sửa range / description trong rubric.",
+  "cells": [
+   "Dùng để sinh default rubric và để làm tròn điểm KRA / điểm tổng. Không cho người dùng sửa thang; chỉ sửa range / description trong rubric."
+  ],
+  "hash": "200f8892b40d1fed"
+ },
+ {
+  "row": 4,
+  "key": "Mức",
+  "cells": [
+   "Mức",
+   "Điểm",
+   "Nhãn (EN)",
+   "Nhãn (VN)",
+   "Default from (%)",
+   "Default to (%)",
+   "Default achievement range",
+   "Default description",
+   "Điểm số lẻ làm tròn ra mức này",
+   "Guideline"
+  ],
+  "hash": "8c24a382a24d79b7"
+ },
+ {
+  "row": 5,
+  "key": "1A",
+  "cells": [
+   "1A",
+   "10",
+   "Tops Expectations",
+   "Vượt trội",
+   "130",
+   "",
+   "Từ 130% trở lên",
+   "Vượt trội: kết quả từ 130% mục tiêu trở lên",
+   "9.50 - 10.00",
+   "0.02"
+  ],
+  "hash": "8630f459eea4dbb4"
+ },
+ {
+  "row": 6,
+  "key": "1B",
+  "cells": [
+   "1B",
+   "9",
+   "Tops Expectations",
+   "Vượt trội",
+   "115",
+   "130",
+   "Từ 115% đến dưới 130%",
+   "Vượt trội: kết quả từ 115% đến dưới 130% mục tiêu",
+   "8.50 đến dưới 9.50",
+   "0.05"
+  ],
+  "hash": "5b46be4b47c827d5"
+ },
+ {
+  "row": 7,
+  "key": "2A",
+  "cells": [
+   "2A",
+   "8",
+   "Exceeds Expectations",
+   "Vượt kỳ vọng",
+   "105",
+   "115",
+   "Từ 105% đến dưới 115%",
+   "Vượt kỳ vọng: kết quả từ 105% đến dưới 115% mục tiêu",
+   "7.50 đến dưới 8.50",
+   "0.08"
+  ],
+  "hash": "8317bb64c9295a7c"
+ },
+ {
+  "row": 8,
+  "key": "2B",
+  "cells": [
+   "2B",
+   "7",
+   "Exceeds Expectations",
+   "Vượt kỳ vọng",
+   "100",
+   "105",
+   "Từ 100% đến dưới 105%",
+   "Vượt kỳ vọng: kết quả trên 100% đến dưới 105% mục tiêu",
+   "6.50 đến dưới 7.50",
+   "0.12"
+  ],
+  "hash": "133b5e405b97baa3"
+ },
+ {
+  "row": 9,
+  "key": "3A",
+  "cells": [
+   "3A",
+   "6",
+   "Meets Expectations",
+   "Đạt kỳ vọng",
+   "100",
+   "100",
+   "Đúng 100%",
+   "Đạt kỳ vọng: kết quả đúng 100% mục tiêu",
+   "5.50 đến dưới 6.50",
+   "0.23"
+  ],
+  "hash": "85e3d6a319b115c6"
+ },
+ {
+  "row": 10,
+  "key": "3B",
+  "cells": [
+   "3B",
+   "5",
+   "Meets Expectations",
+   "Đạt kỳ vọng",
+   "95",
+   "100",
+   "Từ 95% đến dưới 100%",
+   "Đạt kỳ vọng: kết quả từ 95% đến dưới 100% mục tiêu",
+   "4.50 đến dưới 5.50",
+   "0.23"
+  ],
+  "hash": "8f91156890483114"
+ },
+ {
+  "row": 11,
+  "key": "4A",
+  "cells": [
+   "4A",
+   "4",
+   "Partially Meets Expectations",
+   "Đạt một phần",
+   "85",
+   "95",
+   "Từ 85% đến dưới 95%",
+   "Đạt một phần: kết quả từ 85% đến dưới 95% mục tiêu",
+   "3.50 đến dưới 4.50",
+   "0.12"
+  ],
+  "hash": "fb453acf6a8cb65e"
+ },
+ {
+  "row": 12,
+  "key": "4B",
+  "cells": [
+   "4B",
+   "3",
+   "Does Not Meet Expectations",
+   "Chưa đạt",
+   "75",
+   "85",
+   "Từ 75% đến dưới 85%",
+   "Chưa đạt: kết quả từ 75% đến dưới 85% mục tiêu",
+   "2.50 đến dưới 3.50",
+   "0.08"
+  ],
+  "hash": "6f3c950c4a3533be"
+ },
+ {
+  "row": 13,
+  "key": "5A",
+  "cells": [
+   "5A",
+   "2",
+   "Below Expectations",
+   "Dưới kỳ vọng",
+   "70",
+   "75",
+   "Từ 70% đến dưới 75%",
+   "Dưới kỳ vọng: kết quả từ 70% đến dưới 75% mục tiêu",
+   "1.50 đến dưới 2.50",
+   "0.05"
+  ],
+  "hash": "7dfe8ec9bdc5296e"
+ },
+ {
+  "row": 14,
+  "key": "5B",
+  "cells": [
+   "5B",
+   "1",
+   "Below Expectations",
+   "Dưới kỳ vọng",
+   "",
+   "70",
+   "Dưới 70%",
+   "Dưới kỳ vọng: kết quả dưới 70% mục tiêu",
+   "1.00 đến dưới 1.50",
+   "0.02"
+  ],
+  "hash": "04d9340cd06066d8"
+ }
+]

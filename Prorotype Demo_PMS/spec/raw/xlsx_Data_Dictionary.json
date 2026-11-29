@@ -1,0 +1,2786 @@
+[
+ {
+  "row": 1,
+  "key": "Data Dictionary",
+  "cells": [
+   "Data Dictionary"
+  ],
+  "hash": "a032a537e084aa93"
+ },
+ {
+  "row": 2,
+  "key": "Field ở mức phân tích; Dev có thể đổi tên cột khi thiết kế database nhưng giữ đúng ý nghĩa.",
+  "cells": [
+   "Field ở mức phân tích; Dev có thể đổi tên cột khi thiết kế database nhưng giữ đúng ý nghĩa."
+  ],
+  "hash": "8afc94693c99ae58"
+ },
+ {
+  "row": 4,
+  "key": "Entity | Field",
+  "cells": [
+   "Entity",
+   "Field",
+   "Kiểu dữ liệu",
+   "Khóa",
+   "Bắt buộc",
+   "Ví dụ",
+   "Ghi chú"
+  ],
+  "hash": "3e91e5150bf99ade"
+ },
+ {
+  "row": 5,
+  "key": "Org Unit | org_code",
+  "cells": [
+   "Org Unit",
+   "org_code",
+   "Text(12)",
+   "PK",
+   "Y",
+   "C01",
+   "Mã đơn vị"
+  ],
+  "hash": "983f71ac810ad008"
+ },
+ {
+  "row": 6,
+  "key": "Org Unit | org_name",
+  "cells": [
+   "Org Unit",
+   "org_name",
+   "Text(100)",
+   "",
+   "Y",
+   "Campus Hà Nội"
+  ],
+  "hash": "c29386ee75f49998"
+ },
+ {
+  "row": 7,
+  "key": "Org Unit | org_type",
+  "cells": [
+   "Org Unit",
+   "org_type",
+   "Enum",
+   "",
+   "Y",
+   "Campus",
+   "Company / Head Office / Campus"
+  ],
+  "hash": "7f9616212c66dc61"
+ },
+ {
+  "row": 8,
+  "key": "Org Unit | parent_org_code",
+  "cells": [
+   "Org Unit",
+   "parent_org_code",
+   "Text(12)",
+   "FK Org Unit",
+   "N",
+   "ORG-00"
+  ],
+  "hash": "005c75d6d2270bfe"
+ },
+ {
+  "row": 9,
+  "key": "Org Unit | city",
+  "cells": [
+   "Org Unit",
+   "city",
+   "Text(50)",
+   "",
+   "N",
+   "Hà Nội"
+  ],
+  "hash": "f3d806369de65e76"
+ },
+ {
+  "row": 10,
+  "key": "Org Unit | school_level",
+  "cells": [
+   "Org Unit",
+   "school_level",
+   "Text(40)",
+   "",
+   "N",
+   "Liên cấp",
+   "Chỉ campus"
+  ],
+  "hash": "527339a89ebb8ec0"
+ },
+ {
+  "row": 11,
+  "key": "Org Unit | status",
+  "cells": [
+   "Org Unit",
+   "status",
+   "Enum",
+   "",
+   "Y",
+   "Active"
+  ],
+  "hash": "393354370f3ad1f5"
+ },
+ {
+  "row": 12,
+  "key": "Department | dept_code",
+  "cells": [
+   "Department",
+   "dept_code",
+   "Text(10)",
+   "PK",
+   "Y",
+   "DEP-FIN"
+  ],
+  "hash": "9b04c9670b640693"
+ },
+ {
+  "row": 13,
+  "key": "Department | dept_name",
+  "cells": [
+   "Department",
+   "dept_name",
+   "Text(60)",
+   "",
+   "Y",
+   "Finance"
+  ],
+  "hash": "ca2b6bd6ab9c7f0d"
+ },
+ {
+  "row": 14,
+  "key": "Department | used_at",
+  "cells": [
+   "Department",
+   "used_at",
+   "Enum",
+   "",
+   "Y",
+   "HQ, Campus",
+   "HQ / Campus / cả hai"
+  ],
+  "hash": "4bbd32fb4a4c2f49"
+ },
+ {
+  "row": 15,
+  "key": "Department | status",
+  "cells": [
+   "Department",
+   "status",
+   "Enum",
+   "",
+   "Y",
+   "Active"
+  ],
+  "hash": "1cd342c1b4feb8cb"
+ },
+ {
+  "row": 16,
+  "key": "Designation | designation_code",
+  "cells": [
+   "Designation",
+   "designation_code",
+   "Text(12)",
+   "PK",
+   "Y",
+   "DES-TCH"
+  ],
+  "hash": "10604fc2f8ed64de"
+ },
+ {
+  "row": 17,
+  "key": "Designation | name_en",
+  "cells": [
+   "Designation",
+   "name_en",
+   "Text(60)",
+   "",
+   "Y",
+   "Teacher"
+  ],
+  "hash": "4ca5d0e20a48e4ac"
+ },
+ {
+  "row": 18,
+  "key": "Designation | name_vn",
+  "cells": [
+   "Designation",
+   "name_vn",
+   "Text(60)",
+   "",
+   "Y",
+   "Giáo viên"
+  ],
+  "hash": "917e777ef26f669f"
+ },
+ {
+  "row": 19,
+  "key": "Designation | dept_code",
+  "cells": [
+   "Designation",
+   "dept_code",
+   "Text(10)",
+   "FK Department",
+   "Y",
+   "DEP-ACA"
+  ],
+  "hash": "0e15d46af0953060"
+ },
+ {
+  "row": 20,
+  "key": "Designation | employee_category",
+  "cells": [
+   "Designation",
+   "employee_category",
+   "Enum",
+   "",
+   "Y",
+   "Academic",
+   "Academic / Non-Academic"
+  ],
+  "hash": "9c1cfdaa3491d76c"
+ },
+ {
+  "row": 21,
+  "key": "Designation | pms_eligible",
+  "cells": [
+   "Designation",
+   "pms_eligible",
+   "Y/N",
+   "",
+   "Y",
+   "Y",
+   "CEO, 8 chức danh chỉ có ở HQ và cấp lãnh đạo (Principal, Vice Principal; Director, Vice Director) = N. Field duy nhất PMS sửa được: Corporate HR bật / tắt ở 7.1 (tab Designation); chỉ ảnh hưởng lần giao mục tiêu sau, goal sheet đã giao giữ nguyên"
+  ],
+  "hash": "72c6c218ae8d4381"
+ },
+ {
+  "row": 22,
+  "key": "Employee | emp_code",
+  "cells": [
+   "Employee",
+   "emp_code",
+   "Text(10)",
+   "PK",
+   "Y",
+   "EMP-022"
+  ],
+  "hash": "254395f43de65027"
+ },
+ {
+  "row": 23,
+  "key": "Employee | full_name",
+  "cells": [
+   "Employee",
+   "full_name",
+   "Text(100)",
+   "",
+   "Y",
+   "Cao Minh Quân"
+  ],
+  "hash": "4a6b859b349b35cf"
+ },
+ {
+  "row": 24,
+  "key": "Employee | work_email",
+  "cells": [
+   "Employee",
+   "work_email",
+   "Text(100)",
+   "Unique",
+   "Y",
+   "quan.cm.022@growthgroup.demo"
+  ],
+  "hash": "b0d5008b216c574e"
+ },
+ {
+  "row": 25,
+  "key": "Employee | org_code",
+  "cells": [
+   "Employee",
+   "org_code",
+   "Text(12)",
+   "FK Org Unit",
+   "Y",
+   "C01",
+   "HQ hoặc campus"
+  ],
+  "hash": "0d9283eba7814a3b"
+ },
+ {
+  "row": 26,
+  "key": "Employee | dept_code",
+  "cells": [
+   "Employee",
+   "dept_code",
+   "Text(10)",
+   "FK Department",
+   "Y",
+   "DEP-ACA"
+  ],
+  "hash": "9d8e8c23caaa5f8c"
+ },
+ {
+  "row": 27,
+  "key": "Employee | designation_code",
+  "cells": [
+   "Employee",
+   "designation_code",
+   "Text(12)",
+   "FK Designation",
+   "Y",
+   "DES-TCH",
+   "Quyết định template"
+  ],
+  "hash": "d20449ba57024182"
+ },
+ {
+  "row": 28,
+  "key": "Employee | reports_to",
+  "cells": [
+   "Employee",
+   "reports_to",
+   "Text(10)",
+   "FK Employee",
+   "N",
+   "EMP-020",
+   "Đường liền trên org chart; là L1 Manager hiện tại, từ HRMS (BR-29)"
+  ],
+  "hash": "b7501a2b3a6afdee"
+ },
+ {
+  "row": 29,
+  "key": "Employee | functional_manager",
+  "cells": [
+   "Employee",
+   "functional_manager",
+   "Text(10)",
+   "FK Employee",
+   "N",
+   "",
+   "Quan hệ chuyên môn; không phải L1"
+  ],
+  "hash": "2e7644a76ddb462c"
+ },
+ {
+  "row": 30,
+  "key": "Employee | team",
+  "cells": [
+   "Employee",
+   "team",
+   "Text(40)",
+   "",
+   "N",
+   "Tiểu học",
+   "Khối / tổ"
+  ],
+  "hash": "562cc44c6efbcf89"
+ },
+ {
+  "row": 31,
+  "key": "Employee | backup_resource",
+  "cells": [
+   "Employee",
+   "backup_resource",
+   "Text(10)",
+   "FK Employee",
+   "N",
+   "EMP-023",
+   "Từ HRMS, PMS chỉ đọc, không gán; hiện khi bấm vào người trên org chart; làm thay khi L1 nghỉ việc (BR-45)"
+  ],
+  "hash": "9c8f9772916ec428"
+ },
+ {
+  "row": 32,
+  "key": "Employee | status",
+  "cells": [
+   "Employee",
+   "status",
+   "Enum",
+   "",
+   "Y",
+   "Active",
+   "Active / Inactive (đã nghỉ việc), từ HRMS (BR-30, BR-45)"
+  ],
+  "hash": "0adab918df71232b"
+ },
+ {
+  "row": 33,
+  "key": "User Account | username",
+  "cells": [
+   "User Account",
+   "username",
+   "Text(100)",
+   "PK",
+   "Y",
+   "quan.cm.022@growthgroup.demo",
+   "Dùng email công việc"
+  ],
+  "hash": "db76bf87e5f10a0a"
+ },
+ {
+  "row": 34,
+  "key": "User Account | emp_code",
+  "cells": [
+   "User Account",
+   "emp_code",
+   "Text(10)",
+   "FK Employee, Unique",
+   "Y",
+   "EMP-022"
+  ],
+  "hash": "8c140a367b3bd1e5"
+ },
+ {
+  "row": 35,
+  "key": "User Account | role_codes",
+  "cells": [
+   "User Account",
+   "role_codes",
+   "List",
+   "FK Role",
+   "Y",
+   "Employee",
+   "L1 Manager do hệ thống tự gán"
+  ],
+  "hash": "8cc463393afc41fe"
+ },
+ {
+  "row": 36,
+  "key": "User Account | assigned_campus",
+  "cells": [
+   "User Account",
+   "assigned_campus",
+   "List",
+   "FK Org Unit",
+   "N",
+   "C01",
+   "Chỉ Corporate HR: campus phụ trách chính; không giới hạn quyền"
+  ],
+  "hash": "9947d76a0b614a01"
+ },
+ {
+  "row": 37,
+  "key": "User Account | status",
+  "cells": [
+   "User Account",
+   "status",
+   "Enum",
+   "",
+   "Y",
+   "Active"
+  ],
+  "hash": "cd2e7ccfa2b94c96"
+ },
+ {
+  "row": 38,
+  "key": "KRA | kra_code",
+  "cells": [
+   "KRA",
+   "kra_code",
+   "Text(10)",
+   "PK",
+   "Y",
+   "KRA-01",
+   "Hệ thống sinh khi tạo (docx mục 7.1): KRA-<số tiếp theo>"
+  ],
+  "hash": "3198f193f91abdcc"
+ },
+ {
+  "row": 39,
+  "key": "KRA | kra_name",
+  "cells": [
+   "KRA",
+   "kra_name",
+   "Text(100)",
+   "",
+   "Y",
+   "Teaching Quality"
+  ],
+  "hash": "785893db62e5d916"
+ },
+ {
+  "row": 40,
+  "key": "KRA | status",
+  "cells": [
+   "KRA",
+   "status",
+   "Enum",
+   "",
+   "Y",
+   "Active",
+   "Không có trọng số, không có rubric"
+  ],
+  "hash": "a190b8cec4e2586e"
+ },
+ {
+  "row": 41,
+  "key": "KPI | kpi_code",
+  "cells": [
+   "KPI",
+   "kpi_code",
+   "Text(10)",
+   "PK",
+   "Y",
+   "ACA-01",
+   "Hệ thống sinh khi tạo (docx mục 7.1): tiền tố của KPI có mã nhỏ nhất trong cùng KRA + số tiếp theo"
+  ],
+  "hash": "9730ca18872fa28a"
+ },
+ {
+  "row": 42,
+  "key": "KPI | kra_code",
+  "cells": [
+   "KPI",
+   "kra_code",
+   "Text(10)",
+   "FK KRA",
+   "Y",
+   "KRA-01"
+  ],
+  "hash": "a6d0b18dab90d37c"
+ },
+ {
+  "row": 43,
+  "key": "KPI | kpi_name",
+  "cells": [
+   "KPI",
+   "kpi_name",
+   "Text(100)",
+   "",
+   "Y",
+   "Classroom Observation Score"
+  ],
+  "hash": "f7b2a9effba8d446"
+ },
+ {
+  "row": 44,
+  "key": "KPI | description",
+  "cells": [
+   "KPI",
+   "description",
+   "Text(500)",
+   "",
+   "Y"
+  ],
+  "hash": "217dd694e0c3f0cc"
+ },
+ {
+  "row": 45,
+  "key": "KPI | unit",
+  "cells": [
+   "KPI",
+   "unit",
+   "Text(20)",
+   "",
+   "N",
+   "điểm / 100"
+  ],
+  "hash": "3e220219e5477088"
+ },
+ {
+  "row": 46,
+  "key": "KPI | progress_type",
+  "cells": [
+   "KPI",
+   "progress_type",
+   "Enum",
+   "",
+   "Y",
+   "Percentage",
+   "Percentage = achievement ÷ target × 100; Number = achievement thuần"
+  ],
+  "hash": "02769398921c543d"
+ },
+ {
+  "row": 47,
+  "key": "KPI | direction",
+  "cells": [
+   "KPI",
+   "direction",
+   "Enum",
+   "",
+   "Y",
+   "Higher",
+   "Higher / Lower (càng thấp càng tốt: progress = target ÷ achievement × 100); Lower chỉ đặt được khi progress_type = Percentage, KPI Number luôn Higher (BR-42)"
+  ],
+  "hash": "87222630cce86bdc"
+ },
+ {
+  "row": 48,
+  "key": "KPI | cumulative",
+  "cells": [
+   "KPI",
+   "cumulative",
+   "Enum",
+   "",
+   "Y",
+   "N",
+   "Y / N = Cộng dồn trong năm: achievement cộng dồn qua các tháng (ví dụ COM-03 số giờ đào tạo); ở Mid-Year KPI này so với mốc giữa năm = 50% target (BR-17); chỉ Corporate HR đặt; chỉ đặt Y được khi progress_type = Percentage; khóa khi KPI nằm trong template Published (BR-42)"
+  ],
+  "hash": "4063233fa60bfc58"
+ },
+ {
+  "row": 49,
+  "key": "KPI | target",
+  "cells": [
+   "KPI",
+   "target",
+   "Decimal",
+   "",
+   "Y",
+   "80",
+   "Thuộc tính của KPI, chỉ Corporate HR sửa; mọi template, mọi campus dùng chung; khóa khi KPI nằm trong template Published (BR-42)"
+  ],
+  "hash": "98f63cc7e7dc3f4a"
+ },
+ {
+  "row": 50,
+  "key": "KPI | achievement_input",
+  "cells": [
+   "KPI",
+   "achievement_input",
+   "Enum",
+   "",
+   "Y",
+   "Manual",
+   "Manual / Automation = Auto Rating; chỉ Corporate HR đặt, campus không sửa (BR-42)"
+  ],
+  "hash": "55b402e16df539d0"
+ },
+ {
+  "row": 51,
+  "key": "KPI | data_source",
+  "cells": [
+   "KPI",
+   "data_source",
+   "Text(60)",
+   "",
+   "N",
+   "",
+   "Bắt buộc khi Automation"
+  ],
+  "hash": "4c38bce7b3ba0b30"
+ },
+ {
+  "row": 52,
+  "key": "KPI | status",
+  "cells": [
+   "KPI",
+   "status",
+   "Enum",
+   "",
+   "Y",
+   "Active",
+   "Draft / Active / Inactive. KPI không có field trọng số"
+  ],
+  "hash": "7949313ea14b702e"
+ },
+ {
+  "row": 53,
+  "key": "Rating Scale (hard-code) | level_code",
+  "cells": [
+   "Rating Scale (hard-code)",
+   "level_code",
+   "Text(2)",
+   "PK",
+   "Y",
+   "2A",
+   "1A … 5B"
+  ],
+  "hash": "d1e7db9961f89e1f"
+ },
+ {
+  "row": 54,
+  "key": "Rating Scale (hard-code) | points",
+  "cells": [
+   "Rating Scale (hard-code)",
+   "points",
+   "Int",
+   "",
+   "Y",
+   "8",
+   "1A = 10 … 5B = 1"
+  ],
+  "hash": "948d8c34e1f48d14"
+ },
+ {
+  "row": 55,
+  "key": "Rating Scale (hard-code) | label",
+  "cells": [
+   "Rating Scale (hard-code)",
+   "label",
+   "Text(40)",
+   "",
+   "Y",
+   "Exceeds Expectations"
+  ],
+  "hash": "b5ca1d49155a67e5"
+ },
+ {
+  "row": 56,
+  "key": "Rating Scale (hard-code) | default_from / default_to",
+  "cells": [
+   "Rating Scale (hard-code)",
+   "default_from / default_to",
+   "Decimal",
+   "",
+   "N",
+   "105 / 115",
+   "% so với target"
+  ],
+  "hash": "aa31de165ce0d989"
+ },
+ {
+  "row": 57,
+  "key": "Rating Scale (hard-code) | default_description",
+  "cells": [
+   "Rating Scale (hard-code)",
+   "default_description",
+   "Text(500)",
+   "",
+   "Y"
+  ],
+  "hash": "9732407141aad20d"
+ },
+ {
+  "row": 58,
+  "key": "Template | template_code",
+  "cells": [
+   "Template",
+   "template_code",
+   "Text(10)",
+   "PK",
+   "Y",
+   "TPL-TCH",
+   "Hệ thống sinh khi tạo (docx mục 7.1): TPL-<số tiếp theo>"
+  ],
+  "hash": "9f50fb9a4750c4b6"
+ },
+ {
+  "row": 59,
+  "key": "Template | template_name",
+  "cells": [
+   "Template",
+   "template_name",
+   "Text(60)",
+   "",
+   "Y",
+   "Teacher Template"
+  ],
+  "hash": "2806ff62434fa1cd"
+ },
+ {
+  "row": 60,
+  "key": "Template | designation_codes",
+  "cells": [
+   "Template",
+   "designation_codes",
+   "List",
+   "FK Designation",
+   "Y",
+   "DES-TCH",
+   "Chức danh áp dụng; Corporate HR sửa ở 2.2; cùng chức danh và cùng campus ở hai template Published là ngoại lệ trùng template (BR-14)"
+  ],
+  "hash": "ef8649cc02a751cf"
+ },
+ {
+  "row": 61,
+  "key": "Template | applicable_campus_codes",
+  "cells": [
+   "Template",
+   "applicable_campus_codes",
+   "List",
+   "FK Org Unit",
+   "Y",
+   "C01, C02, C03, C04, C05",
+   "Cơ sở áp dụng: các campus dùng template; Draft để trống được, Publish phải có ít nhất 1 campus; Corporate HR sửa khi Draft / Revoked. Publish chỉ tạo status New cho campus áp dụng; Campus HR chỉ thấy template áp cho campus mình (BR-38)"
+  ],
+  "hash": "6dcf237e5494965f"
+ },
+ {
+  "row": 62,
+  "key": "Template | version",
+  "cells": [
+   "Template",
+   "version",
+   "Int",
+   "",
+   "N",
+   "1",
+   "Số lần bản gốc (global) được publish: có khi publish lần đầu (1), tăng 1 mỗi lần publish lại sau Revoke; Draft chưa publish thì trống"
+  ],
+  "hash": "aa04a694d94f795e"
+ },
+ {
+  "row": 63,
+  "key": "Template | status",
+  "cells": [
+   "Template",
+   "status",
+   "Enum",
+   "",
+   "Y",
+   "Published",
+   "Draft / Published / Revoked (BR-38)"
+  ],
+  "hash": "b309faa7ee0e0cd3"
+ },
+ {
+  "row": 64,
+  "key": "Template | published_by",
+  "cells": [
+   "Template",
+   "published_by",
+   "Text(10)",
+   "FK Employee",
+   "N",
+   "EMP-004"
+  ],
+  "hash": "3206af648d3e4f97"
+ },
+ {
+  "row": 65,
+  "key": "Template | published_date",
+  "cells": [
+   "Template",
+   "published_date",
+   "Date",
+   "",
+   "N",
+   "05/01/2026"
+  ],
+  "hash": "2c72de03e76f111d"
+ },
+ {
+  "row": 66,
+  "key": "Template | revoked_by / revoked_at / revoke_reason",
+  "cells": [
+   "Template",
+   "revoked_by / revoked_at / revoke_reason",
+   "Text / Datetime / Text",
+   "FK Employee",
+   "N",
+   "",
+   "Ghi khi Corporate HR bấm Revoke"
+  ],
+  "hash": "51f535cd824758be"
+ },
+ {
+  "row": 67,
+  "key": "Template | has_submitted_goal",
+  "cells": [
+   "Template",
+   "has_submitted_goal",
+   "Y/N",
+   "",
+   "Y",
+   "Y",
+   "Tự tính: đã có nhân viên Submit goal giao từ template; Y thì không xóa được (BR-38)"
+  ],
+  "hash": "9a1801eb6004d751"
+ },
+ {
+  "row": 68,
+  "key": "Template | rubric_status",
+  "cells": [
+   "Template",
+   "rubric_status",
+   "Enum",
+   "",
+   "Y",
+   "Customized",
+   "Status của rubric chung của template: Default / Customized (BR-04, BR-06)"
+  ],
+  "hash": "10b71a1bf5f150ab"
+ },
+ {
+  "row": 69,
+  "key": "Template KRA line | template_code",
+  "cells": [
+   "Template KRA line",
+   "template_code",
+   "Text(10)",
+   "PK, FK Template",
+   "Y",
+   "TPL-TCH"
+  ],
+  "hash": "28b79a2cb4537b1a"
+ },
+ {
+  "row": 70,
+  "key": "Template KRA line | kra_code",
+  "cells": [
+   "Template KRA line",
+   "kra_code",
+   "Text(10)",
+   "PK, FK KRA",
+   "Y",
+   "KRA-01"
+  ],
+  "hash": "e5d878697e760798"
+ },
+ {
+  "row": 71,
+  "key": "Template KRA line | kra_weight",
+  "cells": [
+   "Template KRA line",
+   "kra_weight",
+   "Decimal(5,2)",
+   "",
+   "Y",
+   "30%",
+   "Bắt buộc nhập, 0 - 100%; tổng các KRA của template = 100% mới publish / apply được (BR-02)"
+  ],
+  "hash": "84a06755e86e17a9"
+ },
+ {
+  "row": 72,
+  "key": "Template KRA line | sort_order",
+  "cells": [
+   "Template KRA line",
+   "sort_order",
+   "Int",
+   "",
+   "N",
+   "1",
+   "Thứ tự hiển thị"
+  ],
+  "hash": "0534241ba930bb90"
+ },
+ {
+  "row": 73,
+  "key": "Template KPI line | template_code",
+  "cells": [
+   "Template KPI line",
+   "template_code",
+   "Text(10)",
+   "PK, FK Template",
+   "Y",
+   "TPL-TCH"
+  ],
+  "hash": "c0c962252d4975d4"
+ },
+ {
+  "row": 74,
+  "key": "Template KPI line | kpi_code",
+  "cells": [
+   "Template KPI line",
+   "kpi_code",
+   "Text(10)",
+   "PK, FK KPI",
+   "Y",
+   "ACA-01"
+  ],
+  "hash": "e3504af14e1cf7f9"
+ },
+ {
+  "row": 75,
+  "key": "Template KPI line | kra_code",
+  "cells": [
+   "Template KPI line",
+   "kra_code",
+   "Text(10)",
+   "FK Template KRA line",
+   "Y",
+   "KRA-01",
+   "KRA của KPI trong library"
+  ],
+  "hash": "45322366d80ec42d"
+ },
+ {
+  "row": 76,
+  "key": "Template KPI line | weight_in_kra",
+  "cells": [
+   "Template KPI line",
+   "weight_in_kra",
+   "Decimal(5,2)",
+   "",
+   "Y",
+   "60%",
+   "Bắt buộc nhập, 0 - 100%; tổng các KPI của từng KRA = 100% (BR-02)"
+  ],
+  "hash": "f1823ac3a2d91e2d"
+ },
+ {
+  "row": 77,
+  "key": "Template KPI line | effective_weight",
+  "cells": [
+   "Template KPI line",
+   "effective_weight",
+   "Decimal(7,4)",
+   "",
+   "N",
+   "18%",
+   "Tự tính = kra_weight × weight_in_kra; chỉ để xem"
+  ],
+  "hash": "50b1cd42ce3a8868"
+ },
+ {
+  "row": 78,
+  "key": "Template KPI line | target / auto_rating",
+  "cells": [
+   "Template KPI line",
+   "target / auto_rating",
+   "Decimal / Y/N",
+   "",
+   "Y",
+   "80 / N",
+   "Đọc từ KPI (không sửa ở template); mỗi version publish lưu lại giá trị lúc publish để so New / Old"
+  ],
+  "hash": "88a469bcd532ff3a"
+ },
+ {
+  "row": 79,
+  "key": "Template KPI line | rubric_status",
+  "cells": [
+   "Template KPI line",
+   "rubric_status",
+   "Enum",
+   "",
+   "Y",
+   "Customized (Global)",
+   "Default (theo rubric chung của template, đổi theo khi rubric chung đổi) / Customized (đã sửa riêng)"
+  ],
+  "hash": "da03da96928d2010"
+ },
+ {
+  "row": 80,
+  "key": "Template rubric line | template_code",
+  "cells": [
+   "Template rubric line",
+   "template_code",
+   "Text(10)",
+   "PK, FK Template",
+   "Y",
+   "TPL-AST",
+   "Rubric chung của template"
+  ],
+  "hash": "a9d479cb8c249aff"
+ },
+ {
+  "row": 81,
+  "key": "Template rubric line | level_code",
+  "cells": [
+   "Template rubric line",
+   "level_code",
+   "Text(2)",
+   "PK, FK Rating Scale",
+   "Y",
+   "1A",
+   "10 dòng / template"
+  ],
+  "hash": "08f34cd254a65984"
+ },
+ {
+  "row": 82,
+  "key": "Template rubric line | enabled",
+  "cells": [
+   "Template rubric line",
+   "enabled",
+   "Y/N",
+   "",
+   "Y",
+   "N",
+   "Toggle \"Enable Rating\""
+  ],
+  "hash": "e0ff6d0db30db8b1"
+ },
+ {
+  "row": 83,
+  "key": "Template rubric line | range_from",
+  "cells": [
+   "Template rubric line",
+   "range_from",
+   "Decimal",
+   "",
+   "N",
+   "110",
+   "% so với target; KPI Number lấy % × target; tính cả from; rỗng = không giới hạn dưới"
+  ],
+  "hash": "8e021167021322ac"
+ },
+ {
+  "row": 84,
+  "key": "Template rubric line | range_to",
+  "cells": [
+   "Template rubric line",
+   "range_to",
+   "Decimal",
+   "",
+   "N",
+   "120",
+   "Không tính to; rỗng = không giới hạn trên; from = to: đúng giá trị đó"
+  ],
+  "hash": "9317e0d0b19cbbae"
+ },
+ {
+  "row": 85,
+  "key": "Template rubric line | description",
+  "cells": [
+   "Template rubric line",
+   "description",
+   "Text(500)",
+   "",
+   "Y",
+   "Vượt trội: từ 110% đến dưới 120%"
+  ],
+  "hash": "1794259b579b4bb0"
+ },
+ {
+  "row": 86,
+  "key": "Template rubric line | is_default_range / is_default_desc",
+  "cells": [
+   "Template rubric line",
+   "is_default_range / is_default_desc",
+   "Y/N",
+   "",
+   "Y",
+   "N / N",
+   "So với thang 10 mức (Rating_Scale); dùng cho Reset To Default từng phần"
+  ],
+  "hash": "bcc9a1904bbb0820"
+ },
+ {
+  "row": 87,
+  "key": "Rubric line | template_code + kpi_code",
+  "cells": [
+   "Rubric line",
+   "template_code + kpi_code",
+   "Text",
+   "PK, FK Template KPI line",
+   "Y",
+   "TPL-TCH + ACA-01"
+  ],
+  "hash": "c97d90468b2ee5dc"
+ },
+ {
+  "row": 88,
+  "key": "Rubric line | scope",
+  "cells": [
+   "Rubric line",
+   "scope",
+   "Text(12)",
+   "PK",
+   "Y",
+   "Global",
+   "Global (cấu hình cấp trung ương) hoặc mã campus (cấu hình cấp đơn vị)"
+  ],
+  "hash": "27d9b9ab74b0a0e9"
+ },
+ {
+  "row": 89,
+  "key": "Rubric line | level_code",
+  "cells": [
+   "Rubric line",
+   "level_code",
+   "Text(2)",
+   "PK, FK Rating Scale",
+   "Y",
+   "2A",
+   "10 dòng / rubric"
+  ],
+  "hash": "e6dd95da3ab708a3"
+ },
+ {
+  "row": 90,
+  "key": "Rubric line | enabled",
+  "cells": [
+   "Rubric line",
+   "enabled",
+   "Y/N",
+   "",
+   "Y",
+   "Y",
+   "Toggle \"Enable Rating\""
+  ],
+  "hash": "c7fbd8913b498b1d"
+ },
+ {
+  "row": 91,
+  "key": "Rubric line | range_from",
+  "cells": [
+   "Rubric line",
+   "range_from",
+   "Decimal",
+   "",
+   "N",
+   "105",
+   "Achievement range: tính cả from; rỗng = không giới hạn dưới"
+  ],
+  "hash": "f001182fb9dd3bfd"
+ },
+ {
+  "row": 92,
+  "key": "Rubric line | range_to",
+  "cells": [
+   "Rubric line",
+   "range_to",
+   "Decimal",
+   "",
+   "N",
+   "115",
+   "Không tính to; rỗng = không giới hạn trên; from = to: đúng giá trị đó"
+  ],
+  "hash": "81dd5104ef49e1da"
+ },
+ {
+  "row": 93,
+  "key": "Rubric line | description",
+  "cells": [
+   "Rubric line",
+   "description",
+   "Text(500)",
+   "",
+   "Y",
+   "Áp dụng ở 70% - 80% số lớp, có minh chứng triển khai và kết quả học sinh"
+  ],
+  "hash": "691298e5a803c390"
+ },
+ {
+  "row": 94,
+  "key": "Rubric line | is_default_range / is_default_desc",
+  "cells": [
+   "Rubric line",
+   "is_default_range / is_default_desc",
+   "Y/N",
+   "",
+   "Y",
+   "Y / N",
+   "So với rubric chung của template; dùng cho Reset To Default từng phần"
+  ],
+  "hash": "74688874de88954b"
+ },
+ {
+  "row": 95,
+  "key": "Appraisal Cycle | cycle_code",
+  "cells": [
+   "Appraisal Cycle",
+   "cycle_code",
+   "Text(12)",
+   "PK",
+   "Y",
+   "CYC-2026",
+   "Hệ thống sinh khi tạo (docx mục 7.1): CYC-<năm>, campus đã có thì CYC-<năm>-02"
+  ],
+  "hash": "03c342027b066353"
+ },
+ {
+  "row": 96,
+  "key": "Appraisal Cycle | cycle_name",
+  "cells": [
+   "Appraisal Cycle",
+   "cycle_name",
+   "Text(60)",
+   "",
+   "Y",
+   "Appraisal Year 2026"
+  ],
+  "hash": "76dcc6fe68482239"
+ },
+ {
+  "row": 97,
+  "key": "Appraisal Cycle | start_date",
+  "cells": [
+   "Appraisal Cycle",
+   "start_date",
+   "Date",
+   "",
+   "Y",
+   "01/01/2026"
+  ],
+  "hash": "0827644dccdf0db9"
+ },
+ {
+  "row": 98,
+  "key": "Appraisal Cycle | end_date",
+  "cells": [
+   "Appraisal Cycle",
+   "end_date",
+   "Date",
+   "",
+   "Y",
+   "31/12/2026"
+  ],
+  "hash": "f18555730ee3568f"
+ },
+ {
+  "row": 99,
+  "key": "Appraisal Cycle | cloned_from",
+  "cells": [
+   "Appraisal Cycle",
+   "cloned_from",
+   "Text(12)",
+   "FK Cycle",
+   "N",
+   "CYC-2025"
+  ],
+  "hash": "f505905eb8308a4d"
+ },
+ {
+  "row": 100,
+  "key": "Appraisal Cycle | org_code",
+  "cells": [
+   "Appraisal Cycle",
+   "org_code",
+   "Text(12)",
+   "PK, FK Org Unit",
+   "Y",
+   "C01",
+   "Campus của chu kỳ; PK = cycle_code + org_code; Campus HR tạo / clone cho campus mình, Corporate HR cho mọi campus"
+  ],
+  "hash": "997592642e44eae7"
+ },
+ {
+  "row": 101,
+  "key": "Appraisal Cycle | appraisal_year",
+  "cells": [
+   "Appraisal Cycle",
+   "appraisal_year",
+   "Int",
+   "",
+   "Y",
+   "2026",
+   "Năm đánh giá, lấy theo start_date"
+  ],
+  "hash": "e0443c0d22c345de"
+ },
+ {
+  "row": 102,
+  "key": "Appraisal Cycle | policy_code",
+  "cells": [
+   "Appraisal Cycle",
+   "policy_code",
+   "Text(12)",
+   "FK Appraisal Policy",
+   "N",
+   "POL-2026",
+   "Hệ thống chốt lúc kích hoạt chu kỳ (Draft → Active): policy Active của campus + năm. Clone không chép policy năm cũ (BR-35)"
+  ],
+  "hash": "7315d2149b576f73"
+ },
+ {
+  "row": 103,
+  "key": "Appraisal Cycle | policy_fixed_at",
+  "cells": [
+   "Appraisal Cycle",
+   "policy_fixed_at",
+   "Datetime",
+   "",
+   "N",
+   "02/01/2026",
+   "Lúc kích hoạt chu kỳ"
+  ],
+  "hash": "1063307bed86c878"
+ },
+ {
+  "row": 104,
+  "key": "Appraisal Cycle | goal_deadline / my_start_date",
+  "cells": [
+   "Appraisal Cycle",
+   "goal_deadline / my_start_date",
+   "Date",
+   "",
+   "Y",
+   "28/02/2026 / 01/06/2026",
+   "Hạn nộp mục tiêu và ngày mở Mid-Year; my_start_date chỉ sửa được trước khi bắt đầu giao mục tiêu"
+  ],
+  "hash": "22bc387db5ec0e80"
+ },
+ {
+  "row": 105,
+  "key": "Appraisal Cycle | goal_lock_date",
+  "cells": [
+   "Appraisal Cycle",
+   "goal_lock_date",
+   "Date",
+   "",
+   "N",
+   "02/05/2026",
+   "Tự tính = my_start_date − goal_lock_days của policy; từ ngày này tới khi chu kỳ Closed, campus không đổi được bản đang dùng của template (BR-39)"
+  ],
+  "hash": "588b987ee50d1806"
+ },
+ {
+  "row": 106,
+  "key": "Appraisal Cycle | my_self_due / my_l1_due / my_close_date",
+  "cells": [
+   "Appraisal Cycle",
+   "my_self_due / my_l1_due / my_close_date",
+   "Date",
+   "",
+   "Y",
+   "20/06/2026 / 15/07/2026 / 31/07/2026",
+   "Hạn nhắc tự đánh giá và L1 chấm Mid-Year; hết my_close_date hệ thống tự đóng Mid-Year (BR-43)"
+  ],
+  "hash": "f207605546e7f1c8"
+ },
+ {
+  "row": 107,
+  "key": "Appraisal Cycle | ye_start_date / ye_self_due / ye_l1_due",
+  "cells": [
+   "Appraisal Cycle",
+   "ye_start_date / ye_self_due / ye_l1_due",
+   "Date",
+   "",
+   "Y",
+   "01/10/2026 / 31/10/2026 / 30/11/2026",
+   "Mở Year-End (khóa comment Mid-Year, BR-16); hạn tự đánh giá (BR-34); hạn L1 chấm; hạn chấm tối đa lấy từ Appraisal Policy (l1_late_last_date, BR-44)"
+  ],
+  "hash": "00667db47579d472"
+ },
+ {
+  "row": 108,
+  "key": "Appraisal Cycle | norm_start / publish_start",
+  "cells": [
+   "Appraisal Cycle",
+   "norm_start / publish_start",
+   "Date",
+   "",
+   "Y",
+   "01/12/2026 / 21/12/2026",
+   "Mở chuẩn hóa và mở công bố; các mốc khác theo sheet Appraisal_Cycle mục C"
+  ],
+  "hash": "5d00d3d1be59ed0f"
+ },
+ {
+  "row": 109,
+  "key": "Appraisal Cycle | status",
+  "cells": [
+   "Appraisal Cycle",
+   "status",
+   "Enum",
+   "",
+   "Y",
+   "Year-End"
+  ],
+  "hash": "b8b8fd456ae3f70c"
+ },
+ {
+  "row": 110,
+  "key": "Appraisal Policy | policy_code",
+  "cells": [
+   "Appraisal Policy",
+   "policy_code",
+   "Text(12)",
+   "PK",
+   "Y",
+   "POL-2026",
+   "Hệ thống sinh khi tạo (docx mục 7.1): POL-<năm>, năm đã có thì POL-<năm>-02"
+  ],
+  "hash": "a5000f7c937c13b4"
+ },
+ {
+  "row": 111,
+  "key": "Appraisal Policy | policy_name",
+  "cells": [
+   "Appraisal Policy",
+   "policy_name",
+   "Text(80)",
+   "",
+   "Y",
+   "Appraisal Policy 2026"
+  ],
+  "hash": "65b146b8a9517d00"
+ },
+ {
+  "row": 112,
+  "key": "Appraisal Policy | description",
+  "cells": [
+   "Appraisal Policy",
+   "description",
+   "Text(500)",
+   "",
+   "N",
+   "Áp chung 5 campus năm 2026."
+  ],
+  "hash": "dc66cb47c83eebe4"
+ },
+ {
+  "row": 113,
+  "key": "Appraisal Policy | appraisal_year",
+  "cells": [
+   "Appraisal Policy",
+   "appraisal_year",
+   "Int",
+   "",
+   "Y",
+   "2026",
+   "Năm đánh giá áp dụng"
+  ],
+  "hash": "5ce43a5eb5e2e788"
+ },
+ {
+  "row": 114,
+  "key": "Appraisal Policy | applicable_campus",
+  "cells": [
+   "Appraisal Policy",
+   "applicable_campus",
+   "List",
+   "FK Org Unit",
+   "Y",
+   "C01, C02, C03, C04, C05",
+   "Lưu ở bảng nối policy_code + org_code. Một campus chỉ thuộc một policy Active trong cùng năm (BR-35)"
+  ],
+  "hash": "84889ff1f4656aa3"
+ },
+ {
+  "row": 115,
+  "key": "Appraisal Policy | self_weight",
+  "cells": [
+   "Appraisal Policy",
+   "self_weight",
+   "Decimal(5,2)",
+   "",
+   "Y",
+   "30%",
+   "Tỷ lệ self rating trong điểm Year-End, số nguyên 0 - 100% (BR-33); khóa khi chu kỳ đã chốt policy sang Year-End"
+  ],
+  "hash": "11f132c1a292de7b"
+ },
+ {
+  "row": 116,
+  "key": "Appraisal Policy | l1_weight",
+  "cells": [
+   "Appraisal Policy",
+   "l1_weight",
+   "Decimal(5,2)",
+   "",
+   "Y",
+   "70%",
+   "Hệ thống tự tính bằng 100% trừ self_weight, không nhập"
+  ],
+  "hash": "31ca6abd43487862"
+ },
+ {
+  "row": 117,
+  "key": "Appraisal Policy | self_ext_max_days",
+  "cells": [
+   "Appraisal Policy",
+   "self_ext_max_days",
+   "Int",
+   "",
+   "Y",
+   "5",
+   "Số ngày làm việc tối đa Campus HR được gia hạn tự đánh giá Year-End (BR-34); khóa khi chu kỳ đã chốt policy sang Year-End"
+  ],
+  "hash": "13b4125fb12c60ea"
+ },
+ {
+  "row": 118,
+  "key": "Appraisal Policy | l1_late_last_date",
+  "cells": [
+   "Appraisal Policy",
+   "l1_late_last_date",
+   "Date",
+   "",
+   "Y",
+   "15/12/2026",
+   "Hạn chấm tối đa của L1 ở Year-End: tới hết ngày này L1 vẫn chấm và Submit được sau hạn ye_l1_due của chu kỳ, không ai phải bấm gia hạn; quá hạn thì khóa (BR-44). Tính tới hết ngày. Bắt buộc; khóa khi chu kỳ đã chốt policy sang Year-End"
+  ],
+  "hash": "f9c0cd27d2cea075"
+ },
+ {
+  "row": 119,
+  "key": "Appraisal Policy | goal_lock_days",
+  "cells": [
+   "Appraisal Policy",
+   "goal_lock_days",
+   "Int",
+   "",
+   "Y",
+   "30",
+   "Số ngày lịch trước ngày mở Mid-Year thì khóa áp lại mục tiêu; ít nhất 1 và lớn hơn goal_resubmit_days; khóa khi chu kỳ đã chốt policy bắt đầu giao mục tiêu (BR-35, BR-39)"
+  ],
+  "hash": "db17d03452b410e9"
+ },
+ {
+  "row": 120,
+  "key": "Appraisal Policy | goal_resubmit_days",
+  "cells": [
+   "Appraisal Policy",
+   "goal_resubmit_days",
+   "Int",
+   "",
+   "Y",
+   "7",
+   "Số ngày lịch nhân viên có để Submit lại mục tiêu sau khi được áp lại; ít nhất 1 và nhỏ hơn goal_lock_days"
+  ],
+  "hash": "951a455aa4e51dc3"
+ },
+ {
+  "row": 121,
+  "key": "Appraisal Policy | cloned_from",
+  "cells": [
+   "Appraisal Policy",
+   "cloned_from",
+   "Text(12)",
+   "FK Appraisal Policy",
+   "N",
+   "POL-2025"
+  ],
+  "hash": "5452621e29828c8d"
+ },
+ {
+  "row": 122,
+  "key": "Appraisal Policy | is_active",
+  "cells": [
+   "Appraisal Policy",
+   "is_active",
+   "Y/N",
+   "",
+   "Y",
+   "Y",
+   "Toggle Active / Inactive; tạo mới và clone luôn là N"
+  ],
+  "hash": "1aa38b5f2295cff6"
+ },
+ {
+  "row": 123,
+  "key": "Appraisal Policy | created_by / updated_by / updated_at",
+  "cells": [
+   "Appraisal Policy",
+   "created_by / updated_by / updated_at",
+   "Text",
+   "FK Employee",
+   "Y",
+   "EMP-011",
+   "Chỉ Corporate HR; cột \"Người tạo\", \"Cập nhật lần cuối\" ở danh sách"
+  ],
+  "hash": "20cdb4d2675c8545"
+ },
+ {
+  "row": 124,
+  "key": "Appraisal Policy | version / change_reason",
+  "cells": [
+   "Appraisal Policy",
+   "version / change_reason",
+   "Int / Text",
+   "",
+   "Y",
+   "2 / Tăng phần self lên 30%",
+   "Mỗi lần lưu tạo một version, bắt buộc lý do; tab History so sánh New / Old. Bật / tắt ghi sự kiện, không tạo version"
+  ],
+  "hash": "4022c697d4baad5e"
+ },
+ {
+  "row": 125,
+  "key": "Campus Template | template_code + org_code + cycle_code",
+  "cells": [
+   "Campus Template",
+   "template_code + org_code + cycle_code",
+   "Text",
+   "PK, FK Template, FK Org Unit, FK Appraisal Cycle",
+   "Y",
+   "TPL-TCH + C02 + CYC-2026",
+   "Một template ở một campus trong một chu kỳ; kích hoạt chu kỳ thì hệ thống tạo New cho mọi template Published áp cho campus"
+  ],
+  "hash": "386879b971d1f6ce"
+ },
+ {
+  "row": 126,
+  "key": "Campus Template | carried_from",
+  "cells": [
+   "Campus Template",
+   "carried_from",
+   "Text",
+   "FK Campus Template",
+   "N",
+   "TPL-TCH + C02 + CYC-2025",
+   "Bản đang dùng của chu kỳ trước, mang sang làm điểm bắt đầu khi kích hoạt chu kỳ; Campus HR bấm Apply là dùng lại, không cần duyệt"
+  ],
+  "hash": "bb45442c652e786c"
+ },
+ {
+  "row": 127,
+  "key": "Campus Template | base_version",
+  "cells": [
+   "Campus Template",
+   "base_version",
+   "Int",
+   "",
+   "Y",
+   "1",
+   "Global Version áp dụng: version bản gốc làm nền của bản đang dùng. Ví dụ TPL-TCH lên v2 nhưng C02 chưa xử lý thì C02 vẫn là 1"
+  ],
+  "hash": "5debba720350a9fa"
+ },
+ {
+  "row": 128,
+  "key": "Campus Template | status",
+  "cells": [
+   "Campus Template",
+   "status",
+   "Enum",
+   "",
+   "Y",
+   "Applied",
+   "New / Applied (đang dùng bản đã Apply) / Waiting Approval / Approved (đã duyệt, chờ Apply) / Rejected / Revoked (BR-41), theo chu kỳ; yêu cầu có status riêng (Campus Request.status)"
+  ],
+  "hash": "b958dfe19ec6ad14"
+ },
+ {
+  "row": 129,
+  "key": "Campus Template | status_before_request",
+  "cells": [
+   "Campus Template",
+   "status_before_request",
+   "Enum",
+   "",
+   "N",
+   "Applied",
+   "Status trước khi gửi; Withdraw do Campus HR bấm thì quay về status này"
+  ],
+  "hash": "24e98d25a8dc8918"
+ },
+ {
+  "row": 130,
+  "key": "Campus Template | override_lines",
+  "cells": [
+   "Campus Template",
+   "override_lines",
+   "List",
+   "",
+   "N",
+   "COM-01: rubric range",
+   "Phần campus đổi đã duyệt: KRA - KPI bỏ / thêm, trọng số KRA, trọng số KPI, rubric (BR-40)"
+  ],
+  "hash": "553cc744f3af8a30"
+ },
+ {
+  "row": 131,
+  "key": "Campus Request | req_code",
+  "cells": [
+   "Campus Request",
+   "req_code",
+   "Text(10)",
+   "PK",
+   "Y",
+   "REQ-001",
+   "Mỗi lần gửi duyệt là một yêu cầu, hiện ở tab Yêu cầu sửa đổi. Hệ thống sinh khi tạo (docx mục 7.1): REQ-<số tiếp theo>"
+  ],
+  "hash": "139ec14377dbc12a"
+ },
+ {
+  "row": 132,
+  "key": "Campus Request | template_code + org_code + cycle_code",
+  "cells": [
+   "Campus Request",
+   "template_code + org_code + cycle_code",
+   "Text",
+   "FK Campus Template",
+   "Y",
+   "TPL-TCH + C02 + CYC-2026",
+   "Yêu cầu thuộc template ở campus trong một chu kỳ"
+  ],
+  "hash": "16b9099a176b010e"
+ },
+ {
+  "row": 133,
+  "key": "Campus Request | base_version",
+  "cells": [
+   "Campus Request",
+   "base_version",
+   "Int",
+   "",
+   "Y",
+   "1",
+   "Global Version áp dụng lúc gửi: version bản gốc mà yêu cầu dựa vào. Ví dụ REQ-005 gửi lúc TPL-TCH còn v1 thì là 1"
+  ],
+  "hash": "1d22b40ad368acd4"
+ },
+ {
+  "row": 134,
+  "key": "Campus Request | change_lines",
+  "cells": [
+   "Campus Request",
+   "change_lines",
+   "List",
+   "",
+   "Y",
+   "COM-01: 1A từ 4.8 → 4.6 …",
+   "Từng dòng New / Old: KRA - KPI thêm / bỏ, trọng số, rubric. Không có target, cách đo, Auto Rating"
+  ],
+  "hash": "2962d89f19f0c4eb"
+ },
+ {
+  "row": 135,
+  "key": "Campus Request | requested_by / requested_at",
+  "cells": [
+   "Campus Request",
+   "requested_by / requested_at",
+   "Text / Datetime",
+   "FK Employee",
+   "Y",
+   "EMP-041",
+   "Campus HR"
+  ],
+  "hash": "8d4be6af2415fbe3"
+ },
+ {
+  "row": 136,
+  "key": "Campus Request | status",
+  "cells": [
+   "Campus Request",
+   "status",
+   "Enum",
+   "",
+   "Y",
+   "Approved",
+   "Waiting Approval / Approved / Rejected / Withdrawn (BR-41); mỗi template ở mỗi campus chỉ có một yêu cầu Waiting Approval. Còn chờ tới goal_lock_date của chu kỳ thì hệ thống tự Rejected (BR-39); Corporate HR revoke template thì hệ thống chuyển Withdrawn"
+  ],
+  "hash": "ab9625def0b72e4e"
+ },
+ {
+  "row": 137,
+  "key": "Campus Request | reviewed_by / review_comment",
+  "cells": [
+   "Campus Request",
+   "reviewed_by / review_comment",
+   "Text",
+   "FK Employee",
+   "N",
+   "EMP-007",
+   "Corporate HR hoặc Hệ thống; lý do bắt buộc khi Rejected; Withdrawn do hệ thống thì lý do tự điền \"Corporate HR đã revoke template\"; Rejected do hệ thống thì lý do tự điền \"Đã tới ngày khóa điều chỉnh mục tiêu\""
+  ],
+  "hash": "419d537ce6054ab7"
+ },
+ {
+  "row": 138,
+  "key": "Goal Sheet | goal_sheet_id",
+  "cells": [
+   "Goal Sheet",
+   "goal_sheet_id",
+   "Text(20)",
+   "PK",
+   "Y",
+   "GS-2026-022",
+   "Hệ thống sinh khi tạo (docx mục 7.1): GS-<năm>-<số của mã nhân viên>"
+  ],
+  "hash": "821ef424018ea472"
+ },
+ {
+  "row": 139,
+  "key": "Goal Sheet | cycle_code",
+  "cells": [
+   "Goal Sheet",
+   "cycle_code",
+   "Text(12)",
+   "FK Cycle",
+   "Y",
+   "CYC-2026"
+  ],
+  "hash": "792656f20a030cf7"
+ },
+ {
+  "row": 140,
+  "key": "Goal Sheet | emp_code",
+  "cells": [
+   "Goal Sheet",
+   "emp_code",
+   "Text(10)",
+   "FK Employee",
+   "Y",
+   "EMP-022"
+  ],
+  "hash": "27ede1f50419cf16"
+ },
+ {
+  "row": 141,
+  "key": "Goal Sheet | template_code",
+  "cells": [
+   "Goal Sheet",
+   "template_code",
+   "Text(10)",
+   "FK Template",
+   "Y",
+   "TPL-TCH",
+   "Sao chép lúc giao"
+  ],
+  "hash": "fd18a093c4b8db8c"
+ },
+ {
+  "row": 142,
+  "key": "Goal Sheet | l1_emp_code",
+  "cells": [
+   "Goal Sheet",
+   "l1_emp_code",
+   "Text(10)",
+   "FK Employee",
+   "Y",
+   "EMP-020",
+   "Giữ Reports To hiện tại của nhân viên (L1 theo org chart, kể cả L1 đã nghỉ việc mà chưa có người thay); đổi khi HRMS đổi Reports To (BR-29), trừ khi goal sheet đã Published: giữ L1 lúc publish. Người làm thay suy ra từ backup_resource của L1; người thực sự Submit ghi ở *_submitted_by (BR-45)"
+  ],
+  "hash": "bfd37249d81a6255"
+ },
+ {
+  "row": 143,
+  "key": "Goal Sheet | calibration_pool",
+  "cells": [
+   "Goal Sheet",
+   "calibration_pool",
+   "Text(12)",
+   "",
+   "Y",
+   "C01",
+   "Org Unit (campus) của nhân viên: mỗi campus trong chu kỳ là một pool (BR-25)"
+  ],
+  "hash": "8a5341da4695b5e9"
+ },
+ {
+  "row": 144,
+  "key": "Goal Sheet | status",
+  "cells": [
+   "Goal Sheet",
+   "status",
+   "Enum",
+   "",
+   "Y",
+   "Assigned"
+  ],
+  "hash": "7b1eae7420acaa9f"
+ },
+ {
+  "row": 145,
+  "key": "Goal Sheet | source_version",
+  "cells": [
+   "Goal Sheet",
+   "source_version",
+   "Text(30)",
+   "",
+   "Y",
+   "TPL-TCH v1 (C01, Applied)",
+   "Bản đang dùng của campus lúc giao (snapshot)"
+  ],
+  "hash": "1374f7fd89942a80"
+ },
+ {
+  "row": 146,
+  "key": "Goal Sheet | reapplied_at / resubmit_due",
+  "cells": [
+   "Goal Sheet",
+   "reapplied_at / resubmit_due",
+   "Date",
+   "",
+   "N",
+   "",
+   "Khi áp lại trong cửa sổ điều chỉnh: ngày áp lại và hạn Submit lại = max(goal_deadline, ngày áp lại + goal_resubmit_days) (BR-39)"
+  ],
+  "hash": "5b5dbd1c3cdec457"
+ },
+ {
+  "row": 147,
+  "key": "Goal Sheet | self_due_date",
+  "cells": [
+   "Goal Sheet",
+   "self_due_date",
+   "Date",
+   "",
+   "N",
+   "06/11/2026",
+   "Hạn tự đánh giá Year-End sau gia hạn; rỗng = theo mốc chung 31/10"
+  ],
+  "hash": "76d0687cd6057ba5"
+ },
+ {
+  "row": 148,
+  "key": "Goal Sheet | self_ext_reason / self_ext_by",
+  "cells": [
+   "Goal Sheet",
+   "self_ext_reason / self_ext_by",
+   "Text",
+   "FK Employee",
+   "N",
+   "",
+   "Lý do và người gia hạn (Campus HR; Corporate HR với goal sheet của Campus HR)"
+  ],
+  "hash": "115a4a433d084df9"
+ },
+ {
+  "row": 149,
+  "key": "Goal Sheet | self_missing",
+  "cells": [
+   "Goal Sheet",
+   "self_missing",
+   "Y/N",
+   "",
+   "Y",
+   "N",
+   "Y khi quá hạn mà chưa Submit: phần self tính 5B (BR-34)"
+  ],
+  "hash": "baf58de54f26aaf5"
+ },
+ {
+  "row": 150,
+  "key": "Goal Sheet | my_incomplete",
+  "cells": [
+   "Goal Sheet",
+   "my_incomplete",
+   "Y/N",
+   "",
+   "Y",
+   "N",
+   "Y khi hết 31/07 còn thiếu self rating hoặc L1 rating Mid-Year: cờ \"Mid-Year chưa hoàn tất\" (BR-43)"
+  ],
+  "hash": "b26aa5aa8d747565"
+ },
+ {
+  "row": 151,
+  "key": "Goal Sheet | l1_missing",
+  "cells": [
+   "Goal Sheet",
+   "l1_missing",
+   "Y/N",
+   "",
+   "Y",
+   "N",
+   "Y khi quá hạn chấm tối đa mà L1 chưa Submit: status YE Manager-Missing, không vào chuẩn hóa (BR-44)"
+  ],
+  "hash": "669966689f6d8949"
+ },
+ {
+  "row": 152,
+  "key": "Goal Sheet | my_l1_submitted_by / ye_l1_submitted_by",
+  "cells": [
+   "Goal Sheet",
+   "my_l1_submitted_by / ye_l1_submitted_by",
+   "Text(10)",
+   "FK Employee",
+   "N",
+   "EMP-020",
+   "Người thực sự Submit rating L1: L1, backup resource làm thay, hoặc L1 mới (BR-45)"
+  ],
+  "hash": "d23da68632cc0e06"
+ },
+ {
+  "row": 153,
+  "key": "Goal Sheet | ye_self_score",
+  "cells": [
+   "Goal Sheet",
+   "ye_self_score",
+   "Decimal(6,4)",
+   "",
+   "N",
+   "8.0800",
+   "Điểm self tổng (số lẻ)"
+  ],
+  "hash": "18103a013d197bf7"
+ },
+ {
+  "row": 154,
+  "key": "Goal Sheet | ye_l1_score",
+  "cells": [
+   "Goal Sheet",
+   "ye_l1_score",
+   "Decimal(6,4)",
+   "",
+   "N",
+   "7.6200",
+   "Điểm L1 tổng (số lẻ)"
+  ],
+  "hash": "462ebc749879e623"
+ },
+ {
+  "row": 155,
+  "key": "Goal Sheet | pre_norm_score",
+  "cells": [
+   "Goal Sheet",
+   "pre_norm_score",
+   "Decimal(6,4)",
+   "",
+   "N",
+   "7.7580",
+   "Điểm Year-End = 30% ye_self_score + 70% ye_l1_score; số lẻ, không làm tròn"
+  ],
+  "hash": "85856b4927517157"
+ },
+ {
+  "row": 156,
+  "key": "Goal Sheet | pre_norm_level",
+  "cells": [
+   "Goal Sheet",
+   "pre_norm_level",
+   "Text(2)",
+   "",
+   "N",
+   "2A",
+   "Chỉ để hiển thị"
+  ],
+  "hash": "39ca9baaa3ee1e19"
+ },
+ {
+  "row": 157,
+  "key": "Goal Sheet | norm_pct",
+  "cells": [
+   "Goal Sheet",
+   "norm_pct",
+   "Decimal",
+   "",
+   "N",
+   "-15%"
+  ],
+  "hash": "6839a1cc886b011e"
+ },
+ {
+  "row": 158,
+  "key": "Goal Sheet | final_score",
+  "cells": [
+   "Goal Sheet",
+   "final_score",
+   "Decimal(6,4)",
+   "",
+   "N",
+   "6.5943",
+   "pre × (1 + norm_pct)"
+  ],
+  "hash": "e9e489f525c8ab7e"
+ },
+ {
+  "row": 159,
+  "key": "Goal Sheet | final_level",
+  "cells": [
+   "Goal Sheet",
+   "final_level",
+   "Text(2)",
+   "",
+   "N",
+   "2B",
+   "Làm tròn để chốt"
+  ],
+  "hash": "239a9befb02a1500"
+ },
+ {
+  "row": 160,
+  "key": "Goal Sheet | published_date",
+  "cells": [
+   "Goal Sheet",
+   "published_date",
+   "Date",
+   "",
+   "N"
+  ],
+  "hash": "31759c6beced7022"
+ },
+ {
+  "row": 161,
+  "key": "Goal Line | goal_sheet_id",
+  "cells": [
+   "Goal Line",
+   "goal_sheet_id",
+   "Text(20)",
+   "PK, FK",
+   "Y"
+  ],
+  "hash": "948c109f837c38e3"
+ },
+ {
+  "row": 162,
+  "key": "Goal Line | kpi_code",
+  "cells": [
+   "Goal Line",
+   "kpi_code",
+   "Text(10)",
+   "PK, FK KPI",
+   "Y",
+   "ACA-01"
+  ],
+  "hash": "7cb833e8e430ddd3"
+ },
+ {
+  "row": 163,
+  "key": "Goal Line | kra_code",
+  "cells": [
+   "Goal Line",
+   "kra_code",
+   "Text(10)",
+   "FK KRA",
+   "Y",
+   "KRA-01"
+  ],
+  "hash": "33f418518ac1eb75"
+ },
+ {
+  "row": 164,
+  "key": "Goal Line | kra_weight / weight_in_kra",
+  "cells": [
+   "Goal Line",
+   "kra_weight / weight_in_kra",
+   "Decimal(5,2)",
+   "",
+   "Y",
+   "30% / 60%",
+   "Sao chép từ template lúc giao"
+  ],
+  "hash": "aab0b028ea314e4f"
+ },
+ {
+  "row": 165,
+  "key": "Goal Line | target",
+  "cells": [
+   "Goal Line",
+   "target",
+   "Decimal",
+   "",
+   "Y",
+   "80"
+  ],
+  "hash": "232e00801572d2fd"
+ },
+ {
+  "row": 166,
+  "key": "Goal Line | ye_self_achievement",
+  "cells": [
+   "Goal Line",
+   "ye_self_achievement",
+   "Decimal",
+   "",
+   "N",
+   "93",
+   "Achievement (Emp.): nhân viên nhập khi tự đánh giá Year-End ở menu 6; KPI Auto Rating = On thì hệ thống đồng bộ sẵn, nhân viên vẫn sửa được. Chỉ để gợi ý mức, không vào công thức điểm (BR-17, BR-18)"
+  ],
+  "hash": "5d74505ceac888ae"
+ },
+ {
+  "row": 167,
+  "key": "Goal Line | ye_l1_achievement",
+  "cells": [
+   "Goal Line",
+   "ye_l1_achievement",
+   "Decimal",
+   "",
+   "N",
+   "86",
+   "Achievement (Manager): L1 nhập khi chấm Year-End ở menu 5; điền sẵn số của nhân viên (Auto Rating = On: số đồng bộ), L1 luôn sửa được; để trống khi nhân viên thiếu self-rating (BR-34). Nhân viên chỉ thấy số này khi được thấy rating của L1 (BR-36)"
+  ],
+  "hash": "0e2058d404e6694b"
+ },
+ {
+  "row": 168,
+  "key": "Goal Line | my_self_achievement / my_l1_achievement",
+  "cells": [
+   "Goal Line",
+   "my_self_achievement / my_l1_achievement",
+   "Decimal",
+   "",
+   "N",
+   "",
+   "Hai ô achievement của Mid-Year, cùng cách làm, chỉ để tham khảo"
+  ],
+  "hash": "759ca0dbf46b2f17"
+ },
+ {
+  "row": 169,
+  "key": "Goal Line | progress",
+  "cells": [
+   "Goal Line",
+   "progress",
+   "Decimal",
+   "",
+   "N",
+   "107.50",
+   "Tính theo progress_type, direction, riêng cho từng ô achievement (ví dụ: theo ô của L1)"
+  ],
+  "hash": "31c0ba5aab43ec90"
+ },
+ {
+  "row": 170,
+  "key": "Goal Line | suggested_level",
+  "cells": [
+   "Goal Line",
+   "suggested_level",
+   "Text(2)",
+   "",
+   "N",
+   "2A",
+   "So progress với achievement range của rubric; nhân viên và L1 mỗi bên có mức gợi ý tính từ ô achievement của mình (ví dụ: phía L1)"
+  ],
+  "hash": "3640bf01e3443ff6"
+ },
+ {
+  "row": 171,
+  "key": "Goal Line | my_self_level / my_l1_level",
+  "cells": [
+   "Goal Line",
+   "my_self_level / my_l1_level",
+   "Text(2)",
+   "",
+   "N",
+   "",
+   "Mid-Year, chỉ để tham khảo, không tính điểm"
+  ],
+  "hash": "697c4de93234cb19"
+ },
+ {
+  "row": 172,
+  "key": "Goal Line | ye_self_level",
+  "cells": [
+   "Goal Line",
+   "ye_self_level",
+   "Text(2)",
+   "",
+   "N",
+   "1B",
+   "Mức nhân viên tự chọn ở Year-End; 5B khi thiếu self-rating (BR-34)"
+  ],
+  "hash": "67fd3503955cb347"
+ },
+ {
+  "row": 173,
+  "key": "Goal Line | ye_l1_level",
+  "cells": [
+   "Goal Line",
+   "ye_l1_level",
+   "Text(2)",
+   "",
+   "N",
+   "2A",
+   "Mức L1 chọn ở Year-End; không đổi khi chuẩn hóa"
+  ],
+  "hash": "8d51745e944781f8"
+ },
+ {
+  "row": 174,
+  "key": "Goal Line | ye_kpi_score",
+  "cells": [
+   "Goal Line",
+   "ye_kpi_score",
+   "Decimal(6,4)",
+   "",
+   "N",
+   "8.3000",
+   "Bằng 30% × điểm ye_self_level + 70% × điểm ye_l1_level (BR-33)"
+  ],
+  "hash": "0d17e909305e4c42"
+ },
+ {
+  "row": 175,
+  "key": "KPI Attachment | attachment_id",
+  "cells": [
+   "KPI Attachment",
+   "attachment_id",
+   "Int",
+   "PK",
+   "Y"
+  ],
+  "hash": "ee4260ef480d8616"
+ },
+ {
+  "row": 176,
+  "key": "KPI Attachment | goal_sheet_id / kpi_code",
+  "cells": [
+   "KPI Attachment",
+   "goal_sheet_id / kpi_code",
+   "Text(20) / Text(10)",
+   "FK Goal Line",
+   "Y",
+   "ACA-01",
+   "File gắn với một KPI của một goal sheet"
+  ],
+  "hash": "893b2ac9917279c0"
+ },
+ {
+  "row": 177,
+  "key": "KPI Attachment | phase",
+  "cells": [
+   "KPI Attachment",
+   "phase",
+   "Enum",
+   "",
+   "Y",
+   "YE",
+   "MY / YE: mỗi đợt một bộ file riêng"
+  ],
+  "hash": "a4bf75597d91a20b"
+ },
+ {
+  "row": 178,
+  "key": "KPI Attachment | side",
+  "cells": [
+   "KPI Attachment",
+   "side",
+   "Enum",
+   "",
+   "Y",
+   "Employee",
+   "Employee (tải khi tự đánh giá) / L1 (tải khi chấm)"
+  ],
+  "hash": "68a00c6de1db965b"
+ },
+ {
+  "row": 179,
+  "key": "KPI Attachment | file_name / file_type / file_size",
+  "cells": [
+   "KPI Attachment",
+   "file_name / file_type / file_size",
+   "Text(200) / Text(10) / Int",
+   "",
+   "Y",
+   "ke_hoach_bai_giang.pdf / PDF / 1 MB",
+   "Loại: PDF, Word, Excel, PowerPoint, JPG, PNG; mỗi file tối đa 5 MB; mỗi bên tối đa 5 file mỗi KPI mỗi đợt (BR-46)"
+  ],
+  "hash": "c68cdc8c95d18b01"
+ },
+ {
+  "row": 180,
+  "key": "KPI Attachment | uploaded_by / uploaded_at",
+  "cells": [
+   "KPI Attachment",
+   "uploaded_by / uploaded_at",
+   "Text(10) / Datetime",
+   "FK Employee",
+   "Y",
+   "EMP-022",
+   "Người tải: nhân viên, L1 hoặc người làm thay L1"
+  ],
+  "hash": "cbbc9cd5d3ec3897"
+ },
+ {
+  "row": 181,
+  "key": "Feedback | feedback_id",
+  "cells": [
+   "Feedback",
+   "feedback_id",
+   "Int",
+   "PK",
+   "Y"
+  ],
+  "hash": "03fef0dd0eecdf66"
+ },
+ {
+  "row": 182,
+  "key": "Feedback | goal_sheet_id",
+  "cells": [
+   "Feedback",
+   "goal_sheet_id",
+   "Text(20)",
+   "FK",
+   "Y"
+  ],
+  "hash": "4583cc5232193fe5"
+ },
+ {
+  "row": 183,
+  "key": "Feedback | kpi_code",
+  "cells": [
+   "Feedback",
+   "kpi_code",
+   "Text(10)",
+   "FK KPI",
+   "N",
+   "ACA-01",
+   "Rỗng = nhận xét chung"
+  ],
+  "hash": "77cb7aa6c0e0ceba"
+ },
+ {
+  "row": 184,
+  "key": "Feedback | phase",
+  "cells": [
+   "Feedback",
+   "phase",
+   "Enum",
+   "",
+   "Y",
+   "MY",
+   "MY (comment Mid-Year giữa Employee, L1, Campus HR, Corporate HR; khóa khi mở Year-End, BR-16); YE-L1 (nhận xét của L1, Employee thấy sau publish); YE-HR (trao đổi nội bộ L1 ↔ Campus HR / Corporate HR, Employee không thấy) (BR-37)"
+  ],
+  "hash": "4fffc09d170c81f6"
+ },
+ {
+  "row": 185,
+  "key": "Feedback | from_emp_code / from_role",
+  "cells": [
+   "Feedback",
+   "from_emp_code / from_role",
+   "Text(10) / Enum",
+   "FK Employee",
+   "Y",
+   "",
+   "Người viết và role lúc viết (Employee / L1 Manager / Campus HR / Corporate HR); backup resource ghi làm thay cho L1 cũ (BR-45)"
+  ],
+  "hash": "48d99b967fb1afc2"
+ },
+ {
+  "row": 186,
+  "key": "Feedback | content",
+  "cells": [
+   "Feedback",
+   "content",
+   "Text(1000)",
+   "",
+   "Y"
+  ],
+  "hash": "1b79195424abe252"
+ },
+ {
+  "row": 187,
+  "key": "Feedback | created_at",
+  "cells": [
+   "Feedback",
+   "created_at",
+   "Datetime",
+   "",
+   "Y"
+  ],
+  "hash": "9126c2647bb3170f"
+ },
+ {
+  "row": 188,
+  "key": "Notification Setting | event_code",
+  "cells": [
+   "Notification Setting",
+   "event_code",
+   "Text(30)",
+   "PK",
+   "Y",
+   "YE_L1_LATE_REMINDER",
+   "Loại thông báo: giao mục tiêu, nhắc hạn Mid-Year, nhắc tự đánh giá, nhắc L1 chấm, nhắc L1 chấm trễ, comment mới, publish…"
+  ],
+  "hash": "85f1636bc62fe868"
+ },
+ {
+  "row": 189,
+  "key": "Notification Setting | enabled",
+  "cells": [
+   "Notification Setting",
+   "enabled",
+   "Y/N",
+   "",
+   "Y",
+   "Y",
+   "Bật / tắt (menu 8.4)"
+  ],
+  "hash": "b5da2a10a39a8414"
+ },
+ {
+  "row": 190,
+  "key": "Notification Setting | template",
+  "cells": [
+   "Notification Setting",
+   "template",
+   "Text(1000)",
+   "",
+   "Y",
+   "",
+   "Mẫu nội dung"
+  ],
+  "hash": "2766c74c967e958c"
+ },
+ {
+  "row": 191,
+  "key": "Notification Setting | offset_days",
+  "cells": [
+   "Notification Setting",
+   "offset_days",
+   "List",
+   "",
+   "N",
+   "-3, 0, +3, +7, +14",
+   "Lịch nhắc tính từ hạn (âm = trước hạn, dương = sau hạn)"
+  ],
+  "hash": "ebf10f3155435af3"
+ },
+ {
+  "row": 192,
+  "key": "Notification Setting | recipients",
+  "cells": [
+   "Notification Setting",
+   "recipients",
+   "List",
+   "",
+   "Y",
+   "L1 Manager, Campus HR",
+   "Ai nhận"
+  ],
+  "hash": "2bb8682eabe24307"
+ },
+ {
+  "row": 193,
+  "key": "Notification Setting | updated_by",
+  "cells": [
+   "Notification Setting",
+   "updated_by",
+   "Text(10)",
+   "FK Employee",
+   "Y",
+   "EMP-004",
+   "Chỉ Corporate HR"
+  ],
+  "hash": "69bd5160b4131620"
+ },
+ {
+  "row": 194,
+  "key": "Guideline Distribution | level_code",
+  "cells": [
+   "Guideline Distribution",
+   "level_code",
+   "Text(2)",
+   "PK",
+   "Y",
+   "3A"
+  ],
+  "hash": "0cd59e5a54c309d9"
+ },
+ {
+  "row": 195,
+  "key": "Guideline Distribution | standard_share",
+  "cells": [
+   "Guideline Distribution",
+   "standard_share",
+   "Decimal(5,2)",
+   "",
+   "Y",
+   "23%",
+   "Tổng = 100%"
+  ],
+  "hash": "2d62847c3464ebb5"
+ },
+ {
+  "row": 196,
+  "key": "Guideline Distribution | tolerance",
+  "cells": [
+   "Guideline Distribution",
+   "tolerance",
+   "Decimal(5,2)",
+   "",
+   "Y",
+   "±5%",
+   "Lệch quá thì cảnh báo"
+  ],
+  "hash": "522a69a5ae5b3e1d"
+ },
+ {
+  "row": 197,
+  "key": "Normalization Record | norm_id",
+  "cells": [
+   "Normalization Record",
+   "norm_id",
+   "Int",
+   "PK",
+   "Y"
+  ],
+  "hash": "1b1483d778eb2612"
+ },
+ {
+  "row": 198,
+  "key": "Normalization Record | cycle_code",
+  "cells": [
+   "Normalization Record",
+   "cycle_code",
+   "Text(12)",
+   "FK Cycle",
+   "Y",
+   "CYC-2026"
+  ],
+  "hash": "f01ea74cb8f91b04"
+ },
+ {
+  "row": 199,
+  "key": "Normalization Record | scope_type",
+  "cells": [
+   "Normalization Record",
+   "scope_type",
+   "Enum",
+   "",
+   "Y",
+   "Pool",
+   "Pool / Employee"
+  ],
+  "hash": "3b0da1ca72aa8a35"
+ },
+ {
+  "row": 200,
+  "key": "Normalization Record | pool_or_emp",
+  "cells": [
+   "Normalization Record",
+   "pool_or_emp",
+   "Text(12)",
+   "",
+   "Y",
+   "C01"
+  ],
+  "hash": "93bc18a74bd4e90c"
+ },
+ {
+  "row": 201,
+  "key": "Normalization Record | level_code",
+  "cells": [
+   "Normalization Record",
+   "level_code",
+   "Text(8)",
+   "FK Normalization Level",
+   "Y",
+   "NL-M15"
+  ],
+  "hash": "4a7bab923d3b2724"
+ },
+ {
+  "row": 202,
+  "key": "Normalization Record | suggested_level",
+  "cells": [
+   "Normalization Record",
+   "suggested_level",
+   "Text(8)",
+   "",
+   "N",
+   "NL-M15",
+   "Hệ thống gợi ý"
+  ],
+  "hash": "262874cf6b9488eb"
+ },
+ {
+  "row": 203,
+  "key": "Normalization Record | reason",
+  "cells": [
+   "Normalization Record",
+   "reason",
+   "Text(500)",
+   "",
+   "Y",
+   "Pool chấm cao hơn bell curve chuẩn",
+   "Bắt buộc"
+  ],
+  "hash": "b33a0665871281ad"
+ },
+ {
+  "row": 204,
+  "key": "Normalization Record | round_no",
+  "cells": [
+   "Normalization Record",
+   "round_no",
+   "Int",
+   "",
+   "Y",
+   "1"
+  ],
+  "hash": "a47fa6b60e9de199"
+ },
+ {
+  "row": 205,
+  "key": "Normalization Record | applied_by",
+  "cells": [
+   "Normalization Record",
+   "applied_by",
+   "Text(10)",
+   "FK Employee",
+   "Y",
+   "EMP-004"
+  ],
+  "hash": "a6d62a1866cd08b2"
+ },
+ {
+  "row": 206,
+  "key": "Normalization Record | status",
+  "cells": [
+   "Normalization Record",
+   "status",
+   "Enum",
+   "",
+   "Y",
+   "Applied"
+  ],
+  "hash": "fecef003ed1f99a5"
+ }
+]

@@ -1,0 +1,1575 @@
+[
+ {
+  "row": 1,
+  "key": "Customized Rubric (barem chấm đã chỉnh)",
+  "cells": [
+   "Customized Rubric (barem chấm đã chỉnh)"
+  ],
+  "hash": "da263d8066b31c2b"
+ },
+ {
+  "row": 2,
+  "key": "Mỗi rubric có 10 dòng: mức điểm, Enable Rating, achievement range (from tính cả, to không tính), description. Dòng \"Rubric chung\" là rubric chung của template, kèm các KPI còn Default đang theo nó. Các KPI line không có ở đây dùng default rubric của sheet Rating_Scale.",
+  "cells": [
+   "Mỗi rubric có 10 dòng: mức điểm, Enable Rating, achievement range (from tính cả, to không tính), description. Dòng \"Rubric chung\" là rubric chung của template, kèm các KPI còn Default đang theo nó. Các KPI line không có ở đây dùng default rubric của sheet Rating_Scale."
+  ],
+  "hash": "7ab57641acb05f35"
+ },
+ {
+  "row": 4,
+  "key": "Rubric | Template",
+  "cells": [
+   "Rubric",
+   "Template",
+   "Scope",
+   "Cách sửa",
+   "Mức",
+   "Enable Rating",
+   "From",
+   "To",
+   "Achievement range",
+   "Description",
+   "Ghi chú"
+  ],
+  "hash": "36f0b5490f74bf2b"
+ },
+ {
+  "row": 5,
+  "key": "KPI ACA-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR",
+  "cells": [
+   "KPI ACA-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR",
+   "Global",
+   "Sửa description",
+   "1A",
+   "On",
+   "130",
+   "",
+   "Từ 130% trở lên",
+   "Áp dụng chuẩn giảng dạy ở từ 95% số lớp được phân công trở lên, có minh chứng và kết quả học sinh đo được",
+   "Range giữ mặc định; description viết theo chuẩn giảng dạy"
+  ],
+  "hash": "6c8e4b78b6881062"
+ },
+ {
+  "row": 6,
+  "key": "KPI ACA-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR #2",
+  "cells": [
+   "KPI ACA-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR",
+   "Global",
+   "Sửa description",
+   "1B",
+   "On",
+   "115",
+   "130",
+   "Từ 115% đến dưới 130%",
+   "Áp dụng ở 80% - 95% số lớp được phân công, có minh chứng và kết quả học sinh đo được"
+  ],
+  "hash": "8d15f4b9f0904e22"
+ },
+ {
+  "row": 7,
+  "key": "KPI ACA-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR #3",
+  "cells": [
+   "KPI ACA-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR",
+   "Global",
+   "Sửa description",
+   "2A",
+   "On",
+   "105",
+   "115",
+   "Từ 105% đến dưới 115%",
+   "Áp dụng ở 70% - 80% số lớp, có minh chứng triển khai và kết quả học sinh"
+  ],
+  "hash": "17c35e58aae54865"
+ },
+ {
+  "row": 8,
+  "key": "KPI ACA-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR #4",
+  "cells": [
+   "KPI ACA-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR",
+   "Global",
+   "Sửa description",
+   "2B",
+   "On",
+   "100",
+   "105",
+   "Từ 100% đến dưới 105%",
+   "Áp dụng ở 60% - 70% số lớp, có minh chứng triển khai và kết quả học sinh"
+  ],
+  "hash": "39d1ab54d305b4d3"
+ },
+ {
+  "row": 9,
+  "key": "KPI ACA-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR #5",
+  "cells": [
+   "KPI ACA-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR",
+   "Global",
+   "Sửa description",
+   "3A",
+   "On",
+   "100",
+   "100",
+   "Đúng 100%",
+   "Áp dụng ở 50% - 60% số lớp, có minh chứng triển khai"
+  ],
+  "hash": "3caefc3b16e2eced"
+ },
+ {
+  "row": 10,
+  "key": "KPI ACA-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR #6",
+  "cells": [
+   "KPI ACA-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR",
+   "Global",
+   "Sửa description",
+   "3B",
+   "On",
+   "95",
+   "100",
+   "Từ 95% đến dưới 100%",
+   "Áp dụng ở 40% - 50% số lớp, có minh chứng triển khai"
+  ],
+  "hash": "202433a6eb018ed4"
+ },
+ {
+  "row": 11,
+  "key": "KPI ACA-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR #7",
+  "cells": [
+   "KPI ACA-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR",
+   "Global",
+   "Sửa description",
+   "4A",
+   "On",
+   "85",
+   "95",
+   "Từ 85% đến dưới 95%",
+   "Áp dụng ở 30% - 40% số lớp, minh chứng còn hạn chế"
+  ],
+  "hash": "f322544bf0a51ea8"
+ },
+ {
+  "row": 12,
+  "key": "KPI ACA-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR #8",
+  "cells": [
+   "KPI ACA-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR",
+   "Global",
+   "Sửa description",
+   "4B",
+   "On",
+   "75",
+   "85",
+   "Từ 75% đến dưới 85%",
+   "Áp dụng ở 20% - 30% số lớp, minh chứng còn hạn chế"
+  ],
+  "hash": "a45dc6429f78ccb9"
+ },
+ {
+  "row": 13,
+  "key": "KPI ACA-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR #9",
+  "cells": [
+   "KPI ACA-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR",
+   "Global",
+   "Sửa description",
+   "5A",
+   "On",
+   "70",
+   "75",
+   "Từ 70% đến dưới 75%",
+   "Áp dụng ở 10% - 20% số lớp, gần như chưa có minh chứng"
+  ],
+  "hash": "f30e007e43e2a193"
+ },
+ {
+  "row": 14,
+  "key": "KPI ACA-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR #10",
+  "cells": [
+   "KPI ACA-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR",
+   "Global",
+   "Sửa description",
+   "5B",
+   "On",
+   "",
+   "70",
+   "Dưới 70%",
+   "Áp dụng ở dưới 10% số lớp hoặc không có minh chứng"
+  ],
+  "hash": "34d5256283e7f7f5"
+ },
+ {
+  "row": 15,
+  "key": "KPI ACA-03 | TPL-TCH, TPL-SRT, TPL-COOR",
+  "cells": [
+   "KPI ACA-03",
+   "TPL-TCH, TPL-SRT, TPL-COOR",
+   "Global",
+   "Sửa range + description",
+   "1A",
+   "On",
+   "1.2",
+   "",
+   "Từ 1.2 điểm trở lên",
+   "Vượt trội: từ 1.2 điểm trở lên",
+   "KPI đo bằng số thuần (điểm tăng), có thể âm"
+  ],
+  "hash": "036aab1fa4e5bcb7"
+ },
+ {
+  "row": 16,
+  "key": "KPI ACA-03 | TPL-TCH, TPL-SRT, TPL-COOR #2",
+  "cells": [
+   "KPI ACA-03",
+   "TPL-TCH, TPL-SRT, TPL-COOR",
+   "Global",
+   "Sửa range + description",
+   "1B",
+   "On",
+   "1",
+   "1.2",
+   "Từ 1 điểm đến dưới 1.2 điểm",
+   "Vượt trội: từ 1 điểm đến dưới 1.2 điểm"
+  ],
+  "hash": "c5141d5044586c57"
+ },
+ {
+  "row": 17,
+  "key": "KPI ACA-03 | TPL-TCH, TPL-SRT, TPL-COOR #3",
+  "cells": [
+   "KPI ACA-03",
+   "TPL-TCH, TPL-SRT, TPL-COOR",
+   "Global",
+   "Sửa range + description",
+   "2A",
+   "On",
+   "0.8",
+   "1",
+   "Từ 0.8 điểm đến dưới 1 điểm",
+   "Vượt kỳ vọng: từ 0.8 điểm đến dưới 1 điểm"
+  ],
+  "hash": "026b2b601aa46548"
+ },
+ {
+  "row": 18,
+  "key": "KPI ACA-03 | TPL-TCH, TPL-SRT, TPL-COOR #4",
+  "cells": [
+   "KPI ACA-03",
+   "TPL-TCH, TPL-SRT, TPL-COOR",
+   "Global",
+   "Sửa range + description",
+   "2B",
+   "On",
+   "0.5",
+   "0.8",
+   "Từ 0.5 điểm đến dưới 0.8 điểm",
+   "Vượt kỳ vọng: từ 0.5 điểm đến dưới 0.8 điểm"
+  ],
+  "hash": "8a62537bb8487dc7"
+ },
+ {
+  "row": 19,
+  "key": "KPI ACA-03 | TPL-TCH, TPL-SRT, TPL-COOR #5",
+  "cells": [
+   "KPI ACA-03",
+   "TPL-TCH, TPL-SRT, TPL-COOR",
+   "Global",
+   "Sửa range + description",
+   "3A",
+   "On",
+   "0.5",
+   "0.5",
+   "Đúng 0.5 điểm",
+   "Đạt kỳ vọng: đúng 0.5 điểm"
+  ],
+  "hash": "8eadb62fd843aed5"
+ },
+ {
+  "row": 20,
+  "key": "KPI ACA-03 | TPL-TCH, TPL-SRT, TPL-COOR #6",
+  "cells": [
+   "KPI ACA-03",
+   "TPL-TCH, TPL-SRT, TPL-COOR",
+   "Global",
+   "Sửa range + description",
+   "3B",
+   "On",
+   "0.4",
+   "0.5",
+   "Từ 0.4 điểm đến dưới 0.5 điểm",
+   "Đạt kỳ vọng: từ 0.4 điểm đến dưới 0.5 điểm"
+  ],
+  "hash": "0b21985abdf56dee"
+ },
+ {
+  "row": 21,
+  "key": "KPI ACA-03 | TPL-TCH, TPL-SRT, TPL-COOR #7",
+  "cells": [
+   "KPI ACA-03",
+   "TPL-TCH, TPL-SRT, TPL-COOR",
+   "Global",
+   "Sửa range + description",
+   "4A",
+   "On",
+   "0.2",
+   "0.4",
+   "Từ 0.2 điểm đến dưới 0.4 điểm",
+   "Đạt một phần: từ 0.2 điểm đến dưới 0.4 điểm"
+  ],
+  "hash": "f14035c87f5b391c"
+ },
+ {
+  "row": 22,
+  "key": "KPI ACA-03 | TPL-TCH, TPL-SRT, TPL-COOR #8",
+  "cells": [
+   "KPI ACA-03",
+   "TPL-TCH, TPL-SRT, TPL-COOR",
+   "Global",
+   "Sửa range + description",
+   "4B",
+   "On",
+   "0",
+   "0.2",
+   "Từ 0 điểm đến dưới 0.2 điểm",
+   "Chưa đạt: từ 0 điểm đến dưới 0.2 điểm"
+  ],
+  "hash": "8d7f10ef7d11cd2c"
+ },
+ {
+  "row": 23,
+  "key": "KPI ACA-03 | TPL-TCH, TPL-SRT, TPL-COOR #9",
+  "cells": [
+   "KPI ACA-03",
+   "TPL-TCH, TPL-SRT, TPL-COOR",
+   "Global",
+   "Sửa range + description",
+   "5A",
+   "On",
+   "-0.3",
+   "0",
+   "Từ -0.3 điểm đến dưới 0 điểm",
+   "Dưới kỳ vọng: từ -0.3 điểm đến dưới 0 điểm"
+  ],
+  "hash": "d20dc39de971883e"
+ },
+ {
+  "row": 24,
+  "key": "KPI ACA-03 | TPL-TCH, TPL-SRT, TPL-COOR #10",
+  "cells": [
+   "KPI ACA-03",
+   "TPL-TCH, TPL-SRT, TPL-COOR",
+   "Global",
+   "Sửa range + description",
+   "5B",
+   "On",
+   "",
+   "-0.3",
+   "Dưới -0.3 điểm",
+   "Dưới kỳ vọng: dưới -0.3 điểm"
+  ],
+  "hash": "3b85a4a39711a496"
+ },
+ {
+  "row": 25,
+  "key": "KPI COM-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM",
+  "cells": [
+   "KPI COM-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM",
+   "Global",
+   "Sửa range + description",
+   "1A",
+   "On",
+   "4.8",
+   "",
+   "Từ 4.8 điểm / 5 trở lên",
+   "Vượt trội: từ 4.8 điểm / 5 trở lên",
+   "KPI đo bằng số thuần (điểm khảo sát / 5)"
+  ],
+  "hash": "ec309942b5b65f2c"
+ },
+ {
+  "row": 26,
+  "key": "KPI COM-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM #2",
+  "cells": [
+   "KPI COM-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM",
+   "Global",
+   "Sửa range + description",
+   "1B",
+   "On",
+   "4.6",
+   "4.8",
+   "Từ 4.6 điểm / 5 đến dưới 4.8 điểm / 5",
+   "Vượt trội: từ 4.6 điểm / 5 đến dưới 4.8 điểm / 5"
+  ],
+  "hash": "e989d4e8a9e4179c"
+ },
+ {
+  "row": 27,
+  "key": "KPI COM-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM #3",
+  "cells": [
+   "KPI COM-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM",
+   "Global",
+   "Sửa range + description",
+   "2A",
+   "On",
+   "4.4",
+   "4.6",
+   "Từ 4.4 điểm / 5 đến dưới 4.6 điểm / 5",
+   "Vượt kỳ vọng: từ 4.4 điểm / 5 đến dưới 4.6 điểm / 5"
+  ],
+  "hash": "126a4895da550546"
+ },
+ {
+  "row": 28,
+  "key": "KPI COM-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM #4",
+  "cells": [
+   "KPI COM-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM",
+   "Global",
+   "Sửa range + description",
+   "2B",
+   "On",
+   "4.2",
+   "4.4",
+   "Từ 4.2 điểm / 5 đến dưới 4.4 điểm / 5",
+   "Vượt kỳ vọng: từ 4.2 điểm / 5 đến dưới 4.4 điểm / 5"
+  ],
+  "hash": "4c22928cc2fa5c02"
+ },
+ {
+  "row": 29,
+  "key": "KPI COM-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM #5",
+  "cells": [
+   "KPI COM-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM",
+   "Global",
+   "Sửa range + description",
+   "3A",
+   "On",
+   "4.2",
+   "4.2",
+   "Đúng 4.2 điểm / 5",
+   "Đạt kỳ vọng: đúng 4.2 điểm / 5"
+  ],
+  "hash": "4b22c799c70b8c8b"
+ },
+ {
+  "row": 30,
+  "key": "KPI COM-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM #6",
+  "cells": [
+   "KPI COM-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM",
+   "Global",
+   "Sửa range + description",
+   "3B",
+   "On",
+   "4",
+   "4.2",
+   "Từ 4 điểm / 5 đến dưới 4.2 điểm / 5",
+   "Đạt kỳ vọng: từ 4 điểm / 5 đến dưới 4.2 điểm / 5"
+  ],
+  "hash": "3b74ad5ffa837cfe"
+ },
+ {
+  "row": 31,
+  "key": "KPI COM-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM #7",
+  "cells": [
+   "KPI COM-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM",
+   "Global",
+   "Sửa range + description",
+   "4A",
+   "On",
+   "3.8",
+   "4",
+   "Từ 3.8 điểm / 5 đến dưới 4 điểm / 5",
+   "Đạt một phần: từ 3.8 điểm / 5 đến dưới 4 điểm / 5"
+  ],
+  "hash": "220d1f12ee1d9216"
+ },
+ {
+  "row": 32,
+  "key": "KPI COM-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM #8",
+  "cells": [
+   "KPI COM-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM",
+   "Global",
+   "Sửa range + description",
+   "4B",
+   "On",
+   "3.5",
+   "3.8",
+   "Từ 3.5 điểm / 5 đến dưới 3.8 điểm / 5",
+   "Chưa đạt: từ 3.5 điểm / 5 đến dưới 3.8 điểm / 5"
+  ],
+  "hash": "db9d5c395ffbbdd5"
+ },
+ {
+  "row": 33,
+  "key": "KPI COM-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM #9",
+  "cells": [
+   "KPI COM-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM",
+   "Global",
+   "Sửa range + description",
+   "5A",
+   "On",
+   "3.2",
+   "3.5",
+   "Từ 3.2 điểm / 5 đến dưới 3.5 điểm / 5",
+   "Dưới kỳ vọng: từ 3.2 điểm / 5 đến dưới 3.5 điểm / 5"
+  ],
+  "hash": "50a7cadebf3d0a63"
+ },
+ {
+  "row": 34,
+  "key": "KPI COM-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM #10",
+  "cells": [
+   "KPI COM-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM",
+   "Global",
+   "Sửa range + description",
+   "5B",
+   "On",
+   "",
+   "3.2",
+   "Dưới 3.2 điểm / 5",
+   "Dưới kỳ vọng: dưới 3.2 điểm / 5"
+  ],
+  "hash": "21d99a8abbaac891"
+ },
+ {
+  "row": 35,
+  "key": "KPI OPS-03 | TPL-ADM, TPL-NAS, TPL-NAM",
+  "cells": [
+   "KPI OPS-03",
+   "TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range + description",
+   "1A",
+   "On",
+   "4.8",
+   "",
+   "Từ 4.8 điểm / 5 trở lên",
+   "Vượt trội: từ 4.8 điểm / 5 trở lên",
+   "KPI đo bằng số thuần (điểm khảo sát / 5)"
+  ],
+  "hash": "e99920dd05f779cc"
+ },
+ {
+  "row": 36,
+  "key": "KPI OPS-03 | TPL-ADM, TPL-NAS, TPL-NAM #2",
+  "cells": [
+   "KPI OPS-03",
+   "TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range + description",
+   "1B",
+   "On",
+   "4.6",
+   "4.8",
+   "Từ 4.6 điểm / 5 đến dưới 4.8 điểm / 5",
+   "Vượt trội: từ 4.6 điểm / 5 đến dưới 4.8 điểm / 5"
+  ],
+  "hash": "7fbc6a3c6cb7eb45"
+ },
+ {
+  "row": 37,
+  "key": "KPI OPS-03 | TPL-ADM, TPL-NAS, TPL-NAM #3",
+  "cells": [
+   "KPI OPS-03",
+   "TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range + description",
+   "2A",
+   "On",
+   "4.4",
+   "4.6",
+   "Từ 4.4 điểm / 5 đến dưới 4.6 điểm / 5",
+   "Vượt kỳ vọng: từ 4.4 điểm / 5 đến dưới 4.6 điểm / 5"
+  ],
+  "hash": "1bf489b29c69eec5"
+ },
+ {
+  "row": 38,
+  "key": "KPI OPS-03 | TPL-ADM, TPL-NAS, TPL-NAM #4",
+  "cells": [
+   "KPI OPS-03",
+   "TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range + description",
+   "2B",
+   "On",
+   "4.2",
+   "4.4",
+   "Từ 4.2 điểm / 5 đến dưới 4.4 điểm / 5",
+   "Vượt kỳ vọng: từ 4.2 điểm / 5 đến dưới 4.4 điểm / 5"
+  ],
+  "hash": "e277e85dd77223be"
+ },
+ {
+  "row": 39,
+  "key": "KPI OPS-03 | TPL-ADM, TPL-NAS, TPL-NAM #5",
+  "cells": [
+   "KPI OPS-03",
+   "TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range + description",
+   "3A",
+   "On",
+   "4.2",
+   "4.2",
+   "Đúng 4.2 điểm / 5",
+   "Đạt kỳ vọng: đúng 4.2 điểm / 5"
+  ],
+  "hash": "7d9fa3f6f2b7b8db"
+ },
+ {
+  "row": 40,
+  "key": "KPI OPS-03 | TPL-ADM, TPL-NAS, TPL-NAM #6",
+  "cells": [
+   "KPI OPS-03",
+   "TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range + description",
+   "3B",
+   "On",
+   "4",
+   "4.2",
+   "Từ 4 điểm / 5 đến dưới 4.2 điểm / 5",
+   "Đạt kỳ vọng: từ 4 điểm / 5 đến dưới 4.2 điểm / 5"
+  ],
+  "hash": "de0b51351e864137"
+ },
+ {
+  "row": 41,
+  "key": "KPI OPS-03 | TPL-ADM, TPL-NAS, TPL-NAM #7",
+  "cells": [
+   "KPI OPS-03",
+   "TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range + description",
+   "4A",
+   "On",
+   "3.8",
+   "4",
+   "Từ 3.8 điểm / 5 đến dưới 4 điểm / 5",
+   "Đạt một phần: từ 3.8 điểm / 5 đến dưới 4 điểm / 5"
+  ],
+  "hash": "21d0b33ee81d2a0b"
+ },
+ {
+  "row": 42,
+  "key": "KPI OPS-03 | TPL-ADM, TPL-NAS, TPL-NAM #8",
+  "cells": [
+   "KPI OPS-03",
+   "TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range + description",
+   "4B",
+   "On",
+   "3.5",
+   "3.8",
+   "Từ 3.5 điểm / 5 đến dưới 3.8 điểm / 5",
+   "Chưa đạt: từ 3.5 điểm / 5 đến dưới 3.8 điểm / 5"
+  ],
+  "hash": "a58be704587c8381"
+ },
+ {
+  "row": 43,
+  "key": "KPI OPS-03 | TPL-ADM, TPL-NAS, TPL-NAM #9",
+  "cells": [
+   "KPI OPS-03",
+   "TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range + description",
+   "5A",
+   "On",
+   "3.2",
+   "3.5",
+   "Từ 3.2 điểm / 5 đến dưới 3.5 điểm / 5",
+   "Dưới kỳ vọng: từ 3.2 điểm / 5 đến dưới 3.5 điểm / 5"
+  ],
+  "hash": "2a1e4a44a4a98f3a"
+ },
+ {
+  "row": 44,
+  "key": "KPI OPS-03 | TPL-ADM, TPL-NAS, TPL-NAM #10",
+  "cells": [
+   "KPI OPS-03",
+   "TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range + description",
+   "5B",
+   "On",
+   "",
+   "3.2",
+   "Dưới 3.2 điểm / 5",
+   "Dưới kỳ vọng: dưới 3.2 điểm / 5"
+  ],
+  "hash": "7c3c22faab653b77"
+ },
+ {
+  "row": 45,
+  "key": "KPI VB-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+  "cells": [
+   "KPI VB-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range + description",
+   "1A",
+   "On",
+   "5",
+   "",
+   "Từ 5 điểm / 5 trở lên",
+   "Luôn hoàn thành đúng hạn, không cần nhắc, chủ động nhận thêm việc và cải tiến cách làm",
+   "Phiếu hành vi / 5; description mô tả hành vi"
+  ],
+  "hash": "0e0f7f8e223ca489"
+ },
+ {
+  "row": 46,
+  "key": "KPI VB-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM #2",
+  "cells": [
+   "KPI VB-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range + description",
+   "1B",
+   "On",
+   "4.75",
+   "5",
+   "Từ 4.75 điểm / 5 đến dưới 5 điểm / 5",
+   "Luôn hoàn thành đúng hạn, không cần nhắc, chủ động báo trước rủi ro"
+  ],
+  "hash": "91d969ee96d7dd9d"
+ },
+ {
+  "row": 47,
+  "key": "KPI VB-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM #3",
+  "cells": [
+   "KPI VB-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range + description",
+   "2A",
+   "On",
+   "4.5",
+   "4.75",
+   "Từ 4.5 điểm / 5 đến dưới 4.75 điểm / 5",
+   "Hoàn thành đúng hạn, không cần nhắc"
+  ],
+  "hash": "d3ee6d8e9a142881"
+ },
+ {
+  "row": 48,
+  "key": "KPI VB-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM #4",
+  "cells": [
+   "KPI VB-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range + description",
+   "2B",
+   "On",
+   "4",
+   "4.5",
+   "Từ 4 điểm / 5 đến dưới 4.5 điểm / 5",
+   "Hoàn thành đúng hạn, rất hiếm khi cần nhắc"
+  ],
+  "hash": "b2ba4a1acaff4637"
+ },
+ {
+  "row": 49,
+  "key": "KPI VB-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM #5",
+  "cells": [
+   "KPI VB-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range + description",
+   "3A",
+   "On",
+   "4",
+   "4",
+   "Đúng 4 điểm / 5",
+   "Hoàn thành đúng hạn; thỉnh thoảng trễ nhưng có báo trước"
+  ],
+  "hash": "0593cc2069af0aa0"
+ },
+ {
+  "row": 50,
+  "key": "KPI VB-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM #6",
+  "cells": [
+   "KPI VB-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range + description",
+   "3B",
+   "On",
+   "3.75",
+   "4",
+   "Từ 3.75 điểm / 5 đến dưới 4 điểm / 5",
+   "Đa số đúng hạn, đôi khi cần nhắc"
+  ],
+  "hash": "9e6d1cb5ad02a5cd"
+ },
+ {
+  "row": 51,
+  "key": "KPI VB-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM #7",
+  "cells": [
+   "KPI VB-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range + description",
+   "4A",
+   "On",
+   "3.5",
+   "3.75",
+   "Từ 3.5 điểm / 5 đến dưới 3.75 điểm / 5",
+   "Đôi khi trễ hạn, cần nhắc nhở"
+  ],
+  "hash": "c0a23e783e8578d6"
+ },
+ {
+  "row": 52,
+  "key": "KPI VB-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM #8",
+  "cells": [
+   "KPI VB-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range + description",
+   "4B",
+   "On",
+   "3",
+   "3.5",
+   "Từ 3 điểm / 5 đến dưới 3.5 điểm / 5",
+   "Thường cần nhắc nhở, trễ hạn ảnh hưởng tới người khác"
+  ],
+  "hash": "9bc18493c623ad79"
+ },
+ {
+  "row": 53,
+  "key": "KPI VB-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM #9",
+  "cells": [
+   "KPI VB-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range + description",
+   "5A",
+   "On",
+   "2.5",
+   "3",
+   "Từ 2.5 điểm / 5 đến dưới 3 điểm / 5",
+   "Hay trễ hạn, phải có người làm thay"
+  ],
+  "hash": "df3e16afc1632513"
+ },
+ {
+  "row": 54,
+  "key": "KPI VB-01 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM #10",
+  "cells": [
+   "KPI VB-01",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range + description",
+   "5B",
+   "On",
+   "",
+   "2.5",
+   "Dưới 2.5 điểm / 5",
+   "Không hoàn thành trách nhiệm được giao"
+  ],
+  "hash": "e3c82eb63edd7764"
+ },
+ {
+  "row": 55,
+  "key": "KPI VB-02 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+  "cells": [
+   "KPI VB-02",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range",
+   "1A",
+   "On",
+   "5",
+   "",
+   "Từ 5 điểm / 5 trở lên",
+   "Vượt trội: từ 5 điểm / 5 trở lên",
+   "Phiếu hành vi / 5"
+  ],
+  "hash": "1c0bef636b7b9a0e"
+ },
+ {
+  "row": 56,
+  "key": "KPI VB-02 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM #2",
+  "cells": [
+   "KPI VB-02",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range",
+   "1B",
+   "On",
+   "4.75",
+   "5",
+   "Từ 4.75 điểm / 5 đến dưới 5 điểm / 5",
+   "Vượt trội: từ 4.75 điểm / 5 đến dưới 5 điểm / 5"
+  ],
+  "hash": "fb9a4d42167ac59c"
+ },
+ {
+  "row": 57,
+  "key": "KPI VB-02 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM #3",
+  "cells": [
+   "KPI VB-02",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range",
+   "2A",
+   "On",
+   "4.5",
+   "4.75",
+   "Từ 4.5 điểm / 5 đến dưới 4.75 điểm / 5",
+   "Vượt kỳ vọng: từ 4.5 điểm / 5 đến dưới 4.75 điểm / 5"
+  ],
+  "hash": "23b24adf5eab0b56"
+ },
+ {
+  "row": 58,
+  "key": "KPI VB-02 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM #4",
+  "cells": [
+   "KPI VB-02",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range",
+   "2B",
+   "On",
+   "4",
+   "4.5",
+   "Từ 4 điểm / 5 đến dưới 4.5 điểm / 5",
+   "Vượt kỳ vọng: từ 4 điểm / 5 đến dưới 4.5 điểm / 5"
+  ],
+  "hash": "75f8dcd53b57c393"
+ },
+ {
+  "row": 59,
+  "key": "KPI VB-02 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM #5",
+  "cells": [
+   "KPI VB-02",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range",
+   "3A",
+   "On",
+   "4",
+   "4",
+   "Đúng 4 điểm / 5",
+   "Đạt kỳ vọng: đúng 4 điểm / 5"
+  ],
+  "hash": "6ecef552297869f3"
+ },
+ {
+  "row": 60,
+  "key": "KPI VB-02 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM #6",
+  "cells": [
+   "KPI VB-02",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range",
+   "3B",
+   "On",
+   "3.75",
+   "4",
+   "Từ 3.75 điểm / 5 đến dưới 4 điểm / 5",
+   "Đạt kỳ vọng: từ 3.75 điểm / 5 đến dưới 4 điểm / 5"
+  ],
+  "hash": "63e0737e5c88a8a2"
+ },
+ {
+  "row": 61,
+  "key": "KPI VB-02 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM #7",
+  "cells": [
+   "KPI VB-02",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range",
+   "4A",
+   "On",
+   "3.5",
+   "3.75",
+   "Từ 3.5 điểm / 5 đến dưới 3.75 điểm / 5",
+   "Đạt một phần: từ 3.5 điểm / 5 đến dưới 3.75 điểm / 5"
+  ],
+  "hash": "caa8d3cdd85176a1"
+ },
+ {
+  "row": 62,
+  "key": "KPI VB-02 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM #8",
+  "cells": [
+   "KPI VB-02",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range",
+   "4B",
+   "On",
+   "3",
+   "3.5",
+   "Từ 3 điểm / 5 đến dưới 3.5 điểm / 5",
+   "Chưa đạt: từ 3 điểm / 5 đến dưới 3.5 điểm / 5"
+  ],
+  "hash": "f73a38fad5b04a07"
+ },
+ {
+  "row": 63,
+  "key": "KPI VB-02 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM #9",
+  "cells": [
+   "KPI VB-02",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range",
+   "5A",
+   "On",
+   "2.5",
+   "3",
+   "Từ 2.5 điểm / 5 đến dưới 3 điểm / 5",
+   "Dưới kỳ vọng: từ 2.5 điểm / 5 đến dưới 3 điểm / 5"
+  ],
+  "hash": "ccb7c50ffcbec404"
+ },
+ {
+  "row": 64,
+  "key": "KPI VB-02 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM #10",
+  "cells": [
+   "KPI VB-02",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range",
+   "5B",
+   "On",
+   "",
+   "2.5",
+   "Dưới 2.5 điểm / 5",
+   "Dưới kỳ vọng: dưới 2.5 điểm / 5"
+  ],
+  "hash": "14d95f3c8d70d34f"
+ },
+ {
+  "row": 65,
+  "key": "KPI VB-03 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+  "cells": [
+   "KPI VB-03",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range",
+   "1A",
+   "On",
+   "5",
+   "",
+   "Từ 5 điểm / 5 trở lên",
+   "Vượt trội: từ 5 điểm / 5 trở lên",
+   "Phiếu hành vi / 5"
+  ],
+  "hash": "52a46443c786e63a"
+ },
+ {
+  "row": 66,
+  "key": "KPI VB-03 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM #2",
+  "cells": [
+   "KPI VB-03",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range",
+   "1B",
+   "On",
+   "4.75",
+   "5",
+   "Từ 4.75 điểm / 5 đến dưới 5 điểm / 5",
+   "Vượt trội: từ 4.75 điểm / 5 đến dưới 5 điểm / 5"
+  ],
+  "hash": "13fc248c8b870969"
+ },
+ {
+  "row": 67,
+  "key": "KPI VB-03 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM #3",
+  "cells": [
+   "KPI VB-03",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range",
+   "2A",
+   "On",
+   "4.5",
+   "4.75",
+   "Từ 4.5 điểm / 5 đến dưới 4.75 điểm / 5",
+   "Vượt kỳ vọng: từ 4.5 điểm / 5 đến dưới 4.75 điểm / 5"
+  ],
+  "hash": "5a123b249167934f"
+ },
+ {
+  "row": 68,
+  "key": "KPI VB-03 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM #4",
+  "cells": [
+   "KPI VB-03",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range",
+   "2B",
+   "On",
+   "4",
+   "4.5",
+   "Từ 4 điểm / 5 đến dưới 4.5 điểm / 5",
+   "Vượt kỳ vọng: từ 4 điểm / 5 đến dưới 4.5 điểm / 5"
+  ],
+  "hash": "d60f5a465b68a02c"
+ },
+ {
+  "row": 69,
+  "key": "KPI VB-03 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM #5",
+  "cells": [
+   "KPI VB-03",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range",
+   "3A",
+   "On",
+   "4",
+   "4",
+   "Đúng 4 điểm / 5",
+   "Đạt kỳ vọng: đúng 4 điểm / 5"
+  ],
+  "hash": "16be525cab206109"
+ },
+ {
+  "row": 70,
+  "key": "KPI VB-03 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM #6",
+  "cells": [
+   "KPI VB-03",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range",
+   "3B",
+   "On",
+   "3.75",
+   "4",
+   "Từ 3.75 điểm / 5 đến dưới 4 điểm / 5",
+   "Đạt kỳ vọng: từ 3.75 điểm / 5 đến dưới 4 điểm / 5"
+  ],
+  "hash": "48721cdbf10b4cf2"
+ },
+ {
+  "row": 71,
+  "key": "KPI VB-03 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM #7",
+  "cells": [
+   "KPI VB-03",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range",
+   "4A",
+   "On",
+   "3.5",
+   "3.75",
+   "Từ 3.5 điểm / 5 đến dưới 3.75 điểm / 5",
+   "Đạt một phần: từ 3.5 điểm / 5 đến dưới 3.75 điểm / 5"
+  ],
+  "hash": "a8ab4e275f6701a8"
+ },
+ {
+  "row": 72,
+  "key": "KPI VB-03 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM #8",
+  "cells": [
+   "KPI VB-03",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range",
+   "4B",
+   "On",
+   "3",
+   "3.5",
+   "Từ 3 điểm / 5 đến dưới 3.5 điểm / 5",
+   "Chưa đạt: từ 3 điểm / 5 đến dưới 3.5 điểm / 5"
+  ],
+  "hash": "103a71cc8807eea3"
+ },
+ {
+  "row": 73,
+  "key": "KPI VB-03 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM #9",
+  "cells": [
+   "KPI VB-03",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range",
+   "5A",
+   "On",
+   "2.5",
+   "3",
+   "Từ 2.5 điểm / 5 đến dưới 3 điểm / 5",
+   "Dưới kỳ vọng: từ 2.5 điểm / 5 đến dưới 3 điểm / 5"
+  ],
+  "hash": "3667ec701620f9fd"
+ },
+ {
+  "row": 74,
+  "key": "KPI VB-03 | TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM #10",
+  "cells": [
+   "KPI VB-03",
+   "TPL-AST, TPL-TCH, TPL-SRT, TPL-COOR, TPL-ADM, TPL-NAS, TPL-NAM",
+   "Global",
+   "Sửa range",
+   "5B",
+   "On",
+   "",
+   "2.5",
+   "Dưới 2.5 điểm / 5",
+   "Dưới kỳ vọng: dưới 2.5 điểm / 5"
+  ],
+  "hash": "38edb9bada65ee3a"
+ },
+ {
+  "row": 75,
+  "key": "Rubric chung TPL-AST: ACA-02, COM-02, COM-03, VB-04 | TPL-AST",
+  "cells": [
+   "Rubric chung TPL-AST: ACA-02, COM-02, COM-03, VB-04",
+   "TPL-AST",
+   "Global",
+   "Sửa rubric chung của template: nới range, tắt 1A; KPI còn Default đổi theo",
+   "1A",
+   "Off",
+   "120",
+   "",
+   "Từ 120% trở lên",
+   "Vượt trội: từ 120% trở lên",
+   "Trợ giảng không chủ động hoàn toàn kết quả, nên nới ngưỡng; tắt mức 1A (Enable Rating = Off)"
+  ],
+  "hash": "a8f24f387e0de816"
+ },
+ {
+  "row": 76,
+  "key": "Rubric chung TPL-AST: ACA-02, COM-02, COM-03, VB-04 | TPL-AST #2",
+  "cells": [
+   "Rubric chung TPL-AST: ACA-02, COM-02, COM-03, VB-04",
+   "TPL-AST",
+   "Global",
+   "Sửa rubric chung của template: nới range, tắt 1A; KPI còn Default đổi theo",
+   "1B",
+   "On",
+   "110",
+   "120",
+   "Từ 110% đến dưới 120%",
+   "Vượt trội: từ 110% đến dưới 120%"
+  ],
+  "hash": "8c8a81f935f2ba09"
+ },
+ {
+  "row": 77,
+  "key": "Rubric chung TPL-AST: ACA-02, COM-02, COM-03, VB-04 | TPL-AST #3",
+  "cells": [
+   "Rubric chung TPL-AST: ACA-02, COM-02, COM-03, VB-04",
+   "TPL-AST",
+   "Global",
+   "Sửa rubric chung của template: nới range, tắt 1A; KPI còn Default đổi theo",
+   "2A",
+   "On",
+   "103",
+   "110",
+   "Từ 103% đến dưới 110%",
+   "Vượt kỳ vọng: từ 103% đến dưới 110%"
+  ],
+  "hash": "3044b5e176729087"
+ },
+ {
+  "row": 78,
+  "key": "Rubric chung TPL-AST: ACA-02, COM-02, COM-03, VB-04 | TPL-AST #4",
+  "cells": [
+   "Rubric chung TPL-AST: ACA-02, COM-02, COM-03, VB-04",
+   "TPL-AST",
+   "Global",
+   "Sửa rubric chung của template: nới range, tắt 1A; KPI còn Default đổi theo",
+   "2B",
+   "On",
+   "100",
+   "103",
+   "Từ 100% đến dưới 103%",
+   "Vượt kỳ vọng: từ 100% đến dưới 103%"
+  ],
+  "hash": "597ef2dd7dcebbc9"
+ },
+ {
+  "row": 79,
+  "key": "Rubric chung TPL-AST: ACA-02, COM-02, COM-03, VB-04 | TPL-AST #5",
+  "cells": [
+   "Rubric chung TPL-AST: ACA-02, COM-02, COM-03, VB-04",
+   "TPL-AST",
+   "Global",
+   "Sửa rubric chung của template: nới range, tắt 1A; KPI còn Default đổi theo",
+   "3A",
+   "On",
+   "100",
+   "100",
+   "Đúng 100%",
+   "Đạt kỳ vọng: đúng 100%"
+  ],
+  "hash": "e3f60a84226dfaaf"
+ },
+ {
+  "row": 80,
+  "key": "Rubric chung TPL-AST: ACA-02, COM-02, COM-03, VB-04 | TPL-AST #6",
+  "cells": [
+   "Rubric chung TPL-AST: ACA-02, COM-02, COM-03, VB-04",
+   "TPL-AST",
+   "Global",
+   "Sửa rubric chung của template: nới range, tắt 1A; KPI còn Default đổi theo",
+   "3B",
+   "On",
+   "92",
+   "100",
+   "Từ 92% đến dưới 100%",
+   "Đạt kỳ vọng: từ 92% đến dưới 100%"
+  ],
+  "hash": "901eb9c894087560"
+ },
+ {
+  "row": 81,
+  "key": "Rubric chung TPL-AST: ACA-02, COM-02, COM-03, VB-04 | TPL-AST #7",
+  "cells": [
+   "Rubric chung TPL-AST: ACA-02, COM-02, COM-03, VB-04",
+   "TPL-AST",
+   "Global",
+   "Sửa rubric chung của template: nới range, tắt 1A; KPI còn Default đổi theo",
+   "4A",
+   "On",
+   "82",
+   "92",
+   "Từ 82% đến dưới 92%",
+   "Đạt một phần: từ 82% đến dưới 92%"
+  ],
+  "hash": "c50a7850d9c4a1b4"
+ },
+ {
+  "row": 82,
+  "key": "Rubric chung TPL-AST: ACA-02, COM-02, COM-03, VB-04 | TPL-AST #8",
+  "cells": [
+   "Rubric chung TPL-AST: ACA-02, COM-02, COM-03, VB-04",
+   "TPL-AST",
+   "Global",
+   "Sửa rubric chung của template: nới range, tắt 1A; KPI còn Default đổi theo",
+   "4B",
+   "On",
+   "72",
+   "82",
+   "Từ 72% đến dưới 82%",
+   "Chưa đạt: từ 72% đến dưới 82%"
+  ],
+  "hash": "11b1e8e98e64e0cc"
+ },
+ {
+  "row": 83,
+  "key": "Rubric chung TPL-AST: ACA-02, COM-02, COM-03, VB-04 | TPL-AST #9",
+  "cells": [
+   "Rubric chung TPL-AST: ACA-02, COM-02, COM-03, VB-04",
+   "TPL-AST",
+   "Global",
+   "Sửa rubric chung của template: nới range, tắt 1A; KPI còn Default đổi theo",
+   "5A",
+   "On",
+   "65",
+   "72",
+   "Từ 65% đến dưới 72%",
+   "Dưới kỳ vọng: từ 65% đến dưới 72%"
+  ],
+  "hash": "933c046ba05c569a"
+ },
+ {
+  "row": 84,
+  "key": "Rubric chung TPL-AST: ACA-02, COM-02, COM-03, VB-04 | TPL-AST #10",
+  "cells": [
+   "Rubric chung TPL-AST: ACA-02, COM-02, COM-03, VB-04",
+   "TPL-AST",
+   "Global",
+   "Sửa rubric chung của template: nới range, tắt 1A; KPI còn Default đổi theo",
+   "5B",
+   "On",
+   "",
+   "65",
+   "Dưới 65%",
+   "Dưới kỳ vọng: dưới 65%"
+  ],
+  "hash": "e427b8ebd57db68b"
+ },
+ {
+  "row": 85,
+  "key": "KPI COM-01 (C02) | TPL-TCH",
+  "cells": [
+   "KPI COM-01 (C02)",
+   "TPL-TCH",
+   "C02",
+   "Sửa range (qua REQ-001)",
+   "1A",
+   "On",
+   "4.6",
+   "",
+   "Từ 4.6 điểm / 5 trở lên",
+   "Vượt trội: từ 4.6 điểm / 5 trở lên",
+   "Khảo sát ở C02 mới triển khai năm đầu, mặt bằng điểm thấp hơn"
+  ],
+  "hash": "ad9135e9097a1e18"
+ },
+ {
+  "row": 86,
+  "key": "KPI COM-01 (C02) | TPL-TCH #2",
+  "cells": [
+   "KPI COM-01 (C02)",
+   "TPL-TCH",
+   "C02",
+   "Sửa range (qua REQ-001)",
+   "1B",
+   "On",
+   "4.4",
+   "4.6",
+   "Từ 4.4 điểm / 5 đến dưới 4.6 điểm / 5",
+   "Vượt trội: từ 4.4 điểm / 5 đến dưới 4.6 điểm / 5"
+  ],
+  "hash": "9e983f9cd73d1f4e"
+ },
+ {
+  "row": 87,
+  "key": "KPI COM-01 (C02) | TPL-TCH #3",
+  "cells": [
+   "KPI COM-01 (C02)",
+   "TPL-TCH",
+   "C02",
+   "Sửa range (qua REQ-001)",
+   "2A",
+   "On",
+   "4.2",
+   "4.4",
+   "Từ 4.2 điểm / 5 đến dưới 4.4 điểm / 5",
+   "Vượt kỳ vọng: từ 4.2 điểm / 5 đến dưới 4.4 điểm / 5"
+  ],
+  "hash": "85961655573e6729"
+ },
+ {
+  "row": 88,
+  "key": "KPI COM-01 (C02) | TPL-TCH #4",
+  "cells": [
+   "KPI COM-01 (C02)",
+   "TPL-TCH",
+   "C02",
+   "Sửa range (qua REQ-001)",
+   "2B",
+   "On",
+   "4",
+   "4.2",
+   "Từ 4 điểm / 5 đến dưới 4.2 điểm / 5",
+   "Vượt kỳ vọng: từ 4 điểm / 5 đến dưới 4.2 điểm / 5"
+  ],
+  "hash": "5ee49ad5b4e31bc0"
+ },
+ {
+  "row": 89,
+  "key": "KPI COM-01 (C02) | TPL-TCH #5",
+  "cells": [
+   "KPI COM-01 (C02)",
+   "TPL-TCH",
+   "C02",
+   "Sửa range (qua REQ-001)",
+   "3A",
+   "On",
+   "4",
+   "4",
+   "Đúng 4 điểm / 5",
+   "Đạt kỳ vọng: đúng 4 điểm / 5"
+  ],
+  "hash": "07dbf0857f8014b4"
+ },
+ {
+  "row": 90,
+  "key": "KPI COM-01 (C02) | TPL-TCH #6",
+  "cells": [
+   "KPI COM-01 (C02)",
+   "TPL-TCH",
+   "C02",
+   "Sửa range (qua REQ-001)",
+   "3B",
+   "On",
+   "3.8",
+   "4",
+   "Từ 3.8 điểm / 5 đến dưới 4 điểm / 5",
+   "Đạt kỳ vọng: từ 3.8 điểm / 5 đến dưới 4 điểm / 5"
+  ],
+  "hash": "dd95f1ad3eb4c2ff"
+ },
+ {
+  "row": 91,
+  "key": "KPI COM-01 (C02) | TPL-TCH #7",
+  "cells": [
+   "KPI COM-01 (C02)",
+   "TPL-TCH",
+   "C02",
+   "Sửa range (qua REQ-001)",
+   "4A",
+   "On",
+   "3.6",
+   "3.8",
+   "Từ 3.6 điểm / 5 đến dưới 3.8 điểm / 5",
+   "Đạt một phần: từ 3.6 điểm / 5 đến dưới 3.8 điểm / 5"
+  ],
+  "hash": "0536e50d9a4a8637"
+ },
+ {
+  "row": 92,
+  "key": "KPI COM-01 (C02) | TPL-TCH #8",
+  "cells": [
+   "KPI COM-01 (C02)",
+   "TPL-TCH",
+   "C02",
+   "Sửa range (qua REQ-001)",
+   "4B",
+   "On",
+   "3.3",
+   "3.6",
+   "Từ 3.3 điểm / 5 đến dưới 3.6 điểm / 5",
+   "Chưa đạt: từ 3.3 điểm / 5 đến dưới 3.6 điểm / 5"
+  ],
+  "hash": "2a16f81f79495e0a"
+ },
+ {
+  "row": 93,
+  "key": "KPI COM-01 (C02) | TPL-TCH #9",
+  "cells": [
+   "KPI COM-01 (C02)",
+   "TPL-TCH",
+   "C02",
+   "Sửa range (qua REQ-001)",
+   "5A",
+   "On",
+   "3",
+   "3.3",
+   "Từ 3 điểm / 5 đến dưới 3.3 điểm / 5",
+   "Dưới kỳ vọng: từ 3 điểm / 5 đến dưới 3.3 điểm / 5"
+  ],
+  "hash": "c89c54110ea1b460"
+ },
+ {
+  "row": 94,
+  "key": "KPI COM-01 (C02) | TPL-TCH #10",
+  "cells": [
+   "KPI COM-01 (C02)",
+   "TPL-TCH",
+   "C02",
+   "Sửa range (qua REQ-001)",
+   "5B",
+   "On",
+   "",
+   "3",
+   "Dưới 3 điểm / 5",
+   "Dưới kỳ vọng: dưới 3 điểm / 5"
+  ],
+  "hash": "49da025ececc4b6b"
+ }
+]

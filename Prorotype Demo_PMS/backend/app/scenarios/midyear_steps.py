@@ -1,0 +1,77 @@
+"""Steps of the INC-6 scenarios, each one a real service call as the right person (design 04 §6): numbers of the outside
+systems (achievement_feed, the only direct write) then the sync, self ratings, L1 ratings, comments. Sample numbers
+come from services/rating/sample.py (fixed seed)."""
+from decimal import Decimal
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.core import stamps
+from app.data.goal_tables import GoalSheet
+from app.scenarios.inc4_campus import actor_of
+from app.services.goal import build
+from app.services.midyear import comments, rater, rating, sync
+from app.services.midyear.sides import L1, SELF
+from app.services.rating import progress, sample
+
+YEAR_KEY = 'MY-2026'
+
+
+def sheet(db: Session, emp_code: str) -> GoalSheet:
+    return db.scalar(select(GoalSheet).where(GoalSheet.emp_code == emp_code, GoalSheet.cycle_code == 'CYC-2026'))
+
+
+def feed_all(db: Session, fixed: dict[tuple[str, str], Decimal] | None = None) -> None:
+    """The outside systems send a Mid-Year number for every Auto Rating KPI of 2026, then Demo tools presses Đồng bộ."""
+    fixed = fixed or {}
+    for gs in db.scalars(select(GoalSheet).where(GoalSheet.cycle_code == 'CYC-2026', GoalSheet.status != 'Exception')
+                         .order_by(GoalSheet.goal_sheet_id)):
+        for x in build.lines(db, gs):
+            if x.auto_rating == 'Y':
+                value = fixed.get((gs.emp_code, x.kpi_code)) or sample.rate(x, 'MY', f'{YEAR_KEY}-{gs.emp_code}-{x.kpi_code}')[0]
+                sync.record(db, gs, x.kpi_code, 'MY', value)
+    sync.run(db, 'MY')
+
+
+def rate_self(db: Session, gs: GoalSheet, typed: dict[str, Decimal] | None = None) -> None:
+    """The employee keeps the synced numbers, types the others (sample or `typed`), picks the suggested level, Submits."""
+    typed = typed or {}
+    rows = []
+    for x in build.lines(db, gs):
+        if x.kpi_code in typed:
+            a = typed[x.kpi_code]
+        elif x.auto_rating == 'Y' and x.my_self_achievement is not None:
+            a = x.my_self_achievement
+        else:
+            a = sample.rate(x, 'MY', f'{YEAR_KEY}-{gs.emp_code}-{x.kpi_code}')[0]
+        rows.append({'kpi_code': x.kpi_code, 'achievement': a, 'level': progress.evaluate(x, 'MY', a)['suggested']})
+    me = actor_of(db, gs.emp_code)
+    with stamps.acting(db, me):
+        rating.submit(db, me, gs, SELF, gs.revision, rows)
+
+
+def rate_l1(db: Session, gs: GoalSheet, typed: dict[str, Decimal] | None = None,
+            picks: dict[str, tuple[str, str]] | None = None) -> None:
+    """The person rating now keeps or moves the prefilled number (sample), picks the suggestion, except `picks`
+    {kpi: (level, nhận xét)} where he picks another level with a note (DR-18)."""
+    typed, picks = typed or {}, picks or {}
+    rows = []
+    for x in build.lines(db, gs):
+        if x.kpi_code in typed:
+            a = typed[x.kpi_code]
+        elif x.auto_rating == 'Y' and x.my_l1_achievement is not None:
+            a = x.my_l1_achievement
+        else:
+            a = sample.near(x, 'MY', f'{YEAR_KEY}-{gs.emp_code}-{x.kpi_code}-L1', x.my_self_level)[0]
+        level, note = picks.get(x.kpi_code, (progress.evaluate(x, 'MY', a)['suggested'], None))
+        rows.append({'kpi_code': x.kpi_code, 'achievement': a, 'level': level, 'note': note})
+    who, _ = rater.rater_of(db, gs)
+    act = actor_of(db, who)
+    with stamps.acting(db, act):
+        rating.submit(db, act, gs, L1, gs.revision, rows)
+
+
+def comment(db: Session, emp_code: str, gs: GoalSheet, kpi_code: str | None, text: str) -> None:
+    who = actor_of(db, emp_code)
+    with stamps.acting(db, who):
+        comments.add(db, who, gs, kpi_code, text)

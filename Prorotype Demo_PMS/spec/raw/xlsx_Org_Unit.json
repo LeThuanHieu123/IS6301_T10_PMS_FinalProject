@@ -1,0 +1,154 @@
+[
+ {
+  "row": 1,
+  "key": "Org Unit",
+  "cells": [
+   "Org Unit"
+  ],
+  "hash": "9e28daf491a4e841"
+ },
+ {
+  "row": 2,
+  "key": "Campus trực thuộc HQ (đơn vị cha = HQ). Role giữ ở một Org Unit thấy dữ liệu của đơn vị đó và mọi đơn vị con, nên Corporate HR (HQ) quản lý được cả 5 campus. Phòng ban nằm ở sheet Department. Hình: Buiness Docs/images/ORG1_Structure.png",
+  "cells": [
+   "Campus trực thuộc HQ (đơn vị cha = HQ). Role giữ ở một Org Unit thấy dữ liệu của đơn vị đó và mọi đơn vị con, nên Corporate HR (HQ) quản lý được cả 5 campus. Phòng ban nằm ở sheet Department. Hình: Buiness Docs/images/ORG1_Structure.png"
+  ],
+  "hash": "99e9d30fe05f79f6"
+ },
+ {
+  "row": 4,
+  "key": "Org code",
+  "cells": [
+   "Org code",
+   "Tên đơn vị",
+   "Loại",
+   "Cấp",
+   "Đơn vị cha",
+   "Thành phố",
+   "Khối học",
+   "Phạm vi dữ liệu của role HR ở đơn vị này",
+   "Số nhân viên mẫu",
+   "Status"
+  ],
+  "hash": "2c035e0aee0c548f"
+ },
+ {
+  "row": 5,
+  "key": "ORG-00",
+  "cells": [
+   "ORG-00",
+   "VietGrowth Group",
+   "Company",
+   "0",
+   "",
+   "",
+   "",
+   "Toàn tập đoàn",
+   "78",
+   "Active"
+  ],
+  "hash": "7e1bc5594644120c"
+ },
+ {
+  "row": 6,
+  "key": "HQ",
+  "cells": [
+   "HQ",
+   "Văn phòng Tập đoàn (Corporate Office)",
+   "Head Office",
+   "1",
+   "ORG-00",
+   "TP.HCM",
+   "",
+   "HQ và 5 campus (mọi đơn vị con)",
+   "16",
+   "Active"
+  ],
+  "hash": "b98bc126bea4a878"
+ },
+ {
+  "row": 7,
+  "key": "C01",
+  "cells": [
+   "C01",
+   "Campus Hà Nội",
+   "Campus",
+   "2",
+   "HQ",
+   "Hà Nội",
+   "Liên cấp (Tiểu học + THCS)",
+   "Chỉ campus này",
+   "21",
+   "Active"
+  ],
+  "hash": "b66afd0ad01d0933"
+ },
+ {
+  "row": 8,
+  "key": "C02",
+  "cells": [
+   "C02",
+   "Campus Đà Nẵng",
+   "Campus",
+   "2",
+   "HQ",
+   "Đà Nẵng",
+   "THCS",
+   "Chỉ campus này",
+   "10",
+   "Active"
+  ],
+  "hash": "e9f13d50e5a8a724"
+ },
+ {
+  "row": 9,
+  "key": "C03",
+  "cells": [
+   "C03",
+   "Campus TP.HCM - Quận 7",
+   "Campus",
+   "2",
+   "HQ",
+   "TP.HCM",
+   "Tiểu học",
+   "Chỉ campus này",
+   "11",
+   "Active"
+  ],
+  "hash": "57aad2148832680a"
+ },
+ {
+  "row": 10,
+  "key": "C04",
+  "cells": [
+   "C04",
+   "Campus TP.HCM - Thủ Đức",
+   "Campus",
+   "2",
+   "HQ",
+   "TP.HCM",
+   "THPT",
+   "Chỉ campus này",
+   "10",
+   "Active"
+  ],
+  "hash": "971c1c817f108924"
+ },
+ {
+  "row": 11,
+  "key": "C05",
+  "cells": [
+   "C05",
+   "Campus Cần Thơ",
+   "Campus",
+   "2",
+   "HQ",
+   "Cần Thơ",
+   "THCS",
+   "Chỉ campus này",
+   "10",
+   "Active"
+  ],
+  "hash": "e9141572a0cd17e7"
+ }
+]

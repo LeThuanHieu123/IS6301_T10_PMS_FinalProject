@@ -1,0 +1,493 @@
+[
+ {
+  "row": 1,
+  "key": "KPI Parameter Library (KRA - KPI)",
+  "cells": [
+   "KPI Parameter Library (KRA - KPI)"
+  ],
+  "hash": "a6de718cdf7e1a1d"
+ },
+ {
+  "row": 2,
+  "key": "Chỉ Corporate HR sửa (BR-42). Target và Auto Rating là thuộc tính của KPI, mọi template dùng chung. Progress type: Percentage = achievement ÷ target; Number = achievement thuần. Direction Lower = càng thấp càng tốt, chỉ KPI Percentage (BR-42). Cộng dồn trong năm = Y: achievement cộng dồn qua các tháng (ví dụ số giờ đào tạo), ở Mid-Year so với mốc giữa năm = 50% target (BR-17); chỉ KPI Percentage được cộng dồn (BR-42). Rubric không nằm ở đây mà sinh theo template.",
+  "cells": [
+   "Chỉ Corporate HR sửa (BR-42). Target và Auto Rating là thuộc tính của KPI, mọi template dùng chung. Progress type: Percentage = achievement ÷ target; Number = achievement thuần. Direction Lower = càng thấp càng tốt, chỉ KPI Percentage (BR-42). Cộng dồn trong năm = Y: achievement cộng dồn qua các tháng (ví dụ số giờ đào tạo), ở Mid-Year so với mốc giữa năm = 50% target (BR-17); chỉ KPI Percentage được cộng dồn (BR-42). Rubric không nằm ở đây mà sinh theo template."
+  ],
+  "hash": "18b3fb2886135671"
+ },
+ {
+  "row": 4,
+  "key": "KPI code",
+  "cells": [
+   "KPI code",
+   "KRA",
+   "Tên KPI",
+   "Mô tả",
+   "Đơn vị",
+   "Target",
+   "Progress type",
+   "Achievement input (Auto Rating)",
+   "Nguồn dữ liệu",
+   "Direction",
+   "Cộng dồn trong năm",
+   "Status"
+  ],
+  "hash": "d3456c8f737fb69f"
+ },
+ {
+  "row": 5,
+  "key": "ACA-01",
+  "cells": [
+   "ACA-01",
+   "KRA-01",
+   "Classroom Observation Score",
+   "Điểm phiếu dự giờ theo chuẩn giảng dạy của trường (thang 100)",
+   "điểm / 100",
+   "80",
+   "Percentage",
+   "Manual",
+   "",
+   "Higher",
+   "N",
+   "Active"
+  ],
+  "hash": "073bfd54ce27ab53"
+ },
+ {
+  "row": 6,
+  "key": "ACA-02",
+  "cells": [
+   "ACA-02",
+   "KRA-01",
+   "Lesson Plan & Assessment On-time",
+   "Tỷ lệ giáo án và bài kiểm tra nộp đúng hạn, đúng chuẩn",
+   "%",
+   "95",
+   "Percentage",
+   "Manual",
+   "",
+   "Higher",
+   "N",
+   "Active"
+  ],
+  "hash": "5010cfc71d3685fb"
+ },
+ {
+  "row": 7,
+  "key": "ACA-03",
+  "cells": [
+   "ACA-03",
+   "KRA-02",
+   "Average Score Improvement",
+   "Mức tăng điểm trung bình môn của lớp so với năm trước (có thể âm)",
+   "điểm",
+   "0.5",
+   "Number",
+   "Manual",
+   "",
+   "Higher",
+   "N",
+   "Active"
+  ],
+  "hash": "5acb55d8e80bb596"
+ },
+ {
+  "row": 8,
+  "key": "ACA-04",
+  "cells": [
+   "ACA-04",
+   "KRA-02",
+   "Students in Top Band",
+   "Tỷ lệ học sinh của lớp đạt loại Giỏi",
+   "%",
+   "30",
+   "Percentage",
+   "Manual",
+   "",
+   "Higher",
+   "N",
+   "Active"
+  ],
+  "hash": "a2119dad34be27f4"
+ },
+ {
+  "row": 9,
+  "key": "ACA-05",
+  "cells": [
+   "ACA-05",
+   "KRA-01",
+   "New Academic Initiatives",
+   "Số sáng kiến học thuật được triển khai và có kết quả",
+   "sáng kiến",
+   "2",
+   "Percentage",
+   "Manual",
+   "",
+   "Higher",
+   "Y",
+   "Active"
+  ],
+  "hash": "d05f04c12b45d154"
+ },
+ {
+  "row": 10,
+  "key": "ACA-06",
+  "cells": [
+   "ACA-06",
+   "KRA-02",
+   "Exam Paper Quality",
+   "Chất lượng đề thi (đã ngưng dùng từ 2026)",
+   "điểm / 100",
+   "80",
+   "Percentage",
+   "Manual",
+   "",
+   "Higher",
+   "N",
+   "Inactive"
+  ],
+  "hash": "44aff82dee0adac4"
+ },
+ {
+  "row": 11,
+  "key": "COM-01",
+  "cells": [
+   "COM-01",
+   "KRA-03",
+   "Parent Satisfaction",
+   "Điểm khảo sát hài lòng của phụ huynh với lớp / bộ phận phụ trách",
+   "điểm / 5",
+   "4.2",
+   "Number",
+   "Automation",
+   "Công cụ khảo sát",
+   "Higher",
+   "N",
+   "Active"
+  ],
+  "hash": "1c10fe89ce2c0be3"
+ },
+ {
+  "row": 12,
+  "key": "COM-02",
+  "cells": [
+   "COM-02",
+   "KRA-03",
+   "Parent Complaint Resolution",
+   "Tỷ lệ khiếu nại của phụ huynh được xử lý trong 3 ngày làm việc",
+   "%",
+   "95",
+   "Percentage",
+   "Manual",
+   "",
+   "Higher",
+   "N",
+   "Active"
+  ],
+  "hash": "fa29ed0a090a32e6"
+ },
+ {
+  "row": 13,
+  "key": "COM-03",
+  "cells": [
+   "COM-03",
+   "KRA-04",
+   "Professional Development Hours",
+   "Số giờ đào tạo chuyên môn hoàn thành trong năm",
+   "giờ",
+   "30",
+   "Percentage",
+   "Automation",
+   "LMS nội bộ",
+   "Higher",
+   "Y",
+   "Active"
+  ],
+  "hash": "6d6a8ce56e828259"
+ },
+ {
+  "row": 14,
+  "key": "COM-04",
+  "cells": [
+   "COM-04",
+   "KRA-03",
+   "Community Event Participation",
+   "Số sự kiện cộng đồng tham gia (đang soạn, chưa dùng)",
+   "sự kiện",
+   "4",
+   "Percentage",
+   "Manual",
+   "",
+   "Higher",
+   "N",
+   "Draft"
+  ],
+  "hash": "a05ef4bff493faf6"
+ },
+ {
+  "row": 15,
+  "key": "LDR-01",
+  "cells": [
+   "LDR-01",
+   "KRA-05",
+   "Team Goal Completion",
+   "Tỷ lệ nhân viên trực tiếp nộp mục tiêu và tự đánh giá đúng hạn",
+   "%",
+   "100",
+   "Percentage",
+   "Automation",
+   "Chính hệ thống PMS",
+   "Higher",
+   "N",
+   "Active"
+  ],
+  "hash": "1c0e42e6f37e523d"
+ },
+ {
+  "row": 16,
+  "key": "LDR-02",
+  "cells": [
+   "LDR-02",
+   "KRA-05",
+   "Staff Retention Rate",
+   "Tỷ lệ nhân viên trong đơn vị phụ trách ở lại sau 12 tháng",
+   "%",
+   "90",
+   "Percentage",
+   "Automation",
+   "Hồ sơ nhân sự (HRMS)",
+   "Higher",
+   "N",
+   "Active"
+  ],
+  "hash": "e91f316266c54b3a"
+ },
+ {
+  "row": 17,
+  "key": "LDR-03",
+  "cells": [
+   "LDR-03",
+   "KRA-06",
+   "Campus Enrollment vs Target",
+   "Số học sinh đang học của campus so với chỉ tiêu",
+   "học sinh",
+   "600",
+   "Percentage",
+   "Automation",
+   "CRM tuyển sinh",
+   "Higher",
+   "N",
+   "Active"
+  ],
+  "hash": "a6a2c7a48852a73f"
+ },
+ {
+  "row": 18,
+  "key": "ADM-01",
+  "cells": [
+   "ADM-01",
+   "KRA-06",
+   "New Registration vs Target",
+   "Số học sinh đăng ký mới do người này phụ trách",
+   "hồ sơ",
+   "120",
+   "Percentage",
+   "Automation",
+   "CRM tuyển sinh",
+   "Higher",
+   "Y",
+   "Active"
+  ],
+  "hash": "f45df067d3a9c9d3"
+ },
+ {
+  "row": 19,
+  "key": "ADM-02",
+  "cells": [
+   "ADM-02",
+   "KRA-06",
+   "Lead Conversion Rate",
+   "Tỷ lệ khách hàng tiềm năng chuyển thành đăng ký",
+   "%",
+   "20",
+   "Percentage",
+   "Automation",
+   "CRM tuyển sinh",
+   "Higher",
+   "N",
+   "Active"
+  ],
+  "hash": "137e91c90a8f4ab7"
+ },
+ {
+  "row": 20,
+  "key": "FIN-01",
+  "cells": [
+   "FIN-01",
+   "KRA-08",
+   "Actual Cost vs Budget",
+   "Chi phí thực tế của đơn vị so với ngân sách được duyệt (càng thấp càng tốt)",
+   "triệu đồng",
+   "1500",
+   "Percentage",
+   "Automation",
+   "Hệ thống tài chính",
+   "Lower",
+   "Y",
+   "Active"
+  ],
+  "hash": "e74a38c165e7cc6d"
+ },
+ {
+  "row": 21,
+  "key": "FIN-02",
+  "cells": [
+   "FIN-02",
+   "KRA-08",
+   "Fee Collection On-time",
+   "Tỷ lệ học phí thu đúng hạn",
+   "%",
+   "95",
+   "Percentage",
+   "Automation",
+   "Hệ thống tài chính",
+   "Higher",
+   "N",
+   "Active"
+  ],
+  "hash": "85301056aa32d5ab"
+ },
+ {
+  "row": 22,
+  "key": "OPS-01",
+  "cells": [
+   "OPS-01",
+   "KRA-07",
+   "Requests Resolved within SLA",
+   "Tỷ lệ yêu cầu / phiếu việc xử lý trong thời hạn cam kết",
+   "%",
+   "95",
+   "Percentage",
+   "Automation",
+   "Helpdesk nội bộ",
+   "Higher",
+   "N",
+   "Active"
+  ],
+  "hash": "d7d29eae11a214ae"
+ },
+ {
+  "row": 23,
+  "key": "OPS-02",
+  "cells": [
+   "OPS-02",
+   "KRA-07",
+   "Work Errors",
+   "Số lỗi trong báo cáo, hồ sơ, chứng từ phải làm lại (càng thấp càng tốt)",
+   "lỗi",
+   "3",
+   "Percentage",
+   "Manual",
+   "",
+   "Lower",
+   "Y",
+   "Active"
+  ],
+  "hash": "f8e5b8d69c60dbc3"
+ },
+ {
+  "row": 24,
+  "key": "OPS-03",
+  "cells": [
+   "OPS-03",
+   "KRA-07",
+   "Internal Customer Satisfaction",
+   "Điểm khảo sát hài lòng của các bộ phận được phục vụ",
+   "điểm / 5",
+   "4.2",
+   "Number",
+   "Manual",
+   "",
+   "Higher",
+   "N",
+   "Active"
+  ],
+  "hash": "49710660d9e71269"
+ },
+ {
+  "row": 25,
+  "key": "VB-01",
+  "cells": [
+   "VB-01",
+   "KRA-09",
+   "Accountability",
+   "Hoàn thành trách nhiệm được giao đúng hạn, không cần nhắc (phiếu hành vi)",
+   "điểm / 5",
+   "4",
+   "Number",
+   "Manual",
+   "",
+   "Higher",
+   "N",
+   "Active"
+  ],
+  "hash": "c043829b350a8ff7"
+ },
+ {
+  "row": 26,
+  "key": "VB-02",
+  "cells": [
+   "VB-02",
+   "KRA-09",
+   "Communication & Teamwork",
+   "Giao tiếp rõ ràng, phối hợp tốt với đồng nghiệp và phụ huynh (phiếu hành vi)",
+   "điểm / 5",
+   "4",
+   "Number",
+   "Manual",
+   "",
+   "Higher",
+   "N",
+   "Active"
+  ],
+  "hash": "c7cb039ba844182e"
+ },
+ {
+  "row": 27,
+  "key": "VB-03",
+  "cells": [
+   "VB-03",
+   "KRA-09",
+   "Respect & Integrity",
+   "Tôn trọng, trung thực, tuân thủ quy định (phiếu hành vi)",
+   "điểm / 5",
+   "4",
+   "Number",
+   "Manual",
+   "",
+   "Higher",
+   "N",
+   "Active"
+  ],
+  "hash": "e6104b57584a4e34"
+ },
+ {
+  "row": 28,
+  "key": "VB-04",
+  "cells": [
+   "VB-04",
+   "KRA-09",
+   "Punctuality",
+   "Tỷ lệ ngày đi làm đúng giờ",
+   "%",
+   "97",
+   "Percentage",
+   "Automation",
+   "Máy chấm công",
+   "Higher",
+   "N",
+   "Active"
+  ],
+  "hash": "4f81222776ccc9ab"
+ }
+]

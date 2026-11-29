@@ -1,0 +1,564 @@
+[
+ {
+  "row": 1,
+  "key": "Test Scenarios (gợi ý cho QC)",
+  "cells": [
+   "Test Scenarios (gợi ý cho QC)"
+  ],
+  "hash": "a8f661acd5d38ac6"
+ },
+ {
+  "row": 2,
+  "key": "Dùng đúng mã dữ liệu trong workbook này để Dev seed và QC kiểm thử.",
+  "cells": [
+   "Dùng đúng mã dữ liệu trong workbook này để Dev seed và QC kiểm thử."
+  ],
+  "hash": "02c9e0efedfbf277"
+ },
+ {
+  "row": 4,
+  "key": "ID",
+  "cells": [
+   "ID",
+   "Kịch bản",
+   "Sub-process",
+   "Dữ liệu",
+   "Các bước chính",
+   "Kết quả mong đợi"
+  ],
+  "hash": "51b52d8d55ad1981"
+ },
+ {
+  "row": 5,
+  "key": "TS-01",
+  "cells": [
+   "TS-01",
+   "Luồng chuẩn (happy path) cho một giáo viên",
+   "SP1 - SP8",
+   "EMP-022 (Cao Minh Quân), C01, Teacher; L1 = EMP-020 (Lâm Thị Thu)",
+   "Đi đủ 8 sub-process",
+   "Goal Sheet tới Published; điểm Year-End 7.758 → 2A; sau chuẩn hóa 2B"
+  ],
+  "hash": "3a409ca0324c4b4c"
+ },
+ {
+  "row": 6,
+  "key": "TS-02",
+  "cells": [
+   "TS-02",
+   "Luồng chuẩn cho nhân viên Non-Academic",
+   "SP3 - SP8",
+   "EMP-029 (La Thị Xuân), kế toán C01, TPL-NAS; L1 = EMP-028 (Thái Minh Đức)",
+   "Như TS-01; OPS-01 lấy từ helpdesk",
+   "Giao đúng TPL-NAS; L1 là Admin Manager, không phải Finance Controller"
+  ],
+  "hash": "a42a34bbce6886e1"
+ },
+ {
+  "row": 7,
+  "key": "TS-03",
+  "cells": [
+   "TS-03",
+   "Sinh default rubric khi tạo template",
+   "SP1",
+   "Tạo template mới với 3 KPI",
+   "Lưu template",
+   "Template có rubric chung Default; mỗi KPI line có rubric 10 mức Default lấy từ rubric chung; KRA không có rubric"
+  ],
+  "hash": "83b9e8387a429ee4"
+ },
+ {
+  "row": 8,
+  "key": "TS-04",
+  "cells": [
+   "TS-04",
+   "Customize rubric và Reset To Default từng phần",
+   "SP1",
+   "TPL-TCH, KPI ACA-01",
+   "Sửa description → lưu; Reset chỉ Achievement range; Reset cả hai",
+   "Status Customized; reset range giữ description đã sửa; reset cả hai về Default"
+  ],
+  "hash": "36a01a6a0e2efe86"
+ },
+ {
+  "row": 9,
+  "key": "TS-05",
+  "cells": [
+   "TS-05",
+   "Sửa rubric chung của template",
+   "SP1",
+   "TPL-AST",
+   "Sửa rubric chung: nới range, tắt 1A, lưu",
+   "ACA-02, COM-02, COM-03, VB-04 (còn Default) đổi theo; ACA-01, COM-01, VB-01, VB-02, VB-03 (đã sửa riêng) giữ nguyên; 1A không chọn được"
+  ],
+  "hash": "3807de2b5999ebb7"
+ },
+ {
+  "row": 10,
+  "key": "TS-06",
+  "cells": [
+   "TS-06",
+   "Trọng số chưa đủ 100% (2 tầng)",
+   "SP1, SP2",
+   "TPL-DRAFT (tổng KRA 80%); C04 sửa TPL-AST: tổng KPI trong KRA-03 = 110%",
+   "Corporate HR lưu Draft rồi bấm Publish; Campus HR C04 bấm gửi duyệt",
+   "Draft lưu được, Publish bị chặn; gửi duyệt bị chặn, không tạo yêu cầu, không lưu nháp; báo tổng KRA và tổng KPI của KRA chưa đủ"
+  ],
+  "hash": "bb8b67a813af7ce3"
+ },
+ {
+  "row": 11,
+  "key": "TS-07",
+  "cells": [
+   "TS-07",
+   "Yêu cầu bị từ chối rồi gửi lại",
+   "SP2",
+   "REQ-002, REQ-003 (C04, TPL-AST)",
+   "Từ chối kèm lý do → sửa → gửi lại → duyệt → Campus HR bấm Apply",
+   "REQ-002 Rejected có lý do; REQ-003 Approved, TPL-AST tại C04 = Approved, Campus HR C04 nhận thông báo Yêu cầu được duyệt; bấm Apply thì Applied, bản campus có hiệu lực và hệ thống giao mục tiêu"
+  ],
+  "hash": "ab38d9b6ac4a9ceb"
+ },
+ {
+  "row": 12,
+  "key": "TS-08",
+  "cells": [
+   "TS-08",
+   "Nhân viên bị trùng template / chưa có template",
+   "SP3 → SP1",
+   "Corporate HR thêm DES-SRT vào chức danh áp dụng của TPL-TCH (DES-SRT thuộc 2 template Published) và gỡ DES-AST khỏi TPL-AST (DES-AST không còn template); xét nhân viên DES-SRT của C03 và DES-AST của C05",
+   "Campus HR C03, C05 bấm Apply ở 2.2; hệ thống chạy Automatically Assign Goal; Campus HR C03 giao lại thủ công; để goal sheet của C05 ở Exception qua hết 31/07 rồi thử giao",
+   "Trùng → goal sheet Exception, Campus HR giao lại thủ công được; thiếu → goal sheet Exception, Corporate HR và Campus HR nhận thông báo; template của campus chưa Apply → chưa giao, menu 3 vẫn hiện người đó; sau 31/07 không giao được nữa, goal sheet giữ Exception và người đó không được đánh giá trong chu kỳ"
+  ],
+  "hash": "cd51b44378dca407"
+ },
+ {
+  "row": 13,
+  "key": "TS-09",
+  "cells": [
+   "TS-09",
+   "Mid-Year trao đổi bằng comment",
+   "SP5, SP6",
+   "C02: EMP-039 (Phan Trọng Nghĩa), L1 EMP-037 (Hoàng Gia Huy), Campus HR EMP-041 (Võ Phương Thảo)",
+   "L1 comment ở ACA-01 và một comment chung; nhân viên trả lời ở ACA-01; Campus HR comment chung; sau khi L1 Submit điểm Mid-Year, nhân viên comment tiếp; ngày 01/10/2026 thử comment",
+   "Comment lưu theo KPI hoặc chung, có người viết, role và thời điểm; không có nút Yes / No; status goal sheet không đổi khi comment; người còn lại nhận thông báo; từ 01/10 comment chỉ xem, không viết được"
+  ],
+  "hash": "2bd1a219d7885f1b"
+ },
+ {
+  "row": 14,
+  "key": "TS-10",
+  "cells": [
+   "TS-10",
+   "Hai ô achievement, Auto Rating On / Off, chọn khác mức gợi ý",
+   "SP7",
+   "EMP-022 (Cao Minh Quân), L1 EMP-020 (Lâm Thị Thu): COM-03 (Automation), COM-02 (Manual)",
+   "Nhân viên mở menu 6: COM-03 đã đồng bộ 36 giờ ở ô Achievement (Emp.), COM-02 nhập 95%; thử chọn mức khác mức gợi ý mà không ghi nhận xét; chọn mức theo gợi ý rồi Submit. L1 mở menu 5: COM-03 đã có 36 giờ, COM-02 điền sẵn 95%; L1 sửa COM-02 thành 90%, đổi 4A → 3B kèm nhận xét",
+   "Nhân viên: COM-03 gợi ý 1B, COM-02 gợi ý 3A; chọn khác mức gợi ý mà thiếu nhận xét thì bị chặn; trước publish ô Achievement (Manager) ghi \"Hiện sau khi công bố\". L1: COM-03 gợi ý 1B; COM-02 sau khi sửa gợi ý 4A, lưu mức 3B kèm nhận xét; điểm tính từ mức chọn, không từ achievement"
+  ],
+  "hash": "32a3702632916de6"
+ },
+ {
+  "row": 15,
+  "key": "TS-11",
+  "cells": [
+   "TS-11",
+   "Ranh giới range",
+   "SP7",
+   "Default rubric",
+   "Achievement đúng 100%, 100.5%, 130%",
+   "3A, 2B, 1A"
+  ],
+  "hash": "e78938b65f9a8a9d"
+ },
+ {
+  "row": 16,
+  "key": "TS-12",
+  "cells": [
+   "TS-12",
+   "Làm tròn và số lẻ",
+   "SP8",
+   "Sheet Sample_Calculation",
+   "Đổi mức self chọn và mức L1 chọn để điểm tổng = 7.49 và 7.50",
+   "7.49 → 2B, 7.50 → 2A; điểm tổng tính từ số lẻ, không từ KRA đã làm tròn"
+  ],
+  "hash": "a3544f78fc1d6f74"
+ },
+ {
+  "row": 17,
+  "key": "TS-13",
+  "cells": [
+   "TS-13",
+   "Calibration theo pool",
+   "SP8",
+   "Sheet Calibration_Pool",
+   "Xem gợi ý: pool C01 -15%, pool C04 +15%; áp dụng; xem bell curve và cảnh báo lệch guideline của từng pool trên Calibration Board, của cả chu kỳ ở Overview và D7; lọc Academic / Non-Academic",
+   "Điểm sau = điểm × (1 + mức); KPI không đổi; cảnh báo ghi kèm số người lệch và tính trên nhóm đang xem: cả chu kỳ trước chuẩn hóa lệch quá 5 điểm phần trăm ở 2B (+18.23), 3A (-11.37), 4A (-5.02), sau khi áp mức gợi ý cho 5 pool không còn mức nào; từng pool trước và sau đều còn mức lệch (pool C02 - C05 có 6 người, một người = 16.7%); cảnh báo không chặn publish; lọc category không đổi mức gợi ý của pool"
+  ],
+  "hash": "9378c510bc3f162c"
+ },
+ {
+  "row": 18,
+  "key": "TS-14",
+  "cells": [
+   "TS-14",
+   "Chuẩn hóa nhiều vòng và chỉnh riêng một người",
+   "SP8",
+   "Pool C01; EMP-022 (Cao Minh Quân)",
+   "Vòng 1 -5% → vòng 2 -10%; chỉnh riêng 1 người về 0% kèm lý do",
+   "Vòng 2 tính từ điểm trước chuẩn hóa; mức theo người ghi đè; thiếu lý do thì chặn"
+  ],
+  "hash": "fd2241a83d0f312a"
+ },
+ {
+  "row": 19,
+  "key": "TS-15",
+  "cells": [
+   "TS-15",
+   "No Change",
+   "SP8",
+   "Pool C02 (gợi ý 0%)",
+   "Chọn No Change rồi publish",
+   "Điểm sau = điểm trước; vẫn ghi Normalization Record mức 0%"
+  ],
+  "hash": "2d762b1ee139f490"
+ },
+ {
+  "row": 20,
+  "key": "TS-16",
+  "cells": [
+   "TS-16",
+   "Org chart và phân quyền Corporate HR",
+   "Nền",
+   "Sheet Employee, User_Account",
+   "Corporate HR phụ trách C02 mở dữ liệu C04; nhân viên không có tài khoản đăng nhập",
+   "Corporate HR xem được C04; người không có tài khoản không đăng nhập được"
+  ],
+  "hash": "66a3a4a6cd397ab8"
+ },
+ {
+  "row": 21,
+  "key": "TS-17",
+  "cells": [
+   "TS-17",
+   "Điểm Year-End gồm self và L1",
+   "SP7, SP8",
+   "Sheet Sample_Calculation",
+   "Đổi mức self của ACA-01 từ 1B xuống 2A; đổi tỷ lệ self sang 0%",
+   "Điểm KPI Year-End = 0.3 × S + 0.7 × L; mặc định Year-End 7.758; self 0% thì Year-End = điểm L1 tổng 7.62"
+  ],
+  "hash": "b448218a991986db"
+ },
+ {
+  "row": 22,
+  "key": "TS-18",
+  "cells": [
+   "TS-18",
+   "Thiếu self rating Year-End",
+   "SP7",
+   "EMP-022 (Cao Minh Quân); Campus HR EMP-027 (Quách Thị Phương), EMP-074 (Tạ Thị Ngọc Ánh); Corporate HR EMP-004 (Phạm Đức Long)",
+   "Gia hạn tới 04/11 kèm lý do, rồi gia hạn tiếp tới 06/11; thử gia hạn tới 09/11; Campus HR thử gia hạn goal sheet của chính mình và của Campus HR thứ hai của C01 (EMP-074), rồi Corporate HR gia hạn hai goal sheet đó; để hết hạn không Submit (đã lưu nháp); hạn đã qua thì thử gia hạn lần nữa",
+   "Gia hạn hai lần được vì tổng không quá 5 ngày làm việc (số ngày tối đa của POL-2026); không cho gia hạn quá số ngày đó; Campus HR không gia hạn được goal sheet của chính mình và của Campus HR khác, Corporate HR gia hạn được; hạn đã qua thì không gia hạn được; hết hạn: khóa, status YE Self-Missing, self = 5B, cờ Thiếu self-rating; Year-End = 5.634 → 3A; ô Achievement (Manager) để trống cho L1 nhập; điểm này vẫn tính vào điểm trung bình pool C01 khi chuẩn hóa"
+  ],
+  "hash": "d9210684cea46582"
+ },
+ {
+  "row": 23,
+  "key": "TS-19",
+  "cells": [
+   "TS-19",
+   "Nhập trọng số khi thêm KRA - KPI vào template",
+   "SP1",
+   "Template mới; KPI OPS-03",
+   "Thêm KRA-07 không nhập trọng số; thêm OPS-03 vào KRA-07 không nhập trọng số; tạo KPI mới ngay trong template",
+   "Bắt buộc nhập trọng số (cho phép 0%); trọng số hiệu lực tự tính; KPI mới xuất hiện trong library không kèm trọng số"
+  ],
+  "hash": "d85fcbb50c3862c7"
+ },
+ {
+  "row": 24,
+  "key": "TS-20",
+  "cells": [
+   "TS-20",
+   "Dashboard theo phạm vi dữ liệu",
+   "Tất cả",
+   "Campus HR C02 EMP-041 (Võ Phương Thảo); L1 EMP-020 (Lâm Thị Thu); Employee EMP-022 (Cao Minh Quân)",
+   "Mở Overview; từ thẻ, biểu đồ và danh sách \"Tất cả báo cáo\" mở trang D1, D5, D7 bằng từng tài khoản trước và sau publish; ở D7, D9 đổi ô chọn chu kỳ sang 2025",
+   "Thanh menu của Dashboard chỉ có Overview, các trang D1 - D10 mở từ Overview; D7 so sánh được chu kỳ 2025 (đã Closed) với 2026, D9 có final rating của 2025; Campus HR chỉ thấy C02; L1 chỉ thấy team; Employee không mở được D5; trước publish D7 của Campus HR và L1 chỉ có phân bố trước chuẩn hóa"
+  ],
+  "hash": "17f485f477b52af7"
+ },
+ {
+  "row": 25,
+  "key": "TS-21",
+  "cells": [
+   "TS-21",
+   "Appraisal Policy và kích hoạt chu kỳ",
+   "SP2, SP7",
+   "Corporate HR EMP-011 (Bùi Thị Thảo); Campus HR C01 EMP-027 (Quách Thị Phương); POL-2025 (20 : 80), POL-2026",
+   "Campus HR clone CYC-2025 thành CYC-2026 và kích hoạt; thử kích hoạt chu kỳ 2028 (chưa có policy); Corporate HR sửa số ngày khóa sau khi đã giao mục tiêu; Campus HR sửa ngày mở Mid-Year sau khi đã giao mục tiêu; sửa tỷ lệ trước và sau 01/10; thử tắt POL-2026",
+   "Kích hoạt CYC-2026 chốt POL-2026 (30 : 70), chu kỳ chỉ hiện tham số chỉ đọc; chu kỳ 2028 không kích hoạt được, Corporate HR nhận thông báo; số ngày khóa và ngày mở Mid-Year đã khóa; tỷ lệ sửa được trước 01/10 (ghi lý do, version mới), sau 01/10 bị khóa; toggle tắt bị chặn"
+  ],
+  "hash": "a6de9d626e5e197f"
+ },
+ {
+  "row": 26,
+  "key": "TS-22",
+  "cells": [
+   "TS-22",
+   "Quyền xem trong lúc chuẩn hóa",
+   "SP8",
+   "Pool C01; Campus HR C01 EMP-027 (Quách Thị Phương); L1 EMP-020 (Lâm Thị Thu); Employee EMP-022 (Cao Minh Quân)",
+   "Corporate HR thử -15% cho pool (chưa publish); mở D7, D9, D10 bằng 3 tài khoản kia; L1 thử sửa rating đã Submit",
+   "Campus HR, L1 thấy điểm Year-End 7.758 (2A), không thấy 2B hay mức %; Employee chưa thấy điểm L1; L1 không sửa được; sau publish cả 3 thấy 2B; Employee thấy thêm ghi chú \"đã điều chỉnh khi chuẩn hóa\" và số ở ô Achievement (Manager)"
+  ],
+  "hash": "01e29e2f6ea16b63"
+ },
+ {
+  "row": 27,
+  "key": "TS-23",
+  "cells": [
+   "TS-23",
+   "Policy trùng campus",
+   "SP2",
+   "Corporate HR EMP-011 (Bùi Thị Thảo); POL-2026 Active (5 campus); POL-2027, POL-2027-C05",
+   "Clone POL-2026 rồi bật bản clone; bật POL-2027 và POL-2027-C05; sửa POL-2027 thêm C05 rồi lưu",
+   "Bật bản clone bị chặn, báo trùng C01 - C05 với POL-2026; POL-2027 và POL-2027-C05 bật được (không trùng campus); lưu POL-2027 có C05 bị chặn vì trùng POL-2027-C05"
+  ],
+  "hash": "a5a5cbd757ee7178"
+ },
+ {
+  "row": 28,
+  "key": "TS-24",
+  "cells": [
+   "TS-24",
+   "Revoke template đang có yêu cầu chờ duyệt",
+   "SP1, SP2",
+   "Corporate HR EMP-011 (Bùi Thị Thảo); TPL-TCH; REQ-005 của C03 đang chờ (dựng trạng thái ngày 25/04/2026, trước ngày khóa)",
+   "Revoke TPL-TCH; Campus HR C01 thử Apply cho người mới và thử gửi duyệt; Corporate HR thử xóa TPL-TCH; sửa rubric ACA-02 rồi Publish",
+   "REQ-005 thành Withdrawn, lý do \"Corporate HR đã revoke template\", Campus HR C03 có thông báo; C01 - C05 đều thấy Revoked, không Apply, không gửi được; goal sheet đã giao giữ nguyên; xóa bị chặn (đã có goal sheet được Submit); Publish thành v2, mọi campus về New"
+  ],
+  "hash": "ab89ee41e1812230"
+ },
+ {
+  "row": 29,
+  "key": "TS-25",
+  "cells": [
+   "TS-25",
+   "Xóa template Revoked chưa có dữ liệu",
+   "SP1",
+   "TPL-DRAFT sau khi sửa trọng số KRA đủ 100%",
+   "Publish TPL-DRAFT; Revoke ngay khi chưa giao cho ai; bấm Xóa",
+   "Publish được khi đủ điều kiện; xóa được vì chưa có nhân viên nào Submit goal từ template"
+  ],
+  "hash": "8db6dc8aae2d3124"
+ },
+ {
+  "row": 30,
+  "key": "TS-26",
+  "cells": [
+   "TS-26",
+   "Version mới: icon thay đổi, Theo / Giữ",
+   "SP2",
+   "TPL-TCH v2 (sau TS-24, đổi rubric ACA-02); C01 (Applied), C02 (Applied, rubric COM-01 riêng)",
+   "C01 mở TPL-TCH, chọn Theo; C02 chọn Theo ở ACA-02; thử trường hợp v2 cũng đổi rubric COM-01 và C02 chọn Giữ",
+   "Chỉ item ACA-02 có icon; C01, C02 bấm Apply thành Applied (C02 giữ rubric COM-01 riêng), không cần duyệt; khi C02 Giữ COM-01 mà v2 đã đổi COM-01 thì phải gửi duyệt (Waiting Approval), bản đang dùng vẫn có hiệu lực"
+  ],
+  "hash": "d31e783b92660506"
+ },
+ {
+  "row": 31,
+  "key": "TS-27",
+  "cells": [
+   "TS-27",
+   "Cửa sổ điều chỉnh: áp lại cho mọi nhân viên",
+   "SP2 - SP4",
+   "C01, TPL-NAS (8 nhân viên được đánh giá; dựng trạng thái 15/03/2026: một số người đã Submit goal, số còn lại chưa); ngày khóa 02/05/2026; POL-2026 (khóa 30 ngày, Submit lại 7 ngày)",
+   "Corporate HR publish TPL-NAS v2 (sửa description rubric OPS-01); Campus HR C01 chọn Theo, bấm Apply ngày 15/03; C02 gửi yêu cầu giữ rubric OPS-01 cũ ngày 25/04 và để chờ tới 02/05/2026; C03 thử Apply và thử gửi duyệt ngày 02/05/2026",
+   "C01 không cần duyệt, hệ thống báo trước số người phải Submit lại; cả 8 goal sheet TPL-NAS của C01 về Assigned (kể cả người đã Submit), thấy New / Old ở OPS-01, hạn Submit lại 22/03/2026; yêu cầu của C02 bị hệ thống tự Rejected ngày 02/05/2026, lý do tự điền; C03 bị chặn, bản đang dùng giữ v1 tới khi CYC-2026 Closed"
+  ],
+  "hash": "0ec085424d167b73"
+ },
+ {
+  "row": 32,
+  "key": "TS-28",
+  "cells": [
+   "TS-28",
+   "Trao đổi Year-End L1 ↔ HR",
+   "SP7, SP8",
+   "EMP-022 (Cao Minh Quân); L1 EMP-020 (Lâm Thị Thu); Campus HR C01 EMP-027 (Quách Thị Phương)",
+   "L1 nhận xét COM-02 rồi Submit; Campus HR hỏi về COM-02; L1 trả lời; L1 thử sửa mức COM-02; Employee mở tab Year-End trước và sau publish",
+   "L1 không sửa được rating sau Submit; trước publish Employee không thấy nhận xét và trao đổi; sau publish thấy nhận xét của L1 ở COM-02, không thấy đoạn trao đổi L1 ↔ HR"
+  ],
+  "hash": "e541b017092b5e6b"
+ },
+ {
+  "row": 33,
+  "key": "TS-29",
+  "cells": [
+   "TS-29",
+   "Khóa thuộc tính KPI",
+   "SP1",
+   "ACA-01 (đang nằm trong 4 template Published)",
+   "Corporate HR sửa target ACA-01 từ 80 lên 85; thử Inactive ACA-01; Campus HR mở ACA-01; Corporate HR tạo KPI mới cách đo Number, chọn Cộng dồn trong năm = Y rồi lưu; Corporate HR tạo KPI mới cách đo Number, chiều tốt Lower rồi lưu",
+   "Sửa target và Inactive bị chặn, hệ thống liệt kê template đang dùng; Campus HR chỉ xem, không có ô sửa; KPI Number với Cộng dồn trong năm = Y bị chặn khi lưu (chỉ KPI Percentage được cộng dồn); KPI Number với chiều tốt Lower bị chặn khi lưu (chỉ KPI Percentage được chiều Lower)"
+  ],
+  "hash": "9180ac3ff2a5e838"
+ },
+ {
+  "row": 34,
+  "key": "TS-30",
+  "cells": [
+   "TS-30",
+   "Kiểm tra field của Appraisal Policy",
+   "SP2",
+   "POL-2027 (Inactive)",
+   "Đặt Submit lại = 30 ngày khi khóa = 30 ngày; đặt tỷ lệ self 105%; đặt khóa = 0; để trống hạn chấm tối đa của L1",
+   "Cả bốn bị chặn khi lưu: Submit lại phải nhỏ hơn số ngày khóa; tỷ lệ 0 - 100; số ngày khóa ít nhất 1; hạn chấm tối đa của L1 bắt buộc"
+  ],
+  "hash": "34d4d2026f87cbd6"
+ },
+ {
+  "row": 35,
+  "key": "TS-31",
+  "cells": [
+   "TS-31",
+   "Mid-Year trễ hạn và hệ thống tự đóng",
+   "SP5, SP6",
+   "C02: EMP-038 (Huỳnh Minh Châu), EMP-040 (Vũ Thùy Dung); L1 EMP-037 (Hoàng Gia Huy); C03: EMP-048 (Lý Nhật Minh) (dựng trạng thái còn Assigned, chưa nộp mục tiêu)",
+   "EMP-038 không tự đánh giá Mid-Year; EMP-040 tự đánh giá ngày 25/07 (sau hạn 20/06), L1 chấm ngày 30/07 (sau hạn 15/07); EMP-048 vẫn chưa nộp mục tiêu; qua hết 31/07; ngày 01/10 mở Year-End",
+   "Hệ thống nhắc theo lịch ở menu 8.4; EMP-040 và L1 vẫn Submit được trước 31/07; ngày 01/08 cả hai goal sheet sang MY Completed: EMP-038 có cờ \"Mid-Year chưa hoàn tất\" (thiếu self và L1 rating), EMP-040 không có cờ; EMP-048 (Assigned): hệ thống nộp mục tiêu thay (đúng mục tiêu đang được giao, người nộp ghi \"Hệ thống nộp thay\") rồi sang MY Completed, có cờ; không ai sửa được rating Mid-Year; comment vẫn viết được tới 30/09; 01/10 cả hai tự đánh giá Year-End bình thường"
+  ],
+  "hash": "32c8b9b9970ea4db"
+ },
+ {
+  "row": 36,
+  "key": "TS-32",
+  "cells": [
+   "TS-32",
+   "L1 chấm Year-End trễ và quá hạn tối đa",
+   "SP7, SP8",
+   "C04: L1 EMP-056 (Lưu Thị Oanh), 3 giáo viên EMP-057, EMP-058, EMP-059; POL-2026 (hạn chấm tối đa của L1: 15/12/2026)",
+   "L1 chưa chấm tới 30/11; ngày 10/12 L1 Submit EMP-057 và EMP-058; để EMP-059 tới hết 15/12/2026; Corporate HR thử publish pool C04 ngày 12/12 và ngày 16/12",
+   "Từ 01/12 hệ thống nhắc L1 và báo Campus HR C04 theo lịch ở menu 8.4; 2 người Submit ngày 10/12 vào board pool C04 ở Pre-Normalized, mức gợi ý tính lại (pool đã có mức thì 2 người này không tự nhận mức của pool, Corporate HR áp mức kèm lý do rồi mới publish được); ngày 16/12 EMP-059 sang YE Manager-Missing (cờ \"Thiếu L1 rating\"), L1 không chấm được nữa, người đó không có final rating; publish pool C04 ngày 12/12 bị chặn (còn người chưa có L1 rating, chưa qua hạn tối đa), ngày 16/12 publish được; sau publish người đó thấy \"Chưa có kết quả: thiếu L1 rating\" ở menu 6"
+  ],
+  "hash": "3b60ec7bc1f081af"
+ },
+ {
+  "row": 37,
+  "key": "TS-33",
+  "cells": [
+   "TS-33",
+   "L1 nghỉ việc: backup resource làm thay, rồi có người thay",
+   "SP5 - SP7, Nền",
+   "C02: L1 EMP-037 (Hoàng Gia Huy) (L1 của EMP-038, EMP-039, EMP-040); backup resource EMP-036 (Phạm Văn Toàn); dựng trạng thái 05/11/2026 (Year-End, L1 chưa chấm, đã chấm dở 1 người); goal sheet của chính L1 cũ ngoài phạm vi kiểm thử",
+   "HRMS chuyển L1 sang Inactive (Reports To của 3 giáo viên chưa đổi); backup mở menu 5, làm tiếp bản chấm dở và Submit 2 người; HRMS đổi Reports To của 3 giáo viên sang Coordinator mới (hồ sơ từ onboarding, có tài khoản); Coordinator mới mở menu 5; bấm vào ô vị trí trống, backup và Coordinator mới trên org chart. Biến thể: HRMS chuyển EMP-002 (backup của 5 Principal) sang Inactive, rồi chuyển Principal C02 EMP-036 (L1 của EMP-037, EMP-041, EMP-076; backup EMP-002) sang Inactive",
+   "Backup thấy 3 giáo viên với nhãn \"Làm thay cho\" L1 cũ, thấy bản chấm dở và Submit được; rating lưu người Submit là backup; tài khoản của L1 cũ tự Locked; trước khi có người thay, org chart không hiện L1 cũ, vị trí đó ghi \"Vị trí trống · Backup đang làm thay\" kèm tên backup; khi Reports To đổi: org chart hiện Coordinator mới ở vị trí đó, backup thôi thấy 3 giáo viên ở menu 5, Coordinator mới thấy cả 3 và chấm người còn lại; 2 rating đã Submit giữ nguyên; panel thông tin trên org chart hiện backup resource của từng người; biến thể: backup EMP-002 đã nghỉ (tài khoản Locked) nên không ai làm thay được 3 goal sheet của người báo cáo cho EMP-036; D1 hiện \"chưa có người chấm\""
+  ],
+  "hash": "f718a6fe7c7946c1"
+ },
+ {
+  "row": 38,
+  "key": "TS-34",
+  "cells": [
+   "TS-34",
+   "Tải tài liệu lên KPI",
+   "SP5 - SP7",
+   "EMP-022 (Cao Minh Quân); L1 EMP-020 (Lâm Thị Thu); Campus HR C01 EMP-027 (Quách Thị Phương); file PDF 1 MB, file PDF 6 MB, file .exe",
+   "Nhân viên mở menu 6, tab Year-End: tải file PDF 1 MB lên ACA-01; thử tải file 6 MB, file .exe và file thứ 6 trên cùng KPI; xóa một file; Submit khi KPI khác không có file; thử thêm / xóa file sau Submit. L1 mở menu 5: xem và tải về file của nhân viên, tải một file lên ACA-01, Submit, thử xóa file. Campus HR mở goal sheet ở menu 3. Nhân viên mở lại tab Year-End trước và sau publish",
+   "Tải được file đúng loại, tối đa 5 MB, mỗi bên tối đa 5 file mỗi KPI mỗi đợt; file sai loại, quá dung lượng hoặc quá số lượng bị chặn kèm lý do; không có file vẫn Submit được; sau Submit (hoặc quá hạn) bên đó không thêm / xóa được; L1 và Campus HR thấy file của nhân viên từ lúc nhân viên Submit; Campus HR thấy file của L1 từ lúc L1 Submit; nhân viên chỉ thấy file của L1 sau publish; điểm không đổi"
+  ],
+  "hash": "828d389deaa9d417"
+ },
+ {
+  "row": 39,
+  "key": "TS-35",
+  "cells": [
+   "TS-35",
+   "Nhân viên vào giữa chu kỳ và nhân viên nghỉ việc",
+   "SP3 - SP8, Nền",
+   "Dựng 2 hồ sơ HRMS minh họa (không có trong dữ liệu mẫu), chức danh Teacher ở C03, có tài khoản: giáo viên A vào ngày 15/06/2026, giáo viên B vào ngày 05/08/2026; EMP-048 (Lý Nhật Minh) đã có L1 rating Year-End, pool C03 chưa publish",
+   "HRMS đưa hồ sơ A vào PMS ngày 15/06; A mở menu 3, Submit mục tiêu ngày 20/06, tự đánh giá Mid-Year, L1 chấm; HRMS đưa hồ sơ B vào ngày 05/08; tới Year-End A tự đánh giá, L1 chấm; ngày 10/12 HRMS chuyển EMP-048 sang Inactive; Corporate HR mở board pool C03 rồi publish",
+   "A được giao goal sheet theo bản đang dùng của C03, hạn nhắc nộp mục tiêu 22/06; Mid-Year và Year-End làm như mọi người; A vào pool C03 và có final rating. B không có goal sheet 2026 (menu 3 không có dòng của B), không được rating. EMP-048 ra khỏi pool C03, mức gợi ý tính lại, goal sheet giữ status lúc nghỉ, không có final rating, tài khoản tự Locked"
+  ],
+  "hash": "0eacbe872d434b32"
+ },
+ {
+  "row": 40,
+  "key": "TS-36",
+  "cells": [
+   "TS-36",
+   "Gợi ý mức Mid-Year cho KPI cộng dồn",
+   "SP5, SP6",
+   "EMP-022 (Cao Minh Quân), L1 EMP-020 (Lâm Thị Thu): COM-03 (cộng dồn trong năm, Automation, target 30 giờ), ACA-01 (không cộng dồn, target 80)",
+   "Mid-Year: LMS đồng bộ 15 giờ cho COM-03, nhân viên nhập 80 cho ACA-01 rồi Submit tự đánh giá; L1 mở menu 5 và sửa ô Achievement (Manager) của COM-03 thành 12 giờ; sang Year-End COM-03 có 36 giờ",
+   "COM-03 của nhân viên: \"Tiến độ giữa năm 100% · Đạt mốc giữa năm · Cả năm: 15 / 30 giờ (50%)\", gợi ý 3A; COM-03 của L1 (12 giờ): 80%, nhãn \"Chưa đạt mốc giữa năm\", gợi ý 4B; ACA-01 so với target cả năm: 100%, gợi ý 3A, không có nhãn mốc giữa năm; Year-End COM-03 so với target cả năm: 36 giờ = 120%, gợi ý 1B"
+  ],
+  "hash": "1cda484d8e9214c8"
+ },
+ {
+  "row": 41,
+  "key": "TS-37",
+  "cells": [
+   "TS-37",
+   "Goal sheet của Campus HR khác cùng campus",
+   "SP3 - SP8",
+   "C01 có 3 Campus HR: EMP-027 (Quách Thị Phương), EMP-074 (Tạ Thị Ngọc Ánh), EMP-075 (Lưu Thị Thanh Tuyền); L1 của cả 3 người là EMP-017 (Đinh Thị Kim). CYC-2026, pool C01 có 19 người",
+   "(1) Sau khi giao mục tiêu: EMP-027 mở menu 3. (2) Year-End, L1 đã Submit rating của EMP-075 (điểm trước chuẩn hóa 8.10): EMP-027 mở thẳng đường dẫn goal sheet của EMP-075 và thử viết trao đổi Year-End; Corporate HR mở goal sheet đó và viết trao đổi Year-End với L1. (3) EMP-027 và Corporate HR mở Dashboard, thẻ \"% đã tự đánh giá Year-End\" của C01",
+   "(1) Danh sách của EMP-027 không có goal sheet của EMP-074, EMP-075; goal sheet của chính EMP-027 chỉ mở được với quyền Employee. (2) EMP-027 bị chặn, không thấy 8.10 (2A), không viết được; Corporate HR thấy 8.10 (2A) và viết được. (3) Thẻ của Campus HR tính trên 16 người (không tính 3 Campus HR), của Corporate HR tính trên 19 người"
+  ],
+  "hash": "b3f12cfbace30f59"
+ },
+ {
+  "row": 42,
+  "key": "TS-38",
+  "cells": [
+   "TS-38",
+   "Template chỉ áp cho một số campus",
+   "SP1, SP2",
+   "Corporate HR EMP-004 (Phạm Đức Long); TPL-DRAFT (Cơ sở áp dụng C01, C03) sau khi sửa trọng số KRA đủ 100%; Campus HR C01 EMP-027 (Quách Thị Phương), Campus HR C02 EMP-041 (Võ Phương Thảo)",
+   "Corporate HR bỏ trống Cơ sở áp dụng rồi bấm Publish; chọn lại C01, C03 rồi Publish; Campus HR C01 và Campus HR C02 mở menu 2.2",
+   "Bỏ trống Cơ sở áp dụng thì Publish bị chặn; Publish được với C01, C03: chỉ C01, C03 nhận status New; Campus HR C01 thấy TPL-DRAFT, Campus HR C02 không thấy; Corporate HR thấy cả 8 template"
+  ],
+  "hash": "c0cf1646500208f1"
+ },
+ {
+  "row": 43,
+  "key": "TS-39",
+  "cells": [
+   "TS-39",
+   "Tab Yêu cầu sửa đổi và History",
+   "SP2",
+   "Ngày 25/04/2026: REQ-001 (C02, TPL-TCH, Approved), REQ-002 (C04, TPL-AST, Rejected), REQ-003 (C04, TPL-AST, Approved), REQ-004 (C05, TPL-NAS, Withdrawn), REQ-005 (C03, TPL-TCH, Waiting Approval)",
+   "Corporate HR EMP-011 (Bùi Thị Thảo) mở tab Yêu cầu sửa đổi rồi mở REQ-005; Campus HR C04 EMP-060 (Thái Ngọc Hân) mở tab Yêu cầu sửa đổi; Corporate HR và Campus HR C02 EMP-041 (Võ Phương Thảo) mở tab History của TPL-TCH",
+   "Corporate HR: số trên tab là 1 (chỉ TPL-TCH có yêu cầu chờ); 3 dòng template TPL-TCH (REQ-001, REQ-005), TPL-AST (REQ-002, REQ-003), TPL-NAS (REQ-004); REQ-005 hiện cả TPL-TCH, phần đổi ở KRA-01 (thêm ACA-05, trọng số ACA-01, ACA-02) có New / Old. Campus HR C04: chỉ TPL-AST với REQ-002, REQ-003, số trên tab là 0. History TPL-TCH: Corporate HR thấy dòng publish v1, không có yêu cầu; Campus HR C02 thấy dòng nhận v1, dòng REQ-001 được duyệt (10/01/2026) và dòng Apply bản đã duyệt (14/01/2026)"
+  ],
+  "hash": "326cf5e213365fba"
+ },
+ {
+  "row": 44,
+  "key": "TS-40",
+  "cells": [
+   "TS-40",
+   "Chu kỳ mới: template ở campus về New, mang sang bản campus",
+   "SP2",
+   "POL-2027 Active cho C02; năm 2026 TPL-TCH ở C02 Applied (v1 + rubric COM-01 riêng, REQ-001)",
+   "Campus HR C02 kích hoạt CYC-2027; mở 2.2, chọn chu kỳ 2027, mở TPL-TCH, bấm Apply; chọn lại chu kỳ 2026",
+   "Kích hoạt xong mọi template Published áp cho C02 là New trong CYC-2027; TPL-TCH mang sẵn v1 + rubric COM-01; Apply không cần duyệt, thành Applied, hệ thống giao goal sheet 2027 cho giáo viên C02; chu kỳ 2026 vẫn thấy TPL-TCH Applied (chỉ xem)"
+  ],
+  "hash": "4a8a7177cea23c73"
+ },
+ {
+  "row": 45,
+  "key": "TS-41",
+  "cells": [
+   "TS-41",
+   "Campus quên Apply một template: nhắc, rồi Apply lần đầu sau ngày khóa",
+   "SP2 - SP3",
+   "7 template Published 05/01/2026; 14/01 Campus HR C03 Apply mọi template trừ TPL-NAS (2 nhân viên TPL-NAS của C03 chưa được giao)",
+   "Đẩy ngày tới 25/02/2026, Campus HR C03 mở chuông và 2.2; đẩy ngày tới 10/05/2026 (sau ngày khóa 02/05), mở TPL-NAS bấm Apply; mở menu 3",
+   "25/02: Campus HR C03 nhận thông báo Nhắc Apply template (TPL-NAS: 2 nhân viên), 2.2 có dải báo \"TPL-NAS chưa Apply: 2 nhân viên chưa được giao\". 10/05: TPL-NAS vẫn Apply được (lần đầu), thành Applied; 2 nhân viên có goal sheet, hạn nộp 17/05; menu 3 không còn dòng Chưa giao"
+  ],
+  "hash": "f372baf0e57d0e15"
+ }
+]
