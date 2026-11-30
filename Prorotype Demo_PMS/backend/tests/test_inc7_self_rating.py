@@ -156,3 +156,10 @@ def test_year_end_sync_keeps_typed_and_submitted_boxes(client, db):
     rate_self(client, me)
     assert feed(client, me, GS_022, 'COM-03', 33)['self'] == 0                  # submitted: the employee box is closed
     assert lines(db, sheet(db, 'EMP-022'))['COM-03'].ye_self_achievement == 25
+
+
+def test_year_end_statuses_are_not_abbreviated_on_screen():
+    """INC-7a (like decision 0027 B2 for "MY"): the screen never shows "YE"; the data keeps the names of statuses.yaml."""
+    from app.core.status_label import label
+    assert [label(s) for s in ('YE Self-Rated', 'YE Self-Missing', 'YE Manager-Rated', 'YE Manager-Missing')] == [
+        'Year-End Self Rated', 'Year-End Self Missing', 'Year-End Manager Rated', 'Year-End Manager Missing']

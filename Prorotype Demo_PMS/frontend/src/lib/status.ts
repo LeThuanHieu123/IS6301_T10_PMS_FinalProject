@@ -15,6 +15,8 @@ const TONE: Record<string, Tone> = {
  *  text changes. "Mid-Year Completed" keeps Mid-Year so it is never read as the whole year being done. */
 export const STATUS_LABEL: Record<string, string> = {
   'MY Self-Rated': 'Self Rated', 'MY Manager-Rated': 'Manager Rated', 'MY Completed': 'Mid-Year Completed',
+  'YE Self-Rated': 'Year-End Self Rated', 'YE Self-Missing': 'Year-End Self Missing',
+  'YE Manager-Rated': 'Year-End Manager Rated', 'YE Manager-Missing': 'Year-End Manager Missing',   // INC-7a: no "YE" either
 }
 export const statusLabel = (status: string) => STATUS_LABEL[status] ?? status
 

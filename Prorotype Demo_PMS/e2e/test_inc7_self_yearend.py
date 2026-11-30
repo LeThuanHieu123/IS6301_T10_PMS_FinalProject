@@ -48,7 +48,7 @@ def test_ts10_1_employee_self_rates_year_end(page: Page, login):
     expect(page.get_by_text('Đã lưu nháp COM-02')).to_be_visible()
     d.get_by_role('button', name='Hủy').click()
     submit(page, 'Submit tự đánh giá Year-End')
-    expect(page.locator('main').get_by_text('YE Self-Rated', exact=True).first).to_be_visible()
+    expect(page.locator('main').get_by_text('Year-End Self Rated', exact=True).first).to_be_visible()
     expect(page.get_by_role('button', name='Submit tự đánh giá Year-End')).to_have_count(0)        # locked (DR-11)
 
 
