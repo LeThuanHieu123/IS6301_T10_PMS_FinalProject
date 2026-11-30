@@ -10,6 +10,7 @@
 /Prorotype Demo_PMS/frontend/web-demo/out/
 
 # --- Thư viện, bản build, cache (cài / sinh lại được) ---
+/Prorotype Demo_PMS/.env
 node_modules/
 .venv/
 venv/

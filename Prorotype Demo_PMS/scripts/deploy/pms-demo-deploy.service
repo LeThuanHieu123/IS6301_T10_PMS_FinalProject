@@ -1,0 +1,13 @@
+[Unit]
+Description=Deploy PMS demo from origin/main
+
+[Service]
+Type=oneshot
+Environment="PMS_DEPLOY_CHECKOUT=%h/.local/share/pms-demo/checkout"
+Environment="PMS_DEPLOY_ENV_FILE=%h/.config/pms-demo-compose.env"
+EnvironmentFile=-%h/.config/pms-demo-deploy.env
+StateDirectory=pms-demo-deploy
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/bin/bash "%h/.local/lib/pms-demo/deploy.sh"
+TimeoutStartSec=30min
