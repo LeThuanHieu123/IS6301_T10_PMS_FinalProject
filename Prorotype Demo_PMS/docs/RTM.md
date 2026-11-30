@@ -422,7 +422,7 @@
 | VIS-1 | INC-6 | Comment Mid-Year (chung và trên từng KPI), trả lời và cảm xúc / CHR: Xem, viết tới khi mở Year-End,  | backend/tests/test_inc6_comments.py, backend/tests/test_inc6_cr025_block.py, backend/tests/test_inc6_cr025_reactions.py, backend/tests/test_inc6_cr025_replies.py, backend/tests/test_inc6_cr026_files.py, backend/tests/test_inc6_cr026_replies.py |
 | VIS-2 | INC-7 | Self rating Year-End đã Submit / CHR: Xem, CAHR: Xem, L1: Xem, EMP: Xem (cả bản nháp) | backend/tests/test_inc7_self_view_files.py |
 | VIS-3 | INC-7 | L1 rating đang đánh giá dở (chưa Submit) / CHR: Không, CAHR: Không, L1: Xem, sửa (người đang đánh gi | backend/tests/test_inc7_l1_view_talk.py |
-| VIS-4 | INC-7 | L1 rating đã Submit, điểm L1 tổng, điểm Year-End trước chuẩn hóa (30 : 70) / CHR: Xem, CAHR: Xem, bấ | backend/tests/test_inc7_l1_late_backup.py, backend/tests/test_inc7_l1_rating.py, backend/tests/test_inc7_l1_view_talk.py |
+| VIS-4 | INC-7 | L1 rating đã Submit, điểm L1 tổng, điểm Year-End trước chuẩn hóa (30 : 70) / CHR: Xem, CAHR: Xem, bấ | backend/tests/test_inc7_l1_rating.py, backend/tests/test_inc7_l1_view_talk.py |
 | VIS-5 | INC-7 | Nhận xét của L1 trên từng KPI (Year-End) / CHR: Xem khi L1 Submit, CAHR: Xem khi L1 Submit, L1: Viết | backend/tests/test_inc7_l1_view_talk.py |
 | VIS-6 | INC-7 | Trao đổi Year-End nội bộ L1 ↔ HR / CHR: Xem, viết, CAHR: Xem, viết, L1: Xem, viết, EMP: Không bao gi | backend/tests/test_inc7_l1_view_talk.py |
 | VIS-7 | INC-8 | Đang chuẩn hóa: mức % pool / từng người, mức gợi ý, Post Norm, phân bố sau chuẩn hóa / CHR: Xem, sửa | - |

@@ -24,10 +24,12 @@ from inc7b_helpers import (
 )
 from sqlalchemy import func, select
 
+from app.core.roles import campus_hr_codes
 from app.data.goal_tables import GoalSheet
 from app.data.org_tables import Employee
 from app.data.system_tables import AuditLog
 from app.scenarios.inc7b_yearend import ye_l1_2026, ye_late_2026
+from app.services.access.hr_people import corporate_hr_for_campus
 from app.services.rating import score
 from app.services.yearend import scoring
 
@@ -40,18 +42,38 @@ def test_ts32_1_late_l1_reminders_then_the_lock(client, db):
     oanh = login(client, user(db, 'EMP-056'))
     go(db, dt.date(2026, 11, 27))
     assert any(n.recipient_emp == 'EMP-056' for n in told(db, 'YE_L1_REMINDER'))                         # −3 before 30/11
+    steps.rate_l1(db, sheet(db, 'EMP-021'))                                                               # a Submit before 01/12
+    assert told(db, 'NORMALIZATION_START') == []                                                          # … tells nobody (BR-32.7)
+    go(db, dt.date(2026, 11, 30))
+    assert sum(n.recipient_emp == 'EMP-056' for n in told(db, 'YE_L1_REMINDER')) == 2                    # day 0
     go(db, dt.date(2026, 12, 1))
     late = {n.recipient_emp for n in told(db, 'YE_L1_LATE_REMINDER')}
-    assert 'EMP-056' in late and {'EMP-060', 'EMP-078'} <= late                                         # L1 + Campus HR C04
+    assert 'EMP-056' in late and {'EMP-060', 'EMP-078', 'EMP-020'} <= late                                         # L1s + Campus HR C04
+    c04 = [g for g in db.scalars(select(GoalSheet).where(GoalSheet.cycle_code == 'CYC-2026', GoalSheet.calibration_pool == 'C04',
+                                                           GoalSheet.status.in_(('YE Self-Rated', 'YE Self-Missing'))))]
+    mine = [g for g in c04 if g.emp_code not in campus_hr_codes(db)]
+    assert len(mine) < len(c04)                                                                           # C04 has goal sheets of Campus HR
+    to_hr = next(n for n in told(db, 'YE_L1_LATE_REMINDER') if n.recipient_emp == 'EMP-060')
+    assert f'còn {len(mine)} người' in to_hr.body                                                         # BR-36.9: theirs not counted
     assert db.scalar(select(func.count()).select_from(GoalSheet).where(GoalSheet.cycle_code == 'CYC-2026',
-                                                                       GoalSheet.status == 'Pre-Normalized')) == 0   # nobody rated in her place
+                                                                       GoalSheet.status == 'Pre-Normalized')) == 1   # nobody rated in her place
+    go(db, dt.date(2026, 12, 2))
+    for e in ('EMP-022', 'EMP-023'):                                                                     # EMP-020 has nobody left …
+        steps.rate_l1(db, sheet(db, e))
+    go(db, dt.date(2026, 12, 7))
+    assert sum(n.recipient_emp == 'EMP-056' for n in told(db, 'YE_L1_LATE_REMINDER')) == 2               # +7
+    assert not any(n.recipient_emp == 'EMP-020' and n.biz_date == dt.date(2026, 12, 7)
+                   for n in told(db, 'YE_L1_LATE_REMINDER'))                                               # … so no reminder
     go(db, dt.date(2026, 12, 10))
     before = len(told(db, 'NORMALIZATION_START'))
     for gs_id in ('GS-2026-057', 'GS-2026-058'):
         b = block(client, oanh, gs_id)
         assert b['cycle_status'] == 'Normalization' and 'save_l1' in b['allowed_actions']                # tab still open after 01/12
         assert put_l1(client, oanh, gs_id, l1_rows(client, oanh, b), b['revision'], submit=True).status_code == 200
-    assert len(told(db, 'NORMALIZATION_START')) > before                                                 # new people in the pool
+    new = told(db, 'NORMALIZATION_START')[before:]
+    assert new and {n.recipient_emp for n in new} == set(corporate_hr_for_campus(db, 'C04'))             # new people in the pool
+    go(db, dt.date(2026, 12, 14))
+    assert sum(n.recipient_emp == 'EMP-056' for n in told(db, 'YE_L1_LATE_REMINDER')) == 3               # +14
     go(db, dt.date(2026, 12, 15))
     assert 'save_l1' in block(client, oanh, 'GS-2026-059')['allowed_actions']                           # last day still open
     go(db, dt.date(2026, 12, 16))
@@ -115,7 +137,6 @@ def test_ts33_3_no_usable_backup_means_nobody_rates(client, db):
     assert steps.rate_l1(db, sheet(db, 'EMP-037')) is False
 
 
-@pytest.mark.req('VIS-4')
 def test_generator_hits_the_calibration_pool_and_the_scenarios(client, db):
     """CR-001 row 4 (decision 0009 B1): S-YE2026L1 then the Demo tools button: every person of sheet Calibration_Pool who
     self-rated gets exactly his score; people locked at 5B get the closest one."""

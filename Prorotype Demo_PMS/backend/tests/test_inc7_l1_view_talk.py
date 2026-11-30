@@ -94,6 +94,7 @@ def test_ts37_2_only_corporate_hr_works_on_the_goal_sheet_of_a_campus_hr(client,
     assert talk(client, chr_, 'GS-2026-075', 'Chị Tuyền đạt 8.10, đề nghị L1 bổ sung minh chứng ACA.').status_code == 200
     own = block(client, login(client, CAHR_C01_075), 'GS-2026-075')                                     # own: Employee only
     assert own['viewer'] == 'EMP' and own['talk'] is None and own['score'] is None
+    assert talk(client, login(client, CAHR_C01_075), 'GS-2026-075', 'Tự hỏi về điểm của mình').status_code == 403   # DR-29
     third = login(client, CAHR_C01_B)                                                                   # EMP-074, C01
     assert talk(client, third, 'GS-2026-021', 'Hỏi L1 về EMP-021').status_code == 200                  # every Campus HR of C01
 
@@ -111,6 +112,9 @@ def test_ts34_2_files_of_the_l1(client, db):
     assert up.status_code == 200, up.text
     f = kpis(up.json())['ACA-01']['l1']['files'][0]
     assert f['can_remove'] and client.get(f'/api/attachments/{f["id"]}', headers=hr).status_code == 403   # before Submit
+    extra = upload_l1(client, l1, GS_022, 'nham.pdf').json()
+    gone = next(x for x in kpis(extra)['ACA-01']['l1']['files'] if x['name'] == 'nham.pdf')
+    assert client.delete(f'/api/year-end/attachments/{gone["id"]}', headers=l1).status_code == 200          # removed before Submit
     for i in range(4):
         assert upload_l1(client, l1, GS_022, f'f{i}.png').status_code == 200
     assert upload_l1(client, l1, GS_022, 'f6.pdf').status_code == 409                                      # 6th file

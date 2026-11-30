@@ -176,6 +176,8 @@ Gắn ở 7a thì gate INC-7 xanh mà vế L1 chưa ai kiểm, nên các mã dư
 - L1 Submit sau 01/12 báo Corporate HR bằng loại `NORMALIZATION_START` (8.4 có 21 loại, không có loại "người mới vào pool").
 - Trao đổi L1 ↔ HR không có file, cảm xúc, trả lời lồng (BR-37.2 chỉ nói nhiều vòng), không gửi thông báo (8.4 không có loại).
 - Người đã bị 5B trước khi bấm nút sinh: bộ sinh giữ 5B và tìm mức L1 cho điểm gần điểm Calibration_Pool nhất (ví dụ EMP-027 đích 10, tối đa đạt 7.3).
+- Sheet Calibration_Pool khác trạng thái do các TS tạo ra (EMP-027, EMP-074 bị 5B ở TS-18.1; EMP-023 bị 5B ở `S-YE2026L1`; EMP-059 thiếu L1 rating ở TS-32.1, không vào pool): giữ TS như cũ; sheet chỉ là nguồn điểm đích cho người tự đánh giá đủ; golden của INC-8 tính từ pool thật của scenario (số người, điểm trung bình). Chờ BA lead xác nhận (review G4.7b, PROGRESS "Câu hỏi mở chờ BA lead").
+- Số người trong nhắc `YE_L1_LATE_REMINDER` gửi Campus HR không tính goal sheet của Campus HR (BR-36.9, DR-29; review G4.7b F1).
 
 <!-- AUTO:START (tools/gen_briefs.py, không sửa tay) -->
 

@@ -7,7 +7,8 @@ YE_L1_LATE_REMINDER).
   anybody and a second run changes nothing.
 - Reminders (order 40), only reminders, nobody rates in the L1's place (BR-44.2): YE_L1_REMINDER around 30/11 (−3, 0) to each
   person rating now who still has people waiting; YE_L1_LATE_REMINDER after 30/11 (+1, +7, +14) until the latest date, to that
-  person and to the Campus HR of the campus, with the number of people."""
+  person and to the Campus HR of the campus, with the number of people (for Campus HR without the goal sheets of a
+  Campus HR, BR-36.9, DR-29)."""
 import datetime as dt
 
 from sqlalchemy import select
@@ -15,6 +16,7 @@ from sqlalchemy.orm import Session
 
 from app.core import jobs, state_machine
 from app.core.context import SYSTEM
+from app.core.roles import campus_hr_codes
 from app.data.config_tables import AppraisalCycle, NotificationSetting
 from app.data.goal_tables import GoalSheet
 from app.services.access.hr_people import campus_hr
@@ -76,7 +78,8 @@ def remind(db: Session, day: dt.date) -> int:
             values = {**due, 'hạn tối đa': window.d(last)}
             for who, n in sorted(waiting.items()):
                 sent += notify(db, 'YE_L1_LATE_REMINDER', [who], {**values, 'số người': str(n)}, f'/team-review?cycle={c.cycle_code}') > 0
-            total = len(_waiting(db, c))
+            hr_sheets = campus_hr_codes(db)                 # goal sheets of a Campus HR are not theirs to count (BR-36.9, DR-29)
+            total = sum(1 for gs in _waiting(db, c) if gs.emp_code not in hr_sheets)
             if total:
                 sent += notify(db, 'YE_L1_LATE_REMINDER', campus_hr(db, c.org_code), {**values, 'số người': str(total)},
                                f'/goal-setting?cycle={c.cycle_code}') > 0

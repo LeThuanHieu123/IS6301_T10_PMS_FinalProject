@@ -103,3 +103,18 @@ def test_scores_are_decimals_kept_to_six_digits():
     r = score.compute(sample_lines(), D(30), D(70))
     values = [r['total'], r['self_total'], r['l1_total'], *(k['score'] for k in r['kras']), *(k['score'] for k in r['kpis'].values())]
     assert all(isinstance(v, Decimal) and v == v.quantize(D('0.000001')) for v in values)
+
+
+@pytest.mark.br('BR-21.1')
+def test_total_adds_raw_kra_scores_not_the_rounded_ones_shown():
+    """Review G4.7b F4: weights 33.33 / 66.67 make KRA-1 = 9.53331; shown with 4 digits it is 9.5333 (ADR-09). The total must come
+    from the raw number: 8.044362, not 8.044359 from the rounded KRA."""
+    lines = [{'kpi_code': 'K1', 'kra_code': 'R1', 'kra_weight': D('33.33'), 'weight_in_kra': D('33.33'), 'self': '1A', 'l1': '1A'},
+             {'kpi_code': 'K2', 'kra_code': 'R1', 'kra_weight': D('33.33'), 'weight_in_kra': D('66.67'), 'self': '1A', 'l1': '1B'},
+             {'kpi_code': 'K3', 'kra_code': 'R2', 'kra_weight': D('66.67'), 'weight_in_kra': D(100), 'self': '2A', 'l1': '2B'}]
+    r = score.compute(lines, D(30), D(70))
+    kra = {k['kra_code']: k['score'] for k in r['kras']}
+    assert kra == {'R1': D('9.53331'), 'R2': D('7.3')}
+    shown = sum(v.quantize(D('0.0001')) * w for v, w in ((kra['R1'], D('33.33')), (kra['R2'], D('66.67')))) / 100
+    assert shown.quantize(D('0.000001')) == D('8.044359')
+    assert r['total'] == D('8.044362') != shown.quantize(D('0.000001'))
