@@ -2,12 +2,14 @@
 
 Cài [Docker Engine và plugin Compose](https://docs.docker.com/engine/install/ubuntu/). Compose chạy PostgreSQL 18, FastAPI và bản build React trên cùng máy.
 
-Trong thư mục `Prorotype Demo_PMS`, chuẩn bị `.env` một lần. Giữ file hiện có nếu đã cấu hình Compose trước đó. Với bản clone mới, sao chép `.env.example` thành `.env`, đặt quyền `chmod 600 .env` và điền hai mật khẩu.
+Trong thư mục `Prorotype Demo_PMS`, chuẩn bị `.env` một lần. Với bản clone mới, sao chép `.env.example` thành `.env` và đặt quyền `chmod 600 .env`. Nếu đã có file, giữ nguyên cấu hình PostgreSQL đang dùng và bổ sung hai biến `PMS_DEMO_PASSWORD` và `PMS_JWT_SECRET`.
 
 | Biến | Giá trị |
 |---|---|
 | `PMS_DB_PASSWORD` | Mật khẩu của `pms_app` trong `DATABASE_URL` ở `backend/.env`. |
 | `PMS_POSTGRES_ADMIN_PASSWORD` | Mật khẩu riêng cho quản trị PostgreSQL. Tạo bằng `openssl rand -hex 24`. |
+| `PMS_DEMO_PASSWORD` | Mật khẩu đăng nhập riêng cho bản demo Ubuntu. Tạo bằng `openssl rand -hex 16` và chỉ chia sẻ với người được mời. |
+| `PMS_JWT_SECRET` | Khóa ký JWT riêng cho bản demo Ubuntu. Tạo riêng bằng `openssl rand -hex 32` và giữ trong `.env`. |
 
 Nếu mật khẩu `pms_app` có ký tự đặc biệt trong URL, lưu mật khẩu gốc ở `PMS_DB_PASSWORD` và điền dạng mã hóa URL vào `PMS_DB_URL_PASSWORD`.
 
@@ -23,7 +25,7 @@ Nếu tài khoản của bạn quản trị Docker qua `sudo`, dùng `sudo docke
 
 Mở [http://127.0.0.1:5173](http://127.0.0.1:5173). Nếu dùng tunnel, trỏ tunnel đến **`http://127.0.0.1:5173`**. Caddy phục vụ giao diện và chuyển `/api/*` đến FastAPI qua cùng cổng. PostgreSQL và Uvicorn chạy trong mạng Compose. [Caddy cho SPA kèm API](https://caddyserver.com/docs/caddyfile/patterns)
 
-Chọn tài khoản mẫu trên trang đăng nhập và dùng `DEMO_PASSWORD` trong `backend/.env`. Muốn demo giữa năm, vào **Demo tools** và chạy scenario `S-MY2026`. [Kịch bản Mid-Year](INC-6/demo_script.md)
+Chọn tài khoản mẫu trên trang đăng nhập và dùng `PMS_DEMO_PASSWORD` trong `.env` của Compose. Chạy lại Compose khi đổi hai biến đăng nhập. Đổi khóa JWT sẽ yêu cầu mọi người đăng nhập lại. Muốn demo giữa năm, vào **Demo tools** và chạy scenario `S-MY2026`. [Kịch bản Mid-Year](INC-6/demo_script.md)
 
 Nếu cổng `5173` đang bận, đặt `PMS_DEMO_PORT=5180` trong `.env` rồi dùng cổng đó cho tunnel.
 
@@ -31,9 +33,9 @@ Xem log khởi tạo database bằng `docker compose logs prestart`. Kiểm tra 
 
 ## Tự cập nhật từ origin/main
 
-Timer kiểm tra `origin/main` mỗi ba phút. Nó dùng checkout riêng, chỉ cập nhật theo fast-forward và ghi nhận commit sau khi Compose chạy thành công và `/api/health` tại `127.0.0.1:5173` trả `{"ok":true}`. Nếu deploy lỗi, lượt sau thử lại commit đó. [Tài liệu systemd timer](https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html)
+Timer kiểm tra `origin/main` mỗi ba phút. Nó dùng checkout riêng, chỉ cập nhật theo fast-forward và ghi nhận commit sau khi Compose chạy thành công và `/api/health` trên cổng web đang publish trả `{"ok":true}`. Cổng mặc định là `5173`. Để đổi cổng ở lượt deploy tiếp theo, đặt `PMS_DEMO_PORT` trong file env của deploy tại `~/.config/pms-demo-compose.env`. Nếu deploy lỗi, lượt sau thử lại commit đó. [Tài liệu systemd timer](https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html)
 
-Trước khi bật timer, merge cấu hình Compose vào `main` và dùng tài khoản có quyền chạy Docker trực tiếp. Nếu dùng Docker rootless, dùng daemon chạy lâu dài và đặt `DOCKER_HOST` đúng socket trong `~/.config/pms-demo-deploy.env`. Dùng cùng daemon Docker với demo đang chạy để giữ volume PostgreSQL. Nếu chuyển sang daemon khác, dừng stack cũ trước để giải phóng cổng `5173` và chuyển dữ liệu demo nếu cần giữ.
+Trước khi bật timer, merge cấu hình Compose vào `main` và dùng tài khoản có quyền chạy Docker trực tiếp. Nếu dùng Docker rootless, dùng daemon chạy lâu dài và đặt `DOCKER_HOST` đúng socket trong `~/.config/pms-demo-deploy.env`. Dùng cùng daemon Docker với demo đang chạy để giữ volume PostgreSQL. Nếu chuyển sang daemon khác, dừng stack cũ trước để giải phóng cổng web và chuyển dữ liệu demo nếu cần giữ.
 
 Từ thư mục `Prorotype Demo_PMS` trong checkout có script deploy, chạy một lần:
 

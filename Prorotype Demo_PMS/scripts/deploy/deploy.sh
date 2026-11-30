@@ -35,7 +35,6 @@ if [[ $(git rev-parse HEAD) != "$target" ]]; then
 fi
 
 cd "$app_dir"
-export PMS_DEMO_PORT=5173
 compose=(docker compose --env-file "$compose_env")
 
 echo "Deploying $target."
@@ -45,9 +44,16 @@ if ! "${compose[@]}" up -d --build --wait; then
     exit 1
 fi
 
-if ! health=$(curl --noproxy '*' -fsS --max-time 5 http://127.0.0.1:5173/api/health) ||
+if ! web_address=$("${compose[@]}" port web 8080) ||
+    [[ ! $web_address =~ ^127\.0\.0\.1:[0-9]+$ ]]; then
+    echo 'Compose did not publish the web service on 127.0.0.1.' >&2
+    "${compose[@]}" ps -a || true
+    exit 1
+fi
+
+if ! health=$(curl --noproxy '*' -fsS --max-time 5 "http://$web_address/api/health") ||
     [[ $health != '{"ok":true}' ]]; then
-    echo 'PMS health check failed on port 5173.' >&2
+    echo "PMS health check failed at $web_address." >&2
     "${compose[@]}" logs --no-color --tail=50 backend web || true
     exit 1
 fi
