@@ -11,10 +11,12 @@
 | INC-5 | 59 / 59 |
 | INC-6 | 59 / 59 |
 | INC-7 | 93 / 93 |
-| INC-8 | 0 / 62 |
+| INC-8 | 25 / 62 |
 | INC-9 | 0 / 28 |
 | P3 | 15 / 15 |
 | P5 | 0 / 2 |
+
+**Marker nằm ngoài file của owner (không tính):** BR-34.2 in backend/tests/test_inc8_norm_oracle.py
 
 ## Chi tiết
 
@@ -77,22 +79,22 @@
 | BR-18.2 | INC-7 | Auto Rating Off: nhân viên nhập ô của mình; ô của L1 được điền sẵn bằng số của nhân viên và L1 sửa đ | backend/tests/test_inc7_l1_rating.py |
 | BR-18.3 | INC-7 | Ở cả hai chế độ, nhân viên và L1 đều chọn được mức khác mức gợi ý của mình; chọn khác thì bắt buộc g | backend/tests/test_inc7_l1_rating.py |
 | BR-19.1 | INC-7 | Nhân viên phải tự đánh giá đủ mọi KPI có trọng số hiệu lực > 0 mới Submit self rating; L1 cũng phải  | backend/tests/test_inc7_l1_rating.py |
-| BR-19.2 | INC-8 | Chỉ người đã có L1 rating Submit (và self đã Submit hoặc đã bị tính 5B) mới vào chuẩn hóa; YE Manage | - |
+| BR-19.2 | INC-8 | Chỉ người đã có L1 rating Submit (và self đã Submit hoặc đã bị tính 5B) mới vào chuẩn hóa; YE Manage | backend/tests/test_inc8_board_oracle.py |
 | BR-20.1 | INC-7 | Điểm của mức: 1A = 10, 1B = 9, 2A = 8, 2B = 7, 3A = 6, 3B = 5, 4A = 4, 4B = 3, 5A = 2, 5B = 1. | backend/tests/test_inc7_l1_score.py |
 | BR-20.2 | INC-7 | Điểm KPI Year-End = self% × điểm mức self + L1% × điểm mức L1; điểm KRA = Σ(điểm KPI × trọng số KPI  | backend/tests/test_inc7_l1_rating.py, backend/tests/test_inc7_l1_score.py |
 | BR-21.1 | INC-7 | Làm tròn half-up (dưới .5 xuống, từ .5 lên) sau khi làm tròn 6 chữ số; backend giữ số lẻ; giao diện  | backend/tests/test_inc7_l1_score.py |
-| BR-22.1 | INC-8 | Điểm sau chuẩn hóa = MIN(10, MAX(1, điểm Year-End số lẻ × (1 + mức %))); final rating = làm tròn điể | - |
-| BR-23.1 | INC-8 | Mức chuẩn hóa -15% .. +15%, bước 5%, có No Change (0%); chuẩn hóa lại luôn tính từ điểm trước chuẩn  | - |
-| BR-23.2 | INC-8 | Mức theo người ghi đè mức theo pool. | - |
-| BR-24.1 | INC-8 | Chỉ Corporate HR được chuẩn hóa và công bố. | - |
-| BR-24.2 | INC-8 | Chuẩn hóa bắt buộc ghi lý do; chỉnh riêng từng người phải có lý do riêng. | - |
-| BR-25.1 | INC-8 | Pool = mọi nhân viên được đánh giá của một campus trong chu kỳ; Academic và Non-Academic chung pool; | - |
-| BR-25.2 | INC-8 | Pool có ít người hơn số người tối thiểu của pool (Settings của menu 4, mặc định 5) thì không có mức  | - |
-| BR-26.1 | INC-8 | Mức gợi ý của pool = (điểm TB của bell curve chuẩn ÷ điểm TB pool) - 1, làm tròn tới bước 5% (rơi đú | - |
-| BR-26.2 | INC-8 | Điểm TB pool tính trên mọi người đang ở trong pool, kể cả người bị tính 5B phần self (BR-34). | - |
-| BR-27.1 | INC-8 | Guideline distribution (Corporate HR cấu hình ở Settings của menu 4) chỉ để tham chiếu: cảnh báo khi | - |
+| BR-22.1 | INC-8 | Điểm sau chuẩn hóa = MIN(10, MAX(1, điểm Year-End số lẻ × (1 + mức %))); final rating = làm tròn điể | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
+| BR-23.1 | INC-8 | Mức chuẩn hóa -15% .. +15%, bước 5%, có No Change (0%); chuẩn hóa lại luôn tính từ điểm trước chuẩn  | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
+| BR-23.2 | INC-8 | Mức theo người ghi đè mức theo pool. | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
+| BR-24.1 | INC-8 | Chỉ Corporate HR được chuẩn hóa và công bố. | backend/tests/test_inc8_board_oracle.py |
+| BR-24.2 | INC-8 | Chuẩn hóa bắt buộc ghi lý do; chỉnh riêng từng người phải có lý do riêng. | backend/tests/test_inc8_board_oracle.py |
+| BR-25.1 | INC-8 | Pool = mọi nhân viên được đánh giá của một campus trong chu kỳ; Academic và Non-Academic chung pool; | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
+| BR-25.2 | INC-8 | Pool có ít người hơn số người tối thiểu của pool (Settings của menu 4, mặc định 5) thì không có mức  | backend/tests/test_inc8_norm_oracle.py |
+| BR-26.1 | INC-8 | Mức gợi ý của pool = (điểm TB của bell curve chuẩn ÷ điểm TB pool) - 1, làm tròn tới bước 5% (rơi đú | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
+| BR-26.2 | INC-8 | Điểm TB pool tính trên mọi người đang ở trong pool, kể cả người bị tính 5B phần self (BR-34). | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
+| BR-27.1 | INC-8 | Guideline distribution (Corporate HR cấu hình ở Settings của menu 4) chỉ để tham chiếu: cảnh báo khi | backend/tests/test_inc8_norm_oracle.py |
 | BR-27.2 | INC-9 | Ở Overview và trang D7, cảnh báo lệch guideline tính trên cả chu kỳ (mọi pool), ghi kèm số người lệc | - |
-| BR-28.1 | INC-8 | Calibration Board hiện rating đã làm tròn; Corporate HR xem được điểm số lẻ (tooltip / cột phụ) và x | - |
+| BR-28.1 | INC-8 | Calibration Board hiện rating đã làm tròn; Corporate HR xem được điểm số lẻ (tooltip / cột phụ) và x | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
 | BR-28.2 | INC-8 | Nhân viên chỉ thấy rating cuối cùng. | - |
 | BR-29.1 | INC-1 | L1 của nhân viên = reports_to hiện tại trong hồ sơ Employee (HRMS), theo org chart; functional manag | backend/tests/test_inc1_org_structure.py |
 | BR-29.2 | INC-5 | Goal sheet luôn theo L1 hiện tại (l1 suy ra từ Reports To, không chép cố định), trừ goal sheet đã Pu | backend/tests/test_inc5_locks.py |
@@ -108,7 +110,7 @@
 | BR-32.6 | INC-7 | SP7: Notify to Manager khi nhân viên Submit tự đánh giá Year-End. | backend/tests/test_inc7_self_rating.py |
 | BR-32.7 | INC-7 | SP8: Notify Corp HR to start Normalization là system task. | backend/tests/test_inc7_l1_late_backup.py |
 | BR-32.3 | INC-7 | Calculate Score pre Normalization là system task, chạy khi L1 Submit. | backend/tests/test_inc7_l1_rating.py |
-| BR-32.4 | INC-8 | Re-Calculate Rating Score là system task, chạy khi Corporate HR chọn mức chuẩn hóa. | - |
+| BR-32.4 | INC-8 | Re-Calculate Rating Score là system task, chạy khi Corporate HR chọn mức chuẩn hóa. | backend/tests/test_inc8_board_oracle.py |
 | BR-33.1 | INC-7 | Final rating chỉ lấy từ Year-End; tỷ lệ Self : L1 lấy từ Appraisal Policy đã chốt vào chu kỳ (POL-20 | backend/tests/test_inc7_l1_rating.py, backend/tests/test_inc7_l1_score.py |
 | BR-33.2 | INC-6 | Mid-Year (my_self_level, my_l1_level) chỉ để định hướng: không cộng, không lấy trung bình vào điểm. | backend/tests/test_inc6_close.py, backend/tests/test_inc6_cr025_summary.py |
 | BR-34.1 | INC-7 | Hạn tự đánh giá Year-End 31/10; Campus HR gia hạn cho từng người tối đa self_ext_max_days ngày làm v | backend/tests/test_inc7_self_extend_missing.py |
@@ -234,14 +236,14 @@
 | TS-10.2 | INC-7 | L1 EMP-020 mở menu 5: COM-03 đã có 36 giờ, COM-02 điền sẵn 95%; L1 sửa COM-02 thành 90%, đổi 4A → 3B | backend/tests/test_inc7_l1_rating.py, e2e/test_inc7_l1_yearend.py |
 | TS-11.1 | INC-7 | Default rubric: achievement đúng 100%, 100.5%, 130%. → 3A, 2B, 1A. | backend/tests/test_inc7_l1_score.py, backend/tests/test_inc7_self_rating.py |
 | TS-12.1 | INC-7 | Theo Sample_Calculation: đổi mức self chọn và mức L1 chọn để điểm tổng = 7.49 và 7.50. → 7.49 → 2B,  | backend/tests/test_inc7_l1_score.py |
-| TS-13.1 | INC-8 | Calibration_Pool: xem gợi ý C01 -15%, C04 +15%; áp dụng; xem bell curve và cảnh báo lệch guideline c | - |
+| TS-13.1 | INC-8 | Calibration_Pool: xem gợi ý C01 -15%, C04 +15%; áp dụng; xem bell curve và cảnh báo lệch guideline c | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
 | TS-13.2 | INC-9 | Mở Overview và D7 trước và sau khi áp mức gợi ý cho 5 pool. → Cảnh báo tính trên cả chu kỳ, kèm số n | - |
-| TS-14.1 | INC-8 | Pool C01: vòng 1 -5% → vòng 2 -10%; chỉnh riêng EMP-022 về 0% kèm lý do; thử không ghi lý do. → Vòng | - |
-| TS-15.1 | INC-8 | Pool C02 (gợi ý 0%): chọn No Change rồi publish. → Điểm sau = điểm trước; vẫn ghi Normalization Reco | - |
+| TS-14.1 | INC-8 | Pool C01: vòng 1 -5% → vòng 2 -10%; chỉnh riêng EMP-022 về 0% kèm lý do; thử không ghi lý do. → Vòng | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
+| TS-15.1 | INC-8 | Pool C02 (gợi ý 0%): chọn No Change rồi publish. → Điểm sau = điểm trước; vẫn ghi Normalization Reco | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
 | TS-16.1 | INC-1 | Corporate HR phụ trách C02 mở dữ liệu C04; người không có tài khoản thử đăng nhập. → Corporate HR xe | backend/tests/test_inc1_org_structure.py, backend/tests/test_inc1_seed_login.py, e2e/test_inc1_org.py |
 | TS-17.1 | INC-7 | Theo Sample_Calculation: đổi mức self của ACA-01 từ 1B xuống 2A; đổi tỷ lệ self sang 0%. → Điểm KPI  | backend/tests/test_inc7_l1_rating.py, backend/tests/test_inc7_l1_score.py |
 | TS-18.1 | INC-7 | Campus HR EMP-027 gia hạn EMP-022 tới 04/11 kèm lý do, rồi gia hạn tiếp tới 06/11; thử gia hạn tới 0 | backend/tests/test_inc7_l1_rating.py, e2e/test_inc7_self_yearend.py |
-| TS-18.2 | INC-8 | Chuẩn hóa pool C01 khi EMP-022 bị tính 5B phần self. → Điểm 5.634 của EMP-022 vẫn tính vào điểm trun | - |
+| TS-18.2 | INC-8 | Chuẩn hóa pool C01 khi EMP-022 bị tính 5B phần self. → Điểm 5.634 của EMP-022 vẫn tính vào điểm trun | backend/tests/test_inc8_norm_oracle.py |
 | TS-19.1 | INC-3 | Template mới: thêm KRA-07 không nhập trọng số; thêm OPS-03 vào KRA-07 không nhập trọng số; tạo KPI m | backend/tests/test_inc3_template.py, e2e/test_inc3_library.py |
 | TS-20.1 | INC-9 | Campus HR C02 EMP-041, L1 EMP-020, Employee EMP-022 mở Overview; từ thẻ, biểu đồ và danh sách 'Tất c | - |
 | TS-21.1 | INC-2 | Campus HR C01 EMP-027 clone CYC-2025 thành CYC-2026 và kích hoạt. → Chốt POL-2026 (30 : 70), không d | backend/tests/test_inc2_cycle.py, e2e/test_inc2_config.py |
@@ -325,7 +327,7 @@
 | DR-26 | INC-8 | Báo Corporate HR bắt đầu chuẩn hóa một lần ngày 01/12; L1 Submit trễ sau ngày đó thì báo có người mớ | - |
 | DR-26@INC-2 | INC-2 | Báo Corporate HR bắt đầu chuẩn hóa một lần ngày 01/12; L1 Submit trễ sau ngày đó thì báo có người mớ | backend/tests/test_inc2_cycle_jobs.py |
 | DR-27 | INC-7 | Mức đã tắt Enable Rating thì nhân viên cũng không chọn được khi tự đánh giá. | backend/tests/test_inc7_self_rating.py |
-| DR-28 | INC-8 | Mức gợi ý rơi đúng giữa hai bước 5% thì làm tròn ra xa 0 (-7.5% thành -10%). | - |
+| DR-28 | INC-8 | Mức gợi ý rơi đúng giữa hai bước 5% thì làm tròn ra xa 0 (-7.5% thành -10%). | backend/tests/test_inc8_norm_oracle.py |
 | DR-29 | INC-5 | Campus HR với goal sheet của chính mình chỉ có quyền Employee; goal sheet của Campus HR khác (kể cả  | backend/tests/test_inc5_scope.py |
 | DR-29@INC-7 | INC-7 | Campus HR với goal sheet của chính mình chỉ có quyền Employee; goal sheet của Campus HR khác (kể cả  | backend/tests/test_inc7_l1_view_talk.py, backend/tests/test_inc7_self_extend_missing.py |
 | DR-30 | INC-7 | Gia hạn tự đánh giá chỉ trước khi hạn hiện tại qua; nhiều lần được nếu tổng không quá số ngày tối đa | backend/tests/test_inc7_self_extend_missing.py |
@@ -397,12 +399,12 @@
 | PM-28@INC-7 | INC-7 | Nhập / sửa Achievement (Manager), chọn mức điểm KPI; điền phần Tổng kết Mid-Year / SP6, SP7 / L1: CU | backend/tests/test_inc7_l1_rating.py |
 | PM-29 | INC-7 | Đồng bộ achievement vào hai ô, gợi ý mức (Auto Rating = On) / SP5 - SP7 / L1: R/team, EMP: R/self, S | backend/tests/test_inc7_self_rating.py |
 | PM-29@INC-6 | INC-6 | Đồng bộ achievement vào hai ô, gợi ý mức (Auto Rating = On) / SP5 - SP7 / L1: R/team, EMP: R/self, S | backend/tests/test_inc6_self_rating.py |
-| PM-30 | INC-8 | Tính điểm trước / sau chuẩn hóa, gợi ý mức chuẩn hóa / SP8 / CHR: R/all, SYS: X | - |
+| PM-30 | INC-8 | Tính điểm trước / sau chuẩn hóa, gợi ý mức chuẩn hóa / SP8 / CHR: R/all, SYS: X | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
 | PM-30@INC-7 | INC-7 | Tính điểm trước / sau chuẩn hóa, gợi ý mức chuẩn hóa / SP8 / CHR: R/all, SYS: X | backend/tests/test_inc7_l1_rating.py, backend/tests/test_inc7_l1_score.py |
 | PM-31 | INC-7 | Xem L1 rating đã Submit và điểm Year-End trước chuẩn hóa / SP7, SP8 / CHR: R/all, CAHR: R/campus (tr | backend/tests/test_inc7_l1_rating.py, backend/tests/test_inc7_l1_view_talk.py |
 | PM-31@INC-8 | INC-8 | Xem L1 rating đã Submit và điểm Year-End trước chuẩn hóa / SP7, SP8 / CHR: R/all, CAHR: R/campus (tr | - |
-| PM-32 | INC-8 | Calibration Board (bell curve, pool, mức gợi ý, Post Norm) trước publish / SP8 / CHR: RU/all | - |
-| PM-33 | INC-8 | Chuẩn hóa (Scale Up / No Change / Scale Down) / SP8 / CHR: X/all | - |
+| PM-32 | INC-8 | Calibration Board (bell curve, pool, mức gợi ý, Post Norm) trước publish / SP8 / CHR: RU/all | backend/tests/test_inc8_board_oracle.py |
+| PM-33 | INC-8 | Chuẩn hóa (Scale Up / No Change / Scale Down) / SP8 / CHR: X/all | backend/tests/test_inc8_board_oracle.py |
 | PM-34 | INC-8 | Công bố điểm cuối cùng / SP8 / CHR: X/all | - |
 | PM-35 | INC-8 | Xem điểm cuối cùng / SP8 / CHR: R/all, CAHR: R/campus (trừ goal sheet của Campus HR), L1: R/team, EM | - |
 | PM-35@INC-9 | INC-9 | Xem điểm cuối cùng / SP8 / CHR: R/all, CAHR: R/campus (trừ goal sheet của Campus HR), L1: R/team, EM | - |
@@ -522,11 +524,11 @@
 | TR-goal_sheet.submit_ye_l1>ye_manager_rated | INC-7 | Goal Sheet: YE Self-Rated/YE Self-Missing → YE Manager-Rated (submit_ye_l1, L1) | backend/tests/test_inc7_l1_rating.py |
 | TR-goal_sheet.calculate_score_pre_normalization>pre_normalized | INC-7 | Goal Sheet: YE Manager-Rated → Pre-Normalized (calculate_score_pre_normalization, SYS) | backend/tests/test_inc7_l1_rating.py |
 | TR-goal_sheet.date_l1_max_passed>ye_manager_missing | INC-7 | Goal Sheet: YE Self-Rated/YE Self-Missing → YE Manager-Missing (date_l1_max_passed, SYS) | backend/tests/test_inc7_l1_late_backup.py |
-| TR-goal_sheet.recalculate_rating_score>normalized | INC-8 | Goal Sheet: Pre-Normalized/Normalized → Normalized (recalculate_rating_score, SYS) | - |
+| TR-goal_sheet.recalculate_rating_score>normalized | INC-8 | Goal Sheet: Pre-Normalized/Normalized → Normalized (recalculate_rating_score, SYS) | backend/tests/test_inc8_board_oracle.py |
 | TR-goal_sheet.publish_pool>published | INC-8 | Goal Sheet: Normalized → Published (publish_pool, CHR) | - |
-| TR-normalization_record.choose_level>draft | INC-8 | Normalization Record: - → Draft (choose_level, CHR) | - |
-| TR-normalization_record.recalculate_rating_score>applied | INC-8 | Normalization Record: Draft → Applied (recalculate_rating_score, SYS) | - |
-| TR-normalization_record.redo>draft | INC-8 | Normalization Record: Applied → Draft (redo, CHR) | - |
+| TR-normalization_record.choose_level>draft | INC-8 | Normalization Record: - → Draft (choose_level, CHR) | backend/tests/test_inc8_board_oracle.py |
+| TR-normalization_record.recalculate_rating_score>applied | INC-8 | Normalization Record: Draft → Applied (recalculate_rating_score, SYS) | backend/tests/test_inc8_board_oracle.py |
+| TR-normalization_record.redo>draft | INC-8 | Normalization Record: Applied → Draft (redo, CHR) | backend/tests/test_inc8_board_oracle.py |
 | TR-normalization_record.publish_pool>confirmed | INC-8 | Normalization Record: Applied → Confirmed (publish_pool, SYS) | - |
 | TR-user_account.create_account>active | INC-1 | User Account: - → Active (create_account, CHR, CAHR) | backend/tests/test_inc1_access.py, backend/tests/test_inc1_cr010_campus_hr_access.py, backend/tests/test_inc1_hrms.py |
 | TR-user_account.lock_account>locked | INC-1 | User Account: Active → Locked (lock_account, CHR, CAHR) | backend/tests/test_inc1_access.py, backend/tests/test_inc1_cr010_campus_hr_access.py |
