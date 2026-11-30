@@ -2381,6 +2381,46 @@
     "title": "EmployeeChangeIn",
     "type": "object"
    },
+   "ExtendIn": {
+    "additionalProperties": false,
+    "properties": {
+     "due_date": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Due Date"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "revision": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Revision"
+     }
+    },
+    "title": "ExtendIn",
+    "type": "object"
+   },
    "FeedIn": {
     "additionalProperties": false,
     "properties": {
@@ -9489,6 +9529,273 @@
     "title": "WithdrawIn",
     "type": "object"
    },
+   "YearEnd": {
+    "properties": {
+     "allowed_actions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Allowed Actions",
+      "type": "array"
+     },
+     "banner": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Banner"
+     },
+     "banner_kind": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Banner Kind"
+     },
+     "blocked": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "title": "Blocked",
+      "type": "object"
+     },
+     "comments": {
+      "items": {
+       "$ref": "#/components/schemas/CommentOut"
+      },
+      "title": "Comments",
+      "type": "array"
+     },
+     "counts": {
+      "$ref": "#/components/schemas/MyCounts"
+     },
+     "cycle_code": {
+      "title": "Cycle Code",
+      "type": "string"
+     },
+     "cycle_name": {
+      "title": "Cycle Name",
+      "type": "string"
+     },
+     "cycle_status": {
+      "title": "Cycle Status",
+      "type": "string"
+     },
+     "dates": {
+      "$ref": "#/components/schemas/MyDates"
+     },
+     "designation": {
+      "title": "Designation",
+      "type": "string"
+     },
+     "emp_code": {
+      "title": "Emp Code",
+      "type": "string"
+     },
+     "full_name": {
+      "title": "Full Name",
+      "type": "string"
+     },
+     "goal_sheet_id": {
+      "title": "Goal Sheet Id",
+      "type": "string"
+     },
+     "kras": {
+      "items": {
+       "$ref": "#/components/schemas/MyKra"
+      },
+      "title": "Kras",
+      "type": "array"
+     },
+     "l1": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "L1"
+     },
+     "l1_side": {
+      "$ref": "#/components/schemas/SideState"
+     },
+     "my_incomplete": {
+      "title": "My Incomplete",
+      "type": "boolean"
+     },
+     "org_code": {
+      "title": "Org Code",
+      "type": "string"
+     },
+     "phase": {
+      "title": "Phase",
+      "type": "string"
+     },
+     "rater": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Rater"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "revision": {
+      "title": "Revision",
+      "type": "integer"
+     },
+     "self_side": {
+      "$ref": "#/components/schemas/SideState"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "summary": {
+      "$ref": "#/components/schemas/Summary"
+     },
+     "viewer": {
+      "title": "Viewer",
+      "type": "string"
+     },
+     "ye": {
+      "$ref": "#/components/schemas/YearEndInfo"
+     }
+    },
+    "required": [
+     "goal_sheet_id",
+     "emp_code",
+     "full_name",
+     "designation",
+     "org_code",
+     "cycle_code",
+     "cycle_name",
+     "cycle_status",
+     "status",
+     "my_incomplete",
+     "l1",
+     "rater",
+     "viewer",
+     "dates",
+     "banner",
+     "banner_kind",
+     "self_side",
+     "l1_side",
+     "kras",
+     "comments",
+     "summary",
+     "counts",
+     "revision",
+     "allowed_actions",
+     "blocked",
+     "phase",
+     "ye"
+    ],
+    "title": "YearEnd",
+    "type": "object"
+   },
+   "YearEndInfo": {
+    "properties": {
+     "base_due": {
+      "title": "Base Due",
+      "type": "string"
+     },
+     "ext_by": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ext By"
+     },
+     "ext_days_max": {
+      "title": "Ext Days Max",
+      "type": "integer"
+     },
+     "ext_days_used": {
+      "title": "Ext Days Used",
+      "type": "integer"
+     },
+     "ext_reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ext Reason"
+     },
+     "extended": {
+      "title": "Extended",
+      "type": "boolean"
+     },
+     "l1_weight": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "L1 Weight"
+     },
+     "last_due": {
+      "title": "Last Due",
+      "type": "string"
+     },
+     "self_due": {
+      "title": "Self Due",
+      "type": "string"
+     },
+     "self_missing": {
+      "title": "Self Missing",
+      "type": "boolean"
+     },
+     "self_weight": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Self Weight"
+     }
+    },
+    "required": [
+     "self_due",
+     "base_due",
+     "last_due",
+     "extended",
+     "ext_reason",
+     "ext_by",
+     "ext_days_used",
+     "ext_days_max",
+     "self_weight",
+     "l1_weight",
+     "self_missing"
+    ],
+    "title": "YearEndInfo",
+    "type": "object"
+   },
    "app__api__campus_models__ResetIn": {
     "additionalProperties": false,
     "properties": {
@@ -12852,6 +13159,451 @@
     "summary": "Submit Goals"
    }
   },
+  "/api/goal-sheets/{gs_id}/year-end": {
+   "get": {
+    "operationId": "get_year_end_api_goal_sheets__gs_id__year_end_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "gs_id",
+      "required": true,
+      "schema": {
+       "title": "Gs Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/YearEnd"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Year End"
+   }
+  },
+  "/api/goal-sheets/{gs_id}/year-end/attachments": {
+   "post": {
+    "operationId": "upload_api_goal_sheets__gs_id__year_end_attachments_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "gs_id",
+      "required": true,
+      "schema": {
+       "title": "Gs Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/FileIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/YearEnd"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Upload"
+   }
+  },
+  "/api/goal-sheets/{gs_id}/year-end/extend": {
+   "post": {
+    "operationId": "extend_due_api_goal_sheets__gs_id__year_end_extend_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "gs_id",
+      "required": true,
+      "schema": {
+       "title": "Gs Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExtendIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/YearEnd"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Extend Due"
+   }
+  },
+  "/api/goal-sheets/{gs_id}/year-end/self": {
+   "put": {
+    "operationId": "save_api_goal_sheets__gs_id__year_end_self_put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "gs_id",
+      "required": true,
+      "schema": {
+       "title": "Gs Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RatingIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/YearEnd"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Save"
+   }
+  },
+  "/api/goal-sheets/{gs_id}/year-end/self/submit": {
+   "post": {
+    "operationId": "submit_api_goal_sheets__gs_id__year_end_self_submit_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "gs_id",
+      "required": true,
+      "schema": {
+       "title": "Gs Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RatingIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/YearEnd"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Submit"
+   }
+  },
+  "/api/goal-sheets/{gs_id}/year-end/self/summary": {
+   "put": {
+    "operationId": "save_summary_api_goal_sheets__gs_id__year_end_self_summary_put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "gs_id",
+      "required": true,
+      "schema": {
+       "title": "Gs Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SummaryIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/YearEnd"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Save Summary"
+   }
+  },
+  "/api/goal-sheets/{gs_id}/year-end/suggest": {
+   "post": {
+    "operationId": "suggest_api_goal_sheets__gs_id__year_end_suggest_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "gs_id",
+      "required": true,
+      "schema": {
+       "title": "Gs Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SuggestIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Suggestion"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Suggest"
+   }
+  },
   "/api/health": {
    "get": {
     "operationId": "health_api_health_get",
@@ -15507,6 +16259,61 @@
      }
     },
     "summary": "Reset Rubric"
+   }
+  },
+  "/api/year-end/attachments/{aid}": {
+   "delete": {
+    "operationId": "remove_api_year_end_attachments__aid__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "aid",
+      "required": true,
+      "schema": {
+       "title": "Aid",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/YearEnd"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Remove"
    }
   }
  }

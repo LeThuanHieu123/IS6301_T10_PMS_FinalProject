@@ -145,6 +145,7 @@ def test_ts09_1_comments_between_l1_employee_and_campus_hr(page: Page, login):
     assert any('vừa comment trên goal sheet Mid-Year' in n['body'] for n in (told['rows'] if isinstance(told, dict) else told))
     clock('2026-10-01')
     login('EMP-039', '/my-review')
+    page.get_by_role('tab', name='Mid-Year').click()                                    # INC-7a: from 01/10 menu 6 opens Year-End first
     page.get_by_role('button', name=re.compile('^Comment')).click()
     expect(drawer(page).get_by_role('status')).to_contain_text('Comment Mid-Year đã khóa từ 01/10/2026')
     expect(drawer(page).get_by_role('button', name=re.compile('^Gửi'))).to_have_count(0)

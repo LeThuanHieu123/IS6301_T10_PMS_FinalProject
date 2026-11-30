@@ -1,5 +1,6 @@
 import { ClipboardPenLine, Eye, MessageSquare, TriangleAlert } from 'lucide-react'
 import type { MidYear, MyKpi, MyKra, Side } from '@/data/midyear'
+import { phaseOf } from '@/data/yearend'
 import { FOCUS_RING } from '@/lib/focus'
 import { num } from '@/lib/progress'
 import { errorWord, hiddenShort } from '@/lib/review'
@@ -22,7 +23,7 @@ export default function KpiTable({ b, kra, editing, errors, onOpen }: Props) {
     if (!s) return <span className="text-xs text-muted-foreground">{hiddenShort(b, side)}</span>
     return s.achievement === null ? <span className="text-muted-foreground">—</span> : <span className="tabular-nums">{num(s.achievement)}{k.unit ? ` ${k.unit}` : ''}</span>
   }
-  const columns: Column<MyKpi>[] = [
+  const all: Column<MyKpi>[] = [
     { key: 'kpi', header: 'KPI', width: '14rem', wrap: true, cell: (k) => (
       <>
         <button type="button" onClick={() => onOpen(k.kpi_code, 'review')} className={`rounded-sm text-left font-medium hover:text-primary ${FOCUS_RING}`}>{k.kpi_name}</button>
@@ -40,6 +41,7 @@ export default function KpiTable({ b, kra, editing, errors, onOpen }: Props) {
       ? <button type="button" aria-label={`Mở comment của ${k.kpi_code}`} onClick={() => onOpen(k.kpi_code, 'comment')} className={`rounded-full ${FOCUS_RING}`}><CountBadge n={k.comment_count} /></button>
       : <span className="text-muted-foreground">—</span>) },
   ]
+  const columns = all.filter((c) => c.key !== 'talk' || phaseOf(b) === 'MY')       // Year-End has no comments (BR-37.1)
   return (
     <DataTable<MyKpi> label={`KPI của KRA ${kra.kra_code}`} rows={kra.kpis} columns={columns} rowKey={(k) => k.kpi_code} paged={false}
       rowClass={(k) => (errors[k.kpi_code] ? 'bg-destructive/5 [&>td]:bg-destructive/5' : undefined)}
@@ -49,7 +51,7 @@ export default function KpiTable({ b, kra, editing, errors, onOpen }: Props) {
           editing
             ? { key: 'edit', label: 'Đánh giá', icon: ClipboardPenLine, onClick: () => onOpen(k.kpi_code, 'review') }
             : { key: 'view', label: 'Xem chi tiết', icon: Eye, onClick: () => onOpen(k.kpi_code, 'review') },
-          { key: 'comment', label: 'Comment', icon: MessageSquare, onClick: () => onOpen(k.kpi_code, 'comment') },
+          ...(phaseOf(b) === 'MY' ? [{ key: 'comment', label: 'Comment', icon: MessageSquare, onClick: () => onOpen(k.kpi_code, 'comment') }] : []),
         ]} />
       )} />
   )

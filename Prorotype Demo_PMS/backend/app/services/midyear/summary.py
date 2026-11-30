@@ -30,9 +30,9 @@ LABELS = {'achievements': 'Thành tích nổi bật', 'strengths': 'Điểm mạ
 MAX_LEN = 1000
 
 
-def row_of(db: Session, gs: GoalSheet, side: str) -> ReviewSummary | None:
+def row_of(db: Session, gs: GoalSheet, side: str, phase: str = PHASE) -> ReviewSummary | None:
     return db.scalar(select(ReviewSummary).where(ReviewSummary.goal_sheet_id == gs.goal_sheet_id,
-                                                 ReviewSummary.phase == PHASE, ReviewSummary.side == side))
+                                                 ReviewSummary.phase == phase, ReviewSummary.side == side))
 
 
 def save(db: Session, actor: Actor, gs: GoalSheet, side: Side, rev: int | None, boxes: dict[str, str | None]) -> None:
@@ -43,10 +43,10 @@ def save(db: Session, actor: Actor, gs: GoalSheet, side: Side, rev: int | None, 
     if errors:
         raise RuleError('VALIDATION', 'Có ô quá 1.000 chữ: rút gọn các ô báo đỏ', errors)
     acting = rater.acting_for(db, gs, actor.emp_code) if side.name == 'L1' else None
-    row = row_of(db, gs, side.name)
+    row = row_of(db, gs, side.name, side.phase)
     now = clock.now(db)                                   # before a new row exists (clock reads the DB)
     if row is None:
-        row = ReviewSummary(goal_sheet_id=gs.goal_sheet_id, phase=PHASE, side=side.name, saved_by=actor.emp_code)
+        row = ReviewSummary(goal_sheet_id=gs.goal_sheet_id, phase=side.phase, side=side.name, saved_by=actor.emp_code)
         db.add(row)
     for k, v in text.items():
         setattr(row, k, v)
@@ -55,9 +55,9 @@ def save(db: Session, actor: Actor, gs: GoalSheet, side: Side, rev: int | None, 
     db.flush()
 
 
-def side_view(db: Session, gs: GoalSheet, side: str, files: list[dict]) -> dict:
+def side_view(db: Session, gs: GoalSheet, side: str, files: list[dict], phase: str = PHASE) -> dict:
     """One side as the page shows it: the five boxes (empty text when nothing was saved), who saved them and the files."""
-    row = row_of(db, gs, side)
+    row = row_of(db, gs, side, phase)
     return {**{k: getattr(row, k) if row else '' for k in BOXES}, 'files': files,
             'saved_by': display_name(db, row.saved_by) if row else None,
             'on_behalf_of': display_name(db, row.on_behalf_of) if row and row.on_behalf_of else None,

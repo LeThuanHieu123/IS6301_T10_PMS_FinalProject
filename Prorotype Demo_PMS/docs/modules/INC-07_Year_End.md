@@ -2,7 +2,7 @@
 
 - **Nguồn:** docx 4.9 (SP7), 5.1.1 (Bảng 3), 6.2 - 6.5 (thang, rubric, tính điểm); xlsx Sample_Calculation; BR-08 (vế tra mức), BR-09 (vế chọn mức), BR-17 - BR-21, BR-29 (vế đổi L1), BR-32 (Calculate), BR-33, BR-34, BR-36 (vế Year-End), BR-37, BR-44 (vế đánh giá trễ, khóa), BR-45 (vế Year-End); decision 0003, 0004.
 - **Phụ thuộc:** INC-6 (MY Completed); INC-2 (policy: tỷ lệ, số ngày gia hạn, hạn đánh giá tối đa của L1; lịch nhắc).
-- **Trạng thái brief:** khung. Chi tiết hóa trước khi bắt đầu INC-7.
+- **Trạng thái brief:** khung chung của INC-7. Lát **INC-7a** (phía nhân viên) đã chi tiết hóa (DoR) ngày 30/11/2026 ở mục "INC-7a" dưới đây; lát INC-7b (phía L1, tính điểm) chi tiết hóa khi làm 7b.
 
 ## Màn hình
 - **Menu 6, tab Year-End (Employee):** tự đánh giá; thấy hạn và hạn gia hạn; trước publish không thấy L1.
@@ -26,6 +26,92 @@
 
 ## Không làm
 - Calibration Board, publish (INC-8).
+
+## INC-7a: Year-End phía nhân viên (DoR 30/11/2026)
+- **Ai làm, ai cho phép:** thành viên Quốc Hưng (agent của Quốc Hưng, branch riêng + PR, `../AGENTS.md`). BA lead cho chạy 7a ngày 30/11/2026 ("uki a chạy trước ik"); 7b là việc của thành viên khác.
+- **Phạm vi (plan 0.5 mục 7):** menu 6 tab Year-End; menu 3 nút gia hạn. Tự đánh giá, ô Achievement (Emp.) Manual / Automation (giả lập), gợi ý mức, chọn khác gợi ý thì nhận xét, tải tài liệu lên KPI, Tổng kết phần nhân viên, Submit, gia hạn, hết hạn thì 5B. Không làm phần nào của L1 (xem "Không làm ở 7a").
+- **Tài khoản dùng trong TS:** C01 Employee EMP-022 Cao Minh Quân `quan.cm.022` (TS-10.1, TS-18.1, TS-34.1, TS-36.3), L1 EMP-020 Lâm Thị Thu, Campus HR EMP-027 Quách Thị Phương và EMP-074 Tạ Thị Ngọc Ánh (C01), Corporate HR EMP-004 Phạm Đức Long; C02 EMP-038 Huỳnh Minh Châu (cờ Mid-Year chưa hoàn tất), EMP-040 Vũ Thùy Dung (TS-31.2); TPL-AST (Assistant Teacher, 1A tắt): EMP-023 Tạ Thị Vân (TS-05.2).
+
+### Khái niệm
+- **Cửa sổ tự đánh giá Year-End của một goal sheet:** chu kỳ ở giai đoạn Year-End (từ ngày mở Year-End của chu kỳ, CYC-2026: 01/10), goal sheet **MY Completed** (cờ "Mid-Year chưa hoàn tất" không chặn, BR-43.5), tới hết **hạn của người đó** = `self_due_date` nếu đã gia hạn, không thì hạn chung của chu kỳ (`ye_self_due`, 31/10) (BR-34.1; statuses.yaml guard `submit_ye_self`). Ngày mở Year-End, hạn của người, ngày đóng là ngày hệ thống chặn (DR-21).
+- **Hai ô achievement Year-End** (BR-17.3): Achievement (Emp.) = `ye_self_achievement`, Achievement (Manager) = `ye_l1_achievement`; lưu riêng Mid-Year. Progress so với **target cả năm**, kể cả KPI cộng dồn (BR-17.5); ví dụ COM-03 của EMP-022: 36 giờ ÷ 30 = 120% → gợi ý 1B (TS-36.3). Cùng hàm `services/rating/progress.py` với Mid-Year.
+  - **KPI Automation** (BR-18.1): số Year-End từ hệ thống ngoài (Demo tools, đợt Year-End) vào cả hai ô qua nút **Đồng bộ Year-End**, như Mid-Year: ô nào bên đó đã tự sửa hoặc đã Submit thì không ghi đè (cờ `ye_*_ach_edited`). Ô Emp. mở tới khi nhân viên Submit hoặc bị khóa; ô Manager mở tới khi L1 Submit (phần L1 Submit là 7b).
+  - **KPI Manual** (BR-18.2): nhân viên nhập ô của mình; lúc nhân viên Submit, ô Manager được điền sẵn số của nhân viên nếu L1 chưa tự sửa. Bị tính 5B vì thiếu self-rating thì ô Manager để trống cho L1 nhập.
+- **Mức và nhận xét** (BR-18.3, DR-18, DR-22, DR-27, DR-35): chọn trong các mức đang bật của rubric trên goal line; khác mức gợi ý thì bắt buộc nhận xét (chữ thường, tối đa 1.000 chữ). Nhận xét lưu ở Feedback loại `YE-SELF` (đã có trong `physical_overrides.yaml` enum_values), một dòng mỗi KPI.
+- **Submit** (BR-19.1, DR-11): đủ achievement và mức ở mọi KPI (mọi goal line có trọng số hiệu lực > 0); khác gợi ý mà thiếu nhận xét thì chặn. Submit: MY Completed → **YE Self-Rated** (`submit_ye_self`), khóa phần tự đánh giá (KPI, Tổng kết, file); điền sẵn ô Manager của KPI Manual; báo người đánh giá `YE_SELF_SUBMITTED` (BR-32.6). Thời điểm Submit đọc từ audit log (sự kiện `submit_ye_self`), không thêm cột.
+- **Tổng kết Year-End phần nhân viên** (BR-47.1 ghi chú: "Year-End dùng lại tab này ở INC-7; ô thứ 5 khi đó tên là Kế hoạch năm tới"): 5 ô như Mid-Year, đợt `YE` của `review_summary`, lưu được tới khi Submit hoặc hết hạn. Bảng Kết quả kèm điểm Year-End là 7b.
+- **Tài liệu** (BR-46.1, BR-46.3, BR-46.4, PM-42): bộ file Year-End riêng (`kpi_attachment.phase = YE`), thêm / xóa khi bản tự đánh giá còn nháp và còn hạn; Submit hoặc quá hạn thì khóa. 5 file mỗi KPI, 5 MB mỗi file, PDF / Word / Excel / PowerPoint / JPG / PNG.
+- **Gia hạn** (BR-34.1, DR-29, DR-30, PM-23): ở menu 3. Campus HR gia hạn goal sheet trong campus mình, trừ goal sheet của Campus HR (kể cả của chính mình); goal sheet của Campus HR thì Corporate HR gia hạn (Corporate HR không gia hạn goal sheet khác). Điều kiện: goal sheet MY Completed, chu kỳ ở Year-End, **hạn hiện tại chưa qua**; hạn mới sau hạn hiện tại; tổng số ngày làm việc từ hạn chung 31/10 tới hạn mới không quá `self_ext_max_days` của policy đã chốt vào chu kỳ (POL-2026: 5 → muộn nhất 06/11/2026, `core/dates.add_working_days`); lý do bắt buộc. Gia hạn nhiều lần được. Ghi `self_due_date`, `self_ext_reason`, `self_ext_by` (lần gần nhất) và một dòng audit log `extend_ye_self` kèm lý do (lịch sử đủ các lần, tab History của menu 3).
+- **Hết hạn** (BR-34.2, PM-24): job khóa (thứ tự 20) chạy ngày sau hạn của từng người: goal sheet MY Completed chưa Submit → **YE Self-Missing** (`date_self_due_passed`), `self_missing = Y` (cờ "Thiếu self-rating"), mức tự đánh giá = 5B ở mọi KPI. Bản nháp (số, nhận xét, file, Tổng kết) giữ nguyên và khóa, chỉ nhân viên thấy. Chọn theo trạng thái nên nhảy đồng hồ xa không sót, chạy lại không làm hai lần.
+- **Nhắc** `YE_SELF_REMINDER` (job thứ tự 40, lịch 8.4: −3, 0 ngày quanh hạn của từng người, gồm hạn đã gia hạn): nhân viên có goal sheet MY Completed chưa Submit.
+- **Tỷ lệ Self : L1** (PM-10 ô EMP, BR-33.1): tab Year-End ghi "Tỷ lệ tính điểm Year-End: Tự đánh giá 30% · L1 70%" từ policy đã chốt vào chu kỳ.
+
+### Ai thấy gì ở 7a (`core/visibility.py`, Bảng 3 VIS-2, BR-36.1, BR-36.7, BR-46.4)
+| Dữ liệu | Nhân viên | Người đánh giá / Campus HR / Corporate HR |
+|---|---|---|
+| Tự đánh giá Year-End (Achievement (Emp.), progress, gợi ý, mức, nhận xét, file, Tổng kết) | Luôn (cả bản nháp) | Từ khi nhân viên Submit (YE Self-Rated trở đi) |
+| Goal sheet YE Self-Missing | Bản nháp đã khóa + mức 5B | Mức 5B mọi KPI và cờ "Thiếu self-rating"; không thấy bản nháp |
+| L1 rating Year-End | Không, tới khi publish: ô Achievement (Manager), khối L1 đánh giá ghi "Hiện sau khi công bố" | Làm ở 7b |
+
+### Màn hình
+1. **Menu 6, tab Year-End** (`/my-review`, khối Year-End dùng chung giao diện với khối Mid-Year, `06_UI_Standard.md` mục 12): tab mặc định là Year-End khi chu kỳ đã sang Year-End. Khác Mid-Year: không có nút và drawer Comment, không có tab Comment trong drawer KPI (BR-37.1: Year-End không trao đổi giữa nhân viên và L1); thanh hạn "Hạn tự đánh giá Year-End" (hạn của người, ghi "đã gia hạn từ 31/10/2026" khi có); thanh bước "Tự đánh giá → L1 đánh giá → Công bố"; dòng tỷ lệ 30 : 70; cờ "Thiếu self-rating"; khối L1 đánh giá của nhân viên ghi "Hiện sau khi công bố"; nút **Submit tự đánh giá Year-End**. Trước 01/10 hoặc goal sheet chưa MY Completed: dải chữ lý do (không mở được).
+2. **Menu 3:** tab **Year-End** ở chi tiết goal sheet (chỉ xem phần tự đánh giá theo bảng "Ai thấy gì", mở bằng `?tab=year-end`; 7b thêm phần L1 và trao đổi với HR). ⋮ của dòng và đầu trang chi tiết goal sheet thêm **Gia hạn tự đánh giá** (chỉ hiện với người có quyền và khi điều kiện đúng; còn quyền mà bị chặn thì nút tắt kèm lý do backend). Drawer phải (form mục 9): Hạn hiện tại (ô khóa) · Hạn mới \* (ngày) · Lý do \* (chữ thường ≤ 1.000) · dòng "Đã dùng x / 5 ngày làm việc, muộn nhất 06/11/2026". Lưu xong báo "Đã gia hạn tới dd/mm/yyyy".
+3. **Demo tools → Achievement giả lập:** ô chọn đợt Mid-Year / Year-End khi ghi số giả lập; nút **Đồng bộ Year-End** cạnh nút Đồng bộ Mid-Year.
+
+### API (prefix `/api`)
+- `GET /goal-sheets/{id}/year-end` → khối Year-End, **cùng khuôn với khối Mid-Year** (`MidYear` schema) để dùng chung giao diện: `self` của mỗi KPI theo bảng "Ai thấy gì", `l1` = `null` ở 7a, `comments` rỗng, `summary.l1` = `null`; thêm `phase = YE`, `ye` = {hạn của người, hạn chung, hạn muộn nhất, đã gia hạn, lý do, tỷ lệ self / L1, cờ thiếu self-rating}. Quyền đọc như `GET /goal-sheets/{id}` (PM-17).
+- `POST /goal-sheets/{id}/year-end/suggest {side: Employee, kpi_code, achievement}`; `PUT /goal-sheets/{id}/year-end/self {revision, lines}` (Lưu nháp, PM-18); `POST …/year-end/self/submit` (lưu rồi Submit); `PUT …/year-end/self/summary` (5 ô).
+- `POST /goal-sheets/{id}/year-end/attachments {kpi_code?, side: Employee, file_name, content_base64}` và `DELETE /year-end/attachments/{aid}` (trả khối Year-End; PM-42); tải về vẫn `GET /attachments/{aid}` (PM-44, theo bảng "Ai thấy gì").
+- Khối Year-End là schema `YearEnd` = `MidYear` + `phase` (`YE`) + `ye` {`self_due`, `base_due`, `last_due`, `extended`, `ext_reason`, `ext_by`, `ext_days_used`, `ext_days_max`, `self_weight`, `l1_weight`, `self_missing`}.
+- `POST /goal-sheets/{id}/year-end/extend {revision, due_date, reason}` (PM-23); `allowed_actions` của menu 3 thêm `extend_ye_self`.
+- Demo: `POST /demo/achievements {…, phase: MY | YE}`, `POST /demo/achievements/sync {phase}`.
+- Lệnh ghi mang revision cũ: 409 `DR-05`. Lỗi luật: 409 kèm mã BR / DR và `fields` theo KPI.
+
+### Dữ liệu
+- **Không bảng, cột, migration mới:** dùng cột có sẵn `goal_line.ye_self_*`, `goal_sheet.self_due_date / self_ext_reason / self_ext_by / self_missing`, `feedback.phase = YE-SELF`, `kpi_attachment.phase = YE`, `review_summary.phase = YE`, `achievement_feed.phase = YE`. Không đổi `spec/`, không có drift chờ stamp.
+- **Scenario `S-YE2026` (15/10/2026)**, nối tiếp `S-MYCLOSE2026`: 01/10 job mở Year-End; 05/10 hệ thống ngoài ghi số Year-End cho mọi KPI Automation của 2026 (COM-03 của EMP-022 = 36 giờ, TS-10.1, TS-36.3) rồi Đồng bộ; 06/10 - 14/10 mọi người tự đánh giá Year-End và Submit (bộ sinh như Mid-Year, mức = gợi ý), **trừ** EMP-022 (để BA lead tự làm TS-10.1, TS-34.1), EMP-023 (TS-05.2), EMP-027 và EMP-074 (TS-18.1); EMP-038 và EMP-040 tự đánh giá ngày 10/10 (TS-31.2). File riêng `scenarios/inc7a_yearend.py`, `scenarios/yearend_steps.py` (không sửa scenario cũ).
+- **Scenario `S-YEDUE2026` (07/11/2026)**, nối tiếp `S-YE2026`: 28/10 Campus HR EMP-027 gia hạn EMP-022 tới 04/11 (lý do "Nghỉ ốm 3 ngày, có giấy"), 03/11 gia hạn tiếp tới 06/11; 29/10 Corporate HR EMP-004 gia hạn EMP-074 tới 03/11; EMP-022 lưu nháp nhưng không Submit; 01/11 EMP-027 (không gia hạn) sang YE Self-Missing; 04/11 EMP-074 sang YE Self-Missing; 07/11 EMP-022 sang YE Self-Missing (5B, cờ). EMP-023 tự đánh giá đúng hạn 20/10.
+
+### Acceptance criteria (7a)
+- **AC-a1 Cửa sổ (BR-34.1, BR-43.5, DR-21, TS-31.2):** trước 01/10 hoặc goal sheet chưa MY Completed thì không tự đánh giá được (lý do); từ 01/10 người có cờ Mid-Year chưa hoàn tất vẫn tự đánh giá bình thường; qua hạn của người thì khóa.
+- **AC-a2 Tự đánh giá (BR-17.1, BR-17.2, BR-17.5, BR-18.1 - 18.3, BR-08.3, BR-09.2, DR-18, DR-22, DR-27, DR-35, PM-18, PM-29, TS-10.1, TS-11.1, TS-36.3, TS-05.2):** nhập / sửa ô Emp., gợi ý mức so target cả năm, chọn mức đang bật, nhận xét bắt buộc khi khác gợi ý, Lưu nháp; KPI Automation có số đồng bộ, sửa được; 100% / 100.5% / 130% → 3A / 2B / 1A; TPL-AST không chọn được 1A.
+- **AC-a3 Submit (BR-19.1, BR-32.6, DR-11, TR submit_ye_self):** thiếu achievement / mức / nhận xét thì chặn kèm KPI; đủ thì YE Self-Rated, khóa, ô Manager của KPI Manual điền sẵn, người đánh giá nhận `YE_SELF_SUBMITTED`; revision cũ 409 DR-05.
+- **AC-a4 Ai thấy (BR-36.1, BR-36.7, VIS-2, PM-19):** nhân viên luôn thấy bản của mình, khối L1 ghi "Hiện sau khi công bố"; người khác chỉ thấy phần tự đánh giá từ khi Submit; goal sheet YE Self-Missing người khác thấy 5B, không thấy bản nháp.
+- **AC-a5 Tài liệu (BR-46.1, BR-46.3, BR-46.4, PM-42, PM-44, TS-34.1):** tải được file đúng loại ≤ 5 MB, tối đa 5 file mỗi KPI ở đợt Year-End (file Mid-Year không tính); sai loại, quá dung lượng, file thứ 6 bị chặn kèm lý do; không có file vẫn Submit được; sau Submit hoặc quá hạn không thêm / xóa được.
+- **AC-a6 Gia hạn (BR-34.1, DR-29, DR-30, PM-23, TS-18.1):** EMP-027 gia hạn EMP-022 tới 04/11 rồi 06/11; tới 09/11 bị chặn (quá 5 ngày làm việc); EMP-027 không gia hạn được goal sheet của chính mình và của EMP-074; EMP-004 gia hạn được hai goal sheet đó nhưng không gia hạn được EMP-022; hạn đã qua thì không gia hạn được; thiếu lý do bị chặn; lịch sử ghi đủ các lần.
+- **AC-a7 Hết hạn (BR-34.2, BR-18.2, PM-24, TR date_self_due_passed, TS-18.1):** ngày sau hạn của người: YE Self-Missing, cờ, 5B mọi KPI, bản nháp khóa giữ nguyên; ô Manager để trống; chạy lại không đổi gì.
+- **AC-a8 Tổng kết Year-End phần nhân viên (BR-47.1):** 5 ô, ô thứ 5 "Kế hoạch năm tới", lưu tới khi Submit / hết hạn, người khác thấy từ khi Submit.
+- **AC-a9 Nhắc (BR-34.1):** `YE_SELF_REMINDER` đúng lịch theo hạn của từng người, không gửi người đã Submit.
+- **AC-a10 Giao diện:** checklist mục 10 của chuẩn UI; E2E đường chính TS-10.1 (EMP-022), TS-18.1 (gia hạn ở menu 3), TS-34.1 (file) với đúng tài khoản.
+
+### Chỗ tự diễn giải ở 7a (BA lead có thể CR)
+- Khối Year-End trả cùng khuôn với khối Mid-Year để menu 6 dùng lại giao diện CR-025 / CR-026; Year-End không có Comment (BR-37.1).
+- Hết hạn: mức tự đánh giá ghi 5B vào từng KPI; số, nhận xét, file, Tổng kết đã lưu nháp giữ nguyên, khóa, chỉ nhân viên thấy (làm giống bản nháp khi đóng Mid-Year). Ví dụ EMP-022 ngày 07/11/2026: menu 6 vẫn thấy ACA-01 = 80 (nháp) và mức 5B; L1 EMP-020 chỉ thấy 5B.
+- Tổng số ngày gia hạn đếm từ hạn chung 31/10 tới hạn mới (không cộng từng lần), nên gia hạn 04/11 rồi 06/11 là 5 ngày. Corporate HR chỉ gia hạn goal sheet của Campus HR (PM-23 "X chỉ với goal sheet của Campus HR").
+- Đồng bộ Year-End ghi cả ô Manager khi L1 chưa tự sửa và chưa Submit (BR-18.1 "vào cả hai ô"); đây là việc của hệ thống, không phải L1 đánh giá.
+- Thời điểm Submit tự đánh giá Year-End đọc từ audit log, không thêm cột `ye_self_submitted_at` (không đổi spec, không drift).
+- Số Year-End của hệ thống ngoài chỉ được đồng bộ khi chu kỳ đã sang Year-End (hoặc chuẩn hóa); số ghi sớm hơn chờ lần bấm Đồng bộ sau (review G4.7a F3).
+- Gia hạn đúng vào một ngày nhắc của hạn mới (ví dụ 03/11 gia hạn tới 06/11, ngày 06/11 − 3) thì gửi `YE_SELF_REMINDER` ngay lúc gia hạn, vì job nhắc của ngày đó đã chạy với hạn cũ; ngày đó đã có nhắc theo hạn cũ thì không gửi thêm (review G4.7a F4).
+
+### Mã RTM có vế nhân viên đã kiểm ở 7a nhưng chưa gắn (7b gắn khi kiểm xong vế L1)
+Gắn ở 7a thì gate INC-7 xanh mà vế L1 chưa ai kiểm, nên các mã dưới đây để 7b gắn. Bảng này cho biết vế nhân viên đã nằm ở test nào (review G4.7a F1).
+
+| Mã | Vế nhân viên đã kiểm ở | Còn lại cho 7b |
+|---|---|---|
+| BR-09.2 | `test_inc7_self_rating.py::test_ts05_2_…` (DR-27 đã gắn) | L1 không chọn được mức tắt |
+| BR-17.2 | `test_ts10_1_…`, `test_ts11_1_…` (gợi ý theo ô Emp.) | gợi ý theo ô Manager; điểm tính từ mức (BR-20) |
+| BR-17.3@INC-7 | `test_ts10_1_…` (ô Emp. Year-End lưu riêng Mid-Year) | L1 nhập ô Manager ở menu 5 |
+| BR-18.1 | `test_ts10_1_…`, `test_year_end_sync_keeps_typed_and_submitted_boxes` | L1 sửa ô của mình |
+| BR-18.2 | `test_ts10_1_…` (ô Manager điền sẵn), `test_ts18_1_due_date_passed_locks_with_5b` (5B: ô Manager trống) | L1 sửa ô điền sẵn |
+| BR-18.3 | `test_ts10_1_…` (khác gợi ý thiếu nhận xét bị chặn) | phía L1 |
+| BR-19.1 | `test_submit_needs_an_achievement_and_a_level_on_every_kpi` | L1 phải đánh giá đủ mới Submit |
+| BR-34.2 | `test_ts18_1_due_date_passed_locks_with_5b` | L1 vẫn đánh giá; điểm 5.634 → 3A |
+| BR-36.1, BR-36.7@INC-7 | `test_ts10_1_…`, `test_others_see_…` (khối L1 null với nhân viên), E2E TS-10.1 ("Hiện sau khi công bố") | nhân viên vẫn không thấy khi L1 đã Submit, tới publish |
+| BR-46.3@INC-7, BR-46.4@INC-7, PM-44@INC-7 | `test_ts34_1_…` (file của nhân viên; L1 tải về sau Submit) | file của L1 |
+| DR-18, DR-22 | `test_ts10_1_…` (DR-18 chặn Submit) | phía L1 |
+
+### Không làm ở 7a (thuộc 7b hoặc sau)
+- Menu 5 tab Year-End, L1 đánh giá / Submit / khóa, ô Manager do L1 sửa, nhận xét YE-L1, file của L1, trao đổi L1 ↔ HR (YE-HR), backup làm thay ở Year-End, đổi L1 (BR-29.3, BR-45.6), engine tính điểm trước chuẩn hóa và bảng điểm (BR-20, BR-21, BR-32.3, BR-33), YE Manager-Missing, nhắc L1 (BR-44), nút sinh dữ liệu cho người còn lại (CR-001). Phần điểm của TS-18.1 (5.634 → 3A) là 7b.
 
 <!-- AUTO:START (tools/gen_briefs.py, không sửa tay) -->
 

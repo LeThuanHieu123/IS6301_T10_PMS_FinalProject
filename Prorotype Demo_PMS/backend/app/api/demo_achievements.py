@@ -76,6 +76,6 @@ def add_feed(data: FeedIn, _: Actor = Depends(current_actor), db: Session = Depe
 
 @router.post('/achievements/sync', response_model=SyncOut)
 def run_sync(data: SyncIn, _: Actor = Depends(current_actor), db: Session = Depends(get_db)):
-    if data.phase != 'MY':
-        raise RuleError('VALIDATION', 'Đồng bộ Year-End làm ở INC-7')
+    if data.phase not in feed_view.PHASES:
+        raise RuleError('VALIDATION', 'Đợt là Mid-Year hoặc Year-End')
     return sync.run(db, data.phase)

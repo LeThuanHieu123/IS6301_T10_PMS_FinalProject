@@ -14,12 +14,8 @@ from app.data.org_tables import Designation, Employee
 from app.services.goal import build
 from app.services.midyear import attachments, comment_files, comments, my_actions, notes, rater, reactions, summary, window
 from app.services.midyear.sides import L1, SELF
-from app.services.midyear.view_parts import at, bar, comment_tree, file_view, num, side_view
+from app.services.midyear.view_parts import at, bar, comment_tree, file_view, kpi_head, num, side_view
 from app.services.org.people import display_name
-from app.services.rating import progress
-from app.services.template import rubric as trubric
-from app.services.template import view as tview
-from app.services.template.weights import effective
 
 
 def _files(db: Session, gs: GoalSheet, kind: str, allowed: list[str]) -> dict[tuple[str, str], list[dict]]:
@@ -57,13 +53,7 @@ def block(db: Session, actor: Actor, gs: GoalSheet, kind: str) -> dict:
         done['self'] += bool(s and s['level'])
         done['l1'] += bool(lv and lv['level'])
         kras[-1]['kpis'].append({
-            'kpi_code': x.kpi_code, 'kpi_name': x.kpi_name, 'weight_in_kra': num(x.weight_in_kra),
-            'effective_weight': float(effective(x.kra_weight, x.weight_in_kra)), 'target': num(x.target), 'unit': x.unit,
-            'description': about.get(x.kpi_code, ''), 'progress_type': x.progress_type, 'direction': x.direction,
-            'cumulative': x.cumulative, 'auto_rating': x.auto_rating,
-            'levels': progress.enabled_levels(x.rubric), 'rubric': tview.rubric_levels(db, x.rubric),
-            'rubric_status': trubric.status_of_levels(x.rubric),
-            'self': s, 'l1': lv, 'bar': bar(s, lv), 'comments': [t for t in talk if t['kpi_code'] == x.kpi_code],
+            **kpi_head(db, x, about), 'self': s, 'l1': lv, 'bar': bar(s, lv), 'comments': [t for t in talk if t['kpi_code'] == x.kpi_code],
             'comment_count': sum(1 for f in rows if f.kpi_code == x.kpi_code)})
     emp = db.get(Employee, gs.emp_code)
     d = db.get(Designation, emp.designation_code)

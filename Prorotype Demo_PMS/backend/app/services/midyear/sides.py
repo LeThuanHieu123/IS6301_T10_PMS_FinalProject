@@ -1,5 +1,7 @@
-"""The two sides of a Mid-Year rating (BR-17.3): where each side keeps its box, its edited flag, its level, its note,
-its files, and which status / event / time column its Submit uses (statuses.yaml submit_my_self, submit_my_l1)."""
+"""The two sides of a rating (BR-17.3): where each side keeps its box, its edited flag, its level, its note, its files,
+and which status / event / time column its Submit uses (statuses.yaml submit_my_self, submit_my_l1). `phase` says which
+round the side belongs to (MY here; Year-End sides live in services/yearend/sides.py, INC-7): the progress base, the
+Feedback type of the nhận xét (MY-SELF / YE-SELF …), the file set and the Tổng kết row follow it."""
 from dataclasses import dataclass
 
 from app.core.actions import Action
@@ -17,7 +19,8 @@ class Side:
     file: Action
     event: str
     role: str            # role in statuses.yaml
-    submitted_at: str    # goal_sheet column
+    submitted_at: str | None    # goal_sheet column (None: Year-End reads the audit log, INC-7a)
+    phase: str = 'MY'
 
 
 SELF = Side('Employee', 'my_self_achievement', 'my_self_ach_edited', 'my_self_level', my_actions.SAVE_SELF,

@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import { Save } from 'lucide-react'
 import { SUMMARY_BOXES, type MidYear, type Side, type SummarySide } from '@/data/midyear'
+import { phaseOf } from '@/data/yearend'
 import type { useSummaryDraft } from '@/data/useSummaryDraft'
 import { fmtAt } from '@/lib/stamps'
 import CountedTextarea from '@/components/ds/CountedTextarea'
@@ -13,6 +14,7 @@ const LABEL: Record<(typeof SUMMARY_BOXES)[number], string> = {
   achievements: 'Thành tích nổi bật', strengths: 'Điểm mạnh', challenges: 'Khó khăn gặp phải', improvements: 'Cần cải thiện',
   action_plan: 'Kế hoạch nửa cuối năm',
 }
+const LABEL_YE = { ...LABEL, action_plan: 'Kế hoạch năm tới' }     // BR-47.1: the 5th box at Year-End
 
 type Props = {
   b: MidYear; side: Side; title: string; data: SummarySide | null; hidden: string
@@ -41,21 +43,21 @@ export default function SummarySideCard({ b, side, title, data, hidden, draft, c
               <div className="grid gap-4 md:grid-cols-2">
                 {SUMMARY_BOXES.map((k) => draft
                   ? (
-                    <FormField key={k} id={`${id}-${k}`} label={LABEL[k]} error={draft.errors[k]}>
+                    <FormField key={k} id={`${id}-${k}`} label={(phaseOf(b) === 'YE' ? LABEL_YE : LABEL)[k]} error={draft.errors[k]}>
                       <CountedTextarea id={`${id}-${k}`} max={1000} rows={4} value={draft.v[k]} onChange={(e) => draft.set(k, e.target.value)}
                         aria-invalid={!!draft.errors[k]} aria-describedby={`${id}-${k}-msg`} />
                     </FormField>
                   )
                   : (
                     <div key={k} className="min-w-0">
-                      <div className="text-sm text-muted-foreground">{LABEL[k]}</div>
+                      <div className="text-sm text-muted-foreground">{(phaseOf(b) === 'YE' ? LABEL_YE : LABEL)[k]}</div>
                       <p className="mt-1 text-value whitespace-pre-wrap">{data[k] || <span className="text-muted-foreground">—</span>}</p>
                     </div>
                   ))}
               </div>
               <div>
                 <div className="mb-1 text-sm text-muted-foreground">Tài liệu</div>
-                <FileChips gsId={b.goal_sheet_id} kpi={null} side={side} files={data.files} canAdd={canFile} onDone={onDone} />
+                <FileChips gsId={b.goal_sheet_id} kpi={null} side={side} files={data.files} canAdd={canFile} onDone={onDone} phase={phaseOf(b)} />
               </div>
               {draft && (
                 <div className="flex justify-end">

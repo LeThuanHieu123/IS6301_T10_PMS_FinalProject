@@ -877,6 +877,125 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/goal-sheets/{gs_id}/year-end": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Year End */
+        get: operations["get_year_end_api_goal_sheets__gs_id__year_end_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/goal-sheets/{gs_id}/year-end/attachments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upload */
+        post: operations["upload_api_goal_sheets__gs_id__year_end_attachments_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/goal-sheets/{gs_id}/year-end/extend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Extend Due */
+        post: operations["extend_due_api_goal_sheets__gs_id__year_end_extend_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/goal-sheets/{gs_id}/year-end/self": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save */
+        put: operations["save_api_goal_sheets__gs_id__year_end_self_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/goal-sheets/{gs_id}/year-end/self/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Submit */
+        post: operations["submit_api_goal_sheets__gs_id__year_end_self_submit_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/goal-sheets/{gs_id}/year-end/self/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save Summary */
+        put: operations["save_summary_api_goal_sheets__gs_id__year_end_self_summary_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/goal-sheets/{gs_id}/year-end/suggest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Suggest */
+        post: operations["suggest_api_goal_sheets__gs_id__year_end_suggest_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/health": {
         parameters: {
             query?: never;
@@ -1505,6 +1624,23 @@ export interface paths {
         /** Reset Rubric */
         post: operations["reset_rubric_api_templates__code__rubrics__kpi_code__reset_post"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/year-end/attachments/{aid}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove */
+        delete: operations["remove_api_year_end_attachments__aid__delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2196,6 +2332,15 @@ export interface components {
             reports_to?: string | null;
             /** Status */
             status?: ("Active" | "Inactive") | null;
+        };
+        /** ExtendIn */
+        ExtendIn: {
+            /** Due Date */
+            due_date?: string | null;
+            /** Reason */
+            reason?: string | null;
+            /** Revision */
+            revision?: number | null;
         };
         /** FeedIn */
         FeedIn: {
@@ -4291,6 +4436,83 @@ export interface components {
             /** Reason */
             reason?: string | null;
         };
+        /** YearEnd */
+        YearEnd: {
+            /** Allowed Actions */
+            allowed_actions: string[];
+            /** Banner */
+            banner: string | null;
+            /** Banner Kind */
+            banner_kind: string | null;
+            /** Blocked */
+            blocked: {
+                [key: string]: string;
+            };
+            /** Comments */
+            comments: components["schemas"]["CommentOut"][];
+            counts: components["schemas"]["MyCounts"];
+            /** Cycle Code */
+            cycle_code: string;
+            /** Cycle Name */
+            cycle_name: string;
+            /** Cycle Status */
+            cycle_status: string;
+            dates: components["schemas"]["MyDates"];
+            /** Designation */
+            designation: string;
+            /** Emp Code */
+            emp_code: string;
+            /** Full Name */
+            full_name: string;
+            /** Goal Sheet Id */
+            goal_sheet_id: string;
+            /** Kras */
+            kras: components["schemas"]["MyKra"][];
+            /** L1 */
+            l1: string | null;
+            l1_side: components["schemas"]["SideState"];
+            /** My Incomplete */
+            my_incomplete: boolean;
+            /** Org Code */
+            org_code: string;
+            /** Phase */
+            phase: string;
+            rater: components["schemas"]["Rater"] | null;
+            /** Revision */
+            revision: number;
+            self_side: components["schemas"]["SideState"];
+            /** Status */
+            status: string;
+            summary: components["schemas"]["Summary"];
+            /** Viewer */
+            viewer: string;
+            ye: components["schemas"]["YearEndInfo"];
+        };
+        /** YearEndInfo */
+        YearEndInfo: {
+            /** Base Due */
+            base_due: string;
+            /** Ext By */
+            ext_by: string | null;
+            /** Ext Days Max */
+            ext_days_max: number;
+            /** Ext Days Used */
+            ext_days_used: number;
+            /** Ext Reason */
+            ext_reason: string | null;
+            /** Extended */
+            extended: boolean;
+            /** L1 Weight */
+            l1_weight: number | null;
+            /** Last Due */
+            last_due: string;
+            /** Self Due */
+            self_due: string;
+            /** Self Missing */
+            self_missing: boolean;
+            /** Self Weight */
+            self_weight: number | null;
+        };
         /** ResetIn */
         app__api__campus_models__ResetIn: {
             /** Kpi Code */
@@ -6231,6 +6453,261 @@ export interface operations {
             };
         };
     };
+    get_year_end_api_goal_sheets__gs_id__year_end_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                gs_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["YearEnd"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upload_api_goal_sheets__gs_id__year_end_attachments_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                gs_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FileIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["YearEnd"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    extend_due_api_goal_sheets__gs_id__year_end_extend_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                gs_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExtendIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["YearEnd"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_api_goal_sheets__gs_id__year_end_self_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                gs_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RatingIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["YearEnd"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    submit_api_goal_sheets__gs_id__year_end_self_submit_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                gs_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RatingIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["YearEnd"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_summary_api_goal_sheets__gs_id__year_end_self_summary_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                gs_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SummaryIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["YearEnd"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    suggest_api_goal_sheets__gs_id__year_end_suggest_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                gs_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SuggestIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Suggestion"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     health_api_health_get: {
         parameters: {
             query?: never;
@@ -7761,6 +8238,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TemplateDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_api_year_end_attachments__aid__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                aid: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["YearEnd"];
                 };
             };
             /** @description Validation Error */

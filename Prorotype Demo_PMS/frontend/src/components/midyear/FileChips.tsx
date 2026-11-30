@@ -3,30 +3,31 @@ import { Paperclip, Upload, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { errorText } from '@/data/api'
 import { downloadFile, removeFile, uploadFile, type FileOut, type MidYear, type Side } from '@/data/midyear'
+import type { Phase } from '@/data/yearend'
 import { FOCUS_RING } from '@/lib/focus'
 import { Button } from '@/components/ui/button'
 
-type Props = { gsId: string; kpi: string | null; side: Side; files: FileOut[]; canAdd: boolean; onDone: (b: MidYear) => void }
+type Props = { gsId: string; kpi: string | null; side: Side; files: FileOut[]; canAdd: boolean; onDone: (b: MidYear) => void; phase?: Phase }
 
 const ACCEPT = '.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png'
 const size = (n: number) => (n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`)
 
 /** Files of one side on one KPI, or (kpi null) on the Tổng kết tab (BR-46, BR-47.2): name chips (click = download), × while the side may still change them, and
  *  "+ Tải file". Type, size and count limits are checked by the backend (BR-46.3), which answers with the reason. */
-export default function FileChips({ gsId, kpi, side, files, canAdd, onDone }: Props) {
+export default function FileChips({ gsId, kpi, side, files, canAdd, onDone, phase = 'MY' }: Props) {
   const input = useRef<HTMLInputElement>(null)
   const [busy, setBusy] = useState(false)
   const pick = async (file: File | undefined) => {
     if (!file) return
     setBusy(true)
-    const { data, error } = await uploadFile(gsId, kpi, side, file)
+    const { data, error } = await uploadFile(gsId, kpi, side, file, phase)
     setBusy(false)
     if (input.current) input.current.value = ''
     if (error) toast.error(errorText(error))
     else if (data) { toast.success(`Đã tải ${file.name}`); onDone(data) }
   }
   const drop = async (f: FileOut) => {
-    const { data, error } = await removeFile(f.id)
+    const { data, error } = await removeFile(f.id, phase)
     if (error) toast.error(errorText(error))
     else if (data) onDone(data)
   }

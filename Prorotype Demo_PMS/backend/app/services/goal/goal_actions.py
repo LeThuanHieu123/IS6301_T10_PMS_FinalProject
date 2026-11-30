@@ -2,7 +2,8 @@
 Apply: the Campus HR presses Apply at menu 2.2 and the system gives goals (v19, decision 0022 B1). Rights:
 PM-16 giao lại thủ công (Campus HR X on his campus except goal
 sheets of a Campus HR; Corporate HR X only on goal sheets of a Campus HR, DR-29), PM-17 xem / nộp mục tiêu (Employee X
-on his own goal sheet; L1, Campus HR, Corporate HR R)."""
+on his own goal sheet; L1, Campus HR, Corporate HR R), PM-23 gia hạn tự đánh giá Year-End (INC-7a,
+services/yearend/extend_rules.py)."""
 from sqlalchemy.orm import Session
 
 from app.core import clock
@@ -14,6 +15,7 @@ from app.core.scope import relations_to_goal_sheet
 from app.data.config_tables import AppraisalCycle
 from app.data.goal_tables import GoalSheet
 from app.services.goal import build, cycles, match
+from app.services.yearend.extend_rules import EXTEND
 
 
 def relations(db: Session, actor: Actor, gs: GoalSheet) -> set[str]:
@@ -55,4 +57,4 @@ def _submit_guard(db: Session, actor: Actor, g: Granted, gs: GoalSheet):
 
 REASSIGN = Action('reassign', 'PM-16', 'X', _reassign_guard)
 SUBMIT = Action('submit', 'PM-17', 'X', _submit_guard, own_appraisal=True)
-SHEET_ALL = [SUBMIT, REASSIGN]
+SHEET_ALL = [SUBMIT, REASSIGN, EXTEND]

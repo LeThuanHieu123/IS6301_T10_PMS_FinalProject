@@ -14,10 +14,18 @@ Mid-Year blocks (INC-6, brief INC-06 "Ai thấy gì"):
                the next rater continues it); the employee once the L1 submitted (BR-36.7); Campus HR / Corporate HR once
                submitted (BR-36.2 made like Year-End).
   my_comments  comment Mid-Year (VIS-1): every reader (writing is PM-20 + the window, services/midyear/window.py).
-Year-End and normalization blocks are added by INC-7 .. INC-8 here."""
+Year-End blocks (INC-7a, brief INC-07 "INC-7a"; the L1 side widens with INC-7b, normalization with INC-8):
+  ye_self      self rating Year-End (Achievement (Emp.), level, nhận xét, files, Tổng kết of the employee): the employee
+               always (draft too); others once he submitted (VIS-2, PM-19). A goal sheet locked at the due date without a
+               Submit (self_missing, BR-34.2) never shows the draft to others: they see 5B on every KPI (ye_self_5b).
+  ye_self_5b   the 5B of a missing self rating: everybody but the employee, once the goal sheet is locked.
+  ye_l1        L1 rating Year-End: the person rating only, until INC-7b adds the reading rules after the L1 Submit."""
 from app.data.goal_tables import GoalSheet
 
 MY_SELF, MY_L1, MY_COMMENTS = 'my_self', 'my_l1', 'my_comments'
+YE_SELF, YE_SELF_5B, YE_L1 = 'ye_self', 'ye_self_5b', 'ye_l1'
+YE_AFTER_SELF = ('YE Self-Rated', 'YE Self-Missing', 'YE Manager-Rated', 'YE Manager-Missing', 'Pre-Normalized', 'Normalized',
+                 'Published')     # Status_Catalog order after the Year-End self rating
 KINDS = ('EMP', 'L1', 'CAHR', 'CHR')
 
 
@@ -30,11 +38,19 @@ def can_see(kind: str, block: str, gs: GoalSheet) -> bool:
         return kind == 'L1' or gs.my_l1_submitted_at is not None
     if block == MY_COMMENTS:
         return True
+    if block == YE_SELF:
+        return kind == 'EMP' or (gs.status in YE_AFTER_SELF and gs.self_missing != 'Y')
+    if block == YE_SELF_5B:
+        return kind != 'EMP' and gs.status in YE_AFTER_SELF and gs.self_missing == 'Y'
+    if block == YE_L1:
+        return kind == 'L1'
     raise ValueError(f'Unknown block {block}')
 
 
 def side_block(phase: str, side: str) -> str:
     """Files follow the rating of their side (BR-46.4): Employee → self block, L1 → L1 block."""
+    if phase == 'YE':
+        return YE_SELF if side == 'Employee' else YE_L1
     if phase != 'MY':
-        raise ValueError(f'Phase {phase} comes with INC-7')
+        raise ValueError(f'Unknown phase {phase}')
     return MY_SELF if side == 'Employee' else MY_L1

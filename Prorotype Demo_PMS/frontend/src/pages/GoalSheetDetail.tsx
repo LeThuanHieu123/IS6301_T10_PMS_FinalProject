@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { useQueryClient } from '@tanstack/react-query'
-import { Send, UserRoundCog } from 'lucide-react'
+import { CalendarPlus, Send, UserRoundCog } from 'lucide-react'
 import { toast } from 'sonner'
 import { errorText } from '@/data/api'
 import { type GoalDetail, submitGoals, useGoalSheet } from '@/data/goals'
@@ -16,6 +16,7 @@ import GoalLines from '@/components/goal/GoalLines'
 import MidYearPanel from '@/components/midyear/MidYearPanel'
 import { ResultBadge } from '@/components/goal/GoalTable'
 import ReassignDrawer from '@/components/goal/ReassignDrawer'
+import ExtendDrawer from '@/components/yearend/ExtendDrawer'
 import PageHeader from '@/components/PageHeader'
 import StatusBadge from '@/components/StatusBadge'
 import { Button } from '@/components/ui/button'
@@ -44,7 +45,8 @@ function Notice({ g }: { g: GoalDetail }) {
  *  cập nhật), buttons from the backend: Submit mục tiêu for the employee himself (off with the reason until every rubric
  *  was opened, BR-15.1), Giao lại template for a goal sheet "trùng template" (PM-16). Tabs Mục tiêu, Thông tin, History;
  *  Tab Mid-Year (INC-6): ratings read only here, comments for everybody in scope (Campus HR, Corporate HR comment here,
- *  PM-20); the employee rates in menu 6, the person rating in menu 5. Opened with ?tab=mid-year. Year-End: INC-7. */
+ *  PM-20); the employee rates in menu 6, the person rating in menu 5. Opened with ?tab=mid-year. Tab Year-End (INC-7a): the
+ *  employee's Year-End self rating read only (from his Submit for others); button Gia hạn tự đánh giá (PM-23). */
 export default function GoalSheetDetail() {
   const { id = '' } = useParams()
   const [params] = useSearchParams()
@@ -52,6 +54,7 @@ export default function GoalSheetDetail() {
   const qc = useQueryClient()
   const [confirm, setConfirm] = useState(false)
   const [reassign, setReassign] = useState(false)
+  const [extend, setExtend] = useState(false)
   if (q.isLoading) return <Skeleton className="h-96 w-full" />
   if (q.isError || !q.data) return <p className="text-sm text-destructive">Không mở được goal sheet {id}: {errorText(q.error)}</p>
   const g = q.data
@@ -74,14 +77,18 @@ export default function GoalSheetDetail() {
           {(can('reassign') || g.blocked.reassign) && g.status === 'Exception' && (
             <Button disabled={!can('reassign')} title={g.blocked.reassign} onClick={() => setReassign(true)}><UserRoundCog className="size-4" />Giao lại template</Button>
           )}
+          {(can('extend_ye_self') || g.blocked.extend_ye_self) && (
+            <Button variant="outline" disabled={!can('extend_ye_self')} title={g.blocked.extend_ye_self} onClick={() => setExtend(true)}><CalendarPlus className="size-4" />Gia hạn tự đánh giá</Button>
+          )}
           {showSubmit && <Button disabled={!can('submit')} title={g.blocked.submit} onClick={() => setConfirm(true)}><Send className="size-4" />{g.reapplied_at ? 'Submit lại mục tiêu' : 'Submit mục tiêu'}</Button>}
         </>} />
       <Notice g={g} />
       {showSubmit && !can('submit') && g.blocked.submit && <p role="status" className="text-sm text-muted-foreground">{g.blocked.submit}</p>}
-      <Tabs defaultValue={params.get('tab') === 'mid-year' && g.status !== 'Exception' ? 'mid-year' : 'goals'}>
+      <Tabs defaultValue={['mid-year', 'year-end'].includes(params.get('tab') ?? '') && g.status !== 'Exception' ? params.get('tab')! : 'goals'}>
         <TabsList>
           <TabsTrigger value="goals">Mục tiêu</TabsTrigger>
           {g.status !== 'Exception' && <TabsTrigger value="mid-year">Mid-Year</TabsTrigger>}
+          {g.status !== 'Exception' && <TabsTrigger value="year-end">Year-End</TabsTrigger>}
           <TabsTrigger value="info">Thông tin</TabsTrigger>
           <TabsTrigger value="history">History</TabsTrigger>
         </TabsList>
@@ -96,6 +103,13 @@ export default function GoalSheetDetail() {
               </p>
             )}
             <MidYearPanel gsId={g.goal_sheet_id} place="view" />
+          </TabsContent>
+        )}
+        {g.status !== 'Exception' && (
+          <TabsContent value="year-end" className="space-y-3 pt-3">
+            {g.owner && <p className="text-sm text-muted-foreground">Bạn tự đánh giá Year-End ở{' '}
+              <Link to={`/my-review?cycle=${g.cycle_code}`} className={`rounded-sm font-medium text-primary underline-offset-4 hover:underline ${FOCUS_RING}`}>menu 6</Link>; ở đây chỉ xem.</p>}
+            <MidYearPanel gsId={g.goal_sheet_id} place="view" phase="YE" />
           </TabsContent>
         )}
         <TabsContent value="info" className="pt-3">
@@ -119,6 +133,7 @@ export default function GoalSheetDetail() {
         title={`${g.reapplied_at ? 'Submit lại' : 'Submit'} mục tiêu ${g.cycle_code}?`}
         text={`Bạn xác nhận đã xem ${g.kpi_count} KPI, trọng số và rubric của từng KPI. Sau khi Submit, mục tiêu chỉ đổi khi campus áp lại bản template mới trong cửa sổ điều chỉnh.`} />
       <ReassignDrawer id={reassign ? g.goal_sheet_id : null} onClose={() => setReassign(false)} />
+      <ExtendDrawer id={extend ? g.goal_sheet_id : null} onClose={() => setExtend(false)} />
     </div>
   )
 }

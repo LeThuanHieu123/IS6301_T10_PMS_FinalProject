@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react'
 import type { MidYear } from '@/data/midyear'
+import { yeOf } from '@/data/yearend'
 import { fmt } from '@/lib/format'
 import { fmtAt } from '@/lib/stamps'
 
@@ -7,6 +8,17 @@ type Step = { key: string; title: string; done: boolean; note: string }
 
 function steps(b: MidYear): Step[] {
   const day = (iso: string) => fmtAt(iso).slice(0, 10)
+  const ye = yeOf(b)
+  if (ye) {                                        // Year-End (INC-7a): the due date of the person, the 5B flag, then publish
+    const sent = b.self_side.submitted_at
+    return [
+      { key: 'self', title: 'Tự đánh giá', done: !!sent || ye.self_missing,
+        note: sent ? `Đã Submit ${day(sent)}` : ye.self_missing ? 'Thiếu self-rating: tính 5B' : `Hạn ${fmt(ye.self_due).slice(0, 5)}` },
+      { key: 'l1', title: 'L1 đánh giá', done: !!b.l1_side.submitted_at,
+        note: b.l1_side.submitted_at ? `Đã Submit ${day(b.l1_side.submitted_at)}` : `Hạn nhắc ${fmt(b.dates.l1_due).slice(0, 5)}` },
+      { key: 'done', title: 'Công bố', done: b.status === 'Published', note: b.status === 'Published' ? 'Đã công bố' : 'Sau chuẩn hóa' },
+    ]
+  }
   return [
     { key: 'self', title: 'Tự đánh giá', done: !!b.self_side.submitted_at,
       note: b.self_side.submitted_at ? `Đã Submit ${day(b.self_side.submitted_at)}` : `Hạn nhắc ${fmt(b.dates.self_due).slice(0, 5)}` },
@@ -23,7 +35,7 @@ export default function ReviewStepper({ b }: { b: MidYear }) {
   const list = steps(b)
   const current = list.findIndex((s) => !s.done)
   return (
-    <ol aria-label="Các bước Mid-Year" className="flex flex-wrap items-start gap-x-2 gap-y-3">
+    <ol aria-label={yeOf(b) ? 'Các bước Year-End' : 'Các bước Mid-Year'} className="flex flex-wrap items-start gap-x-2 gap-y-3">
       {list.map((s, i) => {
         const now = i === current
         return (

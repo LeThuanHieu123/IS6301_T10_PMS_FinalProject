@@ -1,5 +1,6 @@
 import { Info, MessageSquare, Send, TriangleAlert } from 'lucide-react'
 import type { MidYear, Side } from '@/data/midyear'
+import { phaseOf, yeOf } from '@/data/yearend'
 import { useDeadlineNotice } from '@/data/useDeadlineNotice'
 import { deadlineLines, isDeadlineBanner } from '@/lib/review'
 import CountBadge from '@/components/ds/CountBadge'
@@ -30,19 +31,24 @@ export default function ReviewHeader({ b, wanted, editing, submitText, busy, onC
   const total = b.counts.kpis
   const note = useDeadlineNotice(b)
   const deadline = isDeadlineBanner(b)                       // the line of the deadlines: the notice bar takes its place
+  const ye = yeOf(b)                                         // Year-End (INC-7a): no comments (BR-37.1), the 5B flag, the weights
   return (
     <div className="space-y-4">
       {deadline && !note.closed && (
-        <NoticeBanner tone="info" title="Hạn đánh giá Mid-Year" onClose={note.close}>
+        <NoticeBanner tone="info" title={ye ? 'Hạn tự đánh giá Year-End' : 'Hạn đánh giá Mid-Year'} onClose={note.close}>
           {deadlineLines(b).map((line) => <p key={line}>{line}</p>)}
         </NoticeBanner>
       )}
-      {((b.banner && !deadline) || (deadline && note.closed) || b.my_incomplete) && <div className="flex flex-wrap items-center gap-3">
+      {((b.banner && !deadline) || (deadline && note.closed) || b.my_incomplete || ye?.self_missing) && <div className="flex flex-wrap items-center gap-3">
         {b.banner && !deadline && <p role="status" className="min-w-0 flex-1 rounded-lg border bg-muted/40 px-4 py-3 text-sm">{b.banner}</p>}
         {deadline && note.closed && <Button type="button" size="sm" variant="outline" onClick={note.reopen}><Info className="size-4" />Xem hạn</Button>}
         {b.my_incomplete && <span className="inline-flex h-7 items-center gap-1 rounded-full bg-destructive/10 px-3 text-sm font-medium text-destructive">
           <TriangleAlert aria-hidden className="size-4" />Mid-Year chưa hoàn tất</span>}
+        {ye?.self_missing && <span className="inline-flex h-7 items-center gap-1 rounded-full bg-destructive/10 px-3 text-sm font-medium text-destructive">
+          <TriangleAlert aria-hidden className="size-4" />Thiếu self-rating</span>}
       </div>}
+      {ye && ye.self_weight !== null && <p className="text-sm text-muted-foreground">
+        Tỷ lệ tính điểm Year-End: Tự đánh giá {ye.self_weight}% · L1 {ye.l1_weight}% (Appraisal Policy của chu kỳ)</p>}
       <ReviewStepper b={b} />
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
         {editing && done !== null && total > 0 && (
@@ -52,7 +58,7 @@ export default function ReviewHeader({ b, wanted, editing, submitText, busy, onC
           </div>
         )}
         <div className="ml-auto flex flex-wrap items-center gap-2">
-          <Button type="button" variant="outline" onClick={onComment}><MessageSquare className="size-4" />Comment<CountBadge n={b.counts.comments} /></Button>
+          {phaseOf(b) === 'MY' && <Button type="button" variant="outline" onClick={onComment}><MessageSquare className="size-4" />Comment<CountBadge n={b.counts.comments} /></Button>}
           {wanted && (editing || reason) && (
             <Button type="button" disabled={!editing || busy} title={editing ? undefined : reason} onClick={onSubmit}><Send className="size-4" />{submitText}</Button>
           )}

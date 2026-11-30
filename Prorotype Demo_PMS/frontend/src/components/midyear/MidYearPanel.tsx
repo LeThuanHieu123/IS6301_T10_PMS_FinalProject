@@ -7,6 +7,7 @@ import { refresh, submitSide, useMidYear, type MidYear, type MyKpi, type Side } 
 import { useKpiSave } from '@/data/useKpiSave'
 import { useSideDraft } from '@/data/useSideDraft'
 import { useSummaryDraft } from '@/data/useSummaryDraft'
+import { type Phase, useYearEnd } from '@/data/yearend'
 import ConfirmBox from '@/components/ds/ConfirmBox'
 import CountBadge from '@/components/ds/CountBadge'
 import EmptyState from '@/components/ds/EmptyState'
@@ -22,21 +23,24 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 /** Where the block is shown: menu 6 rates the employee side, menu 5 the L1 side, menu 3 only reads ratings (comments
  *  are written in all three, PM-20). Which side may really be edited still comes from allowed_actions. */
-type Props = { gsId: string; place: 'self' | 'rater' | 'view' }
+type Props = { gsId: string; place: 'self' | 'rater' | 'view'; phase?: Phase }
 
 const SIDE: Record<'self' | 'rater', Side> = { self: 'Employee', rater: 'L1' }
 const SAVE: Record<Side, string> = { Employee: 'save_self', L1: 'save_l1' }
+const SUBMIT_YE: [string, string] = ['Submit tự đánh giá Year-End', 'Sau khi Submit, phần tự đánh giá Year-End (các KPI, tab Tổng kết, file) khóa; L1 thấy bản tự đánh giá và file của bạn rồi đánh giá. Mức của L1 và điểm chỉ hiện sau khi công bố.']
 const SUBMIT_TEXT: Record<Side, [string, string]> = {
   Employee: ['Submit tự đánh giá', 'Sau khi Submit, phần tự đánh giá Mid-Year (các KPI và tab Tổng kết) khóa; L1 thấy bản tự đánh giá, file của bạn và đánh giá tiếp. Mid-Year chỉ để định hướng, không tính điểm.'],
   L1: ['Submit đánh giá Mid-Year', 'Sau khi Submit, đánh giá Mid-Year (các KPI và tab Tổng kết) khóa; nhân viên thấy mức, ô Achievement (Manager), nhận xét và file của bạn. Mid-Year chỉ để định hướng, không tính điểm.'],
 }
 
-/** The Mid-Year block of a goal sheet (brief INC-06 screen 4; docx 4.7, 4.8; decision 0027, CR-025): the top (dates, steps,
+/** The Mid-Year block of a goal sheet, or with phase="YE" its Year-End block (INC-7a: the employee side, no comments) (brief INC-06 screen 4; docx 4.7, 4.8; decision 0027, CR-025): the top (dates, steps,
  *  the bar "Đã đánh giá x / y KPI", Comment, Submit), then the tabs "KPI" (KRA table → KPI table, a KPI opens its drawer) and
  *  "Tổng kết" (five boxes of each side, the table Kết quả Mid-Year). The drawers of a KPI and of all comments open over it.
  *  Everything shown and every check comes from the backend; this component only holds what is open and what is typed. */
-export default function MidYearPanel({ gsId, place }: Props) {
-  const q = useMidYear(gsId)
+export default function MidYearPanel({ gsId, place, phase = 'MY' }: Props) {
+  const my = useMidYear(phase === 'MY' ? gsId : null)
+  const yearEnd = useYearEnd(phase === 'YE' ? gsId : null)
+  const q = phase === 'YE' ? yearEnd : my
   const qc = useQueryClient()
   const b = q.data
   const wanted = place === 'view' ? null : SIDE[place]
@@ -53,8 +57,10 @@ export default function MidYearPanel({ gsId, place }: Props) {
   const done = (x: MidYear) => refresh(qc, x)
   const kpi = useKpiSave(b, editing, d, done, setErrors)
   if (q.isLoading) return <Skeleton className="h-96 w-full" />
-  if (q.isError || !b) return <p className="text-sm text-destructive">Không mở được Mid-Year của {gsId}: {errorText(q.error)}</p>
-  if (b.status === 'Exception') return <EmptyState icon={SearchX} title="Goal sheet chưa có mục tiêu" text={b.banner ?? 'Goal sheet Exception không có Mid-Year.'} />
+  const round = phase === 'YE' ? 'Year-End' : 'Mid-Year'
+  const words = (side: Side) => (phase === 'YE' && side === 'Employee' ? SUBMIT_YE : SUBMIT_TEXT[side])
+  if (q.isError || !b) return <p className="text-sm text-destructive">Không mở được {round} của {gsId}: {errorText(q.error)}</p>
+  if (b.status === 'Exception') return <EmptyState icon={SearchX} title="Goal sheet chưa có mục tiêu" text={b.banner ?? `Goal sheet Exception không có ${round}.`} />
   const openKpi = (code: string, t: DrawerTab) => { setComments(false); setDrawer({ code, tab: t }) }
   const saveSummary = async () => {
     const saved = await summary.save(b.revision)
@@ -70,7 +76,7 @@ export default function MidYearPanel({ gsId, place }: Props) {
       done(saved)
       revision = saved.revision
     }
-    const { data, error } = await submitSide(b.goal_sheet_id, editing, revision, [])
+    const { data, error } = await submitSide(b.goal_sheet_id, editing, revision, [], phase)
     setBusy(false)
     setConfirm(false)
     if (error) {
@@ -81,11 +87,11 @@ export default function MidYearPanel({ gsId, place }: Props) {
     }
     setErrors({})
     done(data!)
-    toast.success(`Đã ${SUBMIT_TEXT[editing][0]}`)
+    toast.success(`Đã ${words(editing)[0]}`)
   }
   return (
     <div className="space-y-5">
-      <ReviewHeader b={b} wanted={wanted} editing={editing} busy={busy} submitText={wanted ? SUBMIT_TEXT[wanted][0] : ''}
+      <ReviewHeader b={b} wanted={wanted} editing={editing} busy={busy} submitText={wanted ? words(wanted)[0] : ''}
         onComment={() => setComments(true)} onSubmit={() => setConfirm(true)} />
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList>
@@ -98,15 +104,15 @@ export default function MidYearPanel({ gsId, place }: Props) {
       <KpiDrawer b={b} code={drawer.code} tab={drawer.tab} editing={editing} draft={d} errors={errors} busy={kpi.busy}
         onTab={(t) => setDrawer({ ...drawer, tab: t })} onGo={(code) => setDrawer({ ...drawer, code })} onClose={() => setDrawer({ ...drawer, code: null })}
         onDone={done} onSave={kpi.save} onRubric={setRubric} />
-      <CommentDrawer b={b} open={comments} onClose={() => setComments(false)} onDone={done} onOpenKpi={(code) => openKpi(code, 'comment')} />
+      {phase === 'MY' && <CommentDrawer b={b} open={comments} onClose={() => setComments(false)} onDone={done} onOpenKpi={(code) => openKpi(code, 'comment')} />}
       {editing && <ConfirmBox open={confirm} onClose={() => setConfirm(false)} onConfirm={submit} confirm="Submit"
-        title={`${SUBMIT_TEXT[editing][0]} ${b.cycle_code}?`} text={SUBMIT_TEXT[editing][1]} />}
+        title={`${words(editing)[0]} ${b.cycle_code}?`} text={words(editing)[1]} />}
       <Dialog open={!!rubric} onOpenChange={(o) => !o && setRubric(null)}>
         <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-4xl">
           {rubric && <>
             <DialogHeader>
               <DialogTitle>Rubric của {rubric.kpi_code} · {rubric.kpi_name}</DialogTitle>
-              <DialogDescription>Bản chụp lúc giao goal sheet. Mid-Year của KPI cộng dồn so với mốc giữa năm = 50% target (BR-17.5).</DialogDescription>
+              <DialogDescription>Bản chụp lúc giao goal sheet. {phase === 'YE' ? 'Year-End so với target cả năm, kể cả KPI cộng dồn' : 'Mid-Year của KPI cộng dồn so với mốc giữa năm = 50% target'} (BR-17.5).</DialogDescription>
             </DialogHeader>
             <RubricGrid rubric={rubric.rubric} progressType={rubric.progress_type} unit={rubric.unit} plain />
           </>}

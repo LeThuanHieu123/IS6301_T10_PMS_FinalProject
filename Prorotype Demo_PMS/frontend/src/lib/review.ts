@@ -1,6 +1,8 @@
 // Small pure helpers of the Mid-Year review screens (menu 5, 6, tab Mid-Year of menu 3). Numbers and rules stay in the
 // backend; this only orders what it sent and words what is hidden.
 import type { MidYear, MyKpi, MyKra, Side } from '@/data/midyear'
+import { phaseOf, yeOf } from '@/data/yearend'
+import { fmt } from '@/lib/format'
 import { fmtAt } from '@/lib/stamps'
 
 export type FlatKpi = { kra: MyKra; kpi: MyKpi }
@@ -11,15 +13,19 @@ export const flatKpis = (b: MidYear): FlatKpi[] => b.kras.flatMap((kra) => kra.k
 /** What the employee reads where the L1's part is not shown yet at Mid-Year (BR-36.7, CR-026): "L1 chưa đánh giá". Year-End
  *  keeps "Hiện sau khi công bố" (INC-7). */
 export const L1_NOT_YET = 'L1 chưa đánh giá'
+/** Year-End: the employee sees nothing of the L1 before the results are published (BR-36.1, BR-36.7). */
+export const AFTER_PUBLISH = 'Hiện sau khi công bố'
 
 /** What stands where a side is not shown yet (BR-36.7, BR-46.4): the employee's L1 part waits for the L1's Submit. */
 export function hiddenText(b: MidYear, side: Side): string {
-  if (side === 'L1') return b.viewer === 'EMP' ? L1_NOT_YET : 'L1 chưa Submit đánh giá Mid-Year'
-  return 'Nhân viên chưa Submit tự đánh giá Mid-Year'
+  const round = phaseOf(b) === 'YE' ? 'Year-End' : 'Mid-Year'
+  if (side === 'L1') return b.viewer === 'EMP' ? (round === 'Year-End' ? AFTER_PUBLISH : L1_NOT_YET) : `L1 chưa Submit đánh giá ${round}`
+  return `Nhân viên chưa Submit tự đánh giá ${round}`
 }
 
 /** The same in a table cell, short. */
-export const hiddenShort = (b: MidYear, side: Side) => (side === 'L1' && b.viewer === 'EMP' ? L1_NOT_YET : 'Chưa Submit')
+export const hiddenShort = (b: MidYear, side: Side) => (side === 'L1' && b.viewer === 'EMP'
+  ? (phaseOf(b) === 'YE' ? AFTER_PUBLISH : L1_NOT_YET) : 'Chưa Submit')
 
 /** The chip text of a level: "3A". */
 export const sideLevel = (k: MyKpi, side: Side) => (side === 'Employee' ? k.self?.level : k.l1?.level) ?? null
@@ -43,6 +49,12 @@ export function sideState(b: MidYear, side: Side): string {
  *  (`dates`); this only words them. */
 export function deadlineLines(b: MidYear): string[] {
   const d = (iso: string) => fmtAt(iso)
+  const ye = yeOf(b)
+  if (ye) {                                          // Year-End (INC-7a): the person's own due date, extended or not (BR-34.1)
+    return [`Tự đánh giá: Submit được tới hết ${fmt(ye.self_due)}${ye.extended ? ` (đã gia hạn từ ${fmt(ye.base_due)})` : ''}`,
+      `L1 đánh giá: trước ${fmt(b.dates.l1_due)}`,
+      `Quá hạn mà chưa Submit: phần tự đánh giá tính 5B (BR-34.2)`]
+  }
   return [`Tự đánh giá: trước ${d(b.dates.self_due)} (hạn để nhắc)`, `L1 đánh giá: trước ${d(b.dates.l1_due)} (hạn để nhắc)`,
     `Submit được tới hết ${d(b.dates.close)}`]
 }
