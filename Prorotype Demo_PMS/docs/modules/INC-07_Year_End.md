@@ -2,7 +2,7 @@
 
 - **Nguồn:** docx 4.9 (SP7), 5.1.1 (Bảng 3), 6.2 - 6.5 (thang, rubric, tính điểm); xlsx Sample_Calculation; BR-08 (vế tra mức), BR-09 (vế chọn mức), BR-17 - BR-21, BR-29 (vế đổi L1), BR-32 (Calculate), BR-33, BR-34, BR-36 (vế Year-End), BR-37, BR-44 (vế đánh giá trễ, khóa), BR-45 (vế Year-End); decision 0003, 0004.
 - **Phụ thuộc:** INC-6 (MY Completed); INC-2 (policy: tỷ lệ, số ngày gia hạn, hạn đánh giá tối đa của L1; lịch nhắc).
-- **Trạng thái brief:** khung chung của INC-7. Lát **INC-7a** (phía nhân viên) đã chi tiết hóa (DoR) ngày 30/11/2026 ở mục "INC-7a" dưới đây; lát INC-7b (phía L1, tính điểm) chi tiết hóa khi làm 7b.
+- **Trạng thái brief:** khung chung của INC-7. Lát **INC-7a** (phía nhân viên) và lát **INC-7b** (phía L1, tính điểm) đã chi tiết hóa (DoR) ngày 30/11/2026 ở mục "INC-7a", "INC-7b" dưới đây.
 
 ## Màn hình
 - **Menu 6, tab Year-End (Employee):** tự đánh giá; thấy hạn và hạn gia hạn; trước publish không thấy L1.
@@ -112,6 +112,70 @@ Gắn ở 7a thì gate INC-7 xanh mà vế L1 chưa ai kiểm, nên các mã dư
 
 ### Không làm ở 7a (thuộc 7b hoặc sau)
 - Menu 5 tab Year-End, L1 đánh giá / Submit / khóa, ô Manager do L1 sửa, nhận xét YE-L1, file của L1, trao đổi L1 ↔ HR (YE-HR), backup làm thay ở Year-End, đổi L1 (BR-29.3, BR-45.6), engine tính điểm trước chuẩn hóa và bảng điểm (BR-20, BR-21, BR-32.3, BR-33), YE Manager-Missing, nhắc L1 (BR-44), nút sinh dữ liệu cho người còn lại (CR-001). Phần điểm của TS-18.1 (5.634 → 3A) là 7b.
+
+## INC-7b: Year-End phía L1, tính điểm trước chuẩn hóa (DoR 30/11/2026)
+- **Ai làm, ai cho phép:** thành viên Quốc Hưng (agent của Quốc Hưng), chung branch `quochung` với 7a (PR #3). BA lead từng giao 7b cho thành viên khác; Quốc Hưng chốt tự làm (30/11/2026).
+- **Phạm vi (plan 0.5 mục 7):** menu 5 tab Year-End; menu 3 tab Year-End thêm phần L1, điểm và trao đổi L1 ↔ HR. Ô Achievement (Manager), L1 đánh giá / Submit / khóa, L1 đánh giá trễ và khóa ở hạn tối đa, nhận xét YE-L1, file của L1, Tổng kết phần L1, trao đổi nội bộ L1 ↔ HR, backup làm thay, đổi L1, engine tính điểm trước chuẩn hóa, nhắc L1, nút sinh dữ liệu cho người còn lại (CR-001), Year-End của chu kỳ 2025 (seed). Mục tiêu RTM: `rtm --gate INC-7` 93/93.
+- **Tài khoản dùng trong TS:** C01 L1 EMP-020 Lâm Thị Thu (TS-10.2, TS-28.1, TS-34.2), Campus HR EMP-027 (TS-28.1, TS-34.2), EMP-074; Corporate HR EMP-004 (TS-37.2); C02 Coordinator EMP-037, backup EMP-036 Phạm Văn Toàn, Coordinator mới EMP-073 (TS-33.2), Corporate HR EMP-007 bấm HRMS; C04 L1 EMP-056 Lưu Thị Oanh, EMP-057 / 058 / 059, Campus HR C04 EMP-060 và EMP-078 (TS-32.1); EMP-075 (Campus HR C01) với L1 EMP-017 (TS-37.2).
+
+### Khái niệm
+- **Cửa sổ L1 đánh giá Year-End** (BR-44.1, statuses.yaml `submit_ye_l1`): chu kỳ ở Year-End hoặc đã sang chuẩn hóa (tab Year-End của L1 vẫn mở sau 01/12), goal sheet **YE Self-Rated** hoặc **YE Self-Missing** (L1 vẫn đánh giá người bị 5B, BR-34.2), tới hết **hạn đánh giá tối đa** của policy đã chốt vào chu kỳ (`l1_late_last_date`, POL-2026: 15/12/2026). Hạn 30/11 (`ye_l1_due`) chỉ để nhắc, không ai bấm gia hạn. Goal sheet MY Completed: "Chờ nhân viên Submit tự đánh giá Year-End".
+- **Người đánh giá** như Mid-Year (`services/midyear/rater.py`): L1 hiện tại (Reports To, Active); L1 đã nghỉ thì backup dùng được làm thay ("Làm thay cho …", BR-45.3, PM-27 X); HRMS đổi Reports To thì L1 mới làm tiếp, backup thôi quyền (BR-45.6, BR-29.3). Bản dở (số, mức, nhận xét, file, Tổng kết) đi theo goal sheet nên người sau thấy và làm tiếp; rating, nhận xét, trao đổi đã có giữ nguyên người đã làm.
+- **Phía L1** = ô Achievement (Manager) `ye_l1_achievement` (sửa được; KPI Manual điền sẵn số của nhân viên, Self-Missing thì trống, BR-18.2; Automation có số đồng bộ, BR-18.1), gợi ý mức theo ô Manager so target cả năm (BR-17.2, BR-17.5), mức `ye_l1_level` trong các mức đang bật (BR-09.2), khác gợi ý thì nhận xét bắt buộc (DR-18, DR-22; Feedback `YE-L1`), file đợt YE bên L1 (BR-46.2, BR-46.3), Tổng kết phần L1 đợt YE (5 ô, ô 5 "Kế hoạch năm tới"). Lưu nháp / Submit như Mid-Year. Không có comment với nhân viên (BR-37.1).
+- **Submit** (BR-19.1, BR-37.3, BR-32.3): đủ achievement và mức mọi KPI, nhận xét khi khác gợi ý. Submit: YE Self-Rated / YE Self-Missing → **YE Manager-Rated** (`submit_ye_l1`, lưu người Submit `ye_l1_submitted_by` và "làm thay cho" ở audit log), rồi ngay lập tức system task **Calculate Score pre Normalization** → **Pre-Normalized** (`calculate_score_pre_normalization`): ghi `ye_kpi_score` từng KPI, `ye_self_score`, `ye_l1_score`, `pre_norm_score`, `pre_norm_level`. Phía L1 khóa; trao đổi với HR vẫn mở, không mở lại rating.
+- **Engine tính điểm** (`services/rating/score.py`, BR-20, BR-21, BR-33.1; xlsx Sample_Calculation): điểm mức 1A = 10 … 5B = 1; điểm KPI = self% × S + L1% × L (tỷ lệ của policy đã chốt vào chu kỳ, POL-2026 30 : 70, POL-2025 20 : 80); điểm KRA = Σ(điểm KPI × trọng số KPI trong KRA) ÷ 100; điểm Year-End = Σ(điểm KRA × trọng số KRA) ÷ 100; điểm self tổng, điểm L1 tổng cũng cộng như vậy. Mọi phép tính bằng `Decimal`, giữ số lẻ; điểm lưu làm tròn 6 chữ số; **mức** = làm tròn 6 chữ số rồi half-up về số nguyên (7.49 → 7 → 2B; 7.50 → 8 → 2A); điểm tổng cộng từ số lẻ, không từ KRA đã làm tròn. Hiển thị 4 chữ số (ADR-09), mức ở mọi tầng (KPI, KRA, tổng).
+- **Hết hạn tối đa** (BR-44.3, PM-26): job khóa (thứ tự 20) chạy ngày sau `l1_late_last_date`: goal sheet YE Self-Rated / YE Self-Missing → **YE Manager-Missing** (`date_l1_max_passed`), `l1_missing = Y` (cờ "Thiếu L1 rating"), bản dở của L1 giữ nguyên, khóa; không điểm, không vào chuẩn hóa. Chọn theo trạng thái; chạy lại không đổi gì.
+- **Nhắc** (BR-44.2, 8.4): `YE_L1_REMINDER` (−3, 0 quanh 30/11) cho người đang đánh giá còn người chờ; `YE_L1_LATE_REMINDER` (+1, +7, +14 sau 30/11, trước hạn tối đa) cho người đang đánh giá và Campus HR của campus (kèm số người). Chỉ nhắc, không tự đánh giá thay.
+- **L1 Submit sau 01/12** (BR-32.7, DR-26): chu kỳ đã sang chuẩn hóa thì báo Corporate HR của campus "có người mới vào pool" bằng loại `NORMALIZATION_START` (danh mục 8.4 không có loại riêng).
+- **Trao đổi nội bộ L1 ↔ HR** (BR-37.2, PM-22, VIS-6): nhiều vòng, trên cả goal sheet hoặc một KPI, chữ thường ≤ 1.000; Feedback `YE-HR`. Viết: người đang đánh giá (team), Campus HR (campus mình, trừ goal sheet của Campus HR), Corporate HR; từ khi chu kỳ mở Year-End tới khi publish; trên goal sheet của chính mình thì không (DR-29). Nhân viên không bao giờ thấy. Không xóa, không sửa; không thông báo (8.4 không có loại).
+
+### Ai thấy gì ở 7b (`core/visibility.py`)
+| Dữ liệu | Nhân viên | Người đang đánh giá (L1 / backup / L1 mới) | Campus HR (campus, trừ goal sheet Campus HR) / Corporate HR |
+|---|---|---|---|
+| L1 rating Year-End (ô Manager, mức, nhận xét, file, Tổng kết của L1) | Không tới publish (INC-8) | Luôn (cả bản dở) | Từ khi L1 Submit |
+| Điểm (KPI, KRA, self tổng, L1 tổng, Year-End trước chuẩn hóa, mức) | Không (sau publish chỉ mức L1 và điểm L1 tổng: INC-8) | Từ khi L1 Submit | Từ khi L1 Submit |
+| Trao đổi L1 ↔ HR | Không bao giờ | Xem, viết | Xem, viết |
+
+### Màn hình
+1. **Menu 5, tab Year-End** (`/team-review/:id?tab=year-end`, dùng lại khối Year-End của 7a với phía L1, `06_UI_Standard.md` mục 12): thanh hạn "L1 đánh giá trước 30/11/2026 · Submit được tới hết 15/12/2026"; cột Tự đánh giá (từ khi nhân viên Submit, hoặc 5B) và cột L1 đánh giá (sửa được); drawer KPI có ô Achievement (Manager), gợi ý, mức, nhận xét, file; tab Tổng kết hai phía + bảng **Kết quả Year-End** (mức từng KPI hai phía; sau Submit có điểm KRA, điểm self tổng, L1 tổng, Year-End trước chuẩn hóa và mức); nút **Submit đánh giá Year-End** (ConfirmBox); nút **Trao đổi với HR** mở drawer trao đổi. Menu 5 danh sách: khi chu kỳ đã sang Year-End thì thẻ lọc theo bước Year-End (Chờ tự đánh giá · Chờ tôi đánh giá · Đã đánh giá · Thiếu L1 rating) và dòng mở thẳng tab Year-End.
+2. **Menu 3, tab Year-End:** chỉ xem phần tự đánh giá, phần L1 và điểm theo bảng "Ai thấy gì"; Campus HR / Corporate HR viết trao đổi với L1 ở drawer trao đổi.
+3. **Menu 6, tab Year-End:** không đổi (khối L1 vẫn "Hiện sau khi công bố"; không thấy điểm, trao đổi).
+4. **Demo tools:** nút **Sinh đánh giá Year-End cho người còn lại** (CR-001).
+
+### API (prefix `/api`)
+- `GET /goal-sheets/{id}/year-end`: khối 7a, nay có `l1` của mỗi KPI, `l1_side`, `summary.l1` theo bảng "Ai thấy gì"; thêm `score` (null khi chưa thấy được) = {`kpis` {mã: điểm, mức}, `kras` [{mã, điểm self, điểm L1, điểm KRA, mức}], `self_total`, `l1_total`, `pre_norm`, `level`, `self_weight`, `l1_weight`} và `talk` (trao đổi YE-HR, null với nhân viên). `allowed_actions` thêm `save_l1`, `submit_l1`, `file_l1`, `talk_hr`.
+- `POST …/year-end/suggest {side: Employee | L1, …}`; `PUT /goal-sheets/{id}/year-end/l1`; `POST …/year-end/l1/submit`; `PUT …/year-end/l1/summary`; file `POST …/year-end/attachments {side: L1, …}`; `POST /goal-sheets/{id}/year-end/talk {kpi_code?, content}`.
+- Menu 5: `GET /team-review` thêm `round` (MY / YE) và thẻ theo bước của round đó.
+- Demo: `POST /demo/year-end/generate` (sinh đánh giá cho người còn lại).
+- Lệnh ghi mang revision cũ: 409 `DR-05`; lỗi luật: 409 kèm mã BR / DR và `fields`.
+
+### Dữ liệu
+- **Không bảng, cột, migration mới; không đổi `spec/`:** dùng cột có sẵn `goal_line.ye_l1_*`, `ye_kpi_score`, `goal_sheet.ye_l1_submitted_by / ye_self_score / ye_l1_score / pre_norm_score / pre_norm_level / l1_missing`, `feedback.phase = YE-L1 / YE-HR`, `kpi_attachment.phase = YE` bên L1, `review_summary.phase = YE` bên L1. Thời điểm L1 Submit đọc từ audit log (như 7a).
+- **Bộ sinh mức theo điểm đích** (decision 0009 B1, CR-001 dòng 4): cho mỗi người ở sheet Calibration_Pool, tìm mức self và mức L1 từng KPI để điểm Year-End trước chuẩn hóa **đúng bằng** điểm của sheet (ví dụ EMP-075 = 8.10 → 2A), rồi đi qua đúng luồng tự đánh giá / L1 đánh giá (số achievement rơi đúng mức, không cần nhận xét). Scenario `S-YE2026` của 7a dùng mức self của bộ sinh này cho người có trong sheet.
+- **Nút sinh đánh giá cho người còn lại** (Demo tools, CR-001): mọi goal sheet CYC-2026 chưa xong: còn hạn tự đánh giá thì Submit self, rồi người đang đánh giá Submit L1 (bỏ qua goal sheet không có ai đánh giá). Người đã tự đánh giá hoặc đã bị 5B thì bộ sinh giữ phần self và tìm mức L1 cho điểm gần đích nhất.
+- **Chu kỳ 2025 (seed lớp L5):** 43 goal sheet CYC-2025 có Year-End đủ hai phía (bộ sinh như Mid-Year, POL-2025 20 : 80), tính điểm bằng engine → Pre-Normalized; chuẩn hóa và publish 2025 là INC-8.
+- **Scenario `S-YE2026L1` (05/11/2026)**, nối tiếp `S-YE2026`: L1 đánh giá dở một người (EMP-020 lưu nháp GS-2026-021), chưa ai Submit (để BA lead tự làm TS-10.2, TS-28.1, TS-34.2). **`S-YELATE2026` (16/12/2026)**: L1 Submit gần hết (bộ sinh), trừ C04 (EMP-056 Submit EMP-057, EMP-058 ngày 10/12, để EMP-059 → YE Manager-Missing ngày 16/12, TS-32.1).
+
+### Acceptance criteria (7b)
+- **AC-b1 Cửa sổ L1 (BR-44.1, BR-34.2, BR-43.5, TR submit_ye_l1):** chưa Submit self thì chưa đánh giá; YE Self-Rated / YE Self-Missing đánh giá được tới hết 15/12/2026 kể cả sau 01/12; người bị 5B vẫn được đánh giá.
+- **AC-b2 L1 đánh giá (BR-17.2, BR-17.3, BR-17.4, BR-18.1 - 18.3, BR-09.2, DR-18, DR-22, DR-35, DR-12, PM-28, TS-10.2):** ô Manager điền sẵn / đồng bộ, L1 sửa; gợi ý theo ô Manager; COM-02 sửa 90 → gợi ý 4A, chọn 3B phải có nhận xét; mức tắt không chọn được; Corporate HR thấy cả mức gợi ý và mức L1 chọn.
+- **AC-b3 Submit và tính điểm (BR-19.1, BR-20.1, BR-20.2, BR-21.1, BR-32.3, BR-33.1, BR-37.3, PM-30, TR submit_ye_l1, TR calculate_score_pre_normalization):** thiếu thì chặn kèm KPI; Submit → Pre-Normalized, điểm ghi đủ; EMP-022 theo Sample_Calculation = 7.758 (2A), self 8.08, L1 7.62; L1 không sửa được sau Submit.
+- **AC-b4 Golden engine (TS-11.1, TS-12.1, TS-17.1, BR-34.2):** 7.49 → 2B, 7.50 → 2A; ACA-01 self 1B → 2A = 7.704; self 0% → 7.62; thiếu self = 5.634 (3A).
+- **AC-b5 Ai thấy (BR-36.1, BR-36.2, BR-36.4, BR-36.7, BR-36.9, VIS-3 - VIS-6, PM-21, PM-31, TS-28.1, TS-37.2):** bản dở chỉ người đang đánh giá; sau Submit Campus HR / Corporate HR thấy rating, nhận xét, điểm; nhân viên không thấy gì của L1 và trao đổi; EMP-027 không mở được goal sheet của EMP-075, Corporate HR thấy 8.10 (2A) và viết trao đổi.
+- **AC-b6 Trao đổi L1 ↔ HR (BR-37.2, PM-22, DR-29, DR-40):** L1, Campus HR, Corporate HR viết nhiều vòng; nhân viên không thấy; Campus HR không trao đổi trên goal sheet của Campus HR và của chính mình; sau L1 Submit vẫn trao đổi được, rating không mở lại.
+- **AC-b7 File của L1 (BR-46.2 - 46.4, PM-43, PM-44, TS-34.2):** L1 tải / xóa tới khi Submit; Campus HR thấy file của L1 từ khi L1 Submit; nhân viên không thấy.
+- **AC-b8 Trễ và khóa (BR-44.2, BR-44.3, PM-26, TR date_l1_max_passed, TS-32.1):** nhắc đúng lịch (L1 và Campus HR C04 từ 01/12); 16/12 EMP-059 YE Manager-Missing, cờ, không điểm; chạy lại không đổi.
+- **AC-b9 Backup và đổi L1 (BR-45.3, BR-45.6, BR-29.3, PM-27, TS-33.2, TS-33.3):** backup thấy bản dở, Submit (lưu backup là người Submit); đổi Reports To: backup thôi thấy, L1 mới làm tiếp; rating đã Submit giữ nguyên; backup không dùng được thì không ai đánh giá.
+- **AC-b10 Người vào giữa năm (BR-13.4, BR-13.6):** được đánh giá Year-End như mọi người với target cả năm.
+- **AC-b11 Sinh dữ liệu (CR-001, BR-32.7):** nút sinh cho người còn lại ra đúng điểm Calibration_Pool (người có đủ self); L1 Submit sau 01/12 báo Corporate HR.
+- **AC-b12 Giao diện:** checklist mục 10 của chuẩn UI; E2E đường chính TS-10.2 + Submit (EMP-020), TS-28.1 (trao đổi ở menu 3).
+
+### Chỗ tự diễn giải ở 7b (BA lead có thể CR)
+- Mức Year-End = điểm làm tròn 6 chữ số rồi half-up về số nguyên, tra theo điểm mức (8 → 2A); dùng cho KPI, KRA và tổng.
+- L1 Submit là hai bước liền nhau trong một lệnh: YE Manager-Rated rồi Pre-Normalized (system task), nên trên màn hình thường thấy Pre-Normalized.
+- L1 Submit sau 01/12 báo Corporate HR bằng loại `NORMALIZATION_START` (8.4 có 21 loại, không có loại "người mới vào pool").
+- Trao đổi L1 ↔ HR không có file, cảm xúc, trả lời lồng (BR-37.2 chỉ nói nhiều vòng), không gửi thông báo (8.4 không có loại).
+- Người đã bị 5B trước khi bấm nút sinh: bộ sinh giữ 5B và tìm mức L1 cho điểm gần điểm Calibration_Pool nhất (ví dụ EMP-027 đích 10, tối đa đạt 7.3).
 
 <!-- AUTO:START (tools/gen_briefs.py, không sửa tay) -->
 

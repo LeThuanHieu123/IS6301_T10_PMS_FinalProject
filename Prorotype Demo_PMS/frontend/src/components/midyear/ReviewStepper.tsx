@@ -14,8 +14,9 @@ function steps(b: MidYear): Step[] {
     return [
       { key: 'self', title: 'Tự đánh giá', done: !!sent || ye.self_missing,
         note: sent ? `Đã Submit ${day(sent)}` : ye.self_missing ? 'Thiếu self-rating: tính 5B' : `Hạn ${fmt(ye.self_due).slice(0, 5)}` },
-      { key: 'l1', title: 'L1 đánh giá', done: !!b.l1_side.submitted_at,
-        note: b.l1_side.submitted_at ? `Đã Submit ${day(b.l1_side.submitted_at)}` : `Hạn nhắc ${fmt(b.dates.l1_due).slice(0, 5)}` },
+      { key: 'l1', title: 'L1 đánh giá', done: !!b.l1_side.submitted_at || ye.l1_missing,
+        note: b.l1_side.submitted_at ? `Đã Submit ${day(b.l1_side.submitted_at)}` : ye.l1_missing ? 'Thiếu L1 rating'
+          : `Hạn nhắc ${fmt(ye.l1_due).slice(0, 5)}` },
       { key: 'done', title: 'Công bố', done: b.status === 'Published', note: b.status === 'Published' ? 'Đã công bố' : 'Sau chuẩn hóa' },
     ]
   }

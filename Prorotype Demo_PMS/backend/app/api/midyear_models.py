@@ -255,12 +255,13 @@ class TeamRow(Stamps):
     self_submitted_at: str | None
     l1_submitted_at: str | None
     comments: int
-    card: str                                   # waiting_self / waiting_me / done / incomplete / other
+    card: str                                   # waiting_self / waiting_me / done / incomplete / missing / other
 
 
 class TeamList(BaseModel):
     cycles: list[Option]
     cycle: str | None
+    round: str = 'MY'                           # MY / YE: which steps the cards follow (Year-End once the cycle reached it, INC-7b)
     rows: list[TeamRow]
 
 

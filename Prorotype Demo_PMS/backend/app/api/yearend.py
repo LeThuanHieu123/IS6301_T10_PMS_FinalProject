@@ -1,22 +1,25 @@
-"""Year-End of a goal sheet, employee side (INC-7a, brief INC-07 "INC-7a"): the block of menu 6 tab Year-End (read by
-whoever may open the goal sheet, PM-17, filtered by core/visibility.py), the self rating (PM-18) with Lưu nháp / Submit, the
-number being typed (suggest), the Tổng kết boxes, the files of the employee (PM-42; download is GET /attachments/<id>,
-api/midyear.py) and the extension of menu 3 (PM-23). Rules live in services/yearend. The L1 side comes with INC-7b."""
+"""Year-End of a goal sheet (brief INC-07 "INC-7a", "INC-7b"): the block of menus 6, 5 and 3 tab Year-End (read by whoever
+may open the goal sheet, PM-17, filtered by core/visibility.py); each side's rating with Lưu nháp / Submit (self PM-18, L1
+PM-28 / PM-21, backup PM-27), the number being typed (suggest), the Tổng kết boxes, the files of each side (PM-42 / PM-43;
+download is GET /attachments/<id>, api/midyear.py), the extension of menu 3 (PM-23) and the talk L1 ↔ HR (PM-22).
+Rules live in services/yearend."""
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from app.api.midyear import _read
 from app.api.midyear_models import FileIn, RatingIn, SuggestIn, Suggestion, SummaryIn
-from app.api.yearend_models import ExtendIn, YearEnd
+from app.api.yearend_models import ExtendIn, TalkIn, YearEnd
 from app.core.auth import current_actor
 from app.core.context import Actor
 from app.core.errors import NotFound, RuleError
 from app.data.db import get_db
 from app.services.midyear import attachments, summary
-from app.services.yearend import extend, rating, view
-from app.services.yearend.sides import SELF
+from app.services.yearend import extend, l1_rating, rating, talk, view
+from app.services.yearend.sides import BY_NAME, SELF
 
 router = APIRouter(prefix='/api')
+RATING = {'self': rating, 'l1': l1_rating}
+PATH_SIDE = {'self': 'Employee', 'l1': 'L1'}
 
 
 def _block(db: Session, actor: Actor, gs_id: str) -> dict:
@@ -32,29 +35,45 @@ def get_year_end(gs_id: str, actor: Actor = Depends(current_actor), db: Session 
 @router.post('/goal-sheets/{gs_id}/year-end/suggest', response_model=Suggestion)
 def suggest(gs_id: str, data: SuggestIn, actor: Actor = Depends(current_actor), db: Session = Depends(get_db)):
     gs, _ = _read(db, actor, gs_id)
-    if data.side != 'Employee':
-        raise RuleError('VALIDATION', 'Year-End phía nhân viên: bên đánh giá là Employee')
-    return rating.suggest(db, actor, gs, data.kpi_code, data.achievement)
+    if data.side not in BY_NAME:
+        raise RuleError('VALIDATION', 'Bên đánh giá là Employee hoặc L1')
+    return (rating if data.side == 'Employee' else l1_rating).suggest(db, actor, gs, data.kpi_code, data.achievement)
 
 
-@router.put('/goal-sheets/{gs_id}/year-end/self', response_model=YearEnd)
-def save(gs_id: str, data: RatingIn, actor: Actor = Depends(current_actor), db: Session = Depends(get_db)):
+def _rating(side: str):
+    if side not in RATING:
+        raise NotFound('Bên đánh giá là self hoặc l1')
+    return RATING[side]
+
+
+@router.put('/goal-sheets/{gs_id}/year-end/{side}', response_model=YearEnd)
+def save(gs_id: str, side: str, data: RatingIn, actor: Actor = Depends(current_actor), db: Session = Depends(get_db)):
+    service = _rating(side)
     gs, _ = _read(db, actor, gs_id)
-    rating.save(db, actor, gs, data.revision, [x.model_dump() for x in data.lines])
+    service.save(db, actor, gs, data.revision, [x.model_dump() for x in data.lines])
     return _block(db, actor, gs_id)
 
 
-@router.post('/goal-sheets/{gs_id}/year-end/self/submit', response_model=YearEnd)
-def submit(gs_id: str, data: RatingIn, actor: Actor = Depends(current_actor), db: Session = Depends(get_db)):
+@router.post('/goal-sheets/{gs_id}/year-end/{side}/submit', response_model=YearEnd)
+def submit(gs_id: str, side: str, data: RatingIn, actor: Actor = Depends(current_actor), db: Session = Depends(get_db)):
+    service = _rating(side)
     gs, _ = _read(db, actor, gs_id)
-    rating.submit(db, actor, gs, data.revision, [x.model_dump() for x in data.lines])
+    service.submit(db, actor, gs, data.revision, [x.model_dump() for x in data.lines])
     return _block(db, actor, gs_id)
 
 
-@router.put('/goal-sheets/{gs_id}/year-end/self/summary', response_model=YearEnd)
-def save_summary(gs_id: str, data: SummaryIn, actor: Actor = Depends(current_actor), db: Session = Depends(get_db)):
+@router.put('/goal-sheets/{gs_id}/year-end/{side}/summary', response_model=YearEnd)
+def save_summary(gs_id: str, side: str, data: SummaryIn, actor: Actor = Depends(current_actor), db: Session = Depends(get_db)):
+    _rating(side)
     gs, _ = _read(db, actor, gs_id)
-    summary.save(db, actor, gs, SELF, data.revision, data.model_dump(exclude={'revision'}))
+    summary.save(db, actor, gs, BY_NAME[PATH_SIDE[side]], data.revision, data.model_dump(exclude={'revision'}))
+    return _block(db, actor, gs_id)
+
+
+@router.post('/goal-sheets/{gs_id}/year-end/talk', response_model=YearEnd)
+def add_talk(gs_id: str, data: TalkIn, actor: Actor = Depends(current_actor), db: Session = Depends(get_db)):
+    gs, _ = _read(db, actor, gs_id)
+    talk.add(db, actor, gs, data.kpi_code, data.content)
     return _block(db, actor, gs_id)
 
 

@@ -6,7 +6,7 @@ import { useQuery, type QueryClient } from '@tanstack/react-query'
 import { api, getToken, unwrap } from '@/data/api'
 import type { components } from '@/data/schema'
 import {
-  refreshYearEnd, removeYearEndFile, saveYearEndSelf, saveYearEndSummary, submitYearEndSelf, suggestYearEnd, uploadYearEndFile,
+  refreshYearEnd, removeYearEndFile, saveYearEndSide, saveYearEndSummary, submitYearEndSide, suggestYearEnd, uploadYearEndFile,
   type Phase, type YearEnd,
 } from '@/data/yearend'
 
@@ -53,17 +53,17 @@ export function refresh(qc: QueryClient, b: MidYear) {
 }
 
 export const suggest = (id: string, side: Side, kpi_code: string, achievement: string, phase: Phase = 'MY') => phase === 'YE'
-  ? suggestYearEnd(id, kpi_code, achievement)
+  ? suggestYearEnd(id, kpi_code, achievement, side)
   : api.POST('/api/goal-sheets/{gs_id}/mid-year/suggest', { ...path(id), body: { side, kpi_code, achievement } })
 
 const SIDE_PATH: Record<Side, string> = { Employee: 'self', L1: 'l1' }
 
 export const saveSide = (id: string, side: Side, revision: number, lines: LineIn[], phase: Phase = 'MY') => phase === 'YE'
-  ? saveYearEndSelf(id, revision, lines)
+  ? saveYearEndSide(id, revision, lines, side)
   : api.PUT('/api/goal-sheets/{gs_id}/mid-year/{side}', { params: { path: { gs_id: id, side: SIDE_PATH[side] } }, body: { revision, lines } })
 
 export const submitSide = (id: string, side: Side, revision: number, lines: LineIn[], phase: Phase = 'MY') => phase === 'YE'
-  ? submitYearEndSelf(id, revision, lines)
+  ? submitYearEndSide(id, revision, lines, side)
   : api.POST('/api/goal-sheets/{gs_id}/mid-year/{side}/submit', { params: { path: { gs_id: id, side: SIDE_PATH[side] } }, body: { revision, lines } })
 
 /** A comment; with `parent_id` a reply to a comment or a reply (BR-16.5); `files` go with it (BR-16.7). It is a form: the typed
@@ -91,7 +91,7 @@ export type SummaryBoxes = Record<(typeof SUMMARY_BOXES)[number], string>
 
 /** The five boxes of the Tổng kết tab of one side (BR-47.1); the answer is the whole block. */
 export const saveSummary = (id: string, side: Side, revision: number, boxes: SummaryBoxes, phase: Phase = 'MY') => phase === 'YE'
-  ? saveYearEndSummary(id, revision, boxes)
+  ? saveYearEndSummary(id, revision, boxes, side)
   : api.PUT('/api/goal-sheets/{gs_id}/mid-year/{side}/summary', { params: { path: { gs_id: id, side: SIDE_PATH[side] } }, body: { revision, ...boxes } })
 
 export const removeFile = (aid: number, phase: Phase = 'MY') => phase === 'YE'
@@ -110,7 +110,7 @@ function asBase64(file: File): Promise<string> {
 /** `kpi_code` null = a file of the Tổng kết tab (BR-47.2). */
 export async function uploadFile(id: string, kpi_code: string | null, side: Side, file: File, phase: Phase = 'MY') {
   const content_base64 = await asBase64(file)
-  if (phase === 'YE') return uploadYearEndFile(id, kpi_code, file.name, content_base64)
+  if (phase === 'YE') return uploadYearEndFile(id, kpi_code, file.name, content_base64, side)
   return api.POST('/api/goal-sheets/{gs_id}/attachments', { ...path(id), body: { kpi_code, side, file_name: file.name, content_base64 } })
 }
 

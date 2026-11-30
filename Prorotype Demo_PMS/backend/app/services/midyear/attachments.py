@@ -30,12 +30,12 @@ PHASE = 'MY'
 
 def side_of(name: str, phase: str = PHASE):
     """The Side of a file: Mid-Year here, Year-End from services/yearend (imported late: yearend builds on this package).
-    A side that does not exist (yet: the Year-End L1 side comes with INC-7b) is refused with a reason, never a crash."""
+    A side that does not exist is refused with a reason, never a crash."""
     if phase == 'YE':
         from app.services.yearend.sides import BY_NAME as YE_SIDES
         s = YE_SIDES.get(name)
         if s is None:
-            raise RuleError('VALIDATION', 'Year-End: chỉ nhân viên tải / xóa file ở phần tự đánh giá; phía L1 làm ở INC-7b')
+            raise RuleError('VALIDATION', 'Bên tải file là Employee hoặc L1')
         return s
     s = BY_NAME.get(name)
     if s is None:

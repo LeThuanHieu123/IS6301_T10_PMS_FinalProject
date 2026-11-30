@@ -1,5 +1,5 @@
-// Year-End, employee side (INC-7a, brief INC-07 "INC-7a"): the block of menu 6 tab Year-End (the Mid-Year block plus `phase`
-// and `ye`), its writes (Lưu nháp / Submit of the self rating, Tổng kết, files) and the extension of menu 3. The Mid-Year parts
+// Year-End (brief INC-07 "INC-7a", "INC-7b"): the block of menus 6, 5 and 3 tab Year-End (the Mid-Year block plus `phase`, `ye`,
+// `score`, `talk`), its writes (Lưu nháp / Submit of each side, Tổng kết, files), the extension of menu 3 and the talk L1 ↔ HR. The Mid-Year parts
 // call these through data/midyear.ts when the block they hold is a Year-End one (phaseOf). Every write carries the revision
 // (DR-05) and answers with the whole block again.
 import { useQuery, type QueryClient } from '@tanstack/react-query'
@@ -9,12 +9,21 @@ import type { components } from '@/data/schema'
 type S = components['schemas']
 export type YearEnd = S['YearEnd']
 export type YearEndInfo = S['YearEndInfo']
+export type YearEndScore = S['YearEndScore']
+export type TalkOut = S['TalkOut']
+export type YeSide = 'Employee' | 'L1'
 export type Phase = 'MY' | 'YE'
 type Line = S['LineIn']
 type Boxes = { achievements: string; strengths: string; challenges: string; improvements: string; action_plan: string }
 
 /** Which round a block belongs to: a Year-End block says so, a Mid-Year block has no `phase`. */
 export const phaseOf = (b: object | undefined | null): Phase => (b && (b as { phase?: string }).phase === 'YE' ? 'YE' : 'MY')
+
+/** The score part of a Year-End block (after the L1 Submit, never for the employee), else null. */
+export const scoreOf = (b: object | undefined | null): YearEndScore | null => (b as { score?: YearEndScore | null } | null)?.score ?? null
+
+/** The talk L1 ↔ HR of a Year-End block: null when the reader may not see it (the employee, VIS-6) or for a Mid-Year block. */
+export const talkOf = (b: object | undefined | null): TalkOut[] | null => (b as { talk?: TalkOut[] | null } | null)?.talk ?? null
 
 /** The Year-End part of a block (`ye`), or null for a Mid-Year block. */
 export const yeOf = (b: object | undefined | null): YearEndInfo | null => (b as { ye?: YearEndInfo } | null)?.ye ?? null
@@ -35,21 +44,31 @@ export function refreshYearEnd(qc: QueryClient, b: YearEnd) {
   qc.invalidateQueries({ queryKey: ['goal-sheets'] })
 }
 
-export const suggestYearEnd = (id: string, kpi_code: string, achievement: string) =>
-  api.POST('/api/goal-sheets/{gs_id}/year-end/suggest', { ...path(id), body: { side: 'Employee', kpi_code, achievement } })
+const SIDE_PATH: Record<YeSide, string> = { Employee: 'self', L1: 'l1' }
+const sidePath = (id: string, side: YeSide) => ({ params: { path: { gs_id: id, side: SIDE_PATH[side] } } })
 
-export const saveYearEndSelf = (id: string, revision: number, lines: Line[]) =>
-  api.PUT('/api/goal-sheets/{gs_id}/year-end/self', { ...path(id), body: { revision, lines } })
+export const suggestYearEnd = (id: string, kpi_code: string, achievement: string, side: YeSide = 'Employee') =>
+  api.POST('/api/goal-sheets/{gs_id}/year-end/suggest', { ...path(id), body: { side, kpi_code, achievement } })
 
-export const submitYearEndSelf = (id: string, revision: number, lines: Line[]) =>
-  api.POST('/api/goal-sheets/{gs_id}/year-end/self/submit', { ...path(id), body: { revision, lines } })
+export const saveYearEndSide = (id: string, revision: number, lines: Line[], side: YeSide = 'Employee') =>
+  api.PUT('/api/goal-sheets/{gs_id}/year-end/{side}', { ...sidePath(id, side), body: { revision, lines } })
 
-export const saveYearEndSummary = (id: string, revision: number, boxes: Boxes) =>
-  api.PUT('/api/goal-sheets/{gs_id}/year-end/self/summary', { ...path(id), body: { revision, ...boxes } })
+export const submitYearEndSide = (id: string, revision: number, lines: Line[], side: YeSide = 'Employee') =>
+  api.POST('/api/goal-sheets/{gs_id}/year-end/{side}/submit', { ...sidePath(id, side), body: { revision, lines } })
+
+export const saveYearEndSummary = (id: string, revision: number, boxes: Boxes, side: YeSide = 'Employee') =>
+  api.PUT('/api/goal-sheets/{gs_id}/year-end/{side}/summary', { ...sidePath(id, side), body: { revision, ...boxes } })
 
 /** `kpi_code` null = a file of the Tổng kết tab; the content is already base64 (data/midyear.ts reads the file). */
-export const uploadYearEndFile = (id: string, kpi_code: string | null, file_name: string, content_base64: string) =>
-  api.POST('/api/goal-sheets/{gs_id}/year-end/attachments', { ...path(id), body: { kpi_code, side: 'Employee', file_name, content_base64 } })
+export const uploadYearEndFile = (id: string, kpi_code: string | null, file_name: string, content_base64: string, side: YeSide = 'Employee') =>
+  api.POST('/api/goal-sheets/{gs_id}/year-end/attachments', { ...path(id), body: { kpi_code, side, file_name, content_base64 } })
+
+/** Trao đổi nội bộ L1 ↔ HR (PM-22): on the whole goal sheet (kpi_code null) or one KPI; the answer is the whole block. */
+export const addTalk = (id: string, content: string, kpi_code: string | null) =>
+  api.POST('/api/goal-sheets/{gs_id}/year-end/talk', { ...path(id), body: { content, kpi_code } })
+
+/** Demo tools (CR-001): every goal sheet of 2026 still open gets its self rating and its L1 rating. */
+export const generateYearEnd = () => api.POST('/api/demo/year-end/generate', {})
 
 export const removeYearEndFile = (aid: number) => api.DELETE('/api/year-end/attachments/{aid}', { params: { path: { aid } } })
 

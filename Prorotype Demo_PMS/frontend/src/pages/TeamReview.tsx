@@ -27,8 +27,18 @@ import { Skeleton } from '@/components/ui/skeleton'
 const link = (id: string, cycle: string) => withCycle(`/team-review/${id}`, cycle)
 const day = (iso: string | null | undefined) => (iso ? <span className="tabular-nums">{fmtAt(iso).slice(0, 10)}</span> : <span className="text-muted-foreground">—</span>)
 
-function cards(rows: TeamRow[]): FilterCard[] {
+function cards(rows: TeamRow[], round: string): FilterCard[] {
   const n = (c: string) => rows.filter((r) => r.card === c).length
+  if (round === 'YE') {                                  // Year-End steps once the cycle reached Year-End (INC-7b)
+    const missing = n('missing')
+    const out: FilterCard[] = [
+      { value: '', label: 'Tất cả', count: rows.length, hint: 'người bạn đánh giá trong chu kỳ' },
+      { value: 'waiting_self', label: 'Chờ tự đánh giá', count: n('waiting_self'), hint: 'nhân viên chưa Submit Year-End' },
+      { value: 'waiting_me', label: 'Chờ tôi đánh giá', count: n('waiting_me'), hint: 'đã tự đánh giá hoặc bị tính 5B, chờ L1' },
+      { value: 'done', label: 'Đã đánh giá', count: n('done'), hint: 'L1 đã Submit, đã có điểm trước chuẩn hóa' },
+    ]
+    return missing ? [...out, { value: 'missing', label: 'Thiếu L1 rating', count: missing, tone: 'danger', hint: 'quá hạn đánh giá tối đa' }] : out
+  }
   const flagged = n('incomplete')
   const out: FilterCard[] = [
     { value: '', label: 'Tất cả', count: rows.length, hint: 'người bạn đánh giá trong chu kỳ' },
@@ -41,7 +51,8 @@ function cards(rows: TeamRow[]): FilterCard[] {
 
 /** Menu 5 Team Appraisal Review (brief INC-06 screen 2; Menu_Structure dòng 5): the people the reader rates in the chosen
  *  cycle (direct reports; those of an L1 who left that he backs up, with "Làm thay cho …", BR-45.2). Cards that filter,
- *  search and Bộ lọc, the table in CR-016 order; a row opens the goal sheet (tabs Mid-Year / Year-End). */
+ *  search and Bộ lọc, the table in CR-016 order; a row opens the goal sheet (tabs Mid-Year / Year-End). Once the cycle reached
+ *  Year-End the cards and dates follow the Year-End steps (round YE, brief INC-07 "INC-7b"). */
 export default function TeamReview() {
   const navigate = useNavigate()
   const [cycle, setCycle] = useCycleParam()
@@ -51,6 +62,7 @@ export default function TeamReview() {
   const [status, setStatus] = useState('')
   const all = list.data?.rows ?? []
   const shown = list.data?.cycle ?? ''
+  const round = list.data?.round ?? 'MY'
   const stamp = useStampFilter(all)
   const statuses = STATES['Goal Sheet'].filter((s) => all.some((r) => r.status === s))
   const fields: FilterField[] = [
@@ -73,7 +85,8 @@ export default function TeamReview() {
     { key: 'gs', header: 'Goal sheet', width: '8.5rem', cell: (r) => <span className="font-mono text-sm">{r.goal_sheet_id}</span> },
     { key: 'self', header: 'Tự đánh giá', width: '8.5rem', cell: (r) => day(r.self_submitted_at) },
     { key: 'l1', header: 'L1 đánh giá', width: '8rem', cell: (r) => day(r.l1_submitted_at) },
-    { key: 'talk', header: 'Comment', width: '6rem', align: 'center', cell: (r) => (r.comments ? <CountBadge n={r.comments} /> : <span className="text-muted-foreground">—</span>) },
+    ...(round === 'MY' ? [{ key: 'talk', header: 'Comment', width: '6rem', align: 'center' as const,
+      cell: (r: TeamRow) => (r.comments ? <CountBadge n={r.comments} /> : <span className="text-muted-foreground">—</span>) }] : []),
     ...stampColumns<TeamRow>(),
     { key: 'status', header: 'Status', width: '10rem', cell: (r) => (
       <span className="inline-flex items-center gap-1.5"><StatusBadge entity="Goal Sheet" status={r.status} />
@@ -85,7 +98,7 @@ export default function TeamReview() {
       <PageHeader title="Team Appraisal Review" count={list.isSuccess ? `${rows.length} người` : undefined}
         description="Người bạn đánh giá trong chu kỳ: direct report, và direct report của L1 đã nghỉ việc mà bạn là backup resource."
         actions={list.data && <CycleSelect cycles={list.data.cycles} value={shown} onChange={(v) => { setCycle(v); setCard('') }} />} />
-      {list.isSuccess && all.length > 0 && <FilterCards label="Lọc theo bước Mid-Year" items={cards(found)} value={card} onChange={setCard} />}
+      {list.isSuccess && all.length > 0 && <FilterCards label={`Lọc theo bước ${round === 'YE' ? 'Year-End' : 'Mid-Year'}`} items={cards(found, round)} value={card} onChange={setCard} />}
       <ListPanel toolbar={<FilterBar fields={fields} onReset={() => { setStatus(''); stamp.reset() }}
         search={<SearchBox value={q} onChange={setQ} label="Tìm nhân viên" placeholder="Tìm tên, mã nhân viên hoặc mã goal sheet…" />} />}>
         {list.isError && <PanelNote><p className="text-sm text-destructive">Không tải được danh sách: {errorText(list.error)}</p></PanelNote>}

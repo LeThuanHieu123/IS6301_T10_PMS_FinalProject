@@ -30,12 +30,12 @@ def test_others_see_the_self_rating_only_once_submitted(client, db):
     for user in (L1_020, CAHR_C01, CHR_004):
         seen = block(client, login(client, user))
         assert seen['self_side']['visible'] is False and kpis(seen)['ACA-01']['self'] is None
-        assert seen['allowed_actions'] == []
+        assert seen['allowed_actions'] == ['talk_hr']                     # nothing on the rating; HR / L1 may talk (INC-7b)
     rate_self(client, me)
     for user in (L1_020, CAHR_C01, CHR_004):
         seen = block(client, login(client, user))
         assert seen['self_side']['visible'] is True and kpis(seen)['ACA-01']['self']['level'] == '3A'
-        assert kpis(seen)['ACA-01']['l1'] is None                                # the L1 side comes with INC-7b
+        assert (kpis(seen)['ACA-01']['l1'] is None) == (user != L1_020)          # L1 draft: the person rating only (INC-7b)
 
 
 @pytest.mark.ts('TS-34.1')
@@ -86,9 +86,9 @@ def test_year_end_summary_of_the_employee(client, db):
 
 
 def test_year_end_files_of_the_l1_side_are_refused_with_a_reason(client, db):
-    """G4.7a F5: the Year-End L1 side comes with INC-7b; until then a file of that side is refused with a reason, not a crash."""
+    """G4.7a F5, INC-7b: a file of the L1 side before the employee submitted is refused with the reason, not a crash."""
     open_year_end(db)
     l1 = login(client, L1_020)
     r = client.post(f'/api/goal-sheets/{GS_022}/year-end/attachments', headers=l1, json={
         'kpi_code': 'ACA-01', 'side': 'L1', 'file_name': 'l1.pdf', 'content_base64': 'JVBERg=='})
-    assert r.status_code == 409 and 'INC-7b' in r.json()['message']
+    assert r.status_code == 409 and 'Chờ nhân viên Submit' in r.json()['message']

@@ -50,6 +50,10 @@ export function sideState(b: MidYear, side: Side): string {
 export function deadlineLines(b: MidYear): string[] {
   const d = (iso: string) => fmtAt(iso)
   const ye = yeOf(b)
+  if (ye && b.viewer === 'L1') {                     // Year-End, the person rating (INC-7b): 30/11 reminds, 15/12 locks (BR-44.1)
+    return [`L1 đánh giá: trước ${fmt(ye.l1_due)} (hạn để nhắc)`, `Submit được tới hết ${fmt(ye.l1_last)}`,
+      `Quá hạn tối đa mà chưa Submit: goal sheet thiếu L1 rating, không vào chuẩn hóa (BR-44.3)`]
+  }
   if (ye) {                                          // Year-End (INC-7a): the person's own due date, extended or not (BR-34.1)
     return [`Tự đánh giá: Submit được tới hết ${fmt(ye.self_due)}${ye.extended ? ` (đã gia hạn từ ${fmt(ye.base_due)})` : ''}`,
       `L1 đánh giá: trước ${fmt(b.dates.l1_due)}`,

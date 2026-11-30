@@ -1,8 +1,10 @@
 import type { MidYear, Side } from '@/data/midyear'
 import type { useSummaryDraft } from '@/data/useSummaryDraft'
 import { hiddenText } from '@/lib/review'
+import { scoreOf } from '@/data/yearend'
 import ResultsTable from '@/components/midyear/ResultsTable'
 import SummarySideCard from '@/components/midyear/SummarySideCard'
+import ScoreSummary from '@/components/yearend/ScoreSummary'
 
 type Props = {
   b: MidYear; editing: Side | null; draft: ReturnType<typeof useSummaryDraft>
@@ -11,7 +13,8 @@ type Props = {
 
 /** Tab "Tổng kết" (BR-47, decision 0027 B7): "Tự đánh giá · <employee>", "L1 đánh giá · <who rates>" (with "làm thay cho …"
  *  when a backup does), then the table "Kết quả Mid-Year". Which side is open for writing, which is only read and which
- *  is not shown yet all come from the backend (allowed_actions, summary null). */
+ *  is not shown yet all come from the backend (allowed_actions, summary null). Year-End adds the score before normalization once
+ *  the L1 submitted (never for the employee, INC-7b). */
 export default function SummaryTab({ b, editing, draft, onSave, onDone }: Props) {
   const can = (a: string) => b.allowed_actions.includes(a)
   const rater = b.rater ? `${b.rater.full_name}${b.rater.acting_for ? ` (làm thay cho ${b.rater.acting_for.full_name})` : ''}` : (b.l1 ?? 'chưa có người đánh giá')
@@ -22,6 +25,7 @@ export default function SummaryTab({ b, editing, draft, onSave, onDone }: Props)
       <SummarySideCard b={b} side="L1" title={`L1 đánh giá · ${rater}`} data={b.summary.l1} hidden={hiddenText(b, 'L1')}
         draft={editing === 'L1' ? draft : null} canFile={editing === 'L1' && can('file_l1')} onSave={onSave} onDone={onDone} />
       <ResultsTable b={b} />
+      {scoreOf(b) && <ScoreSummary s={scoreOf(b)!} />}
     </div>
   )
 }
