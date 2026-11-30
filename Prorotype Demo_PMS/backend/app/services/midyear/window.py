@@ -47,7 +47,7 @@ def l1_block(c: AppraisalCycle, gs: GoalSheet, day: dt.date) -> tuple[str, str] 
     if gs.status in ('Assigned', 'Goal Submitted'):
         return 'BR-43.2', 'Chờ nhân viên Submit tự đánh giá Mid-Year (BR-43.2)'
     if gs.status != 'MY Self-Rated':
-        return 'TR', 'Đã Submit rating Mid-Year: phần L1 chấm đã khóa'
+        return 'TR', 'Đã Submit rating Mid-Year: phần L1 đánh giá đã khóa'
     return None
 
 
@@ -66,17 +66,18 @@ def dates(c: AppraisalCycle) -> dict:
             'close': c.my_close_date.isoformat(), 'comments_until': (c.ye_start_date - dt.timedelta(days=1)).isoformat()}
 
 
-def banner(c: AppraisalCycle, gs: GoalSheet, day: dt.date) -> str | None:
-    """The one line above the Mid-Year block (brief INC-06 screen 4)."""
+def notice(c: AppraisalCycle, gs: GoalSheet, day: dt.date) -> tuple[str, str]:
+    """The one line above the Mid-Year block (brief INC-06 screen 4) as (kind, words). The kind is for the screen, so it
+    never has to recognise a line by its words: exception / not_open / goal_first / deadlines / closed."""
     if gs.status == 'Exception':
-        return 'Goal sheet Exception chưa có mục tiêu: không có Mid-Year'
+        return 'exception', 'Goal sheet Exception chưa có mục tiêu: không có Mid-Year'
     if c.status in BEFORE:
-        return f'Mid-Year mở từ {_d(c.my_start_date)}'
+        return 'not_open', f'Mid-Year mở từ {_d(c.my_start_date)}'
     if c.status == OPEN and day <= c.my_close_date:
         if gs.status == 'Assigned':
-            return f'Nộp mục tiêu ở menu 3 trước khi tự đánh giá Mid-Year (được tới hết {_d(c.my_close_date)})'
-        return (f'Hạn tự đánh giá {_d(c.my_self_due)}, hạn L1 chấm {_d(c.my_l1_due)} (hạn để nhắc); '
-                f'Submit được tới hết {_d(c.my_close_date)}')
+            return 'goal_first', f'Nộp mục tiêu ở menu 3 trước khi tự đánh giá Mid-Year (được tới hết {_d(c.my_close_date)})'
+        return 'deadlines', (f'Hạn tự đánh giá {_d(c.my_self_due)}, hạn L1 đánh giá {_d(c.my_l1_due)} (hạn để nhắc); '
+                             f'Submit được tới hết {_d(c.my_close_date)}')
     if c.status == OPEN:
-        return f'Mid-Year đã đóng ngày {_d(c.my_close_date)} · Comment mở tới hết {_d(c.ye_start_date - dt.timedelta(days=1))}'
-    return f'Mid-Year đã đóng ngày {_d(c.my_close_date)} · Comment đã khóa từ {_d(c.ye_start_date)}'
+        return 'closed', f'Mid-Year đã đóng ngày {_d(c.my_close_date)} · Comment mở tới hết {_d(c.ye_start_date - dt.timedelta(days=1))}'
+    return 'closed', f'Mid-Year đã đóng ngày {_d(c.my_close_date)} · Comment đã khóa từ {_d(c.ye_start_date)}'

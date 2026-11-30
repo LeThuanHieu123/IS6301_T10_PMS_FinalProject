@@ -1,4 +1,5 @@
 """Shared helpers of the INC-6 tests (Mid-Year, brief INC-06): TS accounts, the Mid-Year state of 2026, API calls."""
+import base64
 import datetime as dt
 
 from conftest import login  # noqa: F401  (re-exported)
@@ -85,5 +86,62 @@ def rate(client, h, gs_id: str, side: str, typed: dict | None = None, picks: dic
     return r.json()
 
 
-def comment(client, h, gs_id: str, text: str, kpi: str | None = None):
-    return client.post(f'/api/goal-sheets/{gs_id}/comments', json={'kpi_code': kpi, 'content': text}, headers=h)
+def post_comment(client, h, gs_id: str, text: str, kpi: str | None = None, parent_id: int | None = None, files=()):
+    """CR-026, BR-16.7: a comment or a reply is a multipart form (text, kpi_code?, parent_id?, files); `files` is a
+    list of (file name, bytes). Every field goes as a part of the form, as the page sends it."""
+    parts = [('text', (None, text))]
+    if kpi:
+        parts.append(('kpi_code', (None, kpi)))
+    if parent_id is not None:
+        parts.append(('parent_id', (None, str(parent_id))))
+    parts += [('files', (name, body, 'application/octet-stream')) for name, body in files]
+    return client.post(f'/api/goal-sheets/{gs_id}/comments', files=parts, headers=h)
+
+
+def comment(client, h, gs_id: str, text: str, kpi: str | None = None, files=()):
+    return post_comment(client, h, gs_id, text, kpi, None, files)
+
+
+def reply(client, h, gs_id: str, parent_id: int, text: str, kpi: str | None = None, files=()):
+    """CR-025, BR-16.5: a reply; the KPI of the comment it answers is used whatever `kpi` says."""
+    return post_comment(client, h, gs_id, text, kpi, parent_id, files)
+
+
+def download_file(client, h, attachment_id: int):
+    """CR-026, BR-16.7: a file of a comment (not a file of a KPI, which is /api/attachments/<id>)."""
+    return client.get(f'/api/comment-attachments/{attachment_id}', headers=h)
+
+
+def react(client, h, comment_id: int, reaction: str | None):
+    """CR-025, BR-16.6: put (or, with None, take back) the reaction of the caller on a comment or a reply."""
+    return client.put(f'/api/comments/{comment_id}/reaction', json={'reaction': reaction}, headers=h)
+
+
+def walk(c: dict):
+    """A comment and, depth first, every reply under it (BR-16.5, up to three tiers)."""
+    yield c
+    for x in c['replies']:
+        yield from walk(x)
+
+
+def find_comment(b: dict, comment_id: int) -> dict:
+    """A comment or a reply (any tier) by id anywhere in the block."""
+    roots = [*b['comments'], *[c for p in kpis(b).values() for c in p['comments']]]
+    for c in roots:
+        for x in walk(c):
+            if x['id'] == comment_id:
+                return x
+    raise AssertionError(f'comment {comment_id} not in the block')
+
+
+def save_summary(client, h, gs_id: str, side: str, revision: int | None, **boxes):
+    """CR-025, BR-47: the five boxes of the Tổng kết tab of one side (boxes left out are saved empty)."""
+    path = 'self' if side == 'Employee' else 'l1'
+    return client.put(f'/api/goal-sheets/{gs_id}/mid-year/{path}/summary', json={'revision': revision, **boxes}, headers=h)
+
+
+def upload(client, h, gs_id: str, side: str, name: str = 'tong_ket.pdf', kpi: str | None = None, data: bytes = b'%PDF-1.4 tong ket'):
+    """A file on a KPI, or (kpi None) on the Tổng kết tab (BR-47.2)."""
+    return client.post(f'/api/goal-sheets/{gs_id}/attachments', headers=h, json={
+        'kpi_code': kpi, 'side': side, 'file_name': name, 'content_base64': base64.b64encode(data).decode()})
+

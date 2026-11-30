@@ -1,4 +1,5 @@
 import { FOCUS_RING } from '@/lib/focus'
+import { statusLabel } from '@/lib/status'
 import CountBadge from './CountBadge'
 
 export type StatusTab = { value: string; label: string; count: number }
@@ -26,5 +27,5 @@ export default function StatusTabs({ label, items, value, onChange }: Props) {
 
 /** Tabs "Tất cả" + one per status, counted on the rows. */
 export function statusTabs<T>(rows: T[], statuses: readonly string[], of: (r: T) => string): StatusTab[] {
-  return [{ value: '', label: 'Tất cả', count: rows.length }, ...statuses.map((s) => ({ value: s, label: s, count: rows.filter((r) => of(r) === s).length }))]
+  return [{ value: '', label: 'Tất cả', count: rows.length }, ...statuses.map((s) => ({ value: s, label: statusLabel(s), count: rows.filter((r) => of(r) === s).length }))]
 }

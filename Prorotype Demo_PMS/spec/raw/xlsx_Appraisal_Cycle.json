@@ -34,14 +34,14 @@
    "Self %",
    "L1 %",
    "Gia hạn tối đa (ngày làm việc)",
-   "Hạn chấm tối đa của L1 (Year-End)",
+   "Hạn đánh giá tối đa của L1 (Year-End)",
    "Khóa điều chỉnh mục tiêu (ngày trước Mid-Year)",
    "Submit lại mục tiêu (ngày)",
    "Clone từ",
    "Active",
    "Ghi chú"
   ],
-  "hash": "aed816f1c501a689"
+  "hash": "c24e617ddb571396"
  },
  {
   "row": 6,
@@ -331,11 +331,11 @@
  },
  {
   "row": 23,
-  "key": "Cả 5 chu kỳ 2026 chốt POL-2026 lúc kích hoạt 02/01/2026. Ngày khóa = ngày mở Mid-Year − 30 ngày = 02/05/2026. Số ngày khóa và Submit lại của POL-2026 khóa từ khi giao mục tiêu (tháng 1); tỷ lệ, số ngày gia hạn và hạn chấm tối đa của L1 khóa từ 01/10/2026 (sang Year-End); POL-2026 không tắt được tới khi các chu kỳ Closed. Tỷ lệ 2026 là 30 : 70 dù chu kỳ clone từ 2025 (20 : 80). 5 chu kỳ CYC-2025 đã Closed: bản demo dựng đủ dữ liệu của chu kỳ này (tính theo POL-2025, 20 : 80) cho cùng 43 người được đánh giá để xem lại và so sánh ở D7, D9; điểm 2025 do hệ thống tự tính, không ghi trong workbook.",
+  "key": "Cả 5 chu kỳ 2026 chốt POL-2026 lúc kích hoạt 02/01/2026. Ngày khóa = ngày mở Mid-Year − 30 ngày = 02/05/2026. Số ngày khóa và Submit lại của POL-2026 khóa từ khi giao mục tiêu (tháng 1); tỷ lệ, số ngày gia hạn và hạn đánh giá tối đa của L1 khóa từ 01/10/2026 (sang Year-End); POL-2026 không tắt được tới khi các chu kỳ Closed. Tỷ lệ 2026 là 30 : 70 dù chu kỳ clone từ 2025 (20 : 80). 5 chu kỳ CYC-2025 đã Closed: bản demo dựng đủ dữ liệu của chu kỳ này (tính theo POL-2025, 20 : 80) cho cùng 43 người được đánh giá để xem lại và so sánh ở D7, D9; điểm 2025 do hệ thống tự tính, không ghi trong workbook.",
   "cells": [
-   "Cả 5 chu kỳ 2026 chốt POL-2026 lúc kích hoạt 02/01/2026. Ngày khóa = ngày mở Mid-Year − 30 ngày = 02/05/2026. Số ngày khóa và Submit lại của POL-2026 khóa từ khi giao mục tiêu (tháng 1); tỷ lệ, số ngày gia hạn và hạn chấm tối đa của L1 khóa từ 01/10/2026 (sang Year-End); POL-2026 không tắt được tới khi các chu kỳ Closed. Tỷ lệ 2026 là 30 : 70 dù chu kỳ clone từ 2025 (20 : 80). 5 chu kỳ CYC-2025 đã Closed: bản demo dựng đủ dữ liệu của chu kỳ này (tính theo POL-2025, 20 : 80) cho cùng 43 người được đánh giá để xem lại và so sánh ở D7, D9; điểm 2025 do hệ thống tự tính, không ghi trong workbook."
+   "Cả 5 chu kỳ 2026 chốt POL-2026 lúc kích hoạt 02/01/2026. Ngày khóa = ngày mở Mid-Year − 30 ngày = 02/05/2026. Số ngày khóa và Submit lại của POL-2026 khóa từ khi giao mục tiêu (tháng 1); tỷ lệ, số ngày gia hạn và hạn đánh giá tối đa của L1 khóa từ 01/10/2026 (sang Year-End); POL-2026 không tắt được tới khi các chu kỳ Closed. Tỷ lệ 2026 là 30 : 70 dù chu kỳ clone từ 2025 (20 : 80). 5 chu kỳ CYC-2025 đã Closed: bản demo dựng đủ dữ liệu của chu kỳ này (tính theo POL-2025, 20 : 80) cho cùng 43 người được đánh giá để xem lại và so sánh ở D7, D9; điểm 2025 do hệ thống tự tính, không ghi trong workbook."
   ],
-  "hash": "b6e9f2b66933c673"
+  "hash": "3572c3248724d53a"
  },
  {
   "row": 25,
@@ -412,16 +412,16 @@
  },
  {
   "row": 31,
-  "key": "Mid-Year: L1 chấm | 21/06/2026",
+  "key": "Mid-Year: L1 đánh giá | 21/06/2026",
   "cells": [
-   "Mid-Year: L1 chấm",
+   "Mid-Year: L1 đánh giá",
    "21/06/2026",
    "15/07/2026",
    "L1 Manager",
    "SP6",
-   "Hạn để hệ thống nhắc; L1 chấm trễ được tới hết 31/07 (BR-43)"
+   "Hạn để hệ thống nhắc; L1 đánh giá trễ được tới hết 31/07 (BR-43)"
   ],
-  "hash": "e0d9c6639ac9e47d"
+  "hash": "e46ccc893e2588d6"
  },
  {
   "row": 32,
@@ -464,16 +464,16 @@
  },
  {
   "row": 35,
-  "key": "Year-End: L1 chấm điểm | 01/11/2026",
+  "key": "Year-End: L1 đánh giá | 01/11/2026",
   "cells": [
-   "Year-End: L1 chấm điểm",
+   "Year-End: L1 đánh giá",
    "01/11/2026",
    "30/11/2026",
    "L1 Manager",
    "SP7",
-   "Chấm trễ được tới hết 15/12/2026 (hạn chấm tối đa của L1 ghi ở Appraisal Policy), không ai phải bấm gia hạn; hệ thống chỉ báo hạn và nhắc theo menu 8.4; quá hạn thì khóa (BR-44)"
+   "Đánh giá trễ được tới hết 15/12/2026 (hạn đánh giá tối đa của L1 ghi ở Appraisal Policy), không ai phải bấm gia hạn; hệ thống chỉ báo hạn và nhắc theo menu 8.4; quá hạn thì khóa (BR-44)"
   ],
-  "hash": "af7d8ad4f3adb97e"
+  "hash": "8c56c4ab2a14ceec"
  },
  {
   "row": 36,
@@ -484,9 +484,9 @@
    "20/12/2026",
    "System, Corporate HR",
    "SP8",
-   "Chỉ chuẩn hóa người đã được L1 chấm xong; publish pool khi đủ người hoặc đã qua 15/12 (BR-44)"
+   "Chỉ chuẩn hóa người đã được L1 đánh giá xong; publish pool khi đủ người hoặc đã qua 15/12 (BR-44)"
   ],
-  "hash": "f073ae31fdca3c9d"
+  "hash": "fac21ddc0f25b285"
  },
  {
   "row": 37,

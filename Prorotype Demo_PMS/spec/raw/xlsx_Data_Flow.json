@@ -192,10 +192,10 @@
    "SP5",
    "Employee",
    "Goal Line (MY self rating) → L1",
-   "Tự chấm Mid-Year từng KPI: nhập Achievement (Emp.), chọn mức (chỉ để tham khảo)",
+   "Tự đánh giá Mid-Year từng KPI: nhập Achievement (Emp.), chọn mức (chỉ để tham khảo)",
    "Conduct / Submit Self-Rating"
   ],
-  "hash": "6f79c5d62512b5fa"
+  "hash": "ae0ead3719436981"
  },
  {
   "row": 18,
@@ -205,10 +205,10 @@
    "SP5, SP6",
    "Employee ↔ L1 ↔ Campus HR / Corporate HR",
    "Feedback (phase MY)",
-   "Comment chung và trên từng KPI, không giới hạn số lượt, không có nút Yes / No; khóa khi mở Year-End (BR-16)",
+   "Comment chung và trên từng KPI, không giới hạn số lượt, không có nút Yes / No; trả lời tối đa 3 tầng, kèm file, thả cảm xúc; khóa khi mở Year-End (BR-16)",
    "Comment / Respond / Notify"
   ],
-  "hash": "34a14fe9b669154d"
+  "hash": "c8f8d910f28380c3"
  },
  {
   "row": 19,
@@ -218,10 +218,10 @@
    "SP6",
    "L1 Manager",
    "Goal Line (MY L1 rating) → Employee",
-   "L1 chấm Mid-Year, nhân viên xem và comment",
+   "L1 đánh giá Mid-Year, nhân viên xem và comment",
    "Rate Employee Goal → Submit Manager Rating"
   ],
-  "hash": "b078a5a841355725"
+  "hash": "03faf98e5856d96c"
  },
  {
   "row": 20,
@@ -309,10 +309,10 @@
    "SP7",
    "Employee",
    "Goal Line.ye_self_achievement, ye_self_level → L1",
-   "Tự chấm Year-End từng KPI: nhập Achievement (Emp.), hệ thống gợi ý mức, nhân viên chọn mức (phần self chiếm 30% điểm Year-End theo POL-2026); quá hạn gia hạn thì hệ thống ghi 5B (BR-34)",
+   "Tự đánh giá Year-End từng KPI: nhập Achievement (Emp.), hệ thống gợi ý mức, nhân viên chọn mức (phần self chiếm 30% điểm Year-End theo POL-2026); quá hạn gia hạn thì hệ thống ghi 5B (BR-34)",
    "Conduct / Submit Self-Rating (Year-End)"
   ],
-  "hash": "8d35bf6ffe56f5e8"
+  "hash": "fb73a3324d979fb9"
  },
  {
   "row": 27,
@@ -335,10 +335,10 @@
    "SP2 → SP8",
    "Corporate HR → Appraisal Policy",
    "Appraisal Cycle.policy_code → Goal Sheet",
-   "Chu kỳ chốt policy Active theo campus + năm lúc kích hoạt; hệ thống đọc số ngày khóa và số ngày Submit lại khi áp lại mục tiêu, số ngày gia hạn khi Campus HR gia hạn, hạn chấm tối đa của L1 khi khóa phần chấm của L1, tỷ lệ Self : L1 khi tính điểm Year-End",
+   "Chu kỳ chốt policy Active theo campus + năm lúc kích hoạt; hệ thống đọc số ngày khóa và số ngày Submit lại khi áp lại mục tiêu, số ngày gia hạn khi Campus HR gia hạn, hạn đánh giá tối đa của L1 khi khóa phần đánh giá của L1, tỷ lệ Self : L1 khi tính điểm Year-End",
    "Create / Clone new Appraisal Cycle; Apply Template Library to Employee; Calculate Score pre Normalization (BR-35)"
   ],
-  "hash": "3b9d4a495523ec01"
+  "hash": "5fc44142c8fe59db"
  },
  {
   "row": 29,
@@ -400,10 +400,10 @@
    "SP7 → SP8",
    "Appraisal Policy.l1_late_last_date",
    "Goal Sheet (YE Manager-Missing, l1_missing)",
-   "L1 chấm trễ được tới hết hạn chấm tối đa của policy, không ai phải bấm gia hạn; quá hạn thì hệ thống khóa, người đó không vào chuẩn hóa (BR-44)",
+   "L1 đánh giá trễ được tới hết hạn đánh giá tối đa của policy, không ai phải bấm gia hạn; quá hạn thì hệ thống khóa, người đó không vào chuẩn hóa (BR-44)",
    "Ngoài BPMN (BR-44)"
   ],
-  "hash": "7b8d45a0e49a83c3"
+  "hash": "ee4944b38f119955"
  },
  {
   "row": 34,
@@ -426,9 +426,22 @@
    "SP5 - SP7",
    "Employee, L1 Manager",
    "KPI Attachment",
-   "Tải tài liệu lên từng KPI khi tự đánh giá / khi chấm (không bắt buộc); khóa khi bên đó Submit; ai thấy rating của bên nào thì thấy file của bên đó (BR-46)",
+   "Tải tài liệu lên từng KPI hoặc phần Tổng kết khi tự đánh giá / khi đánh giá (không bắt buộc); khóa khi bên đó Submit; ai thấy rating của bên nào thì thấy file của bên đó (BR-46)",
    "Ngoài BPMN (BR-46)"
   ],
-  "hash": "aa6afa0931518f07"
+  "hash": "cf0ab6342cfe9048"
+ },
+ {
+  "row": 36,
+  "key": "32",
+  "cells": [
+   "32",
+   "SP5, SP6",
+   "Employee, L1 Manager",
+   "Review Summary",
+   "Điền 5 ô Tổng kết Mid-Year kèm file (không bắt buộc); lưu nháp tới khi bên đó Submit, bên kia thấy từ khi bên đó Submit; bảng Kết quả Mid-Year không có điểm (BR-47)",
+   "Ngoài BPMN (BR-47)"
+  ],
+  "hash": "69f439c21c1f1631"
  }
 ]

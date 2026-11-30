@@ -11,7 +11,7 @@ from app.data.config_tables import AppraisalPolicy, AppraisalPolicyCampus
 LABELS = {
     'policy_name': 'Tên policy', 'description': 'Mô tả', 'appraisal_year': 'Năm đánh giá', 'campuses': 'Campus áp dụng',
     'self_weight': 'Tỷ lệ self (%)', 'l1_weight': 'Tỷ lệ L1 (%)', 'self_ext_max_days': 'Số ngày làm việc gia hạn tối đa',
-    'l1_late_last_date': 'Hạn chấm tối đa của L1', 'goal_lock_days': 'Số ngày khóa điều chỉnh mục tiêu',
+    'l1_late_last_date': 'Hạn đánh giá tối đa của L1', 'goal_lock_days': 'Số ngày khóa điều chỉnh mục tiêu',
     'goal_resubmit_days': 'Số ngày Submit lại mục tiêu',
 }
 EDITABLE = [f for f in LABELS if f != 'l1_weight']      # l1_weight = 100 - self_weight, never typed (Data_Dictionary)

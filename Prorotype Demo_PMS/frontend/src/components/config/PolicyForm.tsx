@@ -77,7 +77,7 @@ export default function PolicyForm({ initial, code, locked = {}, fixedCampuses =
           <Input id="pf-l1" disabled type="number" value={l1} placeholder="Tự tính" aria-describedby="pf-l1-msg" />
         </FormField>
         {field('self_ext_max_days', 'Số ngày làm việc gia hạn tối đa', numInput('self_ext_max_days'))}
-        {field('l1_late_last_date', 'Hạn chấm tối đa của L1', <Input {...attrs('l1_late_last_date')} type="date" value={v.l1_late_last_date ?? ''} onChange={(e) => set({ l1_late_last_date: e.target.value || null })} />)}
+        {field('l1_late_last_date', 'Hạn đánh giá tối đa của L1', <Input {...attrs('l1_late_last_date')} type="date" value={v.l1_late_last_date ?? ''} onChange={(e) => set({ l1_late_last_date: e.target.value || null })} />)}
       </section>
       <section aria-label="Cửa sổ điều chỉnh mục tiêu" className="grid gap-4 rounded-xl border bg-muted/60 p-4 md:grid-cols-4">
         <div className="md:col-span-4"><h3 className="text-base font-semibold">Cửa sổ điều chỉnh mục tiêu</h3><p className="text-sm text-muted-foreground">Ngày lịch; khóa khi chu kỳ bắt đầu giao mục tiêu</p></div>

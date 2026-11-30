@@ -5,6 +5,7 @@
 Every PMS screen follows one frame (CR-013, decision 0013, UI standard sections 6, 9, 11):
 - List = white `ListPanel`: status tabs with counts (records with a life cycle), toolbar (search + Bộ lọc + create button), `DataTable` (`#`, fixed column widths, same padding header/cells, page foot "Hiển thị 1 - 10 / N"), chips for multi values.
 - Row / card / detail-header actions = only a ⋮ (`RowActions`) opening a menu of words with icons; Xóa / Khóa red, last. No loose buttons in rows.
+- Every list row and card that has a detail also opens it on **double-click** (decision 0027 B4, CR-025): `DataTable onOpen` / `openOnDouble`, same place as Xem chi tiết; ignored on a link, button, input or ⋮.
 - Status = `StatusBadge` everywhere (bare dot `StatusDot` was removed).
 - Every create / edit / clone form = `FormDrawer` sliding from the right; no popup form, no separate /new or /edit page. Confirm boxes before irreversible actions stay small centred dialogs (my interpretation, told the user).
 - Action words: Xem chi tiết, Tạo …, Sửa, Clone, Xóa, Kích hoạt / Hủy kích hoạt, Publish / Revoke, Khóa / Mở khóa. Never "Đổi tên", "Ngưng dùng", "Sửa role".

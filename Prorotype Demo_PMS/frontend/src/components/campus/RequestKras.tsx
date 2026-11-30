@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import type { RequestDetail } from '@/data/campus'
 import type { KpiLine, KraLine } from '@/data/templates'
 import { FOCUS_RING } from '@/lib/focus'
@@ -19,6 +19,7 @@ const touched = (k: KraLine) => !!k.change || k.removed_kpis.length > 0 || k.kpi
  *  thay đổi" on the KRA row, the KRA weight New / Old at the top of the opened KRA, KPI cards framed with their New / Old,
  *  KPI and KRA the campus drops as dashed cards "Bỏ". KRA with a change are open at first; the rest can be opened. */
 export default function RequestKras({ r }: { r: RequestDetail }) {
+  const navigate = useNavigate()
   const t = r.template
   const [opened, setOpened] = useState<Set<string>>(() => new Set(t.kras.filter(touched).map((k) => k.kra_code)))
   const [rubric, setRubric] = useState<KpiLine | null>(null)
@@ -51,7 +52,7 @@ export default function RequestKras({ r }: { r: RequestDetail }) {
       </div>
       {t.removed_kras.length > 0 && <ul aria-label="KRA campus bỏ" className="grid gap-3 lg:grid-cols-2">{t.removed_kras.map(removed)}</ul>}
       <ListPanel>
-        <DataTable<KraLine> label={`KRA của template trong ${r.req_code}`} rows={t.kras} columns={columns} rowKey={(k) => k.kra_code} paged={false} lock={2}
+        <DataTable<KraLine> label={`KRA của template trong ${r.req_code}`} rows={t.kras} columns={columns} rowKey={(k) => k.kra_code} paged={false} lock={2} onOpen={(k) => navigate(`/library/kra/${k.kra_code}`)}
           actions={(k) => <RowActions label={k.kra_code} detail={`/library/kra/${k.kra_code}`} actions={[]} />}
           expand={{
             isOpen: (k) => opened.has(k.kra_code), toggle, label: (k) => k.kra_name,

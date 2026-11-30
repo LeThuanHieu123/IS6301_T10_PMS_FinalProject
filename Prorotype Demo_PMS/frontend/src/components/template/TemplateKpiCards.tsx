@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import type { KpiLine } from '@/data/templates'
 import { FOCUS_RING } from '@/lib/focus'
+import { openOnDouble } from '@/lib/openRow'
 import { pct } from '@/lib/weights'
 import RichText from '@/components/ds/RichText'
 import RowActions from '@/components/ds/RowActions'
@@ -31,11 +32,13 @@ export function WeightPill({ value }: { value: number }) {
  *  rubric line with "Xem" (the 10 levels of this KPI, read only). On the page of a campus request (CR-018) a KPI the
  *  request changes is framed, with its New / Old under the card (`change`, `rubric_change`). */
 export default function TemplateKpiCards({ kpis, onRubric, onActivate, org }: Props) {
+  const navigate = useNavigate()
   if (kpis.length === 0) return <p className="text-sm text-muted-foreground">KRA này chưa có KPI nào trong template.</p>
   return (
     <ul className="grid gap-4 lg:grid-cols-2" aria-label="KPI của KRA trong template">
       {kpis.map((k) => (
-        <li key={k.kpi_code} className={`flex flex-col gap-3 rounded-xl border bg-card p-5 shadow-xs ${k.change || k.rubric_change ? CHANGED_FRAME : ''}`}>
+        <li key={k.kpi_code} className={`flex flex-col gap-3 rounded-xl border bg-card p-5 shadow-xs ${k.change || k.rubric_change ? CHANGED_FRAME : ''}`}
+          onDoubleClick={openOnDouble(() => navigate(`/library/kpi/${k.kpi_code}`))}>
           <div className="flex items-start gap-3">
             <Link to={`/library/kpi/${k.kpi_code}`} className={`min-w-0 flex-1 rounded-sm text-base font-semibold hover:text-primary ${FOCUS_RING}`}>{k.kpi_name}</Link>
             <CampusMark org={org} own={k.campus_part} changed={k.changed} />

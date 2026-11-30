@@ -28,13 +28,21 @@ class SuggestIn(Strict):
     achievement: float | str | None = None
 
 
-class CommentIn(Strict):
-    kpi_code: str | None = None                 # empty = comment chung
-    content: str
+class ReactionIn(Strict):
+    reaction: str | None = None                 # like / love / clap / wow / sad; empty = take back (BR-16.6)
+
+
+class SummaryIn(Strict):
+    revision: int | None = None
+    achievements: str | None = None             # the five boxes of the Tổng kết tab (BR-47.1); empty = nothing
+    strengths: str | None = None
+    challenges: str | None = None
+    improvements: str | None = None
+    action_plan: str | None = None
 
 
 class FileIn(Strict):
-    kpi_code: str
+    kpi_code: str | None = None                 # empty = file of the Tổng kết tab (BR-47.2)
     side: str                                   # Employee / L1
     file_name: str
     content_base64: str
@@ -78,7 +86,34 @@ class Bar(BaseModel):
     milestone: Milestone | None
 
 
-class CommentOut(BaseModel):
+class ReactionCounts(BaseModel):
+    like: int
+    love: int
+    clap: int
+    wow: int
+    sad: int
+
+
+class ReactionPerson(BaseModel):
+    name: str
+    reaction: str
+
+
+class Reactions(BaseModel):
+    counts: ReactionCounts
+    mine: str | None                            # the reaction of the viewer
+    people: list[ReactionPerson]                # who gave what, oldest first
+
+
+class CommentFileOut(BaseModel):
+    id: int                                     # download: GET /api/comment-attachments/<id> (BR-16.7)
+    file_name: str
+    mime_type: str
+    size_bytes: int
+    is_image: bool                              # JPG / PNG: the page shows a small picture in the comment
+
+
+class ReplyOut(BaseModel):
     id: int
     kpi_code: str | None
     author: str
@@ -88,6 +123,31 @@ class CommentOut(BaseModel):
     at: str | None
     content: str
     mine: bool
+    depth: int                                  # 0 comment, 1 .. 3 tiers of replies (BR-16.5)
+    reply_to_name: str | None                   # "trả lời <tên>": only for a reply to a tier-3 reply, which stays on tier 3
+    attachments: list[CommentFileOut]
+    reactions: Reactions
+
+
+class CommentOut(ReplyOut):
+    replies: list['CommentOut']                 # the tier below, oldest first (BR-16.5): up to three tiers under a comment
+
+
+class SummarySide(BaseModel):
+    achievements: str
+    strengths: str
+    challenges: str
+    improvements: str
+    action_plan: str
+    files: list[FileOut]
+    saved_by: str | None
+    on_behalf_of: str | None
+    saved_at: str | None
+
+
+class Summary(BaseModel):
+    self: SummarySide | None                    # None = not visible yet (BR-47.3)
+    l1: SummarySide | None
 
 
 class MyKpi(BaseModel):
@@ -95,6 +155,7 @@ class MyKpi(BaseModel):
     kpi_name: str
     weight_in_kra: float
     effective_weight: float
+    description: str                            # of the KPI in the library (the goal line keeps no copy), shown in the drawer
     target: float
     unit: str | None
     progress_type: str
@@ -103,16 +164,19 @@ class MyKpi(BaseModel):
     auto_rating: str
     levels: list[str]
     rubric: list[Level]
+    rubric_status: str                          # Default / Customized, as menu 2.2 says (the drawer shows it beside Xem)
     self: SideOut | None
     l1: SideOut | None
     bar: Bar | None
     comments: list[CommentOut]
+    comment_count: int                          # comments and replies of this KPI
 
 
 class MyKra(BaseModel):
     kra_code: str
     kra_name: str
     kra_weight: float
+    kra_description: str | None                 # from the library like the KPI one, with its format (decision 0028 C4)
     kpis: list[MyKpi]
 
 
@@ -145,7 +209,8 @@ class MyCounts(BaseModel):
     kpis: int
     self: int | None
     l1: int | None
-    comments: int
+    comments: int                               # comments and replies
+    general: int                                # of them, the comments chung
 
 
 class MidYear(BaseModel):
@@ -164,10 +229,12 @@ class MidYear(BaseModel):
     viewer: str                                 # EMP / L1 / CAHR / CHR (core/visibility.py)
     dates: MyDates
     banner: str | None
+    banner_kind: str | None                     # exception / not_open / goal_first / deadlines / closed (services/midyear/window.py)
     self_side: SideState
     l1_side: SideState
     kras: list[MyKra]
     comments: list[CommentOut]
+    summary: Summary
     counts: MyCounts
     revision: int
     allowed_actions: list[str]

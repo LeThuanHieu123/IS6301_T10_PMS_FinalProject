@@ -1,6 +1,7 @@
 import { type CSSProperties, Fragment, type ReactNode, useEffect, useRef, useState } from 'react'
 import { ChevronDown, ChevronRight } from 'lucide-react'
 import { FOCUS_RING } from '@/lib/focus'
+import { openOnDouble } from '@/lib/openRow'
 import { useStickyColumns } from '@/lib/useStickyColumns'
 import Pager, { PAGE_SIZES } from '@/components/ds/Pager'
 import StickyScrollbar from '@/components/ds/StickyScrollbar'
@@ -22,6 +23,8 @@ type Props<T> = {
   lock?: number                       // data columns that stay in view on the left when the table scrolls sideways
   paged?: boolean                     // false: no page foot (short tables inside a tab)
   resetKey?: unknown                  // back to page 1 when it changes (search, filters, status tab)
+  rowClass?: (r: T) => string | undefined   // a mark on a row (red tint of a KPI the Submit refused, CR-025)
+  onOpen?: (r: T) => void             // double-click on a row = "Xem chi tiết" (decision 0027 B4); the same place as ⋮ → Xem chi tiết
 }
 
 const ALIGN = { left: 'text-left', center: 'text-center' }
@@ -35,8 +38,8 @@ const ONE_LINE = '[&_[data-chips]]:flex-nowrap [&_[data-chips]>span]:max-w-40'
  *  and "Thao tác" last; same 14 px and padding in header and cells; page foot "Hiển thị 1 - 10 / 70" (numbers run over
  *  the whole list). Short values never wrap while there is room; when the columns do not fit, the frame scrolls sideways
  *  with `#` + the first `lock` data columns locked on the left and "Thao tác" locked on the right; its scrollbar stays at
- *  the bottom of the screen (StickyScrollbar, decision 0024 B5). */
-export default function DataTable<T>({ label, rows, columns, rowKey, actions, expand, lock = 1, paged = true, resetKey }: Props<T>) {
+ *  the bottom of the screen (StickyScrollbar, decision 0024 B5). Double-click on a row calls `onOpen` (decision 0027 B4). */
+export default function DataTable<T>({ label, rows, columns, rowKey, actions, expand, lock = 1, paged = true, resetKey, onOpen, rowClass }: Props<T>) {
   const [page, setPage] = useState(0)
   const [size, setSize] = useState(PAGE_SIZES[0])
   useEffect(() => setPage(0), [rows.length, resetKey])
@@ -78,7 +81,7 @@ export default function DataTable<T>({ label, rows, columns, rowKey, actions, ex
             const Chevron = open ? ChevronDown : ChevronRight
             return (
               <Fragment key={rowKey(r)}>
-                <TableRow data-state={open ? 'selected' : undefined}>
+                <TableRow data-state={open ? 'selected' : undefined} className={rowClass?.(r)} onDoubleClick={openOnDouble(onOpen && (() => onOpen(r)))}>
                   {expand && (
                     <TableCell style={pin(0).style} className={`${LINE} px-2 text-center ${pin(0).className}`}>
                       <button type="button" aria-expanded={open} aria-label={`${open ? 'Thu' : 'Mở'} ${expand.label(r)}`} onClick={() => expand.toggle(r)}

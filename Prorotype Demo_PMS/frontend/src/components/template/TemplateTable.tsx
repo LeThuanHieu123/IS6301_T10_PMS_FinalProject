@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import type { TemplateRow } from '@/data/templates'
 import { fmt } from '@/lib/format'
 import { FOCUS_RING } from '@/lib/focus'
@@ -17,6 +17,7 @@ type Props = { rows: TemplateRow[]; campusView: boolean; cycle?: string; resetKe
  *  campus for Campus HR (one status per row) in the chosen cycle, with its Global Version áp dụng in a column of its own
  *  (never inside the badge, decision 0022 A6). ⋮ holds Xem chi tiết and what allowed_actions gives (Sửa, Xóa). */
 export default function TemplateTable({ rows, campusView, cycle, resetKey, onEdit, onDelete }: Props) {
+  const navigate = useNavigate()
   const link = (t: TemplateRow) => withCycle(`/library/templates/${t.template_code}`, cycle)
   const columns: Column<TemplateRow>[] = [
     { key: 'name', header: 'Template', cell: (t) => (
@@ -39,7 +40,7 @@ export default function TemplateTable({ rows, campusView, cycle, resetKey, onEdi
     ...(t.allowed_actions.includes('delete') ? [{ key: 'delete', label: 'Xóa', tone: 'destructive' as const, onClick: () => onDelete(t) }] : []),
   ]
   return (
-    <DataTable label="Danh sách template" rows={rows} columns={columns} rowKey={(t) => t.template_code} resetKey={resetKey}
+    <DataTable label="Danh sách template" rows={rows} columns={columns} rowKey={(t) => t.template_code} resetKey={resetKey} onOpen={(t) => navigate(link(t))}
       actions={(t) => <RowActions label={t.template_code} detail={link(t)} actions={actions(t)} />} />
   )
 }

@@ -58,7 +58,7 @@ export default function PolicyList() {
   return (
     <div className="space-y-5">
       <PageHeader title="Appraisal Policy" count={list.isSuccess ? `${rows.length} policy` : undefined}
-        description="Tham số chấm điểm của từng năm, từng campus." />
+        description="Tham số đánh giá của từng năm, từng campus." />
       <ListPanel
         tabs={list.isSuccess && <StatusTabs label="Lọc theo status" items={statusTabs(found, STATES['Appraisal Policy'], (p) => p.status)} value={status} onChange={setStatus} />}
         toolbar={<FilterBar fields={fields} onReset={() => { setYear(''); setCampus(''); stamp.reset() }}

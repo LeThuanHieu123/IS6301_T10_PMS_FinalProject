@@ -215,7 +215,7 @@
   "key": "E12",
   "cells": [
    "E12",
-   "Rubric (barem chấm)",
+   "Rubric (barem đánh giá)",
    "Master",
    "10 dòng mức điểm: enable, achievement range, description. Sinh tự động khi tạo template, lấy từ rubric chung của template",
    "System (sinh), Corporate HR (sửa bản gốc), Campus HR (đề xuất)",
@@ -223,7 +223,7 @@
    "Default / Customized",
    "Thuộc Template KPI line; có thể có bản riêng của campus"
   ],
-  "hash": "bf709d61a0307cac"
+  "hash": "0f5f5b5b5d3d0fdc"
  },
  {
   "row": 18,
@@ -292,13 +292,13 @@
    "E17",
    "Feedback / Comment",
    "Transaction",
-   "Mid-Year: comment chung và trên từng KPI giữa Employee, L1, Campus HR, Corporate HR (khóa khi mở Year-End). Year-End: nhận xét của L1 trên KPI (Employee thấy sau publish) và trao đổi nội bộ L1 ↔ Campus HR / Corporate HR (Employee không thấy)",
+   "Mid-Year: comment chung và trên từng KPI giữa Employee, L1, Campus HR, Corporate HR, có trả lời tối đa 3 tầng và kèm file (khóa khi mở Year-End); nhận xét khi chọn khác mức gợi ý. Year-End: nhận xét của L1 trên KPI (Employee thấy sau publish) và trao đổi nội bộ L1 ↔ Campus HR / Corporate HR (Employee không thấy)",
    "Employee, L1, Campus HR, Corporate HR",
    "SP5, SP6, SP7",
    "-",
-   "Thuộc Goal Sheet / Goal Line"
+   "Thuộc Goal Sheet / Goal Line; câu trả lời trỏ về câu cha trực tiếp (parent_id) và câu được bấm Trả lời (reply_to_id); có nhiều Comment Reaction và Comment Attachment"
   ],
-  "hash": "21f0acdd8ab0fbe1"
+  "hash": "0068f3e3e4f0fd22"
  },
  {
   "row": 23,
@@ -367,13 +367,13 @@
    "E25",
    "Notification Setting",
    "Config",
-   "Cấu hình từng loại thông báo ở menu 8.4: bật / tắt, mẫu nội dung, lịch nhắc trước / sau hạn (gồm nhắc hạn Mid-Year và nhắc L1 chấm trễ)",
+   "Cấu hình từng loại thông báo ở menu 8.4: bật / tắt, mẫu nội dung, lịch nhắc trước / sau hạn (gồm nhắc hạn Mid-Year và nhắc L1 đánh giá trễ)",
    "Corporate HR",
    "Tất cả",
    "Bật / Tắt",
    "Dùng khi System gửi Notification"
   ],
-  "hash": "3afa1bb47b6b20c3"
+  "hash": "c0d04b275b52ac26"
  },
  {
   "row": 28,
@@ -397,13 +397,13 @@
    "E23",
    "Appraisal Policy",
    "Config",
-   "Tham số đánh giá của một năm cho một nhóm campus: tỷ lệ Self : L1 của điểm Year-End, số ngày gia hạn tự đánh giá tối đa, hạn chấm tối đa của L1 ở Year-End, số ngày khóa điều chỉnh mục tiêu, số ngày Submit lại",
+   "Tham số đánh giá của một năm cho một nhóm campus: tỷ lệ Self : L1 của điểm Year-End, số ngày gia hạn tự đánh giá tối đa, hạn đánh giá tối đa của L1 ở Year-End, số ngày khóa điều chỉnh mục tiêu, số ngày Submit lại",
    "Corporate HR",
    "SP2 - SP4, SP7, SP8",
    "Active / Inactive (toggle)",
    "1 policy : n campus; một campus chỉ thuộc 1 policy Active trong cùng năm; Appraisal Cycle chốt policy lúc kích hoạt (BR-35)"
   ],
-  "hash": "18a96489444961d8"
+  "hash": "29a7f84eb8baa238"
  },
  {
   "row": 30,
@@ -427,12 +427,57 @@
    "E26",
    "KPI Attachment",
    "Transaction",
-   "File tài liệu nhân viên hoặc L1 tải lên một KPI khi đánh giá (không bắt buộc, không ảnh hưởng điểm); Mid-Year và Year-End mỗi đợt một bộ file riêng",
+   "File tài liệu nhân viên hoặc L1 tải lên một KPI, hoặc lên phần Tổng kết (kpi_code để trống), khi đánh giá (không bắt buộc, không ảnh hưởng điểm); Mid-Year và Year-End mỗi đợt một bộ file riêng",
    "Employee, L1",
    "SP5 - SP7",
    "-",
-   "Thuộc Goal Line (BR-46)"
+   "Thuộc Goal Line (BR-46); file của phần Tổng kết thuộc Review Summary (BR-47)"
   ],
-  "hash": "b11b453612f60994"
+  "hash": "9b5691a4050ac29f"
+ },
+ {
+  "row": 32,
+  "key": "E28",
+  "cells": [
+   "E28",
+   "Review Summary (Tổng kết)",
+   "Transaction",
+   "Phần Tổng kết của một bên ở một đợt: 5 ô chữ thường (Thành tích nổi bật, Điểm mạnh, Khó khăn gặp phải, Cần cải thiện, Kế hoạch nửa cuối năm; Year-End: Kế hoạch năm tới), không bắt buộc; kèm file (KPI Attachment không gắn KPI). Mid-Year không có điểm",
+   "Employee (bên nhân viên); L1 hoặc người làm thay (bên L1)",
+   "SP5, SP6, SP7",
+   "-",
+   "Thuộc Goal Sheet; mỗi goal sheet có tối đa 4 bản ghi (đợt MY / YE, bên Employee / L1) (BR-47)"
+  ],
+  "hash": "ad91c0f68d90be21"
+ },
+ {
+  "row": 33,
+  "key": "E29",
+  "cells": [
+   "E29",
+   "Comment Reaction (cảm xúc)",
+   "Transaction",
+   "Cảm xúc của một người trên một comment hoặc câu trả lời: Thích, Yêu thích, Hoan hô, Wow, Buồn; mỗi người một cảm xúc trên mỗi comment; không gửi thông báo, không tính vào số comment",
+   "Employee, L1, Campus HR, Corporate HR (ai viết được comment)",
+   "SP5, SP6",
+   "-",
+   "Thuộc Feedback (BR-16)"
+  ],
+  "hash": "2c3d7194c867caa3"
+ },
+ {
+  "row": 34,
+  "key": "E30",
+  "cells": [
+   "E30",
+   "Comment Attachment (file kèm comment)",
+   "Transaction",
+   "File kèm một comment hoặc câu trả lời: tối đa 5 file mỗi comment, mỗi file tối đa 5 MB, loại PDF, Word, Excel, PowerPoint, ảnh JPG / PNG; gửi cùng comment, sau đó không thêm / xóa; không tính vào số file của KPI (BR-16, BR-46)",
+   "Employee, L1, Campus HR, Corporate HR (ai viết được comment)",
+   "SP5, SP6",
+   "-",
+   "Thuộc Feedback (BR-16)"
+  ],
+  "hash": "c82ce4cc5993aedd"
  }
 ]

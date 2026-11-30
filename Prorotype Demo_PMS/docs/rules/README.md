@@ -17,6 +17,8 @@ Các file trong thư mục này là luật BA lead (Lê Thuận Hiếu) đã nó
 | [feedback-null-dash-and-change-colour](feedback-null-dash-and-change-colour.md) | Ô trống chỉ hiện "—"; màu nhấn chỉ lấy trong bảng màu (đổi = indigo) (CR-018) |
 | [feedback-count-badges-critical-buttons](feedback-count-badges-critical-buttons.md) | Số đếm cạnh tab / tiêu đề luôn là badge; nút revoke / reject / withdraw màu destructive, nút chính màu Rose (CR-019) |
 | [feedback-sample-ui-reference](feedback-sample-ui-reference.md) | UI mẫu là tham khảo, không chép mù; status và version ở 2 cột riêng |
+| [feedback-rating-words-and-status](feedback-rating-words-and-status.md) | Luôn "đánh giá", không "chấm"; không chữ "MY" trong nhãn (Self Rated, Manager Rated, Mid-Year Completed); mỗi status đánh giá một màu; double-click dòng / thẻ mở chi tiết (decision 0027) |
+| [feedback-spacious-layout](feedback-spacious-layout.md) | Drawer / thẻ / trang chi tiết thoáng: một dòng một nhóm thông tin, nhãn trên giá trị, mỗi khối một khung, khung KRA / KPI đóng mở, "Xem thêm" chỉ khi chữ bị cắt (CR-026) |
 | [feedback-ui-verification](feedback-ui-verification.md) | Kiểm UI trên server đang chạy bằng công cụ đọc chữ, không chụp màn hình để soát |
 
 ## Nghiệp vụ và tài liệu

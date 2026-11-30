@@ -11,6 +11,10 @@ export type MyKpi = S['MyKpi']
 export type MyKra = S['MyKra']
 export type SideOut = S['SideOut']
 export type CommentOut = S['CommentOut']
+export type ReplyOut = S['CommentOut']          // a reply is a comment with replies under it (BR-16.5, three tiers, CR-026)
+export type Reactions = S['Reactions']
+export type SummarySide = S['SummarySide']
+export type ReactionKind = 'like' | 'love' | 'clap' | 'wow' | 'sad'
 export type FileOut = S['FileOut']
 export type Suggestion = S['Suggestion']
 export type TeamRow = S['TeamRow']
@@ -53,8 +57,32 @@ export const saveSide = (id: string, side: Side, revision: number, lines: LineIn
 export const submitSide = (id: string, side: Side, revision: number, lines: LineIn[]) =>
   api.POST('/api/goal-sheets/{gs_id}/mid-year/{side}/submit', { params: { path: { gs_id: id, side: SIDE_PATH[side] } }, body: { revision, lines } })
 
-export const addComment = (id: string, content: string, kpi_code: string | null) =>
-  api.POST('/api/goal-sheets/{gs_id}/comments', { ...path(id), body: { content, kpi_code } })
+/** A comment; with `parent_id` a reply to a comment or a reply (BR-16.5); `files` go with it (BR-16.7). It is a form: the typed
+ *  body only says which fields exist, the serializer puts the files in. */
+export const addComment = (id: string, content: string, kpi_code: string | null, parent_id: number | null = null, files: File[] = []) =>
+  api.POST('/api/goal-sheets/{gs_id}/comments', {
+    ...path(id),
+    body: { text: content },
+    bodySerializer: () => {
+      const form = new FormData()
+      form.append('text', content)
+      if (kpi_code) form.append('kpi_code', kpi_code)
+      if (parent_id !== null) form.append('parent_id', String(parent_id))
+      files.forEach((f) => form.append('files', f))
+      return form
+    },
+  })
+
+/** The caller's reaction on a comment or reply; null takes it back (BR-16.6). */
+export const reactTo = (feedback_id: number, reaction: ReactionKind | null) =>
+  api.PUT('/api/comments/{feedback_id}/reaction', { params: { path: { feedback_id } }, body: { reaction } })
+
+export const SUMMARY_BOXES = ['achievements', 'strengths', 'challenges', 'improvements', 'action_plan'] as const
+export type SummaryBoxes = Record<(typeof SUMMARY_BOXES)[number], string>
+
+/** The five boxes of the Tổng kết tab of one side (BR-47.1); the answer is the whole block. */
+export const saveSummary = (id: string, side: Side, revision: number, boxes: SummaryBoxes) =>
+  api.PUT('/api/goal-sheets/{gs_id}/mid-year/{side}/summary', { params: { path: { gs_id: id, side: SIDE_PATH[side] } }, body: { revision, ...boxes } })
 
 export const removeFile = (aid: number) => api.DELETE('/api/attachments/{aid}', { params: { path: { aid } } })
 
@@ -67,7 +95,8 @@ function asBase64(file: File): Promise<string> {
   })
 }
 
-export async function uploadFile(id: string, kpi_code: string, side: Side, file: File) {
+/** `kpi_code` null = a file of the Tổng kết tab (BR-47.2). */
+export async function uploadFile(id: string, kpi_code: string | null, side: Side, file: File) {
   const content_base64 = await asBase64(file)
   return api.POST('/api/goal-sheets/{gs_id}/attachments', { ...path(id), body: { kpi_code, side, file_name: file.name, content_base64 } })
 }

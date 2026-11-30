@@ -27,7 +27,7 @@
      - Clone chép mốc thời gian của chu kỳ nguồn, dời đúng số năm (CYC-2025 → CYC-2026: 01/06/2025 → 01/06/2026); không chép policy (BR-35.5).
    - **Chi tiết** (khuôn T), 3 tab:
      - **Mốc thời gian:** 12 ngày; ngày khóa điều chỉnh mục tiêu = ngày mở Mid-Year − số ngày khóa (02/05/2026) và "Cửa sổ điều chỉnh: tới hết 01/05/2026" (BR-39.3).
-     - **Policy đã chốt:** mã policy, lúc chốt, tỷ lệ Self : L1, số ngày gia hạn, hạn chấm tối đa của L1, số ngày khóa, số ngày Submit lại, chỉ đọc (BR-35.5).
+     - **Policy đã chốt:** mã policy, lúc chốt, tỷ lệ Self : L1, số ngày gia hạn, hạn đánh giá tối đa của L1, số ngày khóa, số ngày Submit lại, chỉ đọc (BR-35.5).
      - **History:** tạo / clone, kích hoạt, mỗi lần đổi status (từ audit log).
    - Ngày khóa rơi vào hoặc trước hạn nộp mục tiêu: cảnh báo vàng ở chi tiết chu kỳ và ngay lúc kích hoạt (DR-02).
 3. **8.4 Notification** (PM-38; v21, CR-024: mọi role xem, chỉ Corporate HR sửa)
@@ -51,13 +51,13 @@
   - 8.1: Corporate HR tạo / sửa / clone / bật tắt / xóa; Campus HR chỉ xem policy Active có campus mình, hoặc đã chốt vào chu kỳ của campus mình (C01 ở ngày reset thấy POL-2025, POL-2026; không thấy POL-2027, POL-2027-C05); L1, Employee không mở được 8.1 (menu và API).
   - 8.2: Campus HR tạo / clone / sửa / kích hoạt chu kỳ campus mình, gọi API chu kỳ campus khác thì 403; Corporate HR làm được cho mọi campus (CR-009, DR-45); L1, Employee bị chặn.
   - 8.4: mọi role (Corporate HR, Campus HR, L1, Employee) thấy menu và đọc cả 21 loại; chỉ Corporate HR bật / tắt, sửa (API `can_edit`; role khác gọi PUT thì 403). Tài khoản chưa có role vẫn chỉ thấy 1.1, 7.1 (DR-32). v21, CR-024.
-- **AC-3 Kiểm tra khi lưu policy (BR-35.4, DR-15, TS-30.1):** tỷ lệ self không phải số nguyên 0 - 100 (105); số ngày gia hạn âm; trống hạn chấm tối đa của L1; số ngày khóa hoặc Submit lại < 1 (khóa = 0); Submit lại ≥ khóa (30 = 30): mỗi ca bị chặn, báo đúng lý do. Lưu không có lý do thì bị chặn.
+- **AC-3 Kiểm tra khi lưu policy (BR-35.4, DR-15, TS-30.1):** tỷ lệ self không phải số nguyên 0 - 100 (105); số ngày gia hạn âm; trống hạn đánh giá tối đa của L1; số ngày khóa hoặc Submit lại < 1 (khóa = 0); Submit lại ≥ khóa (30 = 30): mỗi ca bị chặn, báo đúng lý do. Lưu không có lý do thì bị chặn.
 - **AC-4 Trùng campus (BR-35.3, TS-23.1):** bật hoặc lưu policy Active mà có campus đang thuộc một policy Active khác cùng năm thì bị chặn, câu báo nêu campus và policy (ví dụ "C05 đã thuộc POL-2027-C05").
 - **AC-5 Bật / tắt / xóa (BR-35.2, 35.8, TS-21.5):** tạo mới và clone luôn Inactive; không tắt được policy còn chu kỳ chưa Closed đã chốt; không xóa được policy đã chốt vào chu kỳ; bật / tắt ghi dòng sự kiện ở History, không lên version.
 - **AC-6 Kích hoạt chu kỳ (BR-35.5, TS-21.1, TS-21.2):** kích hoạt chốt policy Active của campus + năm, ghi lúc chốt, tính ngày khóa; chưa có policy thì bị chặn và Corporate HR phụ trách campus đó nhận thông báo `CYCLE_NO_POLICY` (8.3; không ai phụ trách thì mọi Corporate HR). Clone không chép policy.
 - **AC-7 Khóa field theo giai đoạn (BR-35.6, 35.7, DR-16, TS-21.4):**
   - năm không đổi từ lúc tạo (BR-35.11, CR-009); campus đã có chu kỳ chốt thì không bỏ ra được (thêm campus vẫn được);
-  - tỷ lệ, số ngày gia hạn, hạn chấm tối đa của L1 khóa khi một chu kỳ đã chốt policy sang Year-End (policy dùng chung: một chu kỳ là đủ khóa);
+  - tỷ lệ, số ngày gia hạn, hạn đánh giá tối đa của L1 khóa khi một chu kỳ đã chốt policy sang Year-End (policy dùng chung: một chu kỳ là đủ khóa);
   - số ngày khóa, số ngày Submit lại và ngày mở Mid-Year của chu kỳ sửa được tới khi chu kỳ bắt đầu giao mục tiêu (INC-5 gắn điều kiện "đã giao"); sửa thì ngày khóa của các chu kỳ đã chốt tính lại;
   - tên, mô tả luôn sửa được; mỗi lần lưu lên một version, History hiện Old / New.
 - **AC-8 Chuyển giai đoạn theo đồng hồ demo (TR date_*):** chu kỳ Active sang Mid-Year vào ngày mở Mid-Year của chu kỳ (01/06), sang Year-End vào ngày mở Year-End (01/10), sang Normalization vào ngày mở chuẩn hóa (01/12); nhảy đồng hồ qua nhiều mốc vẫn đi đủ từng bước; mỗi bước có dòng audit (actor System).
@@ -97,13 +97,13 @@ Tổng: 40 mục. Gate G4 của INC-2 cần mọi mục dưới đây có test x
 
 **Vế BR**
 
-- `BR-35.1` Appraisal Policy giữ tỷ lệ Self : L1, số ngày làm việc gia hạn tự đánh giá tối đa, hạn chấm tối đa của L1 (Date), số ngày khóa điều chỉnh mục tiêu, số ngày Submit lại; chỉ Corporate HR tạo / sửa / clone / bật tắt; Campus HR chỉ xem policy Active hoặc đã chốt vào chu kỳ của campus mình; không có request / duyệt.
+- `BR-35.1` Appraisal Policy giữ tỷ lệ Self : L1, số ngày làm việc gia hạn tự đánh giá tối đa, hạn đánh giá tối đa của L1 (Date), số ngày khóa điều chỉnh mục tiêu, số ngày Submit lại; chỉ Corporate HR tạo / sửa / clone / bật tắt; Campus HR chỉ xem policy Active hoặc đã chốt vào chu kỳ của campus mình; không có request / duyệt.
 - `BR-35.2` Status chỉ Active / Inactive (toggle); tạo mới và clone luôn Inactive.
 - `BR-35.3` Policy có năm và campus áp dụng; một campus chỉ thuộc một policy Active trong cùng năm: bật hoặc lưu mà trùng thì bị chặn, báo trùng campus nào với policy nào.
-- `BR-35.4` Kiểm tra khi lưu: tỷ lệ self số nguyên 0 - 100; số ngày gia hạn không âm; hạn chấm tối đa của L1 bắt buộc; số ngày khóa và số ngày Submit lại ít nhất 1; Submit lại < khóa.
+- `BR-35.4` Kiểm tra khi lưu: tỷ lệ self số nguyên 0 - 100; số ngày gia hạn không âm; hạn đánh giá tối đa của L1 bắt buộc; số ngày khóa và số ngày Submit lại ít nhất 1; Submit lại < khóa.
 - `BR-35.5` Chu kỳ chốt mã policy lúc kích hoạt (Draft → Active); chưa có policy Active cho campus + năm thì không kích hoạt được (báo Corporate HR); clone chu kỳ không chép policy; chu kỳ chỉ hiện tham số của policy ở dạng chỉ đọc.
 - `BR-35.6` Trước khi chu kỳ bắt đầu giao mục tiêu: ngày mở Mid-Year của chu kỳ, số ngày khóa và số ngày Submit lại của policy đã chốt vẫn sửa được.
-- `BR-35.7` Khóa theo giai đoạn: campus đã chốt vào chu kỳ khóa ngay (campus đã có chu kỳ chốt policy thì không bỏ ra được); tỷ lệ, số ngày gia hạn, hạn chấm tối đa của L1 khóa khi chu kỳ sang Year-End; tên, mô tả luôn sửa được.
+- `BR-35.7` Khóa theo giai đoạn: campus đã chốt vào chu kỳ khóa ngay (campus đã có chu kỳ chốt policy thì không bỏ ra được); tỷ lệ, số ngày gia hạn, hạn đánh giá tối đa của L1 khóa khi chu kỳ sang Year-End; tên, mô tả luôn sửa được.
 - `BR-35.8` Không tắt được khi còn chu kỳ chưa Closed đã chốt; không xóa được policy đã chốt vào chu kỳ.
 - `BR-35.11` Mã policy do hệ thống sinh (POL-<năm>, năm đã có thì POL-<năm>-02...); năm đặt một lần lúc tạo, muốn năm khác thì clone. _(v13 (CR-009). Ví dụ clone POL-2026 cho năm 2026 thành POL-2026-02.)_
 - `BR-35.9` Mỗi lần lưu tạo một version, bắt buộc lý do; tab History so New / Old; bật / tắt không tạo version, chỉ ghi thành sự kiện.
@@ -130,7 +130,7 @@ Tổng: 40 mục. Gate G4 của INC-2 cần mọi mục dưới đây có test x
 - `TS-21.4` Corporate HR EMP-011 sửa tỷ lệ trước 01/10 và sau 01/10 (đồng hồ demo). → Trước 01/10 sửa được, bắt buộc lý do, lên version mới; sau 01/10 bị khóa.
 - `TS-21.5` Thử tắt POL-2026. → Bị chặn (còn chu kỳ chưa Closed đã chốt).
 - `TS-23.1` Corporate HR EMP-011 clone POL-2026 rồi bật bản clone; bật POL-2027 và POL-2027-C05; sửa POL-2027 thêm C05 rồi lưu. → Bật bản clone bị chặn (trùng C01 - C05 với POL-2026); POL-2027 và POL-2027-C05 bật được; lưu POL-2027 có C05 bị chặn (trùng POL-2027-C05).
-- `TS-30.1` POL-2027: Submit lại = 30 khi khóa = 30; tỷ lệ self 105%; khóa = 0; để trống hạn chấm tối đa của L1. → Cả bốn bị chặn khi lưu, mỗi ca báo đúng lý do.
+- `TS-30.1` POL-2027: Submit lại = 30 khi khóa = 30; tỷ lệ self 105%; khóa = 0; để trống hạn đánh giá tối đa của L1. → Cả bốn bị chặn khi lưu, mỗi ca báo đúng lý do.
 
 **Chuyển status**
 

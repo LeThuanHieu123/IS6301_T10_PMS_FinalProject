@@ -90,7 +90,7 @@ export default function GoalSheetDetail() {
           <TabsContent value="mid-year" className="space-y-3 pt-3">
             {(g.owner || g.relation === 'Direct report') && (
               <p className="text-sm text-muted-foreground">
-                {g.owner ? 'Bạn tự đánh giá ở ' : 'Bạn chấm ở '}
+                {g.owner ? 'Bạn tự đánh giá ở ' : 'Bạn đánh giá ở '}
                 <Link to={g.owner ? `/my-review?cycle=${g.cycle_code}` : `/team-review/${g.goal_sheet_id}`}
                   className={`rounded-sm font-medium text-primary underline-offset-4 hover:underline ${FOCUS_RING}`}>{g.owner ? 'menu 6' : 'menu 5'}</Link>; ở đây chỉ xem và comment.
               </p>

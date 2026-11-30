@@ -437,12 +437,12 @@
   "cells": [
    "Goal Sheet",
    "MY Manager-Rated",
-   "L1 đã chấm giữa năm",
+   "L1 đã đánh giá giữa năm",
    "Submit Manager Rating (Mid-Year)",
    "MY Completed",
    "SP6"
   ],
-  "hash": "8364a5feba174355"
+  "hash": "305f8a2a3c32bbeb"
  },
  {
   "row": 37,
@@ -489,12 +489,12 @@
   "cells": [
    "Goal Sheet",
    "YE Manager-Rated",
-   "L1 đã chấm xong mọi KPI; rating khóa; nhân viên chưa xem được điểm và nhận xét của L1",
+   "L1 đã đánh giá xong mọi KPI; rating khóa; nhân viên chưa xem được điểm và nhận xét của L1",
    "Submit Manager Rating (Year-End)",
    "Pre-Normalized",
    "SP7"
   ],
-  "hash": "9e0a293eb9a8f193"
+  "hash": "ecce40adec4ccf7f"
  },
  {
   "row": 41,
@@ -502,12 +502,12 @@
   "cells": [
    "Goal Sheet",
    "YE Manager-Missing",
-   "Quá hạn chấm tối đa của L1 ghi ở Appraisal Policy (POL-2026: 15/12/2026) mà L1 chưa Submit; phần chấm khóa; cờ \"Thiếu L1 rating\"; không vào chuẩn hóa, không có final rating",
-   "System khóa khi hết hạn chấm tối đa (BR-44)",
+   "Quá hạn đánh giá tối đa của L1 ghi ở Appraisal Policy (POL-2026: 15/12/2026) mà L1 chưa Submit; phần đánh giá khóa; cờ \"Thiếu L1 rating\"; không vào chuẩn hóa, không có final rating",
+   "System khóa khi hết hạn đánh giá tối đa (BR-44)",
    "-",
    "SP7"
   ],
-  "hash": "70a0a81218f167f8"
+  "hash": "56327fea60811889"
  },
  {
   "row": 42,

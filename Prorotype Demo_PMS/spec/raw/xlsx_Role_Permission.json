@@ -245,41 +245,41 @@
  },
  {
   "row": 22,
-  "key": "Tự đánh giá (Mid-Year, Year-End): nhập Achievement (Emp.), chọn mức, ghi nhận xét | SP5, SP7",
+  "key": "Tự đánh giá (Mid-Year, Year-End): nhập Achievement (Emp.), chọn mức, ghi nhận xét; điền phần Tổng kết Mid-Year | SP5, SP7",
   "cells": [
-   "Tự đánh giá (Mid-Year, Year-End): nhập Achievement (Emp.), chọn mức, ghi nhận xét",
+   "Tự đánh giá (Mid-Year, Year-End): nhập Achievement (Emp.), chọn mức, ghi nhận xét; điền phần Tổng kết Mid-Year",
    "SP5, SP7",
    "",
    "",
    "",
    "C U (tới khi Submit hoặc hết hạn)"
   ],
-  "hash": "03b2a97b602f15d1"
+  "hash": "23390e3ae53ae1cc"
  },
  {
   "row": 23,
-  "key": "Tải / xóa tài liệu trên KPI khi tự đánh giá (BR-46) | SP5, SP7",
+  "key": "Tải / xóa tài liệu trên KPI hoặc phần Tổng kết khi tự đánh giá (BR-46, BR-47) | SP5, SP7",
   "cells": [
-   "Tải / xóa tài liệu trên KPI khi tự đánh giá (BR-46)",
+   "Tải / xóa tài liệu trên KPI hoặc phần Tổng kết khi tự đánh giá (BR-46, BR-47)",
    "SP5, SP7",
    "",
    "",
    "",
    "C U (tới khi Submit hoặc hết hạn)"
   ],
-  "hash": "0b85590cf81ae758"
+  "hash": "882b74f4c3206100"
  },
  {
   "row": 24,
-  "key": "Tải / xóa tài liệu trên KPI khi chấm (BR-46) | SP6, SP7",
+  "key": "Tải / xóa tài liệu trên KPI hoặc phần Tổng kết khi đánh giá (BR-46, BR-47) | SP6, SP7",
   "cells": [
-   "Tải / xóa tài liệu trên KPI khi chấm (BR-46)",
+   "Tải / xóa tài liệu trên KPI hoặc phần Tổng kết khi đánh giá (BR-46, BR-47)",
    "SP6, SP7",
    "",
    "",
    "C U (tới khi Submit)"
   ],
-  "hash": "56083f3bc80b88ee"
+  "hash": "dca387ba06c66a5e"
  },
  {
   "row": 25,
@@ -308,9 +308,9 @@
  },
  {
   "row": 27,
-  "key": "Comment Mid-Year (chung và trên từng KPI) | SP5, SP6",
+  "key": "Comment Mid-Year (chung và trên từng KPI), trả lời, kèm file, thả cảm xúc | SP5, SP6",
   "cells": [
-   "Comment Mid-Year (chung và trên từng KPI)",
+   "Comment Mid-Year (chung và trên từng KPI), trả lời, kèm file, thả cảm xúc",
    "SP5, SP6",
    "C R",
    "C R (campus mình, trừ goal sheet của Campus HR)",
@@ -318,7 +318,7 @@
    "C R (bản thân)",
    "X (khóa khi mở Year-End, BR-16)"
   ],
-  "hash": "cc7c6d0c394ea599"
+  "hash": "ecdce4acff2ca2a0"
  },
  {
   "row": 28,
@@ -388,9 +388,9 @@
  },
  {
   "row": 33,
-  "key": "Khóa phần chấm của L1 quá hạn chấm tối đa | SP7",
+  "key": "Khóa phần đánh giá của L1 quá hạn đánh giá tối đa | SP7",
   "cells": [
-   "Khóa phần chấm của L1 quá hạn chấm tối đa",
+   "Khóa phần đánh giá của L1 quá hạn đánh giá tối đa",
    "SP7",
    "",
    "",
@@ -398,7 +398,7 @@
    "",
    "X (BR-44)"
   ],
-  "hash": "dde0517874407805"
+  "hash": "a6281483ae8abae0"
  },
  {
   "row": 34,
@@ -416,16 +416,16 @@
  },
  {
   "row": 35,
-  "key": "Nhập / sửa Achievement (Manager), chọn mức điểm KPI | SP6, SP7",
+  "key": "Nhập / sửa Achievement (Manager), chọn mức điểm KPI; điền phần Tổng kết Mid-Year | SP6, SP7",
   "cells": [
-   "Nhập / sửa Achievement (Manager), chọn mức điểm KPI",
+   "Nhập / sửa Achievement (Manager), chọn mức điểm KPI; điền phần Tổng kết Mid-Year",
    "SP6, SP7",
    "",
    "",
    "C U (tới khi Submit)",
    "R (khi được thấy rating của L1, BR-36)"
   ],
-  "hash": "643d1fc317bf697d"
+  "hash": "323545ac746334f1"
  },
  {
   "row": 36,

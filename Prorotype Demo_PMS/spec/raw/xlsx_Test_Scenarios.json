@@ -140,10 +140,10 @@
    "Mid-Year trao đổi bằng comment",
    "SP5, SP6",
    "C02: EMP-039 (Phan Trọng Nghĩa), L1 EMP-037 (Hoàng Gia Huy), Campus HR EMP-041 (Võ Phương Thảo)",
-   "L1 comment ở ACA-01 và một comment chung; nhân viên trả lời ở ACA-01; Campus HR comment chung; sau khi L1 Submit điểm Mid-Year, nhân viên comment tiếp; ngày 01/10/2026 thử comment",
-   "Comment lưu theo KPI hoặc chung, có người viết, role và thời điểm; không có nút Yes / No; status goal sheet không đổi khi comment; người còn lại nhận thông báo; từ 01/10 comment chỉ xem, không viết được"
+   "(1) L1 comment ở ACA-01 và một comment chung; nhân viên trả lời ở ACA-01; Campus HR comment chung; sau khi L1 Submit điểm Mid-Year, nhân viên comment tiếp; ngày 01/10/2026 thử comment. (2) Nhân viên EMP-039 (Phan Trọng Nghĩa) bấm Trả lời comment của L1 ở ACA-01 (tầng 1); L1 trả lời câu đó (tầng 2); nhân viên trả lời tiếp (tầng 3); L1 bấm Trả lời câu ở tầng 3. (3) Campus HR C02 EMP-041 (Võ Phương Thảo) thả Thích lên comment của nhân viên, rồi đổi sang Hoan hô; nhân viên thả Yêu thích lên comment của chính mình; ngày 01/10/2026 L1 thử thả cảm xúc. (4) L1 gửi ở ACA-01 một comment kèm 1 ảnh PNG và 1 file PDF; thử thêm file thứ 6, thử file 6 MB, thử file .zip; Campus HR C01 EMP-027 (Quách Thị Phương) (không xem được goal sheet này) thử tải file của comment đó",
+   "(1) Comment lưu theo KPI hoặc chung, có người viết, role và thời điểm; không có nút Yes / No; status goal sheet không đổi khi comment; người còn lại nhận thông báo; từ 01/10 comment chỉ xem, không viết được. (2) Bốn câu trả lời nằm dưới comment gốc ở ACA-01, ba tầng đầu lần lượt ở tầng 1, 2, 3; câu L1 trả lời câu tầng 3 vẫn ở tầng 3 (cùng câu cha với câu được trả lời) và ghi \"trả lời EMP-039 (Phan Trọng Nghĩa)\"; số comment của ACA-01 tăng 4; người liên quan nhận thông báo như comment mới, không có thông báo riêng cho người được ghi tên. (3) Campus HR chỉ còn Hoan hô trên comment đó; không có thông báo cảm xúc nào; ngày 01/10 thả cảm xúc bị chặn như viết comment. (4) Comment kèm 1 ảnh PNG và 1 file PDF được lưu, ảnh hiện ảnh nhỏ trong comment; file thứ 6, file 6 MB, file .zip bị chặn kèm lý do và comment không được lưu; người không xem được comment thì không tải được file"
   ],
-  "hash": "2bd1a219d7885f1b"
+  "hash": "f19e5c40815c283d"
  },
  {
   "row": 14,
@@ -413,10 +413,10 @@
    "Kiểm tra field của Appraisal Policy",
    "SP2",
    "POL-2027 (Inactive)",
-   "Đặt Submit lại = 30 ngày khi khóa = 30 ngày; đặt tỷ lệ self 105%; đặt khóa = 0; để trống hạn chấm tối đa của L1",
-   "Cả bốn bị chặn khi lưu: Submit lại phải nhỏ hơn số ngày khóa; tỷ lệ 0 - 100; số ngày khóa ít nhất 1; hạn chấm tối đa của L1 bắt buộc"
+   "Đặt Submit lại = 30 ngày khi khóa = 30 ngày; đặt tỷ lệ self 105%; đặt khóa = 0; để trống hạn đánh giá tối đa của L1",
+   "Cả bốn bị chặn khi lưu: Submit lại phải nhỏ hơn số ngày khóa; tỷ lệ 0 - 100; số ngày khóa ít nhất 1; hạn đánh giá tối đa của L1 bắt buộc"
   ],
-  "hash": "34d4d2026f87cbd6"
+  "hash": "38f19bd6dee5cf79"
  },
  {
   "row": 35,
@@ -426,23 +426,23 @@
    "Mid-Year trễ hạn và hệ thống tự đóng",
    "SP5, SP6",
    "C02: EMP-038 (Huỳnh Minh Châu), EMP-040 (Vũ Thùy Dung); L1 EMP-037 (Hoàng Gia Huy); C03: EMP-048 (Lý Nhật Minh) (dựng trạng thái còn Assigned, chưa nộp mục tiêu)",
-   "EMP-038 không tự đánh giá Mid-Year; EMP-040 tự đánh giá ngày 25/07 (sau hạn 20/06), L1 chấm ngày 30/07 (sau hạn 15/07); EMP-048 vẫn chưa nộp mục tiêu; qua hết 31/07; ngày 01/10 mở Year-End",
+   "EMP-038 không tự đánh giá Mid-Year; EMP-040 tự đánh giá ngày 25/07 (sau hạn 20/06), L1 đánh giá ngày 30/07 (sau hạn 15/07); EMP-048 vẫn chưa nộp mục tiêu; qua hết 31/07; ngày 01/10 mở Year-End",
    "Hệ thống nhắc theo lịch ở menu 8.4; EMP-040 và L1 vẫn Submit được trước 31/07; ngày 01/08 cả hai goal sheet sang MY Completed: EMP-038 có cờ \"Mid-Year chưa hoàn tất\" (thiếu self và L1 rating), EMP-040 không có cờ; EMP-048 (Assigned): hệ thống nộp mục tiêu thay (đúng mục tiêu đang được giao, người nộp ghi \"Hệ thống nộp thay\") rồi sang MY Completed, có cờ; không ai sửa được rating Mid-Year; comment vẫn viết được tới 30/09; 01/10 cả hai tự đánh giá Year-End bình thường"
   ],
-  "hash": "32c8b9b9970ea4db"
+  "hash": "09257db3c2c6027e"
  },
  {
   "row": 36,
   "key": "TS-32",
   "cells": [
    "TS-32",
-   "L1 chấm Year-End trễ và quá hạn tối đa",
+   "L1 đánh giá Year-End trễ và quá hạn tối đa",
    "SP7, SP8",
-   "C04: L1 EMP-056 (Lưu Thị Oanh), 3 giáo viên EMP-057, EMP-058, EMP-059; POL-2026 (hạn chấm tối đa của L1: 15/12/2026)",
-   "L1 chưa chấm tới 30/11; ngày 10/12 L1 Submit EMP-057 và EMP-058; để EMP-059 tới hết 15/12/2026; Corporate HR thử publish pool C04 ngày 12/12 và ngày 16/12",
-   "Từ 01/12 hệ thống nhắc L1 và báo Campus HR C04 theo lịch ở menu 8.4; 2 người Submit ngày 10/12 vào board pool C04 ở Pre-Normalized, mức gợi ý tính lại (pool đã có mức thì 2 người này không tự nhận mức của pool, Corporate HR áp mức kèm lý do rồi mới publish được); ngày 16/12 EMP-059 sang YE Manager-Missing (cờ \"Thiếu L1 rating\"), L1 không chấm được nữa, người đó không có final rating; publish pool C04 ngày 12/12 bị chặn (còn người chưa có L1 rating, chưa qua hạn tối đa), ngày 16/12 publish được; sau publish người đó thấy \"Chưa có kết quả: thiếu L1 rating\" ở menu 6"
+   "C04: L1 EMP-056 (Lưu Thị Oanh), 3 giáo viên EMP-057, EMP-058, EMP-059; POL-2026 (hạn đánh giá tối đa của L1: 15/12/2026)",
+   "L1 chưa đánh giá tới 30/11; ngày 10/12 L1 Submit EMP-057 và EMP-058; để EMP-059 tới hết 15/12/2026; Corporate HR thử publish pool C04 ngày 12/12 và ngày 16/12",
+   "Từ 01/12 hệ thống nhắc L1 và báo Campus HR C04 theo lịch ở menu 8.4; 2 người Submit ngày 10/12 vào board pool C04 ở Pre-Normalized, mức gợi ý tính lại (pool đã có mức thì 2 người này không tự nhận mức của pool, Corporate HR áp mức kèm lý do rồi mới publish được); ngày 16/12 EMP-059 sang YE Manager-Missing (cờ \"Thiếu L1 rating\"), L1 không đánh giá được nữa, người đó không có final rating; publish pool C04 ngày 12/12 bị chặn (còn người chưa có L1 rating, chưa qua hạn tối đa), ngày 16/12 publish được; sau publish người đó thấy \"Chưa có kết quả: thiếu L1 rating\" ở menu 6"
   ],
-  "hash": "3b60ec7bc1f081af"
+  "hash": "52fca8ebfd3c2fbb"
  },
  {
   "row": 37,
@@ -451,11 +451,11 @@
    "TS-33",
    "L1 nghỉ việc: backup resource làm thay, rồi có người thay",
    "SP5 - SP7, Nền",
-   "C02: L1 EMP-037 (Hoàng Gia Huy) (L1 của EMP-038, EMP-039, EMP-040); backup resource EMP-036 (Phạm Văn Toàn); dựng trạng thái 05/11/2026 (Year-End, L1 chưa chấm, đã chấm dở 1 người); goal sheet của chính L1 cũ ngoài phạm vi kiểm thử",
-   "HRMS chuyển L1 sang Inactive (Reports To của 3 giáo viên chưa đổi); backup mở menu 5, làm tiếp bản chấm dở và Submit 2 người; HRMS đổi Reports To của 3 giáo viên sang Coordinator mới (hồ sơ từ onboarding, có tài khoản); Coordinator mới mở menu 5; bấm vào ô vị trí trống, backup và Coordinator mới trên org chart. Biến thể: HRMS chuyển EMP-002 (backup của 5 Principal) sang Inactive, rồi chuyển Principal C02 EMP-036 (L1 của EMP-037, EMP-041, EMP-076; backup EMP-002) sang Inactive",
-   "Backup thấy 3 giáo viên với nhãn \"Làm thay cho\" L1 cũ, thấy bản chấm dở và Submit được; rating lưu người Submit là backup; tài khoản của L1 cũ tự Locked; trước khi có người thay, org chart không hiện L1 cũ, vị trí đó ghi \"Vị trí trống · Backup đang làm thay\" kèm tên backup; khi Reports To đổi: org chart hiện Coordinator mới ở vị trí đó, backup thôi thấy 3 giáo viên ở menu 5, Coordinator mới thấy cả 3 và chấm người còn lại; 2 rating đã Submit giữ nguyên; panel thông tin trên org chart hiện backup resource của từng người; biến thể: backup EMP-002 đã nghỉ (tài khoản Locked) nên không ai làm thay được 3 goal sheet của người báo cáo cho EMP-036; D1 hiện \"chưa có người chấm\""
+   "C02: L1 EMP-037 (Hoàng Gia Huy) (L1 của EMP-038, EMP-039, EMP-040); backup resource EMP-036 (Phạm Văn Toàn); dựng trạng thái 05/11/2026 (Year-End, L1 chưa đánh giá, đã đánh giá dở 1 người); goal sheet của chính L1 cũ ngoài phạm vi kiểm thử",
+   "HRMS chuyển L1 sang Inactive (Reports To của 3 giáo viên chưa đổi); backup mở menu 5, làm tiếp bản đánh giá dở và Submit 2 người; HRMS đổi Reports To của 3 giáo viên sang Coordinator mới (hồ sơ từ onboarding, có tài khoản); Coordinator mới mở menu 5; bấm vào ô vị trí trống, backup và Coordinator mới trên org chart. Biến thể: HRMS chuyển EMP-002 (backup của 5 Principal) sang Inactive, rồi chuyển Principal C02 EMP-036 (L1 của EMP-037, EMP-041, EMP-076; backup EMP-002) sang Inactive",
+   "Backup thấy 3 giáo viên với nhãn \"Làm thay cho\" L1 cũ, thấy bản đánh giá dở và Submit được; rating lưu người Submit là backup; tài khoản của L1 cũ tự Locked; trước khi có người thay, org chart không hiện L1 cũ, vị trí đó ghi \"Vị trí trống · Backup đang làm thay\" kèm tên backup; khi Reports To đổi: org chart hiện Coordinator mới ở vị trí đó, backup thôi thấy 3 giáo viên ở menu 5, Coordinator mới thấy cả 3 và đánh giá người còn lại; 2 rating đã Submit giữ nguyên; panel thông tin trên org chart hiện backup resource của từng người; biến thể: backup EMP-002 đã nghỉ (tài khoản Locked) nên không ai làm thay được 3 goal sheet của người báo cáo cho EMP-036; D1 hiện \"chưa có người đánh giá\""
   ],
-  "hash": "f718a6fe7c7946c1"
+  "hash": "cb78a1971c998711"
  },
  {
   "row": 38,
@@ -478,10 +478,10 @@
    "Nhân viên vào giữa chu kỳ và nhân viên nghỉ việc",
    "SP3 - SP8, Nền",
    "Dựng 2 hồ sơ HRMS minh họa (không có trong dữ liệu mẫu), chức danh Teacher ở C03, có tài khoản: giáo viên A vào ngày 15/06/2026, giáo viên B vào ngày 05/08/2026; EMP-048 (Lý Nhật Minh) đã có L1 rating Year-End, pool C03 chưa publish",
-   "HRMS đưa hồ sơ A vào PMS ngày 15/06; A mở menu 3, Submit mục tiêu ngày 20/06, tự đánh giá Mid-Year, L1 chấm; HRMS đưa hồ sơ B vào ngày 05/08; tới Year-End A tự đánh giá, L1 chấm; ngày 10/12 HRMS chuyển EMP-048 sang Inactive; Corporate HR mở board pool C03 rồi publish",
+   "HRMS đưa hồ sơ A vào PMS ngày 15/06; A mở menu 3, Submit mục tiêu ngày 20/06, tự đánh giá Mid-Year, L1 đánh giá; HRMS đưa hồ sơ B vào ngày 05/08; tới Year-End A tự đánh giá, L1 đánh giá; ngày 10/12 HRMS chuyển EMP-048 sang Inactive; Corporate HR mở board pool C03 rồi publish",
    "A được giao goal sheet theo bản đang dùng của C03, hạn nhắc nộp mục tiêu 22/06; Mid-Year và Year-End làm như mọi người; A vào pool C03 và có final rating. B không có goal sheet 2026 (menu 3 không có dòng của B), không được rating. EMP-048 ra khỏi pool C03, mức gợi ý tính lại, goal sheet giữ status lúc nghỉ, không có final rating, tài khoản tự Locked"
   ],
-  "hash": "0eacbe872d434b32"
+  "hash": "7d38e8a3f87e0533"
  },
  {
   "row": 40,
@@ -560,5 +560,18 @@
    "25/02: Campus HR C03 nhận thông báo Nhắc Apply template (TPL-NAS: 2 nhân viên), 2.2 có dải báo \"TPL-NAS chưa Apply: 2 nhân viên chưa được giao\". 10/05: TPL-NAS vẫn Apply được (lần đầu), thành Applied; 2 nhân viên có goal sheet, hạn nộp 17/05; menu 3 không còn dòng Chưa giao"
   ],
   "hash": "f372baf0e57d0e15"
+ },
+ {
+  "row": 46,
+  "key": "TS-42",
+  "cells": [
+   "TS-42",
+   "Tab Tổng kết Mid-Year",
+   "SP5, SP6",
+   "C01: EMP-022 (Cao Minh Quân), L1 EMP-020 (Lâm Thị Thu), Campus HR C01 EMP-027 (Quách Thị Phương); file PDF 1 MB",
+   "(1) Nhân viên mở menu 6, tab Mid-Year, tab Tổng kết: điền Thành tích nổi bật và Kế hoạch nửa cuối năm, tải 1 file PDF, Lưu, rồi Submit tự đánh giá; L1 mở menu 5 trước và sau khi nhân viên Submit. (2) L1 điền Điểm mạnh và Cần cải thiện cho nhân viên rồi Submit đánh giá Mid-Year; nhân viên và Campus HR C01 mở tab Tổng kết của goal sheet trước và sau khi L1 Submit",
+   "(1) Trước khi nhân viên Submit, L1 không thấy phần Tổng kết của nhân viên; sau Submit thì thấy 2 ô và file; nhân viên không sửa được nữa. (2) Nhân viên và Campus HR C01 chỉ thấy phần Tổng kết của L1 từ lúc L1 Submit; bảng Kết quả Mid-Year có mức từng KPI của hai bên, không có điểm (Mid-Year không tính điểm)"
+  ],
+  "hash": "cd14e0e554b7fb7b"
  }
 ]

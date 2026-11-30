@@ -1,6 +1,6 @@
 {
  "docx_section::(đầu tài liệu)": {
-  "src": "41645649d39db0fb",
+  "src": "671190c68ecd44df",
   "yaml": null
  },
  "docx_section::1. Bối cảnh và phạm vi": {
@@ -16,7 +16,7 @@
   "yaml": null
  },
  "docx_section::1.3. File BPMN của đồ án": {
-  "src": "d3da2044eba79249",
+  "src": "ca2a11b86db6019b",
   "yaml": null
  },
  "docx_section::1.4. Phân công theo sub-process": {
@@ -24,7 +24,7 @@
   "yaml": null
  },
  "docx_section::1.5. Mốc thời gian của một chu kỳ": {
-  "src": "76694c680655eb40",
+  "src": "15895b9c8bcad3d3",
   "yaml": null
  },
  "docx_section::2. Bảng thuật ngữ (definition table)": {
@@ -64,7 +64,7 @@
   "yaml": null
  },
  "docx_section::3.3. Organization chart: Văn phòng Tập đoàn (HQ)": {
-  "src": "1996f4236af39fe4",
+  "src": "e22ee8b6f63f9b9e",
   "yaml": null
  },
  "docx_section::3.4. Organization chart: Campus Hà Nội (C01)": {
@@ -88,7 +88,7 @@
   "yaml": null
  },
  "docx_section::4.10. SP8. Tính điểm, chuẩn hóa (calibration) và công bố kết quả (System, Corporate HR, Employee)": {
-  "src": "b8dbd1fb809fea52",
+  "src": "37130599cf51381a",
   "yaml": null
  },
  "docx_section::4.2. Bản đồ 8 sub-process": {
@@ -96,7 +96,7 @@
   "yaml": null
  },
  "docx_section::4.3. SP1. Thiết lập master data (Corporate HR)": {
-  "src": "c715c5eabbd76a0d",
+  "src": "63a3fee35bf3f075",
   "yaml": null
  },
  "docx_section::4.4. SP2. Mở chu kỳ và cấu hình cấp đơn vị cho template (Campus HR và Corporate HR)": {
@@ -108,19 +108,27 @@
   "yaml": null
  },
  "docx_section::4.6. SP4. Nhân viên xem và nộp mục tiêu (Employee)": {
-  "src": "37576784c8d3019b",
+  "src": "39069aca27cfccea",
   "yaml": null
  },
  "docx_section::4.7. SP5. Mid-Year: tự đánh giá và trao đổi phản hồi (Employee và L1)": {
-  "src": "421a4a81aee8e214",
+  "src": "51d247cf06fb7b46",
   "yaml": null
  },
  "docx_section::4.8. SP6. Mid-Year: L1 chấm điểm và trao đổi phản hồi (L1 và Employee)": {
   "src": "1dfaddeb6c2d05b8",
   "yaml": null
  },
+ "docx_section::4.8. SP6. Mid-Year: L1 đánh giá và trao đổi phản hồi (L1 và Employee)": {
+  "src": "a7fdd5b1355a8c7a",
+  "yaml": null
+ },
  "docx_section::4.9. SP7. Year-End: tự đánh giá và L1 chấm điểm (Employee và L1)": {
   "src": "50212663c6c14508",
+  "yaml": null
+ },
+ "docx_section::4.9. SP7. Year-End: tự đánh giá và L1 đánh giá (Employee và L1)": {
+  "src": "a6eb4dafd1a34bdb",
   "yaml": null
  },
  "docx_section::5. Khung sườn hệ thống (menu item và sub menu item)": {
@@ -128,15 +136,15 @@
   "yaml": null
  },
  "docx_section::5.1. Cây menu": {
-  "src": "5dc0c1bbaf78352d",
+  "src": "115a23c3b3771cd4",
   "yaml": null
  },
  "docx_section::5.1.1. Dashboard theo actor": {
-  "src": "917470c82e5b0f74",
+  "src": "897bb536c50fc516",
   "yaml": null
  },
  "docx_section::5.1.2. Appraisal Policy: mốc neo của chu kỳ": {
-  "src": "78d5f8f9271b3f52",
+  "src": "c76b8787b8463fe9",
   "yaml": null
  },
  "docx_section::5.2. Template Library dùng chung: cấu hình cấp trung ương và cấu hình cấp đơn vị": {
@@ -148,7 +156,7 @@
   "yaml": null
  },
  "docx_section::6.1. Các hệ thống phổ biến đang làm thế nào": {
-  "src": "115562518de5153c",
+  "src": "cafbffcccc10ac95",
   "yaml": null
  },
  "docx_section::6.2. Thang cố định 10 mức (1A - 5B)": {
@@ -159,20 +167,24 @@
   "src": "e36c03e358388819",
   "yaml": null
  },
+ "docx_section::6.3. Rubric: barem đánh giá của từng KPI": {
+  "src": "e3a2fa789a62ff02",
+  "yaml": null
+ },
  "docx_section::6.4. Trọng số": {
   "src": "c9b72c572e5fa6ce",
   "yaml": null
  },
  "docx_section::6.5. Các bước tính điểm": {
-  "src": "1b6e18657d637602",
+  "src": "5e6b21a37021b019",
   "yaml": null
  },
  "docx_section::6.6. Bell curve và guideline distribution": {
-  "src": "c8ecf6bd0961d3b0",
+  "src": "14ed61786dc7d756",
   "yaml": null
  },
  "docx_section::6.7. Chuẩn hóa (calibration / normalization)": {
-  "src": "ff59105ce8d9b05b",
+  "src": "f4d32a610ffa6709",
   "yaml": null
  },
  "docx_section::6.8. Nguồn tham khảo đã đọc": {
@@ -188,11 +200,11 @@
   "yaml": null
  },
  "docx_section::7.2. Luồng dữ liệu chính": {
-  "src": "5f734c0ad77b871e",
+  "src": "9d1219310a635850",
   "yaml": null
  },
  "docx_section::7.3. Business rule đáng chú ý": {
-  "src": "8287b2c5b42dedf5",
+  "src": "f30e19534442184f",
   "yaml": null
  },
  "docx_section::8. Các điểm đã chốt": {
@@ -208,7 +220,7 @@
   "yaml": null
  },
  "docx_table::01": {
-  "src": "e21ebdf912d0e0c8",
+  "src": "7e3bcfbc6a3c8488",
   "yaml": null
  },
  "docx_table::02": {
@@ -216,7 +228,7 @@
   "yaml": null
  },
  "docx_table::03": {
-  "src": "9fe4a67217a4e0b8",
+  "src": "624071bc7afb133c",
   "yaml": null
  },
  "docx_table::04": {
@@ -228,23 +240,23 @@
   "yaml": null
  },
  "docx_table::06": {
-  "src": "28370045d79d07e9",
+  "src": "37243c923aa48ae6",
   "yaml": null
  },
  "docx_table::07": {
-  "src": "57e0480c960f1423",
+  "src": "b4dd053680d143ee",
   "yaml": null
  },
  "docx_table::08": {
-  "src": "861c5d91425fee9f",
+  "src": "5345ddcaf4061058",
   "yaml": null
  },
  "docx_table::09": {
-  "src": "4cfeb5f7c1b76549",
+  "src": "e823f1be065c8546",
   "yaml": null
  },
  "docx_table::10": {
-  "src": "513828f59240b801",
+  "src": "6029d80b18cf606d",
   "yaml": null
  },
  "docx_table::11": {
@@ -260,19 +272,19 @@
   "yaml": null
  },
  "docx_table::14": {
-  "src": "f6eaaab287472072",
+  "src": "50cb841a77bcf723",
   "yaml": null
  },
  "docx_table::15": {
-  "src": "2083fd1db58c0f87",
+  "src": "b35714e26d62e020",
   "yaml": null
  },
  "docx_table::16": {
-  "src": "910d2497d2e16505",
+  "src": "fcf8105d93e5d1d6",
   "yaml": null
  },
  "docx_table::17": {
-  "src": "a83f42e2d7de4236",
+  "src": "553449f514d1ddea",
   "yaml": null
  },
  "docx_table::18": {
@@ -280,19 +292,19 @@
   "yaml": null
  },
  "docx_table::19": {
-  "src": "f5e4e36fd21534d3",
+  "src": "0204a57c9193a659",
   "yaml": null
  },
  "docx_table::20": {
-  "src": "044d565c3fb7df1b",
+  "src": "5e6f5eb58fe88f2e",
   "yaml": null
  },
  "docx_table::21": {
-  "src": "ff24c90d8b4490f3",
+  "src": "872effcd6c73f129",
   "yaml": null
  },
  "docx_table::22": {
-  "src": "dbfbce0bf6f87c86",
+  "src": "7cd072c962998f3f",
   "yaml": null
  },
  "docx_table::23": {
@@ -312,7 +324,7 @@
   "yaml": null
  },
  "docx_table::27": {
-  "src": "dceb930416aef817",
+  "src": "80d16d72d39d1822",
   "yaml": null
  },
  "docx_table::28": {
@@ -328,7 +340,7 @@
   "yaml": null
  },
  "docx_table::31": {
-  "src": "0d503a6e772da079",
+  "src": "4904bd2db0902bea",
   "yaml": null
  },
  "docx_table::32": {
@@ -372,7 +384,7 @@
   "yaml": null
  },
  "docx_table::42": {
-  "src": "fd627026d470c164",
+  "src": "1c15798f958d03f5",
   "yaml": null
  },
  "docx_table::43": {
@@ -380,7 +392,7 @@
   "yaml": null
  },
  "docx_table::44": {
-  "src": "165627b1a886fd28",
+  "src": "fff986e89ec38691",
   "yaml": null
  },
  "docx_table::45": {
@@ -424,8 +436,8 @@
   "yaml": "d55380d46f707a11"
  },
  "row::Business_Rules::BR-09#BR-09": {
-  "src": "e209b2ee754fcc2a",
-  "yaml": "0253182599bd6b66"
+  "src": "677b45ab27863986",
+  "yaml": "79b7080e87b87b68"
  },
  "row::Business_Rules::BR-10#BR-10": {
   "src": "dde65b288eb41744",
@@ -440,8 +452,8 @@
   "yaml": "7331f6f4b578e399"
  },
  "row::Business_Rules::BR-13#BR-13": {
-  "src": "73a480258f18512e",
-  "yaml": "3328a6336604717f"
+  "src": "5021695bb1a067f0",
+  "yaml": "2bf83db38d3c646a"
  },
  "row::Business_Rules::BR-14#BR-14": {
   "src": "ba9d588a4513ab91",
@@ -452,20 +464,20 @@
   "yaml": "565e27d3bc96d378"
  },
  "row::Business_Rules::BR-16#BR-16": {
-  "src": "84921f06ee7dd2cf",
-  "yaml": "1d0e0e1cd7c2618e"
+  "src": "e59b187d0b601657",
+  "yaml": "0543cabbac7adaaf"
  },
  "row::Business_Rules::BR-17#BR-17": {
-  "src": "68e3c4f0bcfca860",
-  "yaml": "efd506abc1df32a3"
+  "src": "30496badc19853e3",
+  "yaml": "e394c42922651510"
  },
  "row::Business_Rules::BR-18#BR-18": {
   "src": "57f92bc803bfa358",
   "yaml": "5c01f697479f14df"
  },
  "row::Business_Rules::BR-19#BR-19": {
-  "src": "0c1f7a2141d63267",
-  "yaml": "476c54ac5f5392ef"
+  "src": "f40f28df2bd220a2",
+  "yaml": "b2cbfefadf69fac8"
  },
  "row::Business_Rules::BR-20#BR-20": {
   "src": "3c1ba8dc195aeb05",
@@ -524,16 +536,16 @@
   "yaml": "0862f0029ee859c2"
  },
  "row::Business_Rules::BR-34#BR-34": {
-  "src": "209b09ae5a86c028",
-  "yaml": "e46624b3aea04086"
+  "src": "49c19c5bc1fff921",
+  "yaml": "4b6e990b26c1506e"
  },
  "row::Business_Rules::BR-35#BR-35": {
-  "src": "1a67ffdde630ee42",
-  "yaml": "ebe86a534933cfe8"
+  "src": "4914aec5aa6d3128",
+  "yaml": "080161fbcffd46bf"
  },
  "row::Business_Rules::BR-36#BR-36": {
-  "src": "589c5a5953f9a55f",
-  "yaml": "2a3ef5edca0f1185"
+  "src": "84d074daeb429b69",
+  "yaml": "4dab7fd9314a17a1"
  },
  "row::Business_Rules::BR-37#BR-37": {
   "src": "d1086f2625294a11",
@@ -560,20 +572,24 @@
   "yaml": "66a6ee8b24eaba29"
  },
  "row::Business_Rules::BR-43#BR-43": {
-  "src": "b4d2cd9097035e3c",
-  "yaml": "0e1a843cdd939b19"
+  "src": "c969090089a8c010",
+  "yaml": "15fe10480121362f"
  },
  "row::Business_Rules::BR-44#BR-44": {
-  "src": "e5f2141e843956a8",
-  "yaml": "69967a6c55c49bed"
+  "src": "91e29fab5b106ed4",
+  "yaml": "3bc468d153506d71"
  },
  "row::Business_Rules::BR-45#BR-45": {
-  "src": "7f78d47e9e32da9d",
-  "yaml": "0f7e48f7179b5b7d"
+  "src": "5a76d8e45ffba25d",
+  "yaml": "23cb49fdcb70735f"
  },
  "row::Business_Rules::BR-46#BR-46": {
-  "src": "3ec363b452ef44ad",
-  "yaml": "0572c21a80e8b5c1"
+  "src": "89960e4ac4278b9c",
+  "yaml": "bafbaaaacf90ee7a"
+ },
+ "row::Business_Rules::BR-47#BR-47": {
+  "src": "4419d613bd248154",
+  "yaml": "6250c6d2db299d21"
  },
  "row::Role_Permission::Apply template (bản đang dùng của campus) cho nhân viên | SP2#PM-13": {
   "src": "aa3f63dfca047caa",
@@ -598,6 +614,10 @@
  "row::Role_Permission::Comment Mid-Year (chung và trên từng KPI) | SP5, SP6#PM-20": {
   "src": "cc7c6d0c394ea599",
   "yaml": "764437a16054a1f4"
+ },
+ "row::Role_Permission::Comment Mid-Year (chung và trên từng KPI), trả lời, kèm file, thả cảm xúc | SP5, SP6#PM-20": {
+  "src": "ecdce4acff2ca2a0",
+  "yaml": "148a2a0ff6e2f453"
  },
  "row::Role_Permission::Công bố điểm cuối cùng | SP8#PM-34": {
   "src": "57e24685ad53ffd1",
@@ -643,6 +663,10 @@
   "src": "dde0517874407805",
   "yaml": "3a05f64ee426e0f0"
  },
+ "row::Role_Permission::Khóa phần đánh giá của L1 quá hạn đánh giá tối đa | SP7#PM-26": {
+  "src": "a6281483ae8abae0",
+  "yaml": "3c10bfa95dffd897"
+ },
  "row::Role_Permission::Khóa tự đánh giá quá hạn, ghi 5B phần self | SP7#PM-24": {
   "src": "4d7b87bf71bdd231",
   "yaml": "87eeac0c08a47d14"
@@ -658,6 +682,10 @@
  "row::Role_Permission::Nhập / sửa Achievement (Manager), chọn mức điểm KPI | SP6, SP7#PM-28": {
   "src": "643d1fc317bf697d",
   "yaml": "941fcf1513c7b59a"
+ },
+ "row::Role_Permission::Nhập / sửa Achievement (Manager), chọn mức điểm KPI; điền phần Tổng kết Mid-Year | SP6, SP7#PM-28": {
+  "src": "323545ac746334f1",
+  "yaml": "0e7e2154e1bfa1aa"
  },
  "row::Role_Permission::Nhập / sửa achievement, chọn mức điểm KPI | SP6, SP7#PM-28": {
   "src": "af9b9023f8fa73b5",
@@ -707,6 +735,14 @@
   "src": "a9161e59d863b356",
   "yaml": "83d945193d8cc3c5"
  },
+ "row::Role_Permission::Tải / xóa tài liệu trên KPI hoặc phần Tổng kết khi tự đánh giá (BR-46, BR-47) | SP5, SP7#PM-42": {
+  "src": "882b74f4c3206100",
+  "yaml": "f81774c67d379ccf"
+ },
+ "row::Role_Permission::Tải / xóa tài liệu trên KPI hoặc phần Tổng kết khi đánh giá (BR-46, BR-47) | SP6, SP7#PM-43": {
+  "src": "dca387ba06c66a5e",
+  "yaml": "fa6a4972644fd71c"
+ },
  "row::Role_Permission::Tải / xóa tài liệu trên KPI khi chấm (BR-46) | SP6, SP7#PM-43": {
   "src": "56083f3bc80b88ee",
   "yaml": "2b7432c9723cf4a3"
@@ -722,6 +758,10 @@
  "row::Role_Permission::Tự đánh giá (Mid-Year, Year-End): nhập Achievement (Emp.), chọn mức, ghi nhận xét | SP5, SP7#PM-18": {
   "src": "03b2a97b602f15d1",
   "yaml": "6525daca92a8e99f"
+ },
+ "row::Role_Permission::Tự đánh giá (Mid-Year, Year-End): nhập Achievement (Emp.), chọn mức, ghi nhận xét; điền phần Tổng kết Mid-Year | SP5, SP7#PM-18": {
+  "src": "23390e3ae53ae1cc",
+  "yaml": "75eca19a4ec4f67d"
  },
  "row::Role_Permission::Tự đóng Mid-Year hết 31/07, gắn cờ \"Mid-Year chưa hoàn tất\" | SP5, SP6#PM-25": {
   "src": "24faed3dd1eca81e",
@@ -857,55 +897,55 @@
  },
  "row::Status_Catalog::Goal Sheet | Assigned#statuses.yaml:Goal Sheet": {
   "src": "2dd8ae552c0c6037",
-  "yaml": "a76cbbc40380c084"
+  "yaml": "4cee897868e7ac19"
  },
  "row::Status_Catalog::Goal Sheet | Exception#statuses.yaml:Goal Sheet": {
   "src": "8200cecdc44744f2",
-  "yaml": "a76cbbc40380c084"
+  "yaml": "4cee897868e7ac19"
  },
  "row::Status_Catalog::Goal Sheet | Goal Submitted#statuses.yaml:Goal Sheet": {
   "src": "f1f13e3fe3362f20",
-  "yaml": "a76cbbc40380c084"
+  "yaml": "4cee897868e7ac19"
  },
  "row::Status_Catalog::Goal Sheet | MY Completed#statuses.yaml:Goal Sheet": {
   "src": "0eaeafb749c124b5",
-  "yaml": "a76cbbc40380c084"
+  "yaml": "4cee897868e7ac19"
  },
  "row::Status_Catalog::Goal Sheet | MY Manager-Rated#statuses.yaml:Goal Sheet": {
-  "src": "8364a5feba174355",
-  "yaml": "a76cbbc40380c084"
+  "src": "305f8a2a3c32bbeb",
+  "yaml": "4cee897868e7ac19"
  },
  "row::Status_Catalog::Goal Sheet | MY Self-Rated#statuses.yaml:Goal Sheet": {
   "src": "3d8001496182131c",
-  "yaml": "a76cbbc40380c084"
+  "yaml": "4cee897868e7ac19"
  },
  "row::Status_Catalog::Goal Sheet | Normalized#statuses.yaml:Goal Sheet": {
   "src": "b953639eeeeee8d1",
-  "yaml": "a76cbbc40380c084"
+  "yaml": "4cee897868e7ac19"
  },
  "row::Status_Catalog::Goal Sheet | Pre-Normalized#statuses.yaml:Goal Sheet": {
   "src": "03c7510e1b09affe",
-  "yaml": "a76cbbc40380c084"
+  "yaml": "4cee897868e7ac19"
  },
  "row::Status_Catalog::Goal Sheet | Published#statuses.yaml:Goal Sheet": {
   "src": "9bf96c1155ca7442",
-  "yaml": "a76cbbc40380c084"
+  "yaml": "4cee897868e7ac19"
  },
  "row::Status_Catalog::Goal Sheet | YE Manager-Missing#statuses.yaml:Goal Sheet": {
-  "src": "70a0a81218f167f8",
-  "yaml": "a76cbbc40380c084"
+  "src": "56327fea60811889",
+  "yaml": "4cee897868e7ac19"
  },
  "row::Status_Catalog::Goal Sheet | YE Manager-Rated#statuses.yaml:Goal Sheet": {
-  "src": "9e0a293eb9a8f193",
-  "yaml": "a76cbbc40380c084"
+  "src": "ecce40adec4ccf7f",
+  "yaml": "4cee897868e7ac19"
  },
  "row::Status_Catalog::Goal Sheet | YE Self-Missing#statuses.yaml:Goal Sheet": {
   "src": "973de14ab163d059",
-  "yaml": "a76cbbc40380c084"
+  "yaml": "4cee897868e7ac19"
  },
  "row::Status_Catalog::Goal Sheet | YE Self-Rated#statuses.yaml:Goal Sheet": {
   "src": "724b8bbd09e2d48e",
-  "yaml": "a76cbbc40380c084"
+  "yaml": "4cee897868e7ac19"
  },
  "row::Status_Catalog::KPI | Active#statuses.yaml:KPI": {
   "src": "eef7750e5db54f3a",
@@ -977,7 +1017,7 @@
  },
  "row::Test_Scenarios::TS-05#TS-05": {
   "src": "3807de2b5999ebb7",
-  "yaml": "270ea8b3f38f21ba"
+  "yaml": "ea1c9f766df4cb81"
  },
  "row::Test_Scenarios::TS-06#TS-06": {
   "src": "bb8b67a813af7ce3",
@@ -992,8 +1032,8 @@
   "yaml": "b5091b266f101d66"
  },
  "row::Test_Scenarios::TS-09#TS-09": {
-  "src": "2bd1a219d7885f1b",
-  "yaml": "991086c80a84c8ef"
+  "src": "f19e5c40815c283d",
+  "yaml": "ec55581699ca253a"
  },
  "row::Test_Scenarios::TS-10#TS-10": {
   "src": "32a3702632916de6",
@@ -1076,28 +1116,28 @@
   "yaml": "cb4aa90ec4518e51"
  },
  "row::Test_Scenarios::TS-30#TS-30": {
-  "src": "34d4d2026f87cbd6",
-  "yaml": "d0eb5d03501a4370"
+  "src": "38f19bd6dee5cf79",
+  "yaml": "0319ff11dec5e91c"
  },
  "row::Test_Scenarios::TS-31#TS-31": {
-  "src": "32c8b9b9970ea4db",
-  "yaml": "c97e67cd5706e09a"
+  "src": "09257db3c2c6027e",
+  "yaml": "ccbfb1ec3a91dc93"
  },
  "row::Test_Scenarios::TS-32#TS-32": {
-  "src": "3b60ec7bc1f081af",
-  "yaml": "a5ed332d3f72d1a8"
+  "src": "52fca8ebfd3c2fbb",
+  "yaml": "70b2e3d2f1b923f7"
  },
  "row::Test_Scenarios::TS-33#TS-33": {
-  "src": "f718a6fe7c7946c1",
-  "yaml": "216176fe407df6c0"
+  "src": "cb78a1971c998711",
+  "yaml": "a0c4149470bd39bf"
  },
  "row::Test_Scenarios::TS-34#TS-34": {
   "src": "828d389deaa9d417",
   "yaml": "d7ff48bbba17ac60"
  },
  "row::Test_Scenarios::TS-35#TS-35": {
-  "src": "0eacbe872d434b32",
-  "yaml": "6f664913185795bc"
+  "src": "7d38e8a3f87e0533",
+  "yaml": "cb2cf8a1fc668865"
  },
  "row::Test_Scenarios::TS-36#TS-36": {
   "src": "1cda484d8e9214c8",
@@ -1123,20 +1163,24 @@
   "src": "f372baf0e57d0e15",
   "yaml": "9efd8dd01d05be2e"
  },
+ "row::Test_Scenarios::TS-42#TS-42": {
+  "src": "cd14e0e554b7fb7b",
+  "yaml": "f5e632d3c248d410"
+ },
  "sheet::Appraisal_Cycle": {
-  "src": "343e9704738f60ea",
+  "src": "6301a7dac9332f56",
   "yaml": null
  },
  "sheet::Calibration_Pool": {
-  "src": "51b91ca3abc4a326",
+  "src": "44b1b428e13f2dba",
   "yaml": null
  },
  "sheet::Data_Dictionary": {
-  "src": "4743113b9742514f",
+  "src": "9dc505eaa83def31",
   "yaml": null
  },
  "sheet::Data_Flow": {
-  "src": "95e90ff5cd166aa3",
+  "src": "bcd27987c468d2f3",
   "yaml": null
  },
  "sheet::Department": {
@@ -1152,11 +1196,11 @@
   "yaml": null
  },
  "sheet::Entity_Overview": {
-  "src": "f1bce0a165b8abf9",
+  "src": "f57dbbd21541ec9d",
   "yaml": null
  },
  "sheet::Functional_Role": {
-  "src": "1895c45bdea28e23",
+  "src": "d519218a54673464",
   "yaml": null
  },
  "sheet::KPI_Library": {
@@ -1172,7 +1216,7 @@
   "yaml": null
  },
  "sheet::Menu_Structure": {
-  "src": "a8e9d7b21d76fcff",
+  "src": "8f9a1f4cde8b9357",
   "yaml": null
  },
  "sheet::Normalization": {
@@ -1184,7 +1228,7 @@
   "yaml": null
  },
  "sheet::README": {
-  "src": "9acba92b180f27e4",
+  "src": "52c26416e311d60d",
   "yaml": null
  },
  "sheet::Rating_Scale": {
@@ -1192,7 +1236,7 @@
   "yaml": null
  },
  "sheet::Rubric_Custom": {
-  "src": "590d5608e679e9bb",
+  "src": "0eff109fd8e456dd",
   "yaml": null
  },
  "sheet::Sample_Calculation": {
@@ -1309,7 +1353,7 @@
  },
  "yaml::docx_rules.yaml::DR-25": {
   "src": null,
-  "yaml": "b5ec4b1403690581"
+  "yaml": "d7520792d0b922a0"
  },
  "yaml::docx_rules.yaml::DR-26": {
   "src": null,
@@ -1317,7 +1361,7 @@
  },
  "yaml::docx_rules.yaml::DR-27": {
   "src": null,
-  "yaml": "e6101d276963d4da"
+  "yaml": "60e5e3a78eb1aa8e"
  },
  "yaml::docx_rules.yaml::DR-28": {
   "src": null,
@@ -1345,7 +1389,7 @@
  },
  "yaml::docx_rules.yaml::DR-34": {
   "src": null,
-  "yaml": "dfd0cd2c87c1c039"
+  "yaml": "41816ee52fa17ddf"
  },
  "yaml::docx_rules.yaml::DR-35": {
   "src": null,
@@ -1417,18 +1461,18 @@
  },
  "yaml::docx_rules.yaml::section8": {
   "src": null,
-  "yaml": "82cc221f1acfd89d"
+  "yaml": "c767fe0842784ca3"
  },
  "yaml::menu_access.yaml": {
-  "src": "a8e9d7b21d76fcff",
+  "src": "8f9a1f4cde8b9357",
   "yaml": "0b052dc657baafe2"
  },
  "yaml::permissions.yaml::visibility": {
   "src": null,
-  "yaml": "5feb338f405dcd02"
+  "yaml": "0a78c52e7ea2197a"
  },
  "yaml::physical_overrides.yaml": {
-  "src": "4743113b9742514f",
-  "yaml": "ee392d0ae11e211e"
+  "src": "9dc505eaa83def31",
+  "yaml": "3467aeb7b22eb31b"
  }
 }

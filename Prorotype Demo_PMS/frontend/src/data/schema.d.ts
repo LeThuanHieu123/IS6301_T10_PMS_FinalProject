@@ -214,6 +214,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/comment-attachments/{aid}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Download Comment File
+         * @description A file of a comment: whoever sees the comment gets it, anyone else is told there is no such file (BR-16.7).
+         */
+        get: operations["download_comment_file_api_comment_attachments__aid__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/comments/{feedback_id}/reaction": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** React */
+        put: operations["react_api_comments__feedback_id__reaction_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/cycles": {
         parameters: {
             query?: never;
@@ -675,7 +712,11 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Add Comment */
+        /**
+         * Add Comment
+         * @description A comment or a reply as a form (BR-16.5, BR-16.7): words and / or files, saved together or not at all. Only the first
+         *     MAX_FILES + 1 files are read, each up to MAX_BYTES + 1 bytes: enough to say which file is too many or too big.
+         */
         post: operations["add_comment_api_goal_sheets__gs_id__comments_post"];
         delete?: never;
         options?: never;
@@ -762,6 +803,23 @@ export interface paths {
         put?: never;
         /** Submit */
         post: operations["submit_api_goal_sheets__gs_id__mid_year__side__submit_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/goal-sheets/{gs_id}/mid-year/{side}/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save Summary */
+        put: operations["save_summary_api_goal_sheets__gs_id__mid_year__side__summary_put"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1549,6 +1607,20 @@ export interface components {
             /** Source */
             source: string;
         };
+        /** Body_add_comment_api_goal_sheets__gs_id__comments_post */
+        Body_add_comment_api_goal_sheets__gs_id__comments_post: {
+            /** Files */
+            files?: string[];
+            /** Kpi Code */
+            kpi_code?: string | null;
+            /** Parent Id */
+            parent_id?: number | null;
+            /**
+             * Text
+             * @default
+             */
+            text: string;
+        };
         /**
          * CampusBlock
          * @description The bản campus of the Campus HR's own campus (INC-4).
@@ -1788,12 +1860,18 @@ export interface components {
             /** Today */
             today: string;
         };
-        /** CommentIn */
-        CommentIn: {
-            /** Content */
-            content: string;
-            /** Kpi Code */
-            kpi_code?: string | null;
+        /** CommentFileOut */
+        CommentFileOut: {
+            /** File Name */
+            file_name: string;
+            /** Id */
+            id: number;
+            /** Is Image */
+            is_image: boolean;
+            /** Mime Type */
+            mime_type: string;
+            /** Size Bytes */
+            size_bytes: number;
         };
         /** CommentOut */
         CommentOut: {
@@ -1801,10 +1879,14 @@ export interface components {
             acting_for: string | null;
             /** At */
             at: string | null;
+            /** Attachments */
+            attachments: components["schemas"]["CommentFileOut"][];
             /** Author */
             author: string;
             /** Content */
             content: string;
+            /** Depth */
+            depth: number;
             /** Emp Code */
             emp_code: string;
             /** Id */
@@ -1813,6 +1895,11 @@ export interface components {
             kpi_code: string | null;
             /** Mine */
             mine: boolean;
+            reactions: components["schemas"]["Reactions"];
+            /** Replies */
+            replies: components["schemas"]["CommentOut"][];
+            /** Reply To Name */
+            reply_to_name: string | null;
             /** Role */
             role: string;
         };
@@ -2181,7 +2268,7 @@ export interface components {
             /** File Name */
             file_name: string;
             /** Kpi Code */
-            kpi_code: string;
+            kpi_code?: string | null;
             /** Side */
             side: string;
         };
@@ -2896,6 +2983,8 @@ export interface components {
             allowed_actions: string[];
             /** Banner */
             banner: string | null;
+            /** Banner Kind */
+            banner_kind: string | null;
             /** Blocked */
             blocked: {
                 [key: string]: string;
@@ -2933,6 +3022,7 @@ export interface components {
             self_side: components["schemas"]["SideState"];
             /** Status */
             status: string;
+            summary: components["schemas"]["Summary"];
             /** Viewer */
             viewer: string;
         };
@@ -2958,6 +3048,8 @@ export interface components {
         MyCounts: {
             /** Comments */
             comments: number;
+            /** General */
+            general: number;
             /** Kpis */
             kpis: number;
             /** L1 */
@@ -2983,10 +3075,14 @@ export interface components {
             /** Auto Rating */
             auto_rating: string;
             bar: components["schemas"]["Bar"] | null;
+            /** Comment Count */
+            comment_count: number;
             /** Comments */
             comments: components["schemas"]["CommentOut"][];
             /** Cumulative */
             cumulative: string;
+            /** Description */
+            description: string;
             /** Direction */
             direction: string;
             /** Effective Weight */
@@ -3002,6 +3098,8 @@ export interface components {
             progress_type: string;
             /** Rubric */
             rubric: components["schemas"]["Level"][];
+            /** Rubric Status */
+            rubric_status: string;
             self: components["schemas"]["SideOut"] | null;
             /** Target */
             target: number;
@@ -3016,6 +3114,8 @@ export interface components {
             kpis: components["schemas"]["MyKpi"][];
             /** Kra Code */
             kra_code: string;
+            /** Kra Description */
+            kra_description: string | null;
             /** Kra Name */
             kra_name: string;
             /** Kra Weight */
@@ -3300,6 +3400,39 @@ export interface components {
             lines: components["schemas"]["LineIn"][];
             /** Revision */
             revision?: number | null;
+        };
+        /** ReactionCounts */
+        ReactionCounts: {
+            /** Clap */
+            clap: number;
+            /** Like */
+            like: number;
+            /** Love */
+            love: number;
+            /** Sad */
+            sad: number;
+            /** Wow */
+            wow: number;
+        };
+        /** ReactionIn */
+        ReactionIn: {
+            /** Reaction */
+            reaction?: string | null;
+        };
+        /** ReactionPerson */
+        ReactionPerson: {
+            /** Name */
+            name: string;
+            /** Reaction */
+            reaction: string;
+        };
+        /** Reactions */
+        Reactions: {
+            counts: components["schemas"]["ReactionCounts"];
+            /** Mine */
+            mine: string | null;
+            /** People */
+            people: components["schemas"]["ReactionPerson"][];
         };
         /** ReassignIn */
         ReassignIn: {
@@ -3764,6 +3897,47 @@ export interface components {
             progress: number | null;
             /** Suggested */
             suggested: string | null;
+        };
+        /** Summary */
+        Summary: {
+            l1: components["schemas"]["SummarySide"] | null;
+            self: components["schemas"]["SummarySide"] | null;
+        };
+        /** SummaryIn */
+        SummaryIn: {
+            /** Achievements */
+            achievements?: string | null;
+            /** Action Plan */
+            action_plan?: string | null;
+            /** Challenges */
+            challenges?: string | null;
+            /** Improvements */
+            improvements?: string | null;
+            /** Revision */
+            revision?: number | null;
+            /** Strengths */
+            strengths?: string | null;
+        };
+        /** SummarySide */
+        SummarySide: {
+            /** Achievements */
+            achievements: string;
+            /** Action Plan */
+            action_plan: string;
+            /** Challenges */
+            challenges: string;
+            /** Files */
+            files: components["schemas"]["FileOut"][];
+            /** Improvements */
+            improvements: string;
+            /** On Behalf Of */
+            on_behalf_of: string | null;
+            /** Saved At */
+            saved_at: string | null;
+            /** Saved By */
+            saved_by: string | null;
+            /** Strengths */
+            strengths: string;
         };
         /** SwitchIn */
         SwitchIn: {
@@ -4639,6 +4813,76 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RequestDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    download_comment_file_api_comment_attachments__aid__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                aid: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    react_api_comments__feedback_id__reaction_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                feedback_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReactionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MidYear"];
                 };
             };
             /** @description Validation Error */
@@ -5633,9 +5877,9 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody: {
+        requestBody?: {
             content: {
-                "application/json": components["schemas"]["CommentIn"];
+                "multipart/form-data": components["schemas"]["Body_add_comment_api_goal_sheets__gs_id__comments_post"];
             };
         };
         responses: {
@@ -5815,6 +6059,44 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["RatingIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MidYear"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_summary_api_goal_sheets__gs_id__mid_year__side__summary_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                gs_id: string;
+                side: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SummaryIn"];
             };
         };
         responses: {

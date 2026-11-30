@@ -3,6 +3,7 @@ import { Inbox, Plus } from 'lucide-react'
 import { fold } from '@/lib/format'
 import { useEnter } from '@/lib/motion'
 import PageHeader from '@/components/PageHeader'
+import NoticeBanner from '@/components/NoticeBanner'
 import StatusBadge from '@/components/StatusBadge'
 import EmptyState from '@/components/ds/EmptyState'
 import FilterBar, { type FilterField } from '@/components/ds/FilterBar'
@@ -109,6 +110,14 @@ export default function DesignSystem() {
       <Section title="Trạng thái" note="Ở mọi nơi (bảng, thẻ, đầu trang chi tiết): badge có chấm màu và chữ (CR-013).">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-xl border bg-card p-5 shadow-xs">
           {STATUSES.map((s) => <StatusBadge key={s} status={s} />)}
+        </div>
+      </Section>
+
+      <Section title="Thanh thông báo" note="Decision 0028 B7: icon, tiêu đề đậm, mỗi ý một dòng, nút X. Màu cùng nghĩa với màu trạng thái: xanh dương là thông tin / nhắc hạn, hổ phách là cảnh báo, đỏ là lỗi / chặn. Màu khai báo ở lib/status.ts (NOTICE_CLASS).">
+        <div className="space-y-3">
+          <NoticeBanner tone="info" title="Hạn đánh giá Mid-Year" onClose={() => undefined}><p>Tự đánh giá: trước 15/07/2026 (hạn để nhắc)</p><p>Submit được tới hết 31/07/2026</p></NoticeBanner>
+          <NoticeBanner tone="warning" title="Chưa đủ mục tiêu"><p>Goal sheet còn 2 KPI chưa có target.</p></NoticeBanner>
+          <NoticeBanner tone="danger" title="Không Submit được"><p>Mid-Year đã đóng ngày 31/07/2026.</p></NoticeBanner>
         </div>
       </Section>
 

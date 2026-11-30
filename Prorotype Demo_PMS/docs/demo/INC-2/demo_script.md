@@ -14,7 +14,7 @@ Cho BA lead xem sau increment INC-2. Menu 8.1, 8.2, 8.4.
 - **TS-23.1:** bấm **Clone** → ô mã ghi "Tự sinh" → **Tạo bản clone**. Policy mới là **POL-2026-02** (mã do hệ thống sinh, DR-44), Inactive; công tắc bị khóa, ghi "C01, C02, C03, C04, C05 đã thuộc POL-2026" (BR-35.3).
   - Về danh sách, bật **POL-2027** và **POL-2027-C05**: bật được vì không trùng campus.
   - Mở POL-2027 → **Sửa** → tick thêm C05 → ghi lý do → **Lưu policy**: báo dưới ô campus "C05 đã thuộc POL-2027-C05".
-- **TS-30.1:** vẫn trong form POL-2027, thử từng ca: Submit lại 30 khi khóa 30; tỷ lệ self 105; khóa 0; xóa hạn chấm tối đa của L1. Mỗi ca báo đúng lý do dưới ô (BR-35.4). Bấm **Hủy**.
+- **TS-30.1:** vẫn trong form POL-2027, thử từng ca: Submit lại 30 khi khóa 30; tỷ lệ self 105; khóa 0; xóa hạn đánh giá tối đa của L1. Mỗi ca báo đúng lý do dưới ô (BR-35.4). Bấm **Hủy**.
 
 ## 2. 8.2 Appraisal Cycle (3 phút)
 - Demo tools → **Đổi người dùng** → Campus HR C01 **Quách Thị Phương (EMP-027)**.
@@ -31,7 +31,7 @@ Cho BA lead xem sau increment INC-2. Menu 8.1, 8.2, 8.4.
 ## 3. Khóa theo giai đoạn (2 phút)
 - Demo tools → **Scenario** `S-CYC2026` (5 campus clone và kích hoạt CYC-2026 ngày 02/01/2026). Đăng nhập lại EMP-011.
 - **TS-21.5:** 8.1 → công tắc POL-2026 bị khóa; mở POL-2026 thấy "Không tắt được: còn 5 chu kỳ chưa Closed đã chốt policy này" (BR-35.8).
-- **TS-21.4:** POL-2026 → **Sửa** → tỷ lệ self 35 → lý do → **Lưu policy**: lên v3. Demo tools → đồng hồ sang **01/10/2026**: 5 chu kỳ sang Year-End; mở lại POL-2026, tỷ lệ, số ngày gia hạn, hạn chấm tối đa L1 ghi "Khóa: CYC-2026 ... đã sang Year-End" và không còn ô nhập (BR-35.7).
+- **TS-21.4:** POL-2026 → **Sửa** → tỷ lệ self 35 → lý do → **Lưu policy**: lên v3. Demo tools → đồng hồ sang **01/10/2026**: 5 chu kỳ sang Year-End; mở lại POL-2026, tỷ lệ, số ngày gia hạn, hạn đánh giá tối đa L1 ghi "Khóa: CYC-2026 ... đã sang Year-End" và không còn ô nhập (BR-35.7).
 - (Tùy chọn) Đồng hồ sang **01/12/2026**: chu kỳ sang Normalization, Corporate HR nhận "Bắt đầu chuẩn hóa" đúng một lần mỗi chu kỳ (DR-26).
 
 ## 4. 8.4 Notification (1 phút)

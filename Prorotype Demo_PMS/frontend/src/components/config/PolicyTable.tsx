@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { FOCUS_RING } from '@/lib/focus'
 import type { PolicyRow } from '@/data/policies'
 import ChipList from '@/components/ds/ChipList'
@@ -15,6 +15,7 @@ type Props = { rows: PolicyRow[]; resetKey: unknown; onClone: (code: string) => 
  *  reason when a rule blocks it, BR-35.3, BR-35.8) and ⋮ with Xem chi tiết, Clone, Xóa from allowed_actions.
  *  History is on the detail page. */
 export default function PolicyTable({ rows, resetKey, onClone, onDelete }: Props) {
+  const navigate = useNavigate()
   const canToggle = (p: PolicyRow) => [...p.allowed_actions, ...Object.keys(p.blocked)].some((a) => a.startsWith('toggle'))
   const columns: Column<PolicyRow>[] = [
     { key: 'name', header: 'Policy', cell: (p) => (
@@ -33,7 +34,7 @@ export default function PolicyTable({ rows, resetKey, onClone, onDelete }: Props
     ...(p.allowed_actions.includes('delete') ? [{ key: 'delete', label: 'Xóa', tone: 'destructive' as const, onClick: () => onDelete(p) }] : []),
   ]
   return (
-    <DataTable label="Danh sách policy" rows={rows} columns={columns} rowKey={(p) => p.policy_code} resetKey={resetKey}
+    <DataTable label="Danh sách policy" rows={rows} columns={columns} rowKey={(p) => p.policy_code} resetKey={resetKey} onOpen={(p) => navigate(`/config/policy/${encodeURIComponent(p.policy_code)}`)}
       actions={(p) => (
         <div className="flex items-center justify-center gap-2">
           {canToggle(p) && <PolicySwitch policy={p} bare />}

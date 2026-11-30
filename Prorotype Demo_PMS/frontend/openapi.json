@@ -296,6 +296,47 @@
     "title": "Bar",
     "type": "object"
    },
+   "Body_add_comment_api_goal_sheets__gs_id__comments_post": {
+    "properties": {
+     "files": {
+      "items": {
+       "contentMediaType": "application/octet-stream",
+       "type": "string"
+      },
+      "title": "Files",
+      "type": "array"
+     },
+     "kpi_code": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Kpi Code"
+     },
+     "parent_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parent Id"
+     },
+     "text": {
+      "default": "",
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "title": "Body_add_comment_api_goal_sheets__gs_id__comments_post",
+    "type": "object"
+   },
    "CampusBlock": {
     "description": "The bản campus of the Campus HR's own campus (INC-4).",
     "properties": {
@@ -1139,29 +1180,37 @@
     "title": "ClockOut",
     "type": "object"
    },
-   "CommentIn": {
-    "additionalProperties": false,
+   "CommentFileOut": {
     "properties": {
-     "content": {
-      "title": "Content",
+     "file_name": {
+      "title": "File Name",
       "type": "string"
      },
-     "kpi_code": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Kpi Code"
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "is_image": {
+      "title": "Is Image",
+      "type": "boolean"
+     },
+     "mime_type": {
+      "title": "Mime Type",
+      "type": "string"
+     },
+     "size_bytes": {
+      "title": "Size Bytes",
+      "type": "integer"
      }
     },
     "required": [
-     "content"
+     "id",
+     "file_name",
+     "mime_type",
+     "size_bytes",
+     "is_image"
     ],
-    "title": "CommentIn",
+    "title": "CommentFileOut",
     "type": "object"
    },
    "CommentOut": {
@@ -1188,6 +1237,13 @@
       ],
       "title": "At"
      },
+     "attachments": {
+      "items": {
+       "$ref": "#/components/schemas/CommentFileOut"
+      },
+      "title": "Attachments",
+      "type": "array"
+     },
      "author": {
       "title": "Author",
       "type": "string"
@@ -1195,6 +1251,10 @@
      "content": {
       "title": "Content",
       "type": "string"
+     },
+     "depth": {
+      "title": "Depth",
+      "type": "integer"
      },
      "emp_code": {
       "title": "Emp Code",
@@ -1219,6 +1279,27 @@
       "title": "Mine",
       "type": "boolean"
      },
+     "reactions": {
+      "$ref": "#/components/schemas/Reactions"
+     },
+     "replies": {
+      "items": {
+       "$ref": "#/components/schemas/CommentOut"
+      },
+      "title": "Replies",
+      "type": "array"
+     },
+     "reply_to_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reply To Name"
+     },
      "role": {
       "title": "Role",
       "type": "string"
@@ -1233,7 +1314,12 @@
      "acting_for",
      "at",
      "content",
-     "mine"
+     "mine",
+     "depth",
+     "reply_to_name",
+     "attachments",
+     "reactions",
+     "replies"
     ],
     "title": "CommentOut",
     "type": "object"
@@ -2514,8 +2600,15 @@
       "type": "string"
      },
      "kpi_code": {
-      "title": "Kpi Code",
-      "type": "string"
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Kpi Code"
      },
      "side": {
       "title": "Side",
@@ -2523,7 +2616,6 @@
      }
     },
     "required": [
-     "kpi_code",
      "side",
      "file_name",
      "content_base64"
@@ -5009,6 +5101,17 @@
       ],
       "title": "Banner"
      },
+     "banner_kind": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Banner Kind"
+     },
      "blocked": {
       "additionalProperties": {
        "type": "string"
@@ -5107,6 +5210,9 @@
       "title": "Status",
       "type": "string"
      },
+     "summary": {
+      "$ref": "#/components/schemas/Summary"
+     },
      "viewer": {
       "title": "Viewer",
       "type": "string"
@@ -5128,10 +5234,12 @@
      "viewer",
      "dates",
      "banner",
+     "banner_kind",
      "self_side",
      "l1_side",
      "kras",
      "comments",
+     "summary",
      "counts",
      "revision",
      "allowed_actions",
@@ -5209,6 +5317,10 @@
       "title": "Comments",
       "type": "integer"
      },
+     "general": {
+      "title": "General",
+      "type": "integer"
+     },
      "kpis": {
       "title": "Kpis",
       "type": "integer"
@@ -5240,7 +5352,8 @@
      "kpis",
      "self",
      "l1",
-     "comments"
+     "comments",
+     "general"
     ],
     "title": "MyCounts",
     "type": "object"
@@ -5294,6 +5407,10 @@
        }
       ]
      },
+     "comment_count": {
+      "title": "Comment Count",
+      "type": "integer"
+     },
      "comments": {
       "items": {
        "$ref": "#/components/schemas/CommentOut"
@@ -5303,6 +5420,10 @@
      },
      "cumulative": {
       "title": "Cumulative",
+      "type": "string"
+     },
+     "description": {
+      "title": "Description",
       "type": "string"
      },
      "direction": {
@@ -5349,6 +5470,10 @@
       "title": "Rubric",
       "type": "array"
      },
+     "rubric_status": {
+      "title": "Rubric Status",
+      "type": "string"
+     },
      "self": {
       "anyOf": [
        {
@@ -5384,6 +5509,7 @@
      "kpi_name",
      "weight_in_kra",
      "effective_weight",
+     "description",
      "target",
      "unit",
      "progress_type",
@@ -5392,10 +5518,12 @@
      "auto_rating",
      "levels",
      "rubric",
+     "rubric_status",
      "self",
      "l1",
      "bar",
-     "comments"
+     "comments",
+     "comment_count"
     ],
     "title": "MyKpi",
     "type": "object"
@@ -5413,6 +5541,17 @@
       "title": "Kra Code",
       "type": "string"
      },
+     "kra_description": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Kra Description"
+     },
      "kra_name": {
       "title": "Kra Name",
       "type": "string"
@@ -5426,6 +5565,7 @@
      "kra_code",
      "kra_name",
      "kra_weight",
+     "kra_description",
      "kpis"
     ],
     "title": "MyKra",
@@ -6318,6 +6458,107 @@
      }
     },
     "title": "RatingIn",
+    "type": "object"
+   },
+   "ReactionCounts": {
+    "properties": {
+     "clap": {
+      "title": "Clap",
+      "type": "integer"
+     },
+     "like": {
+      "title": "Like",
+      "type": "integer"
+     },
+     "love": {
+      "title": "Love",
+      "type": "integer"
+     },
+     "sad": {
+      "title": "Sad",
+      "type": "integer"
+     },
+     "wow": {
+      "title": "Wow",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "like",
+     "love",
+     "clap",
+     "wow",
+     "sad"
+    ],
+    "title": "ReactionCounts",
+    "type": "object"
+   },
+   "ReactionIn": {
+    "additionalProperties": false,
+    "properties": {
+     "reaction": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reaction"
+     }
+    },
+    "title": "ReactionIn",
+    "type": "object"
+   },
+   "ReactionPerson": {
+    "properties": {
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "reaction": {
+      "title": "Reaction",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "reaction"
+    ],
+    "title": "ReactionPerson",
+    "type": "object"
+   },
+   "Reactions": {
+    "properties": {
+     "counts": {
+      "$ref": "#/components/schemas/ReactionCounts"
+     },
+     "mine": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mine"
+     },
+     "people": {
+      "items": {
+       "$ref": "#/components/schemas/ReactionPerson"
+      },
+      "title": "People",
+      "type": "array"
+     }
+    },
+    "required": [
+     "counts",
+     "mine",
+     "people"
+    ],
+    "title": "Reactions",
     "type": "object"
    },
    "ReassignIn": {
@@ -7872,6 +8113,186 @@
      "fill"
     ],
     "title": "Suggestion",
+    "type": "object"
+   },
+   "Summary": {
+    "properties": {
+     "l1": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SummarySide"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "self": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SummarySide"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "self",
+     "l1"
+    ],
+    "title": "Summary",
+    "type": "object"
+   },
+   "SummaryIn": {
+    "additionalProperties": false,
+    "properties": {
+     "achievements": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Achievements"
+     },
+     "action_plan": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Action Plan"
+     },
+     "challenges": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Challenges"
+     },
+     "improvements": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Improvements"
+     },
+     "revision": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Revision"
+     },
+     "strengths": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Strengths"
+     }
+    },
+    "title": "SummaryIn",
+    "type": "object"
+   },
+   "SummarySide": {
+    "properties": {
+     "achievements": {
+      "title": "Achievements",
+      "type": "string"
+     },
+     "action_plan": {
+      "title": "Action Plan",
+      "type": "string"
+     },
+     "challenges": {
+      "title": "Challenges",
+      "type": "string"
+     },
+     "files": {
+      "items": {
+       "$ref": "#/components/schemas/FileOut"
+      },
+      "title": "Files",
+      "type": "array"
+     },
+     "improvements": {
+      "title": "Improvements",
+      "type": "string"
+     },
+     "on_behalf_of": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "On Behalf Of"
+     },
+     "saved_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Saved At"
+     },
+     "saved_by": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Saved By"
+     },
+     "strengths": {
+      "title": "Strengths",
+      "type": "string"
+     }
+    },
+    "required": [
+     "achievements",
+     "strengths",
+     "challenges",
+     "improvements",
+     "action_plan",
+     "files",
+     "saved_by",
+     "on_behalf_of",
+     "saved_at"
+    ],
+    "title": "SummarySide",
     "type": "object"
    },
    "SwitchIn": {
@@ -10010,6 +10431,125 @@
     "summary": "Withdraw"
    }
   },
+  "/api/comment-attachments/{aid}": {
+   "get": {
+    "description": "A file of a comment: whoever sees the comment gets it, anyone else is told there is no such file (BR-16.7).",
+    "operationId": "download_comment_file_api_comment_attachments__aid__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "aid",
+      "required": true,
+      "schema": {
+       "title": "Aid",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Download Comment File"
+   }
+  },
+  "/api/comments/{feedback_id}/reaction": {
+   "put": {
+    "operationId": "react_api_comments__feedback_id__reaction_put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "feedback_id",
+      "required": true,
+      "schema": {
+       "title": "Feedback Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReactionIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MidYear"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "React"
+   }
+  },
   "/api/cycles": {
    "get": {
     "operationId": "list_cycles_api_cycles_get",
@@ -11653,6 +12193,7 @@
   },
   "/api/goal-sheets/{gs_id}/comments": {
    "post": {
+    "description": "A comment or a reply as a form (BR-16.5, BR-16.7): words and / or files, saved together or not at all. Only the first\nMAX_FILES + 1 files are read, each up to MAX_BYTES + 1 bytes: enough to say which file is too many or too big.",
     "operationId": "add_comment_api_goal_sheets__gs_id__comments_post",
     "parameters": [
      {
@@ -11683,13 +12224,12 @@
     ],
     "requestBody": {
      "content": {
-      "application/json": {
+      "multipart/form-data": {
        "schema": {
-        "$ref": "#/components/schemas/CommentIn"
+        "$ref": "#/components/schemas/Body_add_comment_api_goal_sheets__gs_id__comments_post"
        }
       }
-     },
-     "required": true
+     }
     },
     "responses": {
      "200": {
@@ -12041,6 +12581,80 @@
      }
     },
     "summary": "Submit"
+   }
+  },
+  "/api/goal-sheets/{gs_id}/mid-year/{side}/summary": {
+   "put": {
+    "operationId": "save_summary_api_goal_sheets__gs_id__mid_year__side__summary_put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "gs_id",
+      "required": true,
+      "schema": {
+       "title": "Gs Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "side",
+      "required": true,
+      "schema": {
+       "title": "Side",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SummaryIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MidYear"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Save Summary"
    }
   },
   "/api/goal-sheets/{gs_id}/reassign": {

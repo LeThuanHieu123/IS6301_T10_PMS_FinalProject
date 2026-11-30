@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { ArrowDown, ArrowUp, Plus } from 'lucide-react'
 import type { KpiRow } from '@/data/library'
 import { FOCUS_RING } from '@/lib/focus'
+import { openOnDouble } from '@/lib/openRow'
 import { stampText } from '@/lib/stamps'
 import RichText from '@/components/ds/RichText'
 import RowActions, { type RowAction } from '@/components/ds/RowActions'
@@ -28,8 +29,10 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
 
 /** The KPI of one KRA as cards, 2 per row, under the opened KRA of 2.1 (CR-013 mục 2, like the sample UI). Each card:
  *  name (opens the KPI page), status badge, ⋮ (Xem chi tiết, Sửa, Kích hoạt / Hủy kích hoạt from allowed_actions),
- *  description in 2 lines (letters only), 6 facts and a last line Tạo · Cập nhật (CR-015 mục 3). "Tạo KPI" at the end makes a KPI in this KRA. */
+ *  description in 2 lines (letters only), 6 facts and a last line Tạo · Cập nhật (CR-015 mục 3). "Tạo KPI" at the end makes a KPI in this KRA.
+ *  Double-click on a card opens the KPI page like Xem chi tiết (decision 0027 B4). */
 export default function KpiCards({ kpis, canCreate, onNew, onEdit, onStatus }: Props) {
+  const navigate = useNavigate()
   const actions = (k: KpiRow): RowAction[] => [
     ...(k.allowed_actions.includes('edit') ? [{ key: 'edit', label: 'Sửa', onClick: () => onEdit(k) }] : []),
     ...(k.allowed_actions.includes('activate') ? [{ key: 'activate', label: 'Kích hoạt', onClick: () => onStatus(k, 'activate') }] : []),
@@ -42,7 +45,7 @@ export default function KpiCards({ kpis, canCreate, onNew, onEdit, onStatus }: P
         : (
           <ul className="grid gap-4 lg:grid-cols-2" aria-label="KPI của KRA">
             {kpis.map((k) => (
-              <li key={k.kpi_code} className="flex flex-col gap-3 rounded-xl border bg-card p-5 shadow-xs">
+              <li key={k.kpi_code} className="flex flex-col gap-3 rounded-xl border bg-card p-5 shadow-xs" onDoubleClick={openOnDouble(() => navigate(`/library/kpi/${k.kpi_code}`))}>
                 <div className="flex items-start gap-3">
                   <Link to={`/library/kpi/${k.kpi_code}`} className={`min-w-0 flex-1 rounded-sm text-base font-semibold hover:text-primary ${FOCUS_RING}`}>{k.kpi_name}</Link>
                   <StatusBadge entity="KPI" status={k.status} />

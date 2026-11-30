@@ -59,9 +59,9 @@
    "L1 Manager",
    "Nhân viên báo cáo trực tiếp (Reports To = mình, theo org chart hiện tại); backup resource: direct report của L1 đã nghỉ việc mà chưa có người thay (BR-45)",
    "SP5, SP6, SP7",
-   "Xem tự đánh giá; Mid-Year: chấm và comment với nhân viên, HR; Year-End: nhận xét từng KPI, trao đổi với Campus HR / Corporate HR; nhập hoặc sửa achievement, chọn mức điểm KPI rồi Submit (Submit xong thì khóa; chấm trễ tối đa theo Appraisal Policy, BR-44). Role tự gán theo org chart cho ai có direct report trong chu kỳ, hoặc là backup resource của L1 đã nghỉ việc"
+   "Xem tự đánh giá; Mid-Year: đánh giá và comment với nhân viên, HR; Year-End: nhận xét từng KPI, trao đổi với Campus HR / Corporate HR; nhập hoặc sửa achievement, chọn mức điểm KPI rồi Submit (Submit xong thì khóa; đánh giá trễ tối đa theo Appraisal Policy, BR-44). Role tự gán theo org chart cho ai có direct report trong chu kỳ, hoặc là backup resource của L1 đã nghỉ việc"
   ],
-  "hash": "bcbaa8c2541f50bc"
+  "hash": "2fd0175786e9ea0b"
  },
  {
   "row": 8,

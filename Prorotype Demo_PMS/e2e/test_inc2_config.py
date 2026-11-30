@@ -150,7 +150,7 @@ def test_8_4_read_only_for_an_employee(page: Page, login):
     expect(page.get_by_text('Chỉ Corporate HR bật / tắt và sửa; bạn chỉ xem.')).to_be_visible()
     expect(page.get_by_role('switch')).to_have_count(0)
     page.get_by_label('Tìm loại thông báo').fill('YE_L1_LATE_REMINDER')                 # the table has pages: find the row
-    page.get_by_role('button', name='Thao tác: L1 chấm Year-End trễ hạn').click()
+    page.get_by_role('button', name='Thao tác: L1 đánh giá Year-End trễ hạn').click()
     expect(page.get_by_role('menuitem', name='Sửa')).to_have_count(0)
     page.get_by_role('menuitem', name='Xem chi tiết').click()
     expect(page.locator('#nd-template')).to_be_disabled()

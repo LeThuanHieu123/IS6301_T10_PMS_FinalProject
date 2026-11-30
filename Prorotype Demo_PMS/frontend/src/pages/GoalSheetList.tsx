@@ -8,6 +8,7 @@ import { fold } from '@/lib/format'
 import { FOCUS_RING } from '@/lib/focus'
 import { useCampusParam, useCycleParam, withCycle } from '@/lib/useCycleParam'
 import { useStampFilter } from '@/lib/useStampFilter'
+import { statusLabel } from '@/lib/status'
 import { STATES } from '@/lib/status.generated'
 import CountBadge from '@/components/ds/CountBadge'
 import CycleSelect from '@/components/ds/CycleSelect'
@@ -28,6 +29,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 const ALL = { value: '', label: 'Tất cả' }
 const RESULTS = ['Đã giao', 'Chưa giao', 'Không được giao', 'Chưa có template', 'Trùng template']
 const opts = (xs: string[]) => [ALL, ...xs.map((x) => ({ value: x, label: x }))]
+const statusOpts = (xs: string[]) => [ALL, ...xs.map((x) => ({ value: x, label: statusLabel(x) }))]
 
 /** The number cards (decision 0022 B3, 0024 B3, B4): "Không được giao" only when someone is (after the Mid-Year close). */
 function cards(rows: GoalRow[]): FilterCard[] {
@@ -74,7 +76,7 @@ export default function GoalSheetList() {
   const statuses = STATES['Goal Sheet'].filter((s) => all.some((r) => r.status === s))
   const team = !!d && d.relations.some((r) => r !== 'Của tôi')           // HR or L1: more than his own goal sheet
   const fields: FilterField[] = [
-    ...(statuses.length ? [{ key: 'status', label: 'Status', value: status, onChange: setStatus, options: opts(statuses) }] : []),
+    ...(statuses.length ? [{ key: 'status', label: 'Status', value: status, onChange: setStatus, options: statusOpts(statuses) }] : []),
     { key: 'result', label: 'Kết quả giao', value: result, onChange: setResult, options: opts(RESULTS) },
     ...(!campuses.length && orgs.length > 1 ? [{ key: 'org', label: 'Campus', value: org, onChange: setOrg, options: opts(orgs) }] : []),
     { key: 'tpl', label: 'Template', value: tpl, onChange: setTpl, options: opts(tpls) },

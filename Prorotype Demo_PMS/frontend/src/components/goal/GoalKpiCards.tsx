@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { CircleCheck, CircleDashed } from 'lucide-react'
 import type { GoalKpi } from '@/data/goals'
 import { FOCUS_RING } from '@/lib/focus'
+import { openOnDouble } from '@/lib/openRow'
 import { TONE_CLASS } from '@/lib/status'
 import { pct } from '@/lib/weights'
 import { CHANGED_FRAME, ChangeChip } from '@/components/campus/ChangeNote'
@@ -46,12 +47,14 @@ function OldValues({ k }: { k: GoalKpi }) {
 
 /** The KPI of one KRA of a goal sheet as cards, 2 per row (same card as 2.2): name, the "đã xem rubric" mark for the
  *  employee himself (BR-15.1), Mã KPI, Trọng số trong KRA, Target, Trọng số hiệu lực (BR-03.2), Cách đo, Chiều tốt,
- *  Auto Rating, and "Xem rubric". A KPI changed by the last re-apply is framed in indigo with its Old values. */
+ *  Auto Rating, and "Xem rubric". A KPI changed by the last re-apply is framed in indigo with its Old values. The card has
+ *  no page of its own: double-click opens its rubric like "Xem rubric" (decision 0027 B4). */
 export default function GoalKpiCards({ kpis, owner, onRubric }: Props) {
   return (
     <ul className="grid gap-4 lg:grid-cols-2" aria-label="KPI của KRA trong goal sheet">
       {kpis.map((k) => (
-        <li key={k.kpi_code} className={`flex flex-col gap-3 rounded-xl border bg-card p-5 shadow-xs ${k.change ? CHANGED_FRAME : ''}`}>
+        <li key={k.kpi_code} className={`flex flex-col gap-3 rounded-xl border bg-card p-5 shadow-xs ${k.change ? CHANGED_FRAME : ''}`}
+          onDoubleClick={openOnDouble(() => onRubric(k))}>
           <div className="flex items-start gap-3">
             <span className="min-w-0 flex-1 text-base font-semibold">{k.kpi_name}</span>
             {k.change && <ChangeChip />}

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { Plus, SearchX } from 'lucide-react'
 import { errorText } from '@/data/api'
 import { type KpiRow, type KraRow, useKpis, useKras } from '@/data/library'
@@ -32,6 +32,7 @@ type Group = { kra: KraRow; kpis: KpiRow[] }
  *  KRA in the form) left of Tạo KRA; columns and filters Tạo / Cập nhật (CR-015 mục 3); the KRA name opens its page. Corporate HR creates and edits; Campus HR
  *  reads Active KPIs only (Menu_Structure 2.1). Search and filters pick KPIs and open the KRA that hold them. */
 export default function KpiLibrary() {
+  const navigate = useNavigate()
   const kpis = useKpis()
   const kras = useKras()
   const setStatus = useKpiStatus()
@@ -103,6 +104,7 @@ export default function KpiLibrary() {
         {ready && (groups.length === 0
           ? <EmptyState bare icon={SearchX} title="Không có KRA hoặc KPI nào khớp" text="Thử bỏ bớt bộ lọc hoặc đổi từ khóa tìm." />
           : <DataTable label="Danh sách KRA" rows={groups} columns={columns} rowKey={(g) => g.kra.kra_code} resetKey={openKey} lock={2}
+              onOpen={(g) => navigate(`/library/kra/${g.kra.kra_code}`)}
               actions={(g) => <RowActions label={g.kra.kra_code} detail={`/library/kra/${g.kra.kra_code}`} note={g.kra.blocked.inactivate} actions={[
                 ...(g.kra.allowed_actions.includes('edit') ? [{ key: 'edit', label: 'Sửa', onClick: () => setKraDrawer(g.kra) }] : []),
                 ...(g.kra.allowed_actions.includes('activate') ? [{ key: 'activate', label: 'Kích hoạt', onClick: () => setKraStatus(g.kra.kra_code, 'activate') }] : []),

@@ -34,7 +34,7 @@ function PolicyTab({ c }: { c: Cycle }) {
         ['Chốt lúc', fmt(p.fixed_at.slice(0, 10))],
         ['Self : L1', `${p.self_weight} : ${p.l1_weight}`],
         ['Gia hạn tối đa', `${p.self_ext_max_days} ngày làm việc`],
-        ['Hạn chấm tối đa L1', fmt(p.l1_late_last_date)],
+        ['Hạn đánh giá tối đa L1', fmt(p.l1_late_last_date)],
         ['Số ngày khóa', `${p.goal_lock_days} ngày trước ngày mở Mid-Year`],
         ['Submit lại', `${p.goal_resubmit_days} ngày sau khi được áp lại`],
       ]} />

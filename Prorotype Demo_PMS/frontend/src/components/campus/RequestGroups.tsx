@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { Inbox, SearchX } from 'lucide-react'
 import { errorText } from '@/data/api'
 import type { RequestGroup, RequestRow } from '@/data/campus'
@@ -35,6 +35,7 @@ export function WaitingPill({ n }: { n: number }) {
  *  Withdrawn); search by request code, template or campus; Bộ lọc: campus (Corporate HR), Tạo / Cập nhật. Templates with
  *  a request waiting are open at first (none waiting: the first one); the backend puts the campus phụ trách first (DR-06). */
 export default function RequestGroups({ groups, loading, error, corporate }: Props) {
+  const navigate = useNavigate()
   const [q, setQ] = useState('')
   const [org, setOrg] = useState('')
   const [status, setStatus] = useState('')
@@ -90,7 +91,7 @@ export default function RequestGroups({ groups, loading, error, corporate }: Pro
         ? empty
           ? <EmptyState bare icon={Inbox} title="Chưa có yêu cầu sửa đổi nào" text="Campus gửi duyệt bản campus thì yêu cầu hiện ở đây, xếp theo template." />
           : <EmptyState bare icon={SearchX} title="Không có yêu cầu nào khớp" text="Thử đổi tab status, bỏ bớt bộ lọc hoặc đổi từ khóa tìm." />
-        : <DataTable<Row> label="Template có yêu cầu sửa đổi" rows={rows} columns={columns} rowKey={(g) => g.template_code}
+        : <DataTable<Row> label="Template có yêu cầu sửa đổi" rows={rows} columns={columns} rowKey={(g) => g.template_code} onOpen={(g) => navigate(`/library/templates/${g.template_code}`)}
             resetKey={`${status}|${q}|${org}|${stamp.key}`}
             actions={(g) => <RowActions label={g.template_code} detail={`/library/templates/${g.template_code}`} actions={[]} />}
             expand={{

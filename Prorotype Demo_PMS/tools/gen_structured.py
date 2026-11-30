@@ -29,7 +29,7 @@ TABLE = {'Org Unit': 'org_unit', 'Department': 'department', 'Designation': 'des
          'Template': 'template', 'Template KRA line': 'template_kra_line', 'Template KPI line': 'template_kpi_line',
          'Rubric line': 'rubric_line', 'Template rubric line': 'template_rubric_line','Appraisal Cycle': 'appraisal_cycle', 'Appraisal Policy': 'appraisal_policy',
          'Campus Template': 'campus_template', 'Campus Request': 'campus_request', 'Goal Sheet': 'goal_sheet',
-         'Goal Line': 'goal_line', 'Feedback': 'feedback', 'KPI Attachment': 'kpi_attachment', 'Notification Setting': 'notification_setting',
+         'Goal Line': 'goal_line', 'Feedback': 'feedback', 'Comment Reaction': 'comment_reaction', 'Comment Attachment': 'comment_attachment', 'Review Summary': 'review_summary', 'KPI Attachment': 'kpi_attachment', 'Notification Setting': 'notification_setting',
          'Guideline Distribution': 'guideline_distribution', 'Normalization Record': 'normalization_record'}
 
 

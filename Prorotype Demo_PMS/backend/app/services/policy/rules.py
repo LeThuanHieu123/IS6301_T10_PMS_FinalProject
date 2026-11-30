@@ -39,7 +39,7 @@ def field_errors(db: Session, d: dict, creating: bool) -> dict[str, str]:
     if ext is None or ext < 0:
         e['self_ext_max_days'] = 'Số ngày gia hạn không được âm (BR-35.4)'
     if d.get('l1_late_last_date') is None:
-        e['l1_late_last_date'] = 'Hạn chấm tối đa của L1 bắt buộc (BR-35.4)'
+        e['l1_late_last_date'] = 'Hạn đánh giá tối đa của L1 bắt buộc (BR-35.4)'
     lock, resub = d.get('goal_lock_days'), d.get('goal_resubmit_days')
     if lock is None or lock < 1:
         e['goal_lock_days'] = 'Số ngày khóa ít nhất là 1 (BR-35.4)'

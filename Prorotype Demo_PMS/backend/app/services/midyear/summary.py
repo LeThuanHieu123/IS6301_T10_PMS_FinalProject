@@ -1,0 +1,64 @@
+"""Tab Tổng kết of Mid-Year (BR-47, decision 0027 B7; CR-025): five boxes of free text for each side, saved apart from the
+rating of the KPIs.
+
+- Who: the employee while his self rating is a draft (PM-18 U), the L1 or the person acting for him while his rating is a
+  draft (PM-28 U, a backup also PM-27 X). The same actions, windows and 31/07 lock as the rating of the KPIs (save_self /
+  save_l1), so there is no new button to guard.
+- Boxes: Thành tích nổi bật, Điểm mạnh, Khó khăn gặp phải, Cần cải thiện, Kế hoạch nửa cuối năm; plain text, 0 - 1.000 letters
+  each, none required, Submit never checks them (BR-47.1). Year-End (INC-7) reuses the rows with phase YE.
+- A save is checked against the revision of the goal sheet and adds one (DR-05); a refused save changes nothing.
+- Who sees a side = who sees the rating of that side (core/visibility.py, BR-47.3); the files of the tab are the files of the
+  side with no KPI (attachments.py, BR-47.2)."""
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.core import actions, clock
+from app.core.context import Actor
+from app.core.errors import RuleError
+from app.data.feedback_tables import ReviewSummary
+from app.data.goal_tables import GoalSheet
+from app.services.goal.submit import check_revision
+from app.services.midyear import my_actions, rater
+from app.services.midyear.sides import Side
+from app.services.midyear.view_parts import at
+from app.services.org.people import display_name
+
+PHASE = 'MY'
+BOXES = ('achievements', 'strengths', 'challenges', 'improvements', 'action_plan')
+LABELS = {'achievements': 'Thành tích nổi bật', 'strengths': 'Điểm mạnh', 'challenges': 'Khó khăn gặp phải',
+          'improvements': 'Cần cải thiện', 'action_plan': 'Kế hoạch nửa cuối năm'}
+MAX_LEN = 1000
+
+
+def row_of(db: Session, gs: GoalSheet, side: str) -> ReviewSummary | None:
+    return db.scalar(select(ReviewSummary).where(ReviewSummary.goal_sheet_id == gs.goal_sheet_id,
+                                                 ReviewSummary.phase == PHASE, ReviewSummary.side == side))
+
+
+def save(db: Session, actor: Actor, gs: GoalSheet, side: Side, rev: int | None, boxes: dict[str, str | None]) -> None:
+    check_revision(gs, rev)
+    actions.ensure(db, actor, side.save, gs, my_actions.relations(db, actor, gs))
+    text = {k: (boxes.get(k) or '').strip() for k in BOXES}
+    errors = {k: 'Tối đa 1.000 chữ' for k, v in text.items() if len(v) > MAX_LEN}
+    if errors:
+        raise RuleError('VALIDATION', 'Có ô quá 1.000 chữ: rút gọn các ô báo đỏ', errors)
+    acting = rater.acting_for(db, gs, actor.emp_code) if side.name == 'L1' else None
+    row = row_of(db, gs, side.name)
+    now = clock.now(db)                                   # before a new row exists (clock reads the DB)
+    if row is None:
+        row = ReviewSummary(goal_sheet_id=gs.goal_sheet_id, phase=PHASE, side=side.name, saved_by=actor.emp_code)
+        db.add(row)
+    for k, v in text.items():
+        setattr(row, k, v)
+    row.saved_by, row.on_behalf_of, row.saved_at = actor.emp_code, acting, now
+    gs.revision += 1
+    db.flush()
+
+
+def side_view(db: Session, gs: GoalSheet, side: str, files: list[dict]) -> dict:
+    """One side as the page shows it: the five boxes (empty text when nothing was saved), who saved them and the files."""
+    row = row_of(db, gs, side)
+    return {**{k: getattr(row, k) if row else '' for k in BOXES}, 'files': files,
+            'saved_by': display_name(db, row.saved_by) if row else None,
+            'on_behalf_of': display_name(db, row.on_behalf_of) if row and row.on_behalf_of else None,
+            'saved_at': at(row.saved_at) if row else None}
