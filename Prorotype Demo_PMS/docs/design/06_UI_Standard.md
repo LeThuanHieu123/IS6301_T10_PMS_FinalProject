@@ -1,6 +1,6 @@
 # 06 - Chuẩn UI/UX của PMS (CR-008, bản lượt 6 + sửa theo reviewer CR008_1, 18/11/2026; CR-013, CR-014 19/11/2026; CR-015 20/11/2026)
 
-> Mọi màn hình từ INC-2 trở đi làm theo file này. Reviewer chấm giao diện theo mục 10.
+> Mọi màn hình từ INC-2 trở đi làm theo file này. Reviewer đánh giá giao diện theo mục 10.
 > CR-013 (decision 0013, 19/11/2026): khuôn danh sách theo UI mẫu bro gửi, status là badge, nút ⋮ cuối dòng, mọi form là drawer, từ ngữ thao tác (mục 6, 7, 9, 11).
 > CR-014 (decision 0014, 19/11/2026 tối): nhãn và giá trị nhìn ra ngay, ô form 40 px có dấu * và bộ đếm, form template theo UI mẫu, khung xám cho nhóm hàng lặp (mục 2, 3, 4, 9, 10).
 > CR-015 (decision 0015, 20/11/2026): cột và bộ lọc Tạo / Cập nhật, ô form người / thời gian tạo, cập nhật như ô mã, Mô tả / Ghi chú có định dạng, nút ← ở trang chi tiết, trang KRA, popup lớn "Thêm KRA & KPI" (mục 6, 7, 9, 10).
@@ -18,7 +18,7 @@
 
 ## 1. Nguyên tắc
 
-- **Dữ liệu trước, trang trí sau.** Người dùng mở PMS để chấm điểm, duyệt và xem số liệu. Mỗi màn hình có một vùng chính rõ ràng.
+- **Dữ liệu trước, trang trí sau.** Người dùng mở PMS để đánh giá, duyệt và xem số liệu. Mỗi màn hình có một vùng chính rõ ràng.
   - Ví dụ: ở Employee Directory, vùng chính là bảng người. Ở 1440 x 900, dòng đầu của bảng không thấp hơn 330 px (CR-013: thêm khung, tab status).
 - **Một hệ thống** (Taste skill): một kiểu nút chính, một kiểu thẻ, một thang bo góc, một kiểu đường dẫn, một khối tiêu đề trang, một kiểu bộ lọc. Tối đa 2 lớp hộp lồng nhau.
 - **Màu theo vai.**
@@ -26,7 +26,7 @@
   - Emerald cho dấu thương hiệu.
   - Indigo cho số liệu và biểu đồ.
   - Mực (sắc đậm nhất của Indigo) cho chữ và khối trái trang đăng nhập.
-  - Màu trạng thái chỉ dùng cho trạng thái.
+  - Màu trạng thái chỉ dùng cho trạng thái. Ngoại lệ có cùng nghĩa: thanh thông báo `NoticeBanner` (mục 7) dùng xanh dương / hổ phách / đỏ như màu status (thông tin / cảnh báo / lỗi; CR-026, decision 0028 B7).
 - **Đọc được.** Chữ thường đạt 4.5 : 1, không có chữ nhỏ hơn 12 px. Con số trong bảng thẳng cột.
 - **Chuyển động chỉ để trả lời một thao tác** (mở, đóng, rê chuột, bấm). Không có gì tự chạy hay chạy theo cuộn.
 - **Không bịa:** không có số liệu, tên khách hàng hay lời nhận xét giả. Dữ liệu mẫu ghi rõ là mẫu.
@@ -58,13 +58,16 @@
   - Nút xóa / khóa không bao giờ tô đặc như nút chính.
   - Nút thao tác nghiệp vụ ở đầu trang không để nút viền trắng (CR-019, decision 0019 B1): thao tác chính tô Rose (Đề xuất thay đổi, Duyệt, Publish, Apply); Revoke, Từ chối, Withdraw dùng `destructive`. Nút viền chỉ cho thao tác phụ (Hủy, Bộ lọc, Sửa rubric, Thêm KRA & KPI).
   - Emerald không dùng trong ô trạng thái.
-- **Trạng thái** (`lib/status.ts`): xám, xanh dương, xanh lá, vàng, đỏ.
+- **Trạng thái** (`lib/status.ts`): xám, xanh dương, xanh lá, vàng, tím, đỏ.
   - Xám (trung tính) cố định `zinc`: Draft, Inactive, Closed, Withdrawn (yêu cầu đã rút là việc đã xong, không phải đang chờ; CR018_1 m3).
   - Xanh dương (thông tin): New, Assigned.
   - Xanh lá (xong / đạt): Active, Approved. Dùng `green` của Tailwind, khác Emerald thương hiệu, để chấm trạng thái không trùng màu chip số đếm (CR008_1 Q2).
-  - Vàng (chờ / cảnh báo): Waiting Approval.
+  - Vàng (chờ / cảnh báo): Waiting Approval, MY Self-Rated (chờ L1).
+  - Tím (CR-025, decision 0027 B2): MY Manager-Rated (L1 đã đánh giá, chờ đóng Mid-Year): `bg-violet-100 text-violet-800`, tối `bg-violet-950 text-violet-200`, chấm `bg-violet-600`; tương phản chữ 7,7 : 1 (tối 10,9 : 1), chấm 4,9 : 1, đạt AA. Chỉ dùng cho status này và nền khối "L1 đánh giá" ở drawer đánh giá (`violet-50`).
   - Đỏ (lỗi / bị chặn): Locked, Rejected.
-- **Không:** gradient, màu tím / violet, màu thứ tư ngoài 3 màu + Mực + màu trạng thái, viết mã hex trong component.
+- **Chữ hiển thị của status** (CR-025, `lib/status.ts` `statusLabel`): dữ liệu, API và `statuses.yaml` giữ tên gốc; màn hình ghi MY Self-Rated → "Self Rated", MY Manager-Rated → "Manager Rated", MY Completed → "Mid-Year Completed" (giữ Mid-Year để không bị hiểu là xong cả năm). `StatusBadge`, bộ lọc status, tab status đều dùng chữ hiển thị. Không còn chữ "MY" viết tắt trong nhãn người dùng thấy.
+- **Thanh thông báo** (CR-026, `NoticeBanner`): ba màu cùng nghĩa với màu status. Xanh dương = thông tin / nhắc hạn; hổ phách = cảnh báo; đỏ = lỗi / bị chặn. Giá trị màu khai báo một chỗ (`NOTICE_CLASS` ở `lib/status.ts`), không viết mã màu trong component. Chữ ≥ 4,5 : 1, đo trên server đang chạy (13,5 / 14,5 / 14,8 : 1; icon 6,3 / 4,9 / 5,9 : 1).
+- **Không:** gradient, màu tím / violet (trừ status Manager Rated và nền khối L1 ở drawer đánh giá), màu thứ tư ngoài 3 màu + Mực + màu trạng thái, viết mã hex trong component.
 
 ## 3. Chữ
 
@@ -106,6 +109,11 @@
   - Popover, menu xổ xuống: `shadow-md`.
   - Không dùng bóng to.
 - **Hộp lồng hộp:** tối đa 2 lớp, ví dụ thẻ chứa bảng.
+- **Bố cục thoáng trong drawer, thẻ, trang chi tiết** (CR-026, decision 0028 B1):
+  - Một dòng một nhóm thông tin: tên một dòng; mã và trọng số một dòng (có nhãn); chip một dòng; mô tả một dòng; từng con số tiến độ một dòng. Không nối thông tin khác loại bằng "·" (ví dụ "60% trong KRA · hiệu lực 36%"). "·" chỉ dùng trong một nhóm duy nhất, như mã và tên mức ("3B · Meets Expectations").
+  - Nhãn ở trên, giá trị ở dưới: nhãn chữ phụ 14 px, giá trị chữ chính 15 px (mục 3, "Nhãn khác giá trị").
+  - Mỗi khối một khung: viền `border`, bo `rounded-xl`, đệm trong 20 - 24 px. Giữa các khối 24 px, giữa các dòng trong khối 8 - 12 px.
+  - Luật "không xuống dòng khi còn chỗ" (CR-016) chỉ áp cho ô bảng, không áp cho drawer / thẻ.
 
 ## 5. Khung app (`AppShell.tsx`)
 
@@ -167,8 +175,9 @@
   - **Thanh cuộn ngang dính đáy màn hình** (0024 B5, `StickyScrollbar` trong `DataTable`): bảng rộng hơn khung thì thanh cuộn ngang luôn thấy ở đáy màn hình (không phải kéo trang xuống cuối bảng mới thấy); thanh riêng của khung ẩn đi; `ListPanel` dùng `overflow-clip` để thanh dính được.
   - **Dòng của chính mình** (menu 3, 0024 B5): chip "Của tôi" sau tên, dòng đứng đầu; không có cột "Quan hệ" (bộ lọc Quan hệ vẫn ở Bộ lọc).
   - **Status là `StatusBadge`** ở mọi nơi (bảng, thẻ, đầu trang chi tiết). Decision 0009 P3 (chấm không nền) bỏ theo decision 0013 B3.
-  - **Cột Thao tác** (cột cuối, tiêu đề ghi "Thao tác", CR-016 mục 1): công tắc Bật / Tắt nếu bản ghi có và người xem được bật / tắt (8.1, 8.4: chỉ Corporate HR; người chỉ xem thấy cột Status thay cho công tắc, CR-024) rồi một nút ⋮ (`RowActions`, 3 chấm dọc) mở menu chữ có icon:
+  - **Cột Thao tác** (cột cuối, tiêu đề ghi "Thao tác", CR-016 mục 1): công tắc Bật / Tắt nếu bản ghi có và người xem được bật / tắt (8.1, 8.4: chỉ Corporate HR; người chỉ xem thấy cột Status thay cho công tắc, CR-024) rồi một nút ⋮ (`RowActions`, 3 đánh giá dọc) mở menu chữ có icon:
     - "Xem chi tiết" đứng đầu nếu bản ghi có trang chi tiết;
+    - **mở chi tiết bằng 3 cách** (CR-025, decision 0027 B4): ⋮ → Xem chi tiết, bấm tên (link), **double-click vào dòng**. `DataTable` có `onOpen`: truyền đúng đích của "Xem chi tiết" (trang chi tiết hoặc drawer). Bỏ qua nếu bấm trên link, nút, ô nhập, ⋮, công tắc. Danh sách thẻ (`KpiCards`, `TemplateKpiCards`, `GoalKpiCards`) làm giống: `openOnDouble` (`lib/openRow.ts`); thẻ chưa có trang riêng thì mở cái "Xem" của nó (rubric);
     - các thao tác backend cho (`allowed_actions`), theo từ ngữ mục 11;
     - "Xóa" màu đỏ ở cuối, tách bằng vạch.
   - Bảng con trong tab của trang chi tiết (History, Template dùng KPI…) dùng cùng `DataTable`, không có khung tab status.
@@ -213,12 +222,20 @@
 | Form: kiểu ô bị khóa, placeholder của mã | `lib/field.ts` (`FIELD_DISABLED`, `CODE_PLACEHOLDER`) |
 | Nút ⋮ cuối dòng bảng, thẻ, đầu trang chi tiết | `components/ds/RowActions.tsx` |
 | Trường chỉ đọc của trang chi tiết (nhãn – giá trị) | `components/ds/FieldList.tsx` |
+| Thanh thông báo: icon, tiêu đề đậm, nội dung nhiều dòng, nút X (`tone` info / warning / danger; CR-026) | `components/NoticeBanner.tsx` (màu ở `NOTICE_CLASS`, `lib/status.ts`) |
+| Khung đóng / mở có chevron và `aria-expanded` (khung KRA, KPI ở drawer đánh giá; CR-026) | `components/ds/CollapseFrame.tsx` |
+| Cặp nhãn ở trên, giá trị ở dưới (CR-026) | `components/ds/Labeled.tsx` |
+| Chữ cắt sau 3 dòng, "Xem thêm / Thu gọn" chỉ khi chữ thật sự bị cắt (CR-026) | `components/ClampText.tsx` |
 | Vòng focus của nút tự làm | `lib/focus.ts` (`FOCUS_RING`) |
 | Đường dẫn | `components/Breadcrumb.tsx` |
 | Chuyển động | `lib/motion.ts` (`useEnter`) |
 | Bảng, nút, ô nhập, tab, hộp thoại (`dialog`), panel bên phải (`sheet`), công tắc (`switch`), menu xổ xuống, thông báo (`sonner`) | `components/ui/*` (shadcn) |
 | Ngày, tên viết tắt, tìm không dấu | `lib/format.ts` (`fmt`, `initials`, `fold`) |
 
+- **Thanh thông báo (`NoticeBanner`, CR-026, decision 0028 B7):**
+  - Màu theo nghĩa, như màu status: xanh dương = thông tin / nhắc hạn (thanh "Hạn đánh giá Mid-Year"); hổ phách = cảnh báo; đỏ = lỗi / bị chặn. Màu không là dấu hiệu duy nhất: luôn có icon và chữ.
+  - Có nút X (`aria-label="Đóng"`). Cách nhớ việc đã ẩn do màn hình quyết; ở Mid-Year nhớ theo người + goal sheet + đợt trong `localStorage` (bọc try / catch) và đầu màn có nút "Xem hạn" để hiện lại.
+  - Mới áp ở màn Mid-Year (menu 3, 5, 6). Các dải ghi chú ở màn khác chưa đổi, chờ mục "Dọn giao diện cuối" ở `docs/PROGRESS.md`.
 - **Bộ lọc, một kiểu cho cả hệ thống** (decision 0009 P2):
   - Thứ tự: bên trái là ô tìm → nút "Bộ lọc"; bên phải là nút chuyển cách xem (nếu có, như 7.1) → hành động chính (như "Tạo tài khoản" ở 8.3).
   - Mọi trường lọc nằm trong bảng của nút "Bộ lọc". Không bày ô chọn lọc ra ngoài.
@@ -286,7 +303,7 @@
   - Không: thẻ / dòng hiện dần khi cuộn, hiệu ứng tự lặp, parallax, nghiêng thẻ.
   - Chuyển động nối tiếp nhiều bước (ví dụ kéo thả thẻ ở Calibration Board, INC-8): dùng `gsap.timeline()`, ghi lý do vào CR.
 
-## 10. Checklist trước khi giao (người làm tự kiểm, reviewer chấm lại)
+## 10. Checklist trước khi giao (người làm tự kiểm, reviewer đánh giá lại)
 
 - [ ] Trang dùng `PageHeader` và một trong 4 khuôn ở mục 6; danh sách dùng `FilterBar`.
 - [ ] Không có mã màu, cỡ chữ lẻ, bóng hay bo góc ngoài thang trong component mới.
@@ -297,12 +314,14 @@
 - [ ] Mọi thứ bấm được có con trỏ tay và vòng focus khi dùng phím Tab; cao 40 px (ô, nút thường) hoặc 32 px (nút nhỏ); riêng chip lọc và nút chữ trong thanh lọc 28 px; không gì nhỏ hơn 24 x 24 px.
 - [ ] Có đủ 4 trạng thái: đang tải, trống, lỗi, xong.
 - [ ] Nhãn và giá trị nhìn ra ngay: nhãn xám đậm 400, giá trị đen (mục 3); ô bắt buộc có \*; ô nhiều dòng có bộ đếm; hàng lặp cùng lưới (mục 9, CR-014).
+- [ ] Drawer, thẻ, trang chi tiết: một dòng một nhóm thông tin, nhãn trên giá trị, mỗi khối một khung `rounded-xl border` đệm 20 - 24 px, không nối thông tin khác loại bằng "·" (mục 4, CR-026).
+- [ ] Thanh thông báo dùng `NoticeBanner`, màu theo nghĩa (mục 7), không viết mã màu trong component.
 - [ ] Form: mọi field của bản ghi là ô (mã, field hệ thống tính, field bị khóa là ô `disabled` có ghi chú); chọn một là `Select` / `Combobox`, chọn nhiều là `MultiSelect`; không còn `<select>` gốc hay hàng checkbox (mục 9, CR-010).
 - [ ] Bảng: mỗi ô một thông tin; cột đếm căn giữa; mã `font-mono`; mô tả trang tối đa một câu ngắn.
 - [ ] Ở khổ 1440 x 900: dòng đầu của bảng chính không thấp hơn 330 px (380 px nếu danh sách nằm trong tab của trang).
 - [ ] Ở cả 1440 x 900 và 1280 x 800 (laptop demo, menu mở rộng): trang không có thanh cuộn ngang (trừ org chart); khung bảng chỉ cuộn ngang khi cột không vừa, khi đó `#`, cột tên và cột Thao tác đứng yên, nút cuối dòng bấm được không cần cuộn (CR008_1 Q3, CR-016).
 - [ ] Bảng: thứ tự cột kết thúc bằng Tạo, Cập nhật, Status, Thao tác; giá trị ngắn và tiêu đề cột không xuống dòng khi còn chỗ (CR-016).
-- [ ] Không màu tím, không gradient, không hiện dần khi cuộn, không số liệu bịa.
+- [ ] Không màu tím (trừ Manager Rated), không gradient, không hiện dần khi cuộn, không số liệu bịa.
 - [ ] Đã chạy `design-critique` trên màn hình mới và sửa các điểm nó nêu, hoặc ghi lý do giữ.
 - [ ] Danh sách có cột và bộ lọc Tạo / Cập nhật; form có 4 ô người / thời gian chỉ đọc; trang chi tiết có ←, dòng meta, dòng Tạo / Cập nhật lần cuối; Mô tả / Ghi chú là `RichTextEditor` (CR-015).
 - [ ] Không thêm thư viện giao diện mới nếu chưa ghi lý do trong CR (Tiptap: CR-015 mục 4).
@@ -324,3 +343,21 @@
 | Tiêu đề cột cuối của bảng (công tắc, ⋮) | Thao tác | Bật (CR-016) |
 
 - Tên status giữ đúng docx (Draft, Active, Inactive, Published…). Lời báo lỗi của backend dùng cùng chữ.
+
+## 12. Màn đánh giá Mid-Year (CR-025, decision 0027)
+
+Áp cho menu 6, chi tiết menu 5 và tab Mid-Year của menu 3. Luật nghiệp vụ ở BR-16.5, 16.6, BR-47; làm theo mục 6 - 9 ở trên, thêm:
+
+- **Đầu khối:** thanh hạn `NoticeBanner` (xanh dương, ba dòng hạn, nút X; đã ẩn thì có nút "Xem hạn"; các dòng báo khác như chưa mở, đã đóng vẫn là dải chữ); cờ "Mid-Year chưa hoàn tất"; thanh bước "Tự đánh giá → L1 đánh giá → Hoàn tất" (`ReviewStepper`): bước xong có ✓ xanh lá và ngày Submit, bước đang chờ viền Rose kèm hạn để nhắc, bước cuối ghi ngày đóng; màu không là dấu hiệu duy nhất (luôn có chữ và dấu). Dưới đó một hàng: thanh "Đã đánh giá x / y KPI" của bên đang sửa (người chỉ xem không có), nút **Comment** kèm `CountBadge`, nút **Submit** (Rose, `ConfirmBox`).
+- **Hai tab:** "KPI" (kèm số KPI) và "Tổng kết".
+- **Tab KPI:** `DataTable` dòng KRA (KRA + mã dưới tên · Trọng số · Số KPI · Tự đánh giá x / y · L1 đánh giá x / y · Comment), mở ra bảng KPI (`paged={false}`): KPI (tên, mã · trọng số) · Target · Achievement (Emp.) · Achievement (Manager) · Tự đánh giá · L1 đánh giá (chip mức) · Comment (`CountBadge` bấm mở tab Comment) · Thao tác (⋮: Đánh giá hoặc Xem chi tiết, Comment). Tên KPI, double-click dòng và ⋮ mở drawer. Từ 3 KRA trở xuống mở sẵn hết. Không có cột Tiến độ hay thanh progress ở hai bảng (CR-026). Submit bị chặn (BR-19.1, DR-18): dòng KPI tô đỏ nhạt (`DataTable rowClass`) kèm chữ "Thiếu mức" / "Cần nhận xét".
+- **Drawer KPI** (`KpiDrawer`, rộng `sm:max-w-4xl` = 896 px, đệm thân `px-8 py-6`, trượt từ phải; CR-026): đầu = tên KPI + chip mã; hai tab "Đánh giá" (✓ xanh khi bên đang sửa đã đủ achievement, mức và nhận xét cần thiết) và "Comment" (kèm số). Thân tab Đánh giá, mỗi nhóm thông tin một dòng, nhãn trên giá trị:
+  - **Khung KRA** (`CollapseFrame`, mặc định đóng): đóng ghi "KRA" và tên KRA chữ phụ; mở ra: tên KRA; mã (`font-mono`) và "Trọng số KRA" dạng pill; mô tả KRA (`RichText` trong `ClampText`, trống thì không có dòng); "Số KPI".
+  - **Khung KPI** (mặc định mở): tên 17 px đậm; mã │ "Trọng số trong KRA" (pill) │ "Trọng số hiệu lực"; chip Cộng dồn / Automation / Manual; mô tả KPI (`ClampText`, 3 dòng, "Xem thêm" chỉ khi bị cắt); vạch ngăn; lưới Target | Achievement (Emp.) | Achievement (Manager), ô của bên đang sửa là ô nhập; khối Progress (nhãn "Progress" và ô đang tính theo; thanh to cao 12 px, số % bên phải, thanh đầy tối đa 100% còn số ghi đúng; dưới thanh mỗi ý một dòng "Tiến độ giữa năm", "Mốc giữa năm", "Cả năm", chữ từ backend); dòng "Rubric đánh giá" Default / Customized (như màn template) kèm nút "Xem" mở rubric; vạch ngăn; rồi hai khối nền nhạt trong khung KPI, mỗi khối bo `rounded-xl`, đệm 20 px: **Tự đánh giá** (nền `muted`) và **L1 đánh giá** (nền `violet-50`).
+  - **Mỗi khối đánh giá:** cột trái ~30% là tên khối và tình trạng ("Nháp" / "Đã Submit dd/mm/yyyy"); cột phải là pill mã mức + tên mức 16 px, mô tả mức ở dòng dưới, rồi "Nhận xét" và "Tài liệu" (nhãn trên giá trị, trống thì "—"). Bên đang sửa: cột phải là ô chọn mức (chỉ các mức đang bật); ngay dưới ô là "Mức gợi ý: 3B · Meets Expectations" (DR-18; dòng này được dùng "·" vì là một nhóm), rồi nhận xét `CountedTextarea` 1.000 và tài liệu. Màn nhỏ: hai cột xếp thành một cột. Nhân viên chưa thấy phần L1 thì khối L1 ghi "L1 chưa đánh giá" (Mid-Year, BR-36.7); Year-End ghi "Hiện sau khi công bố".
+  - Trạng thái đóng / mở của hai khung giữ nguyên khi bấm Trước / Sau; mở drawer lại thì về mặc định (KRA đóng, KPI mở).
+  - Chân drawer: **‹ Trước · KPI 2 / 10 · Sau ›** theo thứ tự bảng, Hủy và Lưu (chỉ Đóng khi không sửa được). Lưu gửi đúng một dòng KPI, toast "Đã lưu nháp {mã}". Trước / Sau khi có thay đổi chưa lưu: tự lưu rồi mới chuyển; lưu lỗi thì đứng lại. Đóng hoặc Hủy khi có thay đổi: `ConfirmBox` "Bỏ thay đổi chưa lưu?". Không có tag Individual KPI.
+- **Tab Tổng kết:** hai thẻ xếp dọc "Tự đánh giá · tên" và "L1 đánh giá · tên" (kèm "làm thay cho …"); bên sửa được có 5 `CountedTextarea` (lưới 2 cột từ `md`), tài liệu và nút Lưu; bên chỉ xem là cặp nhãn / giá trị ("—" khi trống); bên chưa được thấy là một dòng lý do. Dưới đó bảng "Kết quả Mid-Year" (KRA · Trọng số · dãy chip mức từng KPI của hai bên, rê chuột thấy mã và tên KPI) và dòng "Điểm tổng tính ở Year-End. Mid-Year chỉ để định hướng, không tính điểm."
+- **Comment kiểu mạng xã hội** (`CommentItem`, `CommentList`, `CommentThread`, `CommentComposer`, `CommentFiles`, `PickedFiles`, `ReactionBar`): avatar tròn 2 chữ cái, tên đậm, vai trò (+ "Làm thay cho …"), bong bóng xám (của mình `primary/5`), mọi thứ canh trái. Dưới bong bóng: "Cảm xúc" (mở 5 biểu tượng 👍 ❤️ 👏 😮 😢, có `aria-label`), "Trả lời", giờ. Góc bong bóng: tối đa 3 biểu tượng nhiều nhất + tổng, bấm xem ai thả gì. Cây tối đa 4 tầng (gốc + 3 tầng trả lời, CR-026): mỗi tầng thụt 40 px, avatar mọi tầng cùng cỡ 32 px; đường kẻ dọc 2 px màu `border` đi từ avatar câu cha xuống avatar câu con cuối, mỗi câu con có một nét cong nối vào avatar; câu trả lời một câu ở tầng 3 nằm ở tầng 3 và có dòng chữ phụ "trả lời {tên}" phía trên nội dung (không phải gắn tên); từ 4 câu trả lời thì thu gọn "Xem n câu trả lời", áp ở từng tầng; ô trả lời mở ngay dưới câu được trả lời, có dòng "Đang trả lời {tên} ×". Bong bóng đệm 12 - 16 px, giữa các comment cách 20 px; dòng 1 là tên (đậm) và vai trò, giờ ở mép phải; file ở dưới nội dung: ảnh thành lưới ảnh nhỏ cao tối đa 160 px (bấm mở ảnh to trong dialog), file khác là chip tải về. Ô viết dính đáy khung (avatar + ô tự giãn + nút "Ảnh" (JPG / PNG) + nút "Tệp" + Gửi, Ctrl / Cmd + Enter cũng gửi); file đã chọn hiện thành chip hoặc ảnh nhỏ có nút ×, kèm số đếm "2/5 file"; số file, dung lượng, loại file kiểm ngay ở giao diện, báo lý do như backend (BR-16.7). Cũ trên, mới dưới, mở ra cuộn xuống cuối. Comment đóng (BR-16.4): không có ô viết, nút Trả lời, nút Cảm xúc; ghi lý do của backend.
+- **Drawer "Comment"** (nút đầu trang, rộng `sm:max-w-3xl` = 768 px, CR-026): tiêu đề + tổng; bộ lọc `Select` Tất cả / Comment chung / từng KPI (mã · tên · số); mỗi comment gốc của KPI có chip mã KPI, bấm thì đóng drawer này và mở drawer KPI ở tab Comment; ô viết gửi vào KPI đang lọc, hoặc Comment chung (ghi "Gửi vào Comment chung") khi lọc Tất cả hoặc Chung.
+- **Từ ngữ:** "đánh giá", không "chấm" (decision 0027 B3); cột "Tự đánh giá", "L1 đánh giá", không "MY".

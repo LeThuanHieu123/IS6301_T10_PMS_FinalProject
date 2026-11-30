@@ -1,4 +1,5 @@
-"""Files on a KPI (BR-46; brief INC-06 AC-5). Mid-Year: each side has its own set per KPI.
+"""Files on a KPI (BR-46; brief INC-06 AC-5). Mid-Year: each side has its own set per KPI. Files of the Tổng kết tab
+(BR-47.2, CR-025) are the same with no KPI: kpi_code empty, a set of its own per side.
 
 - Employee (PM-42): add / remove while his self rating is still a draft and the window is open; L1 or the person acting
   (PM-43): while his rating is a draft (BR-46.1, BR-46.2). A file belongs to its side, so only that side removes it.
@@ -32,30 +33,32 @@ def of_sheet(db: Session, gs: GoalSheet) -> list[KpiAttachment]:
     return list(db.scalars(q))
 
 
-def upload(db: Session, actor: Actor, gs: GoalSheet, kpi_code: str, side: str, file_name: str, content_b64: str) -> KpiAttachment:
+def upload(db: Session, actor: Actor, gs: GoalSheet, kpi_code: str | None, side: str, file_name: str, content_b64: str) -> KpiAttachment:
     s = BY_NAME.get(side)
     if s is None:
         raise RuleError('VALIDATION', 'Bên tải file là Employee hoặc L1')
     actions.ensure(db, actor, s.file, gs, my_actions.relations(db, actor, gs))
-    if kpi_code not in {x.kpi_code for x in build.lines(db, gs)}:
+    kpi_code = kpi_code or None
+    if kpi_code is not None and kpi_code not in {x.kpi_code for x in build.lines(db, gs)}:
         raise RuleError('VALIDATION', f'{gs.goal_sheet_id} không có KPI {kpi_code}')
+    where, key = (kpi_code or 'Tổng kết'), (kpi_code or 'summary')
     name = (file_name or '').strip()[:200]
     ext = name.rsplit('.', 1)[-1].lower() if '.' in name else ''
     if ext not in TYPES:
-        raise RuleError('BR-46.3', f'{name or "File"}: chỉ nhận PDF, Word, Excel, PowerPoint, ảnh JPG / PNG', {kpi_code: 'Sai loại file'})
+        raise RuleError('BR-46.3', f'{name or "File"}: chỉ nhận PDF, Word, Excel, PowerPoint, ảnh JPG / PNG', {key: 'Sai loại file'})
     try:
         data = base64.b64decode(content_b64 or '', validate=True)
     except (binascii.Error, ValueError):
         raise RuleError('VALIDATION', 'Nội dung file không đọc được') from None
     if len(data) > MAX_BYTES:
-        raise RuleError('BR-46.3', f'{name}: file quá 5 MB', {kpi_code: 'File quá 5 MB'})
+        raise RuleError('BR-46.3', f'{name}: file quá 5 MB', {key: 'File quá 5 MB'})
     if not data:
-        raise RuleError('BR-46.3', f'{name}: file rỗng', {kpi_code: 'File rỗng'})
+        raise RuleError('BR-46.3', f'{name}: file rỗng', {key: 'File rỗng'})
     count = db.scalar(select(func.count()).select_from(KpiAttachment).where(
-        KpiAttachment.goal_sheet_id == gs.goal_sheet_id, KpiAttachment.kpi_code == kpi_code,
+        KpiAttachment.goal_sheet_id == gs.goal_sheet_id, KpiAttachment.kpi_code.is_(None) if kpi_code is None else KpiAttachment.kpi_code == kpi_code,
         KpiAttachment.phase == PHASE, KpiAttachment.side == side))
     if count >= MAX_FILES:
-        raise RuleError('BR-46.3', f'{kpi_code} đã có {MAX_FILES} file của bên {side}: xóa bớt rồi tải tiếp', {kpi_code: 'Đã đủ 5 file'})
+        raise RuleError('BR-46.3', f'{where} đã có {MAX_FILES} file của bên {side}: xóa bớt rồi tải tiếp', {key: 'Đã đủ 5 file'})
     row = KpiAttachment(goal_sheet_id=gs.goal_sheet_id, kpi_code=kpi_code, phase=PHASE, side=side, file_name=name,
                         file_type=TYPES[ext], file_size=len(data), uploaded_by=actor.emp_code, uploaded_at=clock.now(db),
                         content=data)

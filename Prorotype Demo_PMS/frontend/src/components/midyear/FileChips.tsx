@@ -6,12 +6,12 @@ import { downloadFile, removeFile, uploadFile, type FileOut, type MidYear, type 
 import { FOCUS_RING } from '@/lib/focus'
 import { Button } from '@/components/ui/button'
 
-type Props = { gsId: string; kpi: string; side: Side; files: FileOut[]; canAdd: boolean; onDone: (b: MidYear) => void }
+type Props = { gsId: string; kpi: string | null; side: Side; files: FileOut[]; canAdd: boolean; onDone: (b: MidYear) => void }
 
 const ACCEPT = '.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png'
 const size = (n: number) => (n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`)
 
-/** Files of one side on one KPI (BR-46): name chips (click = download), × while the side may still change them, and
+/** Files of one side on one KPI, or (kpi null) on the Tổng kết tab (BR-46, BR-47.2): name chips (click = download), × while the side may still change them, and
  *  "+ Tải file". Type, size and count limits are checked by the backend (BR-46.3), which answers with the reason. */
 export default function FileChips({ gsId, kpi, side, files, canAdd, onDone }: Props) {
   const input = useRef<HTMLInputElement>(null)
@@ -50,7 +50,7 @@ export default function FileChips({ gsId, kpi, side, files, canAdd, onDone }: Pr
       ))}
       {canAdd && (
         <>
-          <input ref={input} type="file" accept={ACCEPT} className="hidden" onChange={(e) => pick(e.target.files?.[0])} aria-label={`Tải file lên ${kpi}`} />
+          <input ref={input} type="file" accept={ACCEPT} className="hidden" onChange={(e) => pick(e.target.files?.[0])} aria-label={`Tải file lên ${kpi ?? 'Tổng kết'}`} />
           <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => input.current?.click()}>
             <Upload className="size-3.5" />Tải file
           </Button>

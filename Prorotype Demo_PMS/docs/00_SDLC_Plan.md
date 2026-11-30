@@ -12,7 +12,7 @@
 > **Bản 0.4 (10/11/2026):** nghiệp vụ theo docx / xlsx **v9.3** (Q-01 - Q-23 đã chốt, decision 0007); thư mục dự án chuyển sang `2. Đồ án cuối kỳ/Prorotype Demo_PMS`; luật tổ chức code (pages / components / data, một file một việc, ≤ 300 dòng); reviewer Opus chạy ở session riêng, phạm vi hẹp (mục 9); mỗi increment một session làm việc mới.
 
 > Ngày 08/11/2026. Người soạn: Claude (cùng BA lead Lê Thuận Hiếu). Nghiệp vụ nguồn: docx và xlsx **phiên bản 9.2** (build ngày 08/11/2026).
-> Bản 0.2 đã sửa theo 12 finding của reviewer khi soát bản 0.1. Bản 0.3 cập nhật theo câu trả lời của BA lead cho mục 13 (không dùng git, FastAPI, demo sau từng increment, hạn nộp và demo 16/11/2026) và quyết định về L1 chấm trễ (v9.2).
+> Bản 0.2 đã sửa theo 12 finding của reviewer khi soát bản 0.1. Bản 0.3 cập nhật theo câu trả lời của BA lead cho mục 13 (không dùng git, FastAPI, demo sau từng increment, hạn nộp và demo 16/11/2026) và quyết định về L1 đánh giá trễ (v9.2).
 > File này là "hiến pháp" của prototype. Mọi session làm prototype phải đọc file này và `CLAUDE.md` trước khi làm.
 
 ---
@@ -106,7 +106,7 @@ Các ô trong xlsx là chữ tự do, ví dụ ô "Status kế tiếp": "MY Self
 
 - **Bước 1, trích thô:** `tools/extract_raw.py` chép từng dòng của các sheet nghiệp vụ ra `spec/raw/*.json`. Mỗi dòng có ID (BR-xx, TS-xx, entity + status, entity + field, chức năng) và hash nội dung. Không diễn giải gì.
 - **Bước 2, chuẩn hóa bằng tay** (tui viết ở P1, reviewer duyệt ở G1). Các file `spec/*.yaml`:
-  - `business_rules.yaml`: mỗi BR tách thành **vế** (BR-44.1 chấm trễ tới hạn tối đa, BR-44.2 khóa quá hạn, BR-44.3 publish pool…). Mỗi vế có đúng **một** increment sở hữu.
+  - `business_rules.yaml`: mỗi BR tách thành **vế** (BR-44.1 đánh giá trễ tới hạn tối đa, BR-44.2 khóa quá hạn, BR-44.3 publish pool…). Mỗi vế có đúng **một** increment sở hữu.
   - `statuses.yaml`: bảng chuyển status dạng máy (từ, đến, sự kiện, ai / System, BR).
   - `permissions.yaml`: role × hành động × phạm vi dữ liệu, giá trị chuẩn (C, R, U, A, X, kèm scope).
   - `data_dictionary.yaml` cộng `field_map.yaml` (tên field phân tích sang tên cột DB, vì sheet ghi "Dev có thể đổi tên cột"; một dòng xlsx gộp nhiều field thì tách ra).
@@ -136,7 +136,7 @@ Các ô trong xlsx là chữ tự do, ví dụ ô "Status kế tiếp": "MY Self
 - **Ngày:**
   - ngày khóa 02/05/2026, ngày cuối còn áp lại 01/05;
   - hạn Submit lại 28/02 (áp ngày 10/02), 27/04 (áp ngày 20/04), 08/05 (áp ngày 01/05);
-  - gia hạn tự đánh giá tới 06/11; Mid-Year tự đóng 31/07; comment khóa 01/10; L1 chấm trễ tối đa 15/12.
+  - gia hạn tự đánh giá tới 06/11; Mid-Year tự đóng 31/07; comment khóa 01/10; L1 đánh giá trễ tối đa 15/12.
 - **Ranh giới:**
   - làm tròn 7.49 → 2B, 7.50 → 2A;
   - range 100% → 3A, 100.5% → 2B, 130% → 1A;
@@ -228,7 +228,7 @@ Các ô trong xlsx là chữ tự do, ví dụ ô "Status kế tiếp": "MY Self
   - 02/05: tự Rejected yêu cầu còn chờ, khóa đổi bản đang dùng (BR-39);
   - hết 31/07: tự đóng Mid-Year, gắn cờ (BR-43);
   - hết hạn gia hạn: khóa self rating, ghi 5B (BR-34);
-  - hết hạn chấm tối đa của L1 ghi ở Appraisal Policy (POL-2026: 15/12): khóa phần chấm của L1, chuyển YE Manager-Missing (BR-44);
+  - hết hạn đánh giá tối đa của L1 ghi ở Appraisal Policy (POL-2026: 15/12): khóa phần đánh giá của L1, chuyển YE Manager-Missing (BR-44);
   - nhắc hạn theo Notification Setting ở 8.4.
 
   Chạy lặp lại không đổi kết quả (idempotent). **Đồng hồ chỉ chạy tới;** muốn lùi thì dùng `reset-demo`, nạp lại dữ liệu rồi chạy tới ngày cần.
@@ -323,9 +323,9 @@ INC-9 Dashboard ◄── INC-8 Normalization ◄── INC-7 Year-End ◄──
 | **INC-3** | 2.1, 2.2 (Corporate HR) | KRA - KPI library (thuộc tính, khóa khi nằm trong template Published), template bản gốc (trọng số 2 tầng, rubric sinh tự động, sửa từng KPI / bulk, reset từng phần, Enable Rating), Publish / Revoke / version / xóa | BR-01 - BR-09, BR-38, BR-42 | TS-03, TS-04, TS-05, TS-06 (bản gốc), TS-19, TS-25, TS-29 |
 | **INC-4** | 2.2 (Campus HR) | Bản campus, status chung 7 giá trị, gửi duyệt / duyệt / từ chối / Withdraw / Withdrawn, version mới Theo / Giữ, tab Chờ duyệt, ngày khóa và tự từ chối | BR-10, BR-11, BR-39 (vế ngày khóa, tự từ chối), BR-40, BR-41 | TS-06 (bước campus), TS-07, TS-24 (bước revoke, Withdrawn, publish v2), TS-26, TS-27 (bước tự Rejected, chặn ở ngày khóa) |
 | **INC-5** | 3 | Apply, tự giao mục tiêu, ngoại lệ (trùng / thiếu template), nộp mục tiêu, áp lại trong cửa sổ điều chỉnh, Submit lại | BR-13, BR-14, BR-15, BR-32 (Automatically Assign Goal, Notify), BR-39 (vế áp lại) | TS-08, TS-27 (bước áp lại); TS-21 (bước khóa số ngày và ngày mở Mid-Year sau khi giao mục tiêu); TS-24 (bước xóa bị chặn vì đã có goal sheet được Submit) |
-| **INC-6** | 5, 6 (tab Mid-Year), 3 (HR mở goal sheet để comment) | Tự đánh giá, L1 chấm, comment chung và theo KPI (cả HR), khóa comment khi mở Year-End, tự đóng Mid-Year 31/07, backup làm thay ở Mid-Year | BR-16, BR-33 (vế Mid-Year không tính), BR-43, BR-45 (vế Mid-Year) | TS-09, TS-31.1 |
-| **INC-7a** | 6 (tab Year-End), 3 (gia hạn) | Phía nhân viên: self rating, ô Achievement (Emp.) Manual / Automation (mock), gợi ý mức, chọn khác mức gợi ý thì ghi nhận xét, tải tài liệu lên KPI, Submit, gia hạn và 5B | BR-17, BR-18 (vế nhân viên), BR-19, BR-34, BR-36 (vế self), BR-46 | TS-05 (bước chấm), TS-10 (bước Automation), TS-11, TS-18, TS-31.2, TS-34 |
-| **INC-7b** | 5 (tab Year-End), 3 (HR trao đổi với L1) | Phía L1: ô Achievement (Manager), L1 chấm và khóa, L1 chấm trễ và khóa ở hạn tối đa, trao đổi nội bộ L1 ↔ HR, backup resource làm thay, **engine tính điểm Year-End trước chuẩn hóa**, nút sinh dữ liệu cho người còn lại (CR-001) | BR-17, BR-18 (vế L1), BR-20, BR-21, BR-32 (Calculate), BR-33 (vế tính điểm), BR-36 (vế Year-End), BR-37, BR-44 (vế chấm trễ, khóa), BR-45 (vế Year-End) | TS-10 (bước L1), TS-12, TS-17, TS-28 (bước trước publish), TS-32 (bước L1), TS-33 (bước làm thay, biến thể) |
+| **INC-6** | 5, 6 (tab Mid-Year), 3 (HR mở goal sheet để comment) | Tự đánh giá, L1 đánh giá, comment chung và theo KPI (cả HR), khóa comment khi mở Year-End, tự đóng Mid-Year 31/07, backup làm thay ở Mid-Year | BR-16, BR-33 (vế Mid-Year không tính), BR-43, BR-45 (vế Mid-Year) | TS-09, TS-31.1 |
+| **INC-7a** | 6 (tab Year-End), 3 (gia hạn) | Phía nhân viên: self rating, ô Achievement (Emp.) Manual / Automation (mock), gợi ý mức, chọn khác mức gợi ý thì ghi nhận xét, tải tài liệu lên KPI, Submit, gia hạn và 5B | BR-17, BR-18 (vế nhân viên), BR-19, BR-34, BR-36 (vế self), BR-46 | TS-05 (bước đánh giá), TS-10 (bước Automation), TS-11, TS-18, TS-31.2, TS-34 |
+| **INC-7b** | 5 (tab Year-End), 3 (HR trao đổi với L1) | Phía L1: ô Achievement (Manager), L1 đánh giá và khóa, L1 đánh giá trễ và khóa ở hạn tối đa, trao đổi nội bộ L1 ↔ HR, backup resource làm thay, **engine tính điểm Year-End trước chuẩn hóa**, nút sinh dữ liệu cho người còn lại (CR-001) | BR-17, BR-18 (vế L1), BR-20, BR-21, BR-32 (Calculate), BR-33 (vế tính điểm), BR-36 (vế Year-End), BR-37, BR-44 (vế đánh giá trễ, khóa), BR-45 (vế Year-End) | TS-10 (bước L1), TS-12, TS-17, TS-28 (bước trước publish), TS-32 (bước L1), TS-33 (bước làm thay, biến thể) |
 | **INC-8** | 4 | Calibration Board, bell curve, mức gợi ý, Scale Up / No Change / Scale Down, Post Norm, publish theo pool, quyền xem trước publish | BR-19 (vế vào chuẩn hóa), BR-22 - BR-28, BR-32 (Re-Calculate), BR-36 (vế chuẩn hóa, publish), BR-37 (vế publish), BR-44 (vế pool, publish) | TS-13 - TS-15, TS-22, TS-28 (bước sau publish), TS-32 (bước publish) |
 | **INC-9** | 1 | Overview theo actor (đa role có 2 tab), D1 - D10, bộ lọc, xuất Excel, quy tắc xem theo giai đoạn | BR-36 (Bảng 3) | TS-20; TS-01, TS-02 chạy trọn ở P5 |
 
@@ -334,7 +334,7 @@ INC-9 Dashboard ◄── INC-8 Normalization ◄── INC-7 Year-End ◄──
   - **INC-7 chia 2 lát** vì đây là phần nặng backend nhất. Mỗi lát có test riêng và một lần bro xem demo. Reviewer vẫn như mục 9: một lượt trước code cho cả INC-7, một lượt sau code khi xong 7b; gate G4.7 đóng sau 7b. Vế BR và bước TS của từng lát chốt lại trong brief INC-07 sau khi có spec v9.5.
   - **Dữ liệu mẫu (CR-001):** mỗi increment nạp sẵn dữ liệu của xlsx cho màn hình của nó và ghi thành acceptance criteria trong brief. Chu kỳ 2025 (đã xong) nạp dần: mục tiêu ở INC-5, Mid-Year ở INC-6, Year-End ở INC-7, chuẩn hóa và publish ở INC-8. Chu kỳ 2026 có các mốc nạp sẵn (đã nộp mục tiêu ở INC-5, xong Mid-Year ở INC-6, đang mở Year-End ở INC-7). Mọi dữ liệu sinh ra đi qua lớp nghiệp vụ, không ghi thẳng điểm vào DB.
   - **Màn hình cũ phải đụng lại:** brief INC-05, INC-06, INC-08 ghi rõ màn hình của increment trước mà increment đó sửa thêm (ví dụ menu 3 nhận thêm nút gia hạn ở INC-7a).
-  - **INC-9:** menu 1 chỉ còn Overview; 10 trang báo cáo mở từ thẻ, biểu đồ và danh sách "Tất cả báo cáo" trong Overview. Các trang phải truy vết trong RTM: Overview của Corporate HR, Campus HR, L1 Manager, Employee; D1 Tiến độ chu kỳ; D2 Giao mục tiêu và ngoại lệ; D3 Template và phê duyệt; D4 Tự đánh giá Year-End và gia hạn; D5 Chênh lệch Self và L1; D6 Xu hướng chấm của L1; D7 Phân bố rating; D8 Phân tích KPI / KRA; D9 Kết quả và lịch sử cá nhân; D10 Tác động chuẩn hóa. D7 và D9 có dữ liệu của 2 chu kỳ 2025, 2026.
+  - **INC-9:** menu 1 chỉ còn Overview; 10 trang báo cáo mở từ thẻ, biểu đồ và danh sách "Tất cả báo cáo" trong Overview. Các trang phải truy vết trong RTM: Overview của Corporate HR, Campus HR, L1 Manager, Employee; D1 Tiến độ chu kỳ; D2 Giao mục tiêu và ngoại lệ; D3 Template và phê duyệt; D4 Tự đánh giá Year-End và gia hạn; D5 Chênh lệch Self và L1; D6 Xu hướng đánh giá của L1; D7 Phân bố rating; D8 Phân tích KPI / KRA; D9 Kết quả và lịch sử cá nhân; D10 Tác động chuẩn hóa. D7 và D9 có dữ liệu của 2 chu kỳ 2025, 2026.
   - **Acceptance criteria:** viết vào brief trước khi bắt đầu mỗi increment (Definition of Ready, mục 8); điểm nào chưa rõ thì hỏi bro trước.
 - **Chỉnh ở P1 (08 - 09/11/2026, sau reviewer G1):**
   - Engine tính điểm Year-End trước chuẩn hóa (BR-20, BR-21, BR-33) và TS-12, TS-17 chuyển từ INC-8 sang INC-7, vì BR-36 cho L1 và Campus HR xem điểm này ngay khi L1 Submit.
@@ -345,7 +345,7 @@ INC-9 Dashboard ◄── INC-8 Normalization ◄── INC-7 Year-End ◄──
   - TS nào cần dữ liệu của increment sau thì tách thành bước; bước chưa đủ dữ liệu giao cho increment sở hữu dữ liệu đó.
   - Không dựng giả trạng thái chỉ để qua gate.
   - Bảng tách đầy đủ chốt ở P1, reviewer kiểm ở G1.
-- **Các diễn giải nghiệp vụ v9.1** (mục 13, câu 8) bro đã duyệt ngày 08/11/2026; riêng L1 chấm trễ đổi theo quyết định mới, docx / xlsx sửa ở v9.2. INC-6, INC-7, INC-8 không còn điều kiện chờ.
+- **Các diễn giải nghiệp vụ v9.1** (mục 13, câu 8) bro đã duyệt ngày 08/11/2026; riêng L1 đánh giá trễ đổi theo quyết định mới, docx / xlsx sửa ở v9.2. INC-6, INC-7, INC-8 không còn điều kiện chờ.
 - **Vì sao Dashboard đi cuối:** mọi số liệu của D1 - D10 đến từ dữ liệu của INC-1 - INC-8. Làm sớm thì phải làm lại.
 - **Vì sao Organization đi đầu:** L1, phạm vi dữ liệu, pool và backup resource đều dựa vào org chart.
 
@@ -397,7 +397,7 @@ INC-9 Dashboard ◄── INC-8 Normalization ◄── INC-7 Year-End ◄──
   - Reviewer đã phân tích độc lập 4 điểm nghiệp vụ bro vừa chốt (27 finding, 5 câu hỏi) trước khi tui sửa v9.
   - Soát bản v9 (PASS có điều kiện, 10 finding Minor, đã sửa ở v9.1).
   - Soát plan 0.1 (PASS có điều kiện, 3 Major và 9 Minor / Nit, đã sửa ở bản 0.2).
-  - Phân tích độc lập quyết định L1 chấm trễ trước khi sửa v9.2, rồi soát lại sau khi sửa.
+  - Phân tích độc lập quyết định L1 đánh giá trễ trước khi sửa v9.2, rồi soát lại sau khi sửa.
 
 ---
 
@@ -452,7 +452,7 @@ Không có đường tắt "sửa code trước, tài liệu sau". Đây là ch�
 1. Tải Node và Postgres vào `D:\DevTools\_downloads` (bro cho phép từ đầu: "cứ tải về và setup những gì cần thiết"), kiểm SHA-256 của Node, giải nén vào `D:\DevTools`.
 2. Kiểm VC++ Redistributable: máy đã có bản 14.44.
 3. `initdb` vào `D:\DevTools\pgdata`; tạo user `pms_app` và 3 database `pms_proto`, `pms_review`, `pms_test`.
-4. Sửa docx / xlsx lên v9.2 theo quyết định L1 chấm trễ, reviewer soát trước và sau khi sửa.
+4. Sửa docx / xlsx lên v9.2 theo quyết định L1 đánh giá trễ, reviewer soát trước và sau khi sửa.
 
 **Còn lại để qua G0:**
 5. Tạo thư mục dự án, `CLAUDE.md`, `docs/PROGRESS.md`, `docs/CHANGELOG.md`, `docs/decisions/` cho các quyết định đã chốt tới v9.2.
@@ -488,16 +488,16 @@ Q-01 - Q-03 từ ngày 08/11; Q-04 - Q-13 do reviewer G1, Q-14 - Q-22 do reviewe
 
 | # | Câu hỏi | Đề xuất | Cần trước |
 |---|---|---|---|
-| Q-01 | Các mốc "từ ngày" trong bảng mốc có chặn thao tác không, hay chỉ là mốc kế hoạch: L1 chấm Mid-Year từ 21/06, L1 chấm Year-End từ 01/11, công bố từ 21/12 (TS-32 cho publish ngày 16/12)? | Chỉ là mốc kế hoạch. Hệ thống chỉ chặn / chuyển giai đoạn ở các ngày có trong BR hoặc Data_Dictionary: 01/06, 31/07, 01/10, hạn tự đánh giá, 15/12, ngày khóa 02/05, 01/12. | INC-6 |
+| Q-01 | Các mốc "từ ngày" trong bảng mốc có chặn thao tác không, hay chỉ là mốc kế hoạch: L1 đánh giá Mid-Year từ 21/06, L1 đánh giá Year-End từ 01/11, công bố từ 21/12 (TS-32 cho publish ngày 16/12)? | Chỉ là mốc kế hoạch. Hệ thống chỉ chặn / chuyển giai đoạn ở các ngày có trong BR hoặc Data_Dictionary: 01/06, 31/07, 01/10, hạn tự đánh giá, 15/12, ngày khóa 02/05, 01/12. | INC-6 |
 | Q-02 | Chọn khác mức hệ thống gợi ý thì nhận xét có bắt buộc không? Áp cho cả L1 và nhân viên (KPI Automation, docx mục 8 dòng 18). | Bắt buộc nhận xét khi chọn khác mức gợi ý. | INC-7 |
 | Q-03 | ~~"Lệch quá ±5%" tính thế nào~~: **đã rõ từ nguồn**. Sheet Normalization ghi dung sai 0.05 cùng đơn vị với tỷ lệ chuẩn, nên tính theo điểm phần trăm. | Đóng | - |
 | Q-04 | Sau publish, Employee thấy những gì? Role_Permission dòng 35 và Bảng 3 (dòng 4) cho Employee thấy "điểm Year-End trước chuẩn hóa" sau publish. Bảng 3 (dòng 8), docx 4.10, menu 6, D9 và BR-28 chỉ nói final rating, điểm self, điểm L1, nhận xét. | Employee thấy: final rating, điểm self và điểm L1 tổng, mức self / L1 từng KPI, nhận xét của L1. Không thấy điểm số lẻ trước chuẩn hóa và mức % chuẩn hóa. Sửa Role_Permission dòng 35, Bảng 3 dòng 4, docx 5.1.1 ở v9.3. | INC-8 |
 | Q-05 | Normalization Record sang Confirmed bằng sự kiện nào? Nguồn ghi "Satisfied? = Yes", mà theo nguyên tắc của bro, Yes / No ở BPMN là sự hài lòng, không phải nút. | Hệ thống tự đặt Confirmed khi Corporate HR publish pool; không có nút riêng. | INC-8 |
 | Q-06 | Ai đóng chu kỳ (Published → Closed), ở màn hình nào? Status_Catalog ghi Corporate HR đóng, nhưng Role_Permission dòng 13 và menu 8.2 chỉ cho Corporate HR xem. | Corporate HR bấm "Đóng chu kỳ" ở menu 8.2 sau khi pool đã publish. Bổ sung X cho Corporate HR vào Role_Permission dòng 13 và menu 8.2 ở v9.3. | INC-8 |
 | Q-07 | Goal sheet Exception (chưa có hoặc trùng template) có được giao sau 31/07 không? Nếu được thì nó kẹt ở Assigned, vì Mid-Year đã đóng. | Chỉ giao được tới hết ngày đóng Mid-Year (31/07). Sau đó giữ Exception, người đó không được đánh giá trong chu kỳ. | INC-5 |
-| Q-08 | Pool đã áp mức chuẩn hóa, sau đó L1 chấm trễ thêm người (BR-44) thì người mới có tự nhận mức của pool không? | Không tự áp. Người mới ở Pre-Normalized; Corporate HR áp lại mức (có lý do) rồi mới publish được. | INC-8 |
+| Q-08 | Pool đã áp mức chuẩn hóa, sau đó L1 đánh giá trễ thêm người (BR-44) thì người mới có tự nhận mức của pool không? | Không tự áp. Người mới ở Pre-Normalized; Corporate HR áp lại mức (có lý do) rồi mới publish được. | INC-8 |
 | Q-09 | "Notify Corp HR to start Normalization" chạy khi nào? Docx 4.10 ghi chạy ngay khi L1 nộp điểm; Status_Catalog và mốc norm_start gắn với 01/12. | Một lần ngày 01/12 (chu kỳ sang Normalization). L1 Submit trễ sau đó thì báo Corporate HR có người mới vào pool. Sửa câu ở docx 4.10 ở v9.3. | INC-2 |
-| Q-10 | (a) Mức đã tắt Enable Rating thì nhân viên cũng không chọn được khi tự chấm? (b) Mức gợi ý rơi đúng giữa hai bước 5% (ví dụ -7.5%) thì làm tròn thế nào? | (a) Có. (b) Làm tròn ra xa 0 (-7.5% thành -10%), cùng kiểu half-up của BR-21. | INC-7 / INC-8 |
+| Q-10 | (a) Mức đã tắt Enable Rating thì nhân viên cũng không chọn được khi tự đánh giá? (b) Mức gợi ý rơi đúng giữa hai bước 5% (ví dụ -7.5%) thì làm tròn thế nào? | (a) Có. (b) Làm tròn ra xa 0 (-7.5% thành -10%), cùng kiểu half-up của BR-21. | INC-7 / INC-8 |
 | Q-11 | Role_Permission dòng 6 cho Corporate HR C R U "hồ sơ nhân viên, department, designation", trong khi menu 7.2 ghi hồ sơ "import từ HRMS" và decision 0004 nói dữ liệu đến từ HRMS / onboarding. | C R U áp cho department và designation (menu 7.1, tab Designation). Hồ sơ nhân viên đến từ HRMS, PMS chỉ xem; prototype giả lập HRMS ở vùng Demo tools đã duyệt (không đặt nút import trong menu). | INC-1 |
 | Q-12 | Nhân viên nghỉ việc (HRMS chuyển Inactive) thì tài khoản tự khóa, hay chờ Corporate HR khóa ở 8.3? Status_Catalog ghi "bị khóa khi nhân viên nghỉ". | Tự khóa; Corporate HR vẫn khóa tay được ở 8.3. Nhờ vậy L1 đã nghỉ không thao tác song song với backup (BR-45). | INC-1 |
 | Q-13 | Mapping chức danh ↔ template lưu ở đâu, và "trùng template" xảy ra thế nào? Data_Dictionary có Designation.template_code (một template), sheet Template_Library có cột "Designation áp dụng", TS-08 ghi theo campus (C03, C05). | Lưu ở template bản gốc, áp toàn tập đoàn, do Corporate HR sửa ở menu 2.2. Trùng template xảy ra khi hai template Published cùng liệt kê một chức danh. Dữ liệu TS-08 dựng bằng scenario. | INC-3 |
@@ -513,7 +513,7 @@ Q-01 - Q-03 từ ngày 08/11; Q-04 - Q-13 do reviewer G1, Q-14 - Q-22 do reviewe
 | Q-18 | Tài khoản chưa có role nào (ví dụ trước khi giao mục tiêu) thấy gì? | Thấy 1.1 (trống, ghi "chưa có việc") và 7.1. | INC-5 |
 | Q-19 | Notification Setting (menu 8.4) chưa có danh mục mẫu trong xlsx. | Danh mục mẫu đã soạn ở `docs/design/05_Notification_Catalog_Draft.md` (18 loại, chỉ lấy từ BR, DR, system task, Data_Dictionary); bro duyệt hoặc sửa trước INC-2. | INC-2 |
 | Q-20 | Không có dữ liệu 2025 để so nhiều chu kỳ ở D7, D9. | Chỉ hiện 2026, ghi chú "chưa có dữ liệu chu kỳ trước"; không bịa dữ liệu 2025. | INC-9 |
-| Q-21 | Nhận xét của nhân viên khi tự chấm khác mức gợi ý (DR-18) lưu ở đâu, ai thấy? | Lưu ở Feedback với phase YE-SELF; L1, Campus HR, Corporate HR thấy khi nhân viên Submit. | INC-7 |
+| Q-21 | Nhận xét của nhân viên khi tự đánh giá khác mức gợi ý (DR-18) lưu ở đâu, ai thấy? | Lưu ở Feedback với phase YE-SELF; L1, Campus HR, Corporate HR thấy khi nhân viên Submit. | INC-7 |
 | Q-22 | KPI "càng thấp càng tốt" tính progress = target ÷ achievement (BR-17.1); achievement = 0 (ví dụ OPS-02 không có lỗi nào, FIN-01 chi phí 0) thì phép chia không xác định. | Gợi ý mức cao nhất đang bật của rubric; L1 vẫn chọn mức khác được (BR-18.3). | INC-7 |
 | Q-23 | Người có nhiều role (L1 + Employee, Campus HR + Employee) mở một màn hình dùng chung (menu 3, D1 - D10) thì thấy danh sách gộp hay tách theo role? Menu_Structure ghi menu 3 là "một màn hình". | Menu 3 là một danh sách gộp, có cột và bộ lọc "Quan hệ" (Của tôi / Direct report / Campus mình); nút hiện theo quan hệ với từng dòng. D1 - D10 lấy phạm vi rộng nhất của người đó. Overview vẫn 2 tab như docx. | INC-5 |
 

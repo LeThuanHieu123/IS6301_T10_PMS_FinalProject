@@ -110,7 +110,7 @@
 - `phase` dùng đúng giá trị của Data_Dictionary: MY, YE-L1, YE-HR.
 - Cột kỹ thuật `on_behalf_of`: backup làm thay cho L1 cũ (BR-45.2).
 - **Goal line:** 4 cột kỹ thuật `my_self_ach_edited`, `my_l1_ach_edited`, `ye_self_ach_edited`, `ye_l1_ach_edited` (một cờ cho từng ô achievement: bên nhân viên / L1, Mid-Year / Year-End) = Y khi người nhập đã tự sửa ô đó; đồng bộ giả lập không ghi đè ô đã sửa (BR-18.1, BR-18.2; `physical_overrides.yaml`; CR004_1 finding 1, CR004_2 finding 3).
-- Nhận xét của nhân viên khi tự chấm khác mức gợi ý (DR-18) cần thêm giá trị `YE-SELF`. Ai thấy và lúc nào: câu hỏi Q-21.
+- Nhận xét của nhân viên khi tự đánh giá khác mức gợi ý (DR-18) cần thêm giá trị `YE-SELF`. Ai thấy và lúc nào: câu hỏi Q-21.
 
 ## 5. Bất biến kiểm bằng test (từ P3, theo increment sở hữu)
 

@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import type { CycleRow } from '@/data/cycles'
 import { fmt } from '@/lib/format'
 import { FOCUS_RING } from '@/lib/focus'
@@ -12,6 +12,7 @@ type Props = { rows: CycleRow[]; resetKey: unknown; onClone: (c: CycleRow) => vo
 /** 8.2 list (CR-013 table): one row per campus cycle; Tạo, Cập nhật (CR-015 mục 3), Status, then "Thao tác" with ⋮
  *  (Xem chi tiết, Kích hoạt, Clone from allowed_actions; CR-016 mục 2). */
 export default function CycleTable({ rows, resetKey, onClone, onActivate }: Props) {
+  const navigate = useNavigate()
   const columns: Column<CycleRow>[] = [
     { key: 'name', header: 'Chu kỳ', cell: (c) => (
       <>
@@ -29,7 +30,7 @@ export default function CycleTable({ rows, resetKey, onClone, onActivate }: Prop
     ...(c.allowed_actions.includes('clone') ? [{ key: 'clone', label: 'Clone', onClick: () => onClone(c) }] : []),
   ]
   return (
-    <DataTable label="Danh sách chu kỳ" rows={rows} columns={columns} rowKey={(c) => String(c.id)} resetKey={resetKey}
+    <DataTable label="Danh sách chu kỳ" rows={rows} columns={columns} rowKey={(c) => String(c.id)} resetKey={resetKey} onOpen={(c) => navigate(`/config/cycle/${c.id}`)}
       actions={(c) => <RowActions label={`${c.cycle_code} ${c.org_code}`} detail={`/config/cycle/${c.id}`} actions={actions(c)} />} />
   )
 }

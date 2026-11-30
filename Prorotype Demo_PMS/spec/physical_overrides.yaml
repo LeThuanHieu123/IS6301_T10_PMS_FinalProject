@@ -6,7 +6,7 @@ types:
   - {columns: [goal_line.target, goal_line.ye_self_achievement, goal_line.ye_l1_achievement, goal_line.my_self_achievement, goal_line.my_l1_achievement, kpi.target, template_kpi_line.target, rubric_line.range_from, rubric_line.range_to, template_rubric_line.range_from, template_rubric_line.range_to, rating_scale.default_from, rating_scale.default_to], dd: "Decimal", physical: "Numeric(14,4)", reason: "Data_Dictionary không ghi độ chính xác"}
   - {columns: [goal_sheet.norm_pct], dd: "Decimal", physical: "Numeric(6,4)", reason: "-0.1500 … 0.1500"}
   - {columns: [appraisal_policy.updated_at], dd: "Text", physical: "timestamptz", reason: "ADR-10: thời điểm nghiệp vụ = ngày hệ thống + giờ thật"}
-  - {columns: [campus_request.requested_at, template.revoked_at, appraisal_cycle.policy_fixed_at, feedback.created_at], dd: "Datetime", physical: "timestamptz (ngày hệ thống + giờ thật)", reason: "ADR-10"}
+  - {columns: [campus_request.requested_at, template.revoked_at, appraisal_cycle.policy_fixed_at, feedback.created_at, goal_sheet.my_self_submitted_at, goal_sheet.my_l1_submitted_at, review_summary.saved_at, comment_reaction.reacted_at, comment_attachment.uploaded_at], dd: "Datetime", physical: "timestamptz (ngày hệ thống + giờ thật)", reason: "ADR-10"}
   - {columns: [kpi.description, appraisal_policy.description], dd: "Text(500)", physical: "Text", reason: "Mô tả giữ định dạng (đậm, nghiêng, gạch chân, danh sách): giới hạn 500 tính theo chữ người đọc thấy, không tính phần định dạng (app.core.rich_text). BA lead yêu cầu 20/11/2026 (decision 0015 B4, CR-015 mục 4)"}
 
 nullable:
@@ -30,8 +30,8 @@ extra_columns:
   - {table: goal_sheet, columns: [goal_due], reason: "Hạn nhắc nộp mục tiêu của từng goal sheet = max(hạn nộp của chu kỳ, ngày giao + goal_resubmit_days), không quá ngày đóng Mid-Year (BR-13.2; brief INC-05: dùng cho mọi lần giao)"}
   - {table: goal_sheet, columns: [revision], reason: "Số lần đổi của goal sheet: Submit / giao lại mang revision cũ (ví dụ goal sheet vừa được áp lại) thì bị chặn, người dùng tải lại (DR-05)"}
   - {table: goal_sheet, columns: [created_by, created_at, updated_by, updated_at], reason: "Như kra (decision 0015 B3): tạo = người có thao tác làm hệ thống giao (Campus HR bấm Apply, người tạo tài khoản ở 8.3), Hệ thống khi HRMS đưa người mới vào; cập nhật = người Submit, người giao lại thủ công, hoặc người làm bản đang dùng của campus đổi (Apply, duyệt yêu cầu) khi goal sheet được áp lại hoặc chỉ ghi bản mới (decision 0021 B2), Corporate HR xóa template khi goal sheet về Exception (decision 0021 B1), như publish / revoke ghi Corporate HR bấm ở bản campus (decision 0015 B3)"}
-  - {table: goal_sheet, columns: [my_self_submitted_at, my_l1_submitted_at], reason: "Thời điểm nhân viên / người chấm Submit Mid-Year (ADR-10): cột Tự đánh giá MY, L1 chấm MY của menu 5 và từ lúc nào người khác thấy phần đó (BR-36.7, brief INC-06)"}
   - {table: kpi_attachment, columns: [content], reason: "Nội dung file lưu trong DB của prototype (bytea, tối đa 5 MB mỗi file, BR-46.3); hệ thống thật dùng kho file riêng (brief INC-06)"}
+  - {table: comment_attachment, columns: [content], reason: "Nội dung file kèm comment lưu trong DB của prototype (bytea, tối đa 5 MB mỗi file, tối đa 5 file mỗi comment, BR-16.7); hệ thống thật dùng kho file riêng (brief INC-06)"}
   - {table: goal_line, columns: [kra_name, kpi_name, kra_order, kpi_order], reason: "Tên và thứ tự KRA / KPI chép từ bản đang dùng lúc giao (BR-39.1: goal sheet không đọc lại library)"}
   - {table: goal_line, columns: [rubric_viewed_at], reason: "Lúc chính nhân viên mở rubric của KPI: nút Submit chỉ bật khi mọi KPI đã có (BR-15.1); áp lại thì xóa ở KPI có thay đổi (decision 0020 B4)"}
   - {table: template, columns: [description], reason: "Mô tả của template, tối đa 1.500 chữ, có định dạng, không bắt buộc: BA lead yêu cầu 19/11/2026 (decision 0014 B4, CR-014 mục 3, form như UI mẫu; định dạng: decision 0015 B4); Data_Dictionary chưa có field này"}
@@ -78,6 +78,6 @@ list_fields:
   - {field: notification_setting.recipients, physical: "JSONB mảng tên role"}
 
 enum_values:
-  - {field: feedback.phase, dd: [MY, YE-L1, YE-HR], extra: [YE-SELF, MY-SELF, MY-L1], reason: "DR-18, DR-22 (Q-21 chốt 10/11/2026). MY-SELF, MY-L1: nhận xét khi chọn khác mức gợi ý ở Mid-Year, nhân viên và L1 (DR-18: Mid-Year làm giống Year-End; brief INC-06; chữ thường, decision 0026 B3)"}
+  - {field: feedback.phase, dd: [MY, MY-SELF, MY-L1, YE-L1, YE-HR], extra: [YE-SELF], reason: "DR-18, DR-22 (Q-21 chốt 10/11/2026). YE-SELF: nhận xét của nhân viên khi chọn khác mức gợi ý ở Year-End. MY-SELF, MY-L1 (nhận xét Mid-Year) đã vào Data_Dictionary bản 22 (CR-025 mục D)"}
 
 extra_tables: [role, user_account_role, user_account_campus, appraisal_policy_campus, template_designation, normalization_level, normalization_setting, template_version, campus_snapshot, appraisal_policy_version, notification, audit_log, system_clock, job_run, hrms_change, achievement_feed]

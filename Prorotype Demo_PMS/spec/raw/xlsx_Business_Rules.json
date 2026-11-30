@@ -130,10 +130,10 @@
    "BR-09",
    "SP1, SP2",
    "Rule",
-   "Tắt \"Enable Rating\" một mức: L1 (khi chấm) và nhân viên (khi tự chấm) không chọn được mức đó; range của nó gộp vào mức kế dưới đang bật.",
+   "Tắt \"Enable Rating\" một mức: L1 (khi đánh giá) và nhân viên (khi tự đánh giá) không chọn được mức đó; range của nó gộp vào mức kế dưới đang bật.",
    "TPL-AST tắt 1A: từ 110% trở lên đều là 1B."
   ],
-  "hash": "e209b2ee754fcc2a"
+  "hash": "677b45ab27863986"
  },
  {
   "row": 14,
@@ -178,10 +178,10 @@
    "BR-13",
    "SP3",
    "Automation",
-   "Hệ thống tự giao mục tiêu theo designation cho nhân viên Active có pms_eligible = Y và có tài khoản: lần đầu khi chu kỳ giao mục tiêu (SP3); sau đó, mỗi khi HRMS đưa hồ sơ người mới vào PMS, tới hết ngày đóng Mid-Year (31/07). Người vào giữa chu kỳ nhận bản đang dùng của campus lúc giao (BR-39), xem và Submit mục tiêu được tới hết 31/07 (hạn để hệ thống nhắc = max(hạn nộp mục tiêu, ngày giao + goal_resubmit_days), không quá 31/07), rồi được đánh giá Year-End như mọi người và vào calibration pool của campus, vì Mid-Year không tính điểm (BR-33). Target của KPI không chia theo số tháng làm việc: người vào giữa năm dùng target cả năm như mọi người; L1 cân nhắc thời gian làm việc khi chọn mức (chọn khác mức gợi ý thì ghi nhận xét, BR-18). Người được HRMS đưa vào sau 31/07 không có goal sheet của chu kỳ, không được rating, bắt đầu từ chu kỳ sau; nếu là L1 thì vẫn chấm cho direct report (BR-29). Người nghỉ việc (HRMS chuyển Inactive) trước khi pool publish: goal sheet giữ status lúc nghỉ, không vào chuẩn hóa (đang ở trong pool thì ra khỏi pool, mức gợi ý tính lại), không có final rating của chu kỳ; nghỉ sau publish thì giữ kết quả đã công bố.",
-   "Giáo viên vào C03 ngày 15/06/2026: có goal sheet 2026, hạn nhắc nộp mục tiêu 22/06, Year-End chấm như mọi người. Coordinator mới của C02 vào tháng 11/2026 (TS-33): không có goal sheet 2026. TS-35."
+   "Hệ thống tự giao mục tiêu theo designation cho nhân viên Active có pms_eligible = Y và có tài khoản: lần đầu khi chu kỳ giao mục tiêu (SP3); sau đó, mỗi khi HRMS đưa hồ sơ người mới vào PMS, tới hết ngày đóng Mid-Year (31/07). Người vào giữa chu kỳ nhận bản đang dùng của campus lúc giao (BR-39), xem và Submit mục tiêu được tới hết 31/07 (hạn để hệ thống nhắc = max(hạn nộp mục tiêu, ngày giao + goal_resubmit_days), không quá 31/07), rồi được đánh giá Year-End như mọi người và vào calibration pool của campus, vì Mid-Year không tính điểm (BR-33). Target của KPI không chia theo số tháng làm việc: người vào giữa năm dùng target cả năm như mọi người; L1 cân nhắc thời gian làm việc khi chọn mức (chọn khác mức gợi ý thì ghi nhận xét, BR-18). Người được HRMS đưa vào sau 31/07 không có goal sheet của chu kỳ, không được rating, bắt đầu từ chu kỳ sau; nếu là L1 thì vẫn đánh giá cho direct report (BR-29). Người nghỉ việc (HRMS chuyển Inactive) trước khi pool publish: goal sheet giữ status lúc nghỉ, không vào chuẩn hóa (đang ở trong pool thì ra khỏi pool, mức gợi ý tính lại), không có final rating của chu kỳ; nghỉ sau publish thì giữ kết quả đã công bố.",
+   "Giáo viên vào C03 ngày 15/06/2026: có goal sheet 2026, hạn nhắc nộp mục tiêu 22/06, Year-End đánh giá như mọi người. Coordinator mới của C02 vào tháng 11/2026 (TS-33): không có goal sheet 2026. TS-35."
   ],
-  "hash": "73a480258f18512e"
+  "hash": "5021695bb1a067f0"
  },
  {
   "row": 18,
@@ -213,10 +213,10 @@
    "BR-16",
    "SP5, SP6",
    "Rule",
-   "Mid-Year: trao đổi là tính năng comment trên goal sheet, gồm comment chung cho cả goal sheet và comment trên từng KPI. Employee, L1 và Campus HR / Corporate HR (theo phạm vi dữ liệu) đều xem và viết được, không giới hạn số lượt. Không có nút Yes / No hay nút chốt: gateway \"Feedback / Respond?\" trong BPMN chỉ thể hiện con người đã hài lòng hay chưa. Comment không làm đổi status; có comment mới thì hệ thống báo những người còn lại. Comment mở từ khi chu kỳ vào Mid-Year (01/06/2026) và hệ thống khóa khi chu kỳ mở Year-End (01/10/2026): từ đó chỉ xem.",
-   "EMP-039 (Phan Trọng Nghĩa): L1 comment ở ACA-01, nhân viên trả lời, Campus HR C02 comment chung; từ 01/10/2026 không viết thêm được."
+   "Mid-Year: trao đổi là tính năng comment trên goal sheet, gồm comment chung cho cả goal sheet và comment trên từng KPI. Employee, L1 và Campus HR / Corporate HR (theo phạm vi dữ liệu) đều xem và viết được, không giới hạn số lượt. Không có nút Yes / No hay nút chốt: gateway \"Feedback / Respond?\" trong BPMN chỉ thể hiện con người đã hài lòng hay chưa. Comment không làm đổi status; có comment mới thì hệ thống báo những người còn lại. Comment mở từ khi chu kỳ vào Mid-Year (01/06/2026) và hệ thống khóa khi chu kỳ mở Year-End (01/10/2026): từ đó chỉ xem. Trả lời nhiều tầng: mỗi comment (chung hoặc trên KPI) và mỗi câu trả lời có nút Trả lời; dưới comment gốc có tối đa 3 tầng trả lời. Trả lời một câu ở tầng 3 thì câu mới nằm ở tầng 3 (cùng câu cha với câu được trả lời) và ghi \"trả lời <tên người được trả lời>\"; đây không phải gắn tên, không gửi thông báo riêng. Câu trả lời cùng KPI với comment gốc và theo đúng luật của comment: chữ thường, tối đa 1.000 chữ, không sửa / xóa, mở / đóng theo cùng ngày, báo người liên quan như comment mới (người trả lời được tính là đã comment trên goal sheet đó) và tính vào số comment. File trên comment: comment và câu trả lời kèm được file theo BR-46: tối đa 5 file mỗi comment, mỗi file tối đa 5 MB, loại PDF, Word, Excel, PowerPoint, ảnh JPG / PNG; file sai loại, quá dung lượng hoặc quá số lượng bị chặn kèm lý do và comment không được lưu. Comment phải có chữ hoặc ít nhất 1 file. File gửi cùng comment, sau khi gửi không thêm / xóa. Ai xem được comment thì xem và tải được file của comment đó; ảnh hiện ảnh nhỏ ngay trong comment. File của comment không tính vào số file của KPI (BR-46). Cảm xúc: ai viết được comment trên goal sheet đó thì thả được một trong 5 cảm xúc (Thích, Yêu thích, Hoan hô, Wow, Buồn) trên comment hoặc câu trả lời, kể cả của mình; mỗi người một cảm xúc trên mỗi comment (bấm lại đúng loại đang chọn thì bỏ, chọn loại khác thì đổi); cảm xúc khóa từ 01/10/2026 như comment, không gửi thông báo, không đổi status, không đổi số lần lưu của goal sheet, không tính vào số comment.",
+   "EMP-039 (Phan Trọng Nghĩa): L1 comment ở ACA-01, nhân viên trả lời, Campus HR C02 comment chung; từ 01/10/2026 không viết thêm được. Nhân viên EMP-039 (Phan Trọng Nghĩa) bấm Trả lời comment của L1 ở ACA-01 (tầng 1), L1 trả lời tiếp (tầng 2), nhân viên trả lời tiếp (tầng 3), L1 trả lời câu tầng 3: câu mới vẫn ở tầng 3 và ghi \"trả lời EMP-039 (Phan Trọng Nghĩa)\". L1 gửi comment kèm 1 ảnh PNG và 1 file PDF; thử file thứ 6 thì bị chặn kèm lý do, comment không được lưu. Campus HR C02 thả Thích rồi đổi sang Hoan hô: chỉ còn Hoan hô."
   ],
-  "hash": "84921f06ee7dd2cf"
+  "hash": "e59b187d0b601657"
  },
  {
   "row": 21,
@@ -225,10 +225,10 @@
    "BR-17",
    "SP5 - SP7",
    "Calculation",
-   "Mỗi KPI có hai ô achievement: Achievement (Emp.) do nhân viên nhập khi tự đánh giá (menu 6) và Achievement (Manager) do L1 nhập khi chấm (menu 5); Mid-Year và Year-End lưu riêng. Progress của từng ô: Percentage = achievement ÷ target × 100 (KPI càng thấp càng tốt: target ÷ achievement × 100; achievement = 0 thì gợi ý mức cao nhất đang bật của rubric); Number = achievement. Mỗi KPI có một target cho cả năm, dùng chung cho Mid-Year và Year-End. Ở Mid-Year, KPI có cumulative = Y (cộng dồn trong năm) so với mốc giữa năm = 50% target: progress = achievement ÷ (target × 50%) × 100 (KPI càng thấp càng tốt: (target × 50%) ÷ achievement × 100); màn hình ghi \"Tiến độ giữa năm\", kèm số so với cả năm và nhãn \"Đạt mốc giữa năm\" (progress từ 100% trở lên) hoặc \"Chưa đạt mốc giữa năm\". KPI không cộng dồn và mọi KPI ở Year-End so với target cả năm. Hệ thống so progress với achievement range để gợi ý mức cho từng bên. Achievement chỉ để gợi ý mức: điểm tính từ mức hai bên chọn (BR-20). Thanh progress trên màn hình tính theo ô của L1 khi người xem thấy được số đó (BR-36), còn không thì theo ô của nhân viên.",
+   "Mỗi KPI có hai ô achievement: Achievement (Emp.) do nhân viên nhập khi tự đánh giá (menu 6) và Achievement (Manager) do L1 nhập khi đánh giá (menu 5); Mid-Year và Year-End lưu riêng. Progress của từng ô: Percentage = achievement ÷ target × 100 (KPI càng thấp càng tốt: target ÷ achievement × 100; achievement = 0 thì gợi ý mức cao nhất đang bật của rubric); Number = achievement. Mỗi KPI có một target cho cả năm, dùng chung cho Mid-Year và Year-End. Ở Mid-Year, KPI có cumulative = Y (cộng dồn trong năm) so với mốc giữa năm = 50% target: progress = achievement ÷ (target × 50%) × 100 (KPI càng thấp càng tốt: (target × 50%) ÷ achievement × 100); màn hình ghi \"Tiến độ giữa năm\", kèm số so với cả năm và nhãn \"Đạt mốc giữa năm\" (progress từ 100% trở lên) hoặc \"Chưa đạt mốc giữa năm\". KPI không cộng dồn và mọi KPI ở Year-End so với target cả năm. Hệ thống so progress với achievement range để gợi ý mức cho từng bên. Achievement chỉ để gợi ý mức: điểm tính từ mức hai bên chọn (BR-20). Thanh progress trên màn hình tính theo ô của L1 khi người xem thấy được số đó (BR-36), còn không thì theo ô của nhân viên.",
    "7 tiết ÷ 8 tiết = 87.5%. ACA-01 của Cao Minh Quân: nhân viên nhập 93 (116.25%, gợi ý 1B); L1 sửa thành 86 (107.50%, gợi ý 2A). Mid-Year COM-03 (cộng dồn): 15 giờ ÷ (30 × 50%) = 100%, gợi ý 3A, nhãn \"Đạt mốc giữa năm\"."
   ],
-  "hash": "68e3c4f0bcfca860"
+  "hash": "30496badc19853e3"
  },
  {
   "row": 22,
@@ -249,9 +249,9 @@
    "BR-19",
    "SP7",
    "Validation",
-   "Nhân viên phải tự chấm đủ mọi KPI có trọng số hiệu lực > 0 mới Submit self rating; L1 cũng phải chấm đủ mới Submit. Chỉ người đã được L1 chấm xong (và self đã Submit hoặc đã bị tính 5B) mới vào bước chuẩn hóa; quá hạn chấm tối đa mà L1 chưa Submit thì không vào chuẩn hóa (BR-44)."
+   "Nhân viên phải tự đánh giá đủ mọi KPI có trọng số hiệu lực > 0 mới Submit self rating; L1 cũng phải đánh giá đủ mới Submit. Chỉ người đã được L1 đánh giá xong (và self đã Submit hoặc đã bị tính 5B) mới vào bước chuẩn hóa; quá hạn đánh giá tối đa mà L1 chưa Submit thì không vào chuẩn hóa (BR-44)."
   ],
-  "hash": "0c1f7a2141d63267"
+  "hash": "f40f28df2bd220a2"
  },
  {
   "row": 24,
@@ -426,10 +426,10 @@
    "BR-34",
    "SP7",
    "Exception",
-   "Hạn tự đánh giá Year-End là 31/10. Campus HR được gia hạn cho từng người tối đa self_ext_max_days ngày làm việc của Appraisal Policy (POL-2026: 5 ngày, muộn nhất 06/11/2026), bắt buộc ghi lý do; chỉ gia hạn được khi hạn hiện tại chưa qua; gia hạn nhiều lần được nếu tổng không quá số ngày tối đa; ngày làm việc = thứ Hai tới thứ Sáu, chưa tính ngày lễ. Với goal sheet của Campus HR (kể cả Campus HR khác cùng campus) thì Corporate HR gia hạn (Campus HR chỉ có quyền Employee với goal sheet của mình). Hết hạn gia hạn mà chưa Submit (kể cả đã lưu nháp) thì hệ thống khóa, ghi 5B (1 điểm) cho phần self ở mọi KPI và gắn cờ \"Thiếu self-rating\"; L1 vẫn chấm bình thường.",
+   "Hạn tự đánh giá Year-End là 31/10. Campus HR được gia hạn cho từng người tối đa self_ext_max_days ngày làm việc của Appraisal Policy (POL-2026: 5 ngày, muộn nhất 06/11/2026), bắt buộc ghi lý do; chỉ gia hạn được khi hạn hiện tại chưa qua; gia hạn nhiều lần được nếu tổng không quá số ngày tối đa; ngày làm việc = thứ Hai tới thứ Sáu, chưa tính ngày lễ. Với goal sheet của Campus HR (kể cả Campus HR khác cùng campus) thì Corporate HR gia hạn (Campus HR chỉ có quyền Employee với goal sheet của mình). Hết hạn gia hạn mà chưa Submit (kể cả đã lưu nháp) thì hệ thống khóa, ghi 5B (1 điểm) cho phần self ở mọi KPI và gắn cờ \"Thiếu self-rating\"; L1 vẫn đánh giá bình thường.",
    "Cao Minh Quân nếu thiếu self: 0.3 × 1 + 0.7 × 7.62 = 5.634 → 3A (thay vì 2A)."
   ],
-  "hash": "209b09ae5a86c028"
+  "hash": "49c19c5bc1fff921"
  },
  {
   "row": 39,
@@ -438,10 +438,10 @@
    "BR-35",
    "SP2 - SP4, SP7, SP8",
    "Configuration",
-   "Appraisal Policy (menu 8.1) giữ tỷ lệ Self : L1, số ngày làm việc gia hạn tự đánh giá tối đa, hạn chấm tối đa của L1 ở Year-End, số ngày khóa điều chỉnh mục tiêu trước Mid-Year và số ngày Submit lại. Chỉ Corporate HR tạo / sửa / clone / bật tắt; Campus HR chỉ xem policy Active hoặc đã chốt vào chu kỳ của campus mình, không có request sửa hay luồng duyệt. Status chỉ Active / Inactive (toggle); tạo mới, clone luôn Inactive. Mỗi policy có năm đánh giá và campus áp dụng; một campus chỉ thuộc một policy Active trong cùng năm (bật hoặc lưu mà trùng thì bị chặn). Mã policy do hệ thống sinh (POL-<năm>, năm đã có thì POL-<năm>-02); năm đặt một lần lúc tạo, muốn năm khác thì clone. Kiểm tra khi lưu: tỷ lệ self là số nguyên 0 - 100; số ngày gia hạn không âm; hạn chấm tối đa của L1 bắt buộc; số ngày khóa và số ngày Submit lại ít nhất 1, số ngày Submit lại nhỏ hơn số ngày khóa. Chu kỳ chốt mã policy lúc kích hoạt (Draft → Active); chưa có policy Active cho campus + năm thì không kích hoạt được. Clone chu kỳ không chép policy. Ngày mở Mid-Year của chu kỳ chỉ sửa được trước khi chu kỳ bắt đầu giao mục tiêu. Khóa theo giai đoạn của chu kỳ đã chốt: campus đã chốt khóa ngay; số ngày khóa và số ngày Submit lại khóa khi chu kỳ bắt đầu giao mục tiêu; tỷ lệ, số ngày gia hạn và hạn chấm tối đa của L1 khóa khi chu kỳ sang Year-End; tên, mô tả luôn sửa được. Không tắt được khi còn chu kỳ chưa Closed đã chốt; không xóa được policy đã chốt vào chu kỳ. Mỗi lần lưu tạo một version, bắt buộc lý do.",
-   "CYC-2026 của C01 clone từ CYC-2025 nhưng chốt POL-2026 (30 : 70) lúc kích hoạt 02/01/2026, không dùng POL-2025 (20 : 80). Từ khi giao mục tiêu (tháng 1) số ngày khóa 30 và Submit lại 7 không sửa được; từ 01/10/2026 tỷ lệ, số ngày gia hạn và hạn chấm tối đa của L1 không sửa được."
+   "Appraisal Policy (menu 8.1) giữ tỷ lệ Self : L1, số ngày làm việc gia hạn tự đánh giá tối đa, hạn đánh giá tối đa của L1 ở Year-End, số ngày khóa điều chỉnh mục tiêu trước Mid-Year và số ngày Submit lại. Chỉ Corporate HR tạo / sửa / clone / bật tắt; Campus HR chỉ xem policy Active hoặc đã chốt vào chu kỳ của campus mình, không có request sửa hay luồng duyệt. Status chỉ Active / Inactive (toggle); tạo mới, clone luôn Inactive. Mỗi policy có năm đánh giá và campus áp dụng; một campus chỉ thuộc một policy Active trong cùng năm (bật hoặc lưu mà trùng thì bị chặn). Mã policy do hệ thống sinh (POL-<năm>, năm đã có thì POL-<năm>-02); năm đặt một lần lúc tạo, muốn năm khác thì clone. Kiểm tra khi lưu: tỷ lệ self là số nguyên 0 - 100; số ngày gia hạn không âm; hạn đánh giá tối đa của L1 bắt buộc; số ngày khóa và số ngày Submit lại ít nhất 1, số ngày Submit lại nhỏ hơn số ngày khóa. Chu kỳ chốt mã policy lúc kích hoạt (Draft → Active); chưa có policy Active cho campus + năm thì không kích hoạt được. Clone chu kỳ không chép policy. Ngày mở Mid-Year của chu kỳ chỉ sửa được trước khi chu kỳ bắt đầu giao mục tiêu. Khóa theo giai đoạn của chu kỳ đã chốt: campus đã chốt khóa ngay; số ngày khóa và số ngày Submit lại khóa khi chu kỳ bắt đầu giao mục tiêu; tỷ lệ, số ngày gia hạn và hạn đánh giá tối đa của L1 khóa khi chu kỳ sang Year-End; tên, mô tả luôn sửa được. Không tắt được khi còn chu kỳ chưa Closed đã chốt; không xóa được policy đã chốt vào chu kỳ. Mỗi lần lưu tạo một version, bắt buộc lý do.",
+   "CYC-2026 của C01 clone từ CYC-2025 nhưng chốt POL-2026 (30 : 70) lúc kích hoạt 02/01/2026, không dùng POL-2025 (20 : 80). Từ khi giao mục tiêu (tháng 1) số ngày khóa 30 và Submit lại 7 không sửa được; từ 01/10/2026 tỷ lệ, số ngày gia hạn và hạn đánh giá tối đa của L1 không sửa được."
   ],
-  "hash": "1a67ffdde630ee42"
+  "hash": "4914aec5aa6d3128"
  },
  {
   "row": 40,
@@ -450,10 +450,10 @@
    "BR-36",
    "SP7, SP8",
    "Authorization",
-   "Trước khi Corporate HR publish: Employee không thấy mức L1, điểm L1, điểm Year-End và final rating (self rating của mình luôn xem được). Campus HR (campus mình) và L1 (direct report) xem được L1 rating đã Submit và điểm Year-End trước chuẩn hóa bất cứ lúc nào; L1 rating chưa Submit chỉ người đang chấm thấy (L1, hoặc backup resource / L1 mới làm thay, BR-45). Dữ liệu chuẩn hóa (mức % pool / người, mức gợi ý, Post Norm, phân bố sau chuẩn hóa) chỉ Corporate HR thấy. Nhận xét của L1 ở Year-End: Campus HR, Corporate HR thấy khi L1 Submit; Employee thấy sau publish. L1 rating khóa từ lúc Submit (BR-37). Ô Achievement (Manager) đi theo L1 rating: màn hình của nhân viên luôn có cả hai ô achievement, ô của L1 chỉ hiện số khi nhân viên được thấy rating của L1 (Year-End: sau publish; Mid-Year: khi L1 Submit), trước đó ô ghi \"Hiện sau khi công bố\". Sau publish, Employee thấy final rating, điểm self tổng, điểm L1 tổng, mức self / L1 từng KPI và nhận xét của L1; không thấy điểm Year-End số lẻ trước chuẩn hóa và mức % chuẩn hóa; khi final rating khác mức tính từ điểm self tổng và điểm L1 tổng theo tỷ lệ của policy thì màn hình ghi chú \"đã điều chỉnh khi chuẩn hóa\". Goal sheet của Campus HR: Campus HR mở goal sheet của chính mình thì chỉ có quyền Employee; goal sheet của Campus HR khác (kể cả cùng campus) thì Campus HR không xem (mục tiêu, tự đánh giá, rating, điểm, nhận xét, tài liệu), không comment, không trao đổi với L1. Mọi việc HR trên goal sheet của Campus HR do Corporate HR làm; việc chạy chung cho cả campus theo template (Apply, giao tự động, áp lại trong cửa sổ điều chỉnh) vẫn gồm các goal sheet này. Áp cho Dashboard (số liệu của Campus HR không tính goal sheet của Campus HR) và mọi màn hình.",
+   "Trước khi Corporate HR publish: Employee không thấy mức L1, điểm L1, điểm Year-End và final rating (self rating của mình luôn xem được). Campus HR (campus mình) và L1 (direct report) xem được L1 rating đã Submit và điểm Year-End trước chuẩn hóa bất cứ lúc nào; L1 rating chưa Submit chỉ người đang đánh giá thấy (L1, hoặc backup resource / L1 mới làm thay, BR-45). Dữ liệu chuẩn hóa (mức % pool / người, mức gợi ý, Post Norm, phân bố sau chuẩn hóa) chỉ Corporate HR thấy. Nhận xét của L1 ở Year-End: Campus HR, Corporate HR thấy khi L1 Submit; Employee thấy sau publish. L1 rating khóa từ lúc Submit (BR-37). Ô Achievement (Manager) đi theo L1 rating: màn hình của nhân viên luôn có cả hai ô achievement, ô của L1 chỉ hiện số khi nhân viên được thấy rating của L1 (Year-End: sau publish; Mid-Year: khi L1 Submit), trước đó ô ghi \"Hiện sau khi công bố\" ở Year-End và \"L1 chưa đánh giá\" ở Mid-Year. Áp cho cả ô Achievement (Manager), khối \"L1 đánh giá\" và ô trong bảng KPI mà nhân viên thấy. Sau publish, Employee thấy final rating, điểm self tổng, điểm L1 tổng, mức self / L1 từng KPI và nhận xét của L1; không thấy điểm Year-End số lẻ trước chuẩn hóa và mức % chuẩn hóa; khi final rating khác mức tính từ điểm self tổng và điểm L1 tổng theo tỷ lệ của policy thì màn hình ghi chú \"đã điều chỉnh khi chuẩn hóa\". Goal sheet của Campus HR: Campus HR mở goal sheet của chính mình thì chỉ có quyền Employee; goal sheet của Campus HR khác (kể cả cùng campus) thì Campus HR không xem (mục tiêu, tự đánh giá, rating, điểm, nhận xét, tài liệu), không comment, không trao đổi với L1. Mọi việc HR trên goal sheet của Campus HR do Corporate HR làm; việc chạy chung cho cả campus theo template (Apply, giao tự động, áp lại trong cửa sổ điều chỉnh) vẫn gồm các goal sheet này. Áp cho Dashboard (số liệu của Campus HR không tính goal sheet của Campus HR) và mọi màn hình.",
    "Trong lúc Corporate HR thử -15% cho pool C01: Campus HR C01 thấy Cao Minh Quân 7.758 (2A), không thấy 2B; Cao Minh Quân chưa thấy gì. Sau publish Cao Minh Quân thấy 2B kèm ghi chú \"đã điều chỉnh khi chuẩn hóa\" (self 8.08, L1 7.62 tự tính ra 2A). Campus HR EMP-027 (Quách Thị Phương) không thấy điểm Year-End trước chuẩn hóa 8.10 (2A) của EMP-075 (Lưu Thị Thanh Tuyền), Campus HR cùng C01; Corporate HR thấy."
   ],
-  "hash": "589c5a5953f9a55f"
+  "hash": "84d074daeb429b69"
  },
  {
   "row": 41,
@@ -534,10 +534,10 @@
    "BR-43",
    "SP5, SP6",
    "Exception",
-   "Mid-Year: hạn tự đánh giá (20/06) và hạn L1 chấm (15/07) là hạn để hệ thống nhắc (lịch ở menu 8.4); nhân viên và L1 vẫn Submit trễ được tới hết 31/07. L1 chấm Mid-Year sau khi nhân viên đã Submit tự đánh giá Mid-Year (thứ tự SP5 → SP6). Hết 31/07 hệ thống tự đóng Mid-Year: rating Mid-Year khóa, mọi goal sheet ở Assigned, Goal Submitted, MY Self-Rated hoặc MY Manager-Rated sang MY Completed (goal sheet Exception chưa có mục tiêu thì giữ nguyên, vẫn ở danh sách ngoại lệ của menu 3); goal sheet còn Assigned (chưa nộp mục tiêu) thì hệ thống nộp mục tiêu thay nhân viên, dùng đúng mục tiêu đang được giao và ghi người nộp là \"Hệ thống nộp thay\" (áp cho mọi người, kể cả người vào giữa chu kỳ, BR-13; hạn nộp mục tiêu 28/02 chỉ để nhắc, không tự nộp); thiếu self rating hoặc L1 rating Mid-Year thì gắn cờ \"Mid-Year chưa hoàn tất\". Không chặn Year-End, vì Mid-Year không tính điểm (BR-33). Comment Mid-Year vẫn mở tới khi mở Year-End (BR-16).",
+   "Mid-Year: hạn tự đánh giá (20/06) và hạn L1 đánh giá (15/07) là hạn để hệ thống nhắc (lịch ở menu 8.4); nhân viên và L1 vẫn Submit trễ được tới hết 31/07. L1 đánh giá Mid-Year sau khi nhân viên đã Submit tự đánh giá Mid-Year (thứ tự SP5 → SP6). Hết 31/07 hệ thống tự đóng Mid-Year: rating Mid-Year khóa, mọi goal sheet ở Assigned, Goal Submitted, MY Self-Rated hoặc MY Manager-Rated sang MY Completed (goal sheet Exception chưa có mục tiêu thì giữ nguyên, vẫn ở danh sách ngoại lệ của menu 3); goal sheet còn Assigned (chưa nộp mục tiêu) thì hệ thống nộp mục tiêu thay nhân viên, dùng đúng mục tiêu đang được giao và ghi người nộp là \"Hệ thống nộp thay\" (áp cho mọi người, kể cả người vào giữa chu kỳ, BR-13; hạn nộp mục tiêu 28/02 chỉ để nhắc, không tự nộp); thiếu self rating hoặc L1 rating Mid-Year thì gắn cờ \"Mid-Year chưa hoàn tất\". Không chặn Year-End, vì Mid-Year không tính điểm (BR-33). Comment Mid-Year vẫn mở tới khi mở Year-End (BR-16).",
    "EMP-038 (Huỳnh Minh Châu) không tự đánh giá Mid-Year: 01/08 goal sheet sang MY Completed, có cờ; 01/10 vẫn tự đánh giá Year-End bình thường."
   ],
-  "hash": "b4d2cd9097035e3c"
+  "hash": "c969090089a8c010"
  },
  {
   "row": 48,
@@ -546,10 +546,10 @@
    "BR-44",
    "SP7, SP8",
    "Exception",
-   "Year-End: hạn L1 chấm là 30/11. Appraisal Policy ghi hạn chấm tối đa của L1 là một ngày cụ thể (l1_late_last_date; POL-2026: 15/12/2026); từ sau hạn tới hết ngày đó L1 vẫn chấm và Submit được, không ai phải bấm gia hạn; tab Year-End của L1 vẫn mở dù chu kỳ đã sang chuẩn hóa. Hệ thống chỉ gửi thông báo báo hạn và nhắc (L1, kèm báo Campus HR) theo lịch cấu hình ở menu 8.4; không tự chấm thay. Quá hạn tối đa mà L1 chưa Submit: hệ thống khóa phần chấm, goal sheet sang YE Manager-Missing (cờ \"Thiếu L1 rating\"), không vào chuẩn hóa và không có final rating trong chu kỳ; Campus HR / Corporate HR xử lý ngoài hệ thống; sau publish, nhân viên đó thấy \"Chưa có kết quả: thiếu L1 rating\" ở menu 6. Người được L1 chấm trễ vào pool khi L1 Submit, mức gợi ý của pool tính lại; pool đã có mức chuẩn hóa thì người mới vào ở Pre-Normalized, không tự nhận mức của pool, Corporate HR áp mức (có lý do) rồi mới publish được. Corporate HR publish một pool khi mọi người trong pool đã có L1 rating hoặc đã qua hạn chấm tối đa.",
+   "Year-End: hạn L1 đánh giá là 30/11. Appraisal Policy ghi hạn đánh giá tối đa của L1 là một ngày cụ thể (l1_late_last_date; POL-2026: 15/12/2026); từ sau hạn tới hết ngày đó L1 vẫn đánh giá và Submit được, không ai phải bấm gia hạn; tab Year-End của L1 vẫn mở dù chu kỳ đã sang chuẩn hóa. Hệ thống chỉ gửi thông báo báo hạn và nhắc (L1, kèm báo Campus HR) theo lịch cấu hình ở menu 8.4; không tự đánh giá thay. Quá hạn tối đa mà L1 chưa Submit: hệ thống khóa phần đánh giá, goal sheet sang YE Manager-Missing (cờ \"Thiếu L1 rating\"), không vào chuẩn hóa và không có final rating trong chu kỳ; Campus HR / Corporate HR xử lý ngoài hệ thống; sau publish, nhân viên đó thấy \"Chưa có kết quả: thiếu L1 rating\" ở menu 6. Người được L1 đánh giá trễ vào pool khi L1 Submit, mức gợi ý của pool tính lại; pool đã có mức chuẩn hóa thì người mới vào ở Pre-Normalized, không tự nhận mức của pool, Corporate HR áp mức (có lý do) rồi mới publish được. Corporate HR publish một pool khi mọi người trong pool đã có L1 rating hoặc đã qua hạn đánh giá tối đa.",
    "L1 C04 Submit ngày 10/12: người đó vào pool C04. Tới hết 15/12/2026 vẫn chưa Submit: hệ thống khóa, người đó không có final rating; Corporate HR publish pool C04 với những người còn lại."
   ],
-  "hash": "e5f2141e843956a8"
+  "hash": "91e29fab5b106ed4"
  },
  {
   "row": 49,
@@ -558,10 +558,10 @@
    "BR-45",
    "SP5 - SP7",
    "Rule",
-   "Backup resource: mỗi nhân viên có thể có một backup resource, dữ liệu có sẵn từ HRMS (PMS chỉ đọc, không gán). Bấm vào một người trên org chart thì hiện backup resource của người đó. L1 nghỉ việc (HRMS chuyển hồ sơ sang Inactive) mà chưa có người thay (direct report vẫn có Reports To là L1 cũ): backup resource của L1 làm thay mọi việc của L1 với các direct report đó (xem tự đánh giá, comment, chấm, Submit, trao đổi với HR), kể cả bản L1 đang chấm dở; màn hình ghi \"Làm thay cho <L1 cũ>\", hệ thống lưu người thực sự làm. Backup resource cần có tài khoản PMS và không chấm goal sheet của chính mình; không có backup dùng được thì goal sheet hiện \"chưa có người chấm\" ở D1, HR xử lý ngoài hệ thống. Khi HRMS đổi Reports To sang L1 mới (hồ sơ từ onboarding), backup thôi quyền, L1 mới làm tiếp. PMS chỉ cover tới đây: gán backup resource (HRMS), tạo hồ sơ L1 mới (onboarding) và việc chuyển campus, đổi chức danh của người được đánh giá nằm ngoài phạm vi; người vào hoặc nghỉ giữa chu kỳ theo BR-13.",
-   "EMP-037 (Hoàng Gia Huy) (L1 của 3 giáo viên C02) nghỉ việc: backup là EMP-036 (Phạm Văn Toàn) chấm thay; khi có Coordinator mới thì org chart hiện người mới và người mới chấm tiếp."
+   "Backup resource: mỗi nhân viên có thể có một backup resource, dữ liệu có sẵn từ HRMS (PMS chỉ đọc, không gán). Bấm vào một người trên org chart thì hiện backup resource của người đó. L1 nghỉ việc (HRMS chuyển hồ sơ sang Inactive) mà chưa có người thay (direct report vẫn có Reports To là L1 cũ): backup resource của L1 làm thay mọi việc của L1 với các direct report đó (xem tự đánh giá, comment, đánh giá, Submit, trao đổi với HR), kể cả bản L1 đang đánh giá dở; màn hình ghi \"Làm thay cho <L1 cũ>\", hệ thống lưu người thực sự làm. Backup resource cần có tài khoản PMS và không đánh giá goal sheet của chính mình; không có backup dùng được thì goal sheet hiện \"chưa có người đánh giá\" ở D1, HR xử lý ngoài hệ thống. Khi HRMS đổi Reports To sang L1 mới (hồ sơ từ onboarding), backup thôi quyền, L1 mới làm tiếp. PMS chỉ cover tới đây: gán backup resource (HRMS), tạo hồ sơ L1 mới (onboarding) và việc chuyển campus, đổi chức danh của người được đánh giá nằm ngoài phạm vi; người vào hoặc nghỉ giữa chu kỳ theo BR-13.",
+   "EMP-037 (Hoàng Gia Huy) (L1 của 3 giáo viên C02) nghỉ việc: backup là EMP-036 (Phạm Văn Toàn) đánh giá thay; khi có Coordinator mới thì org chart hiện người mới và người mới đánh giá tiếp."
   ],
-  "hash": "7f78d47e9e32da9d"
+  "hash": "5a76d8e45ffba25d"
  },
  {
   "row": 50,
@@ -570,9 +570,21 @@
    "BR-46",
    "SP5 - SP7",
    "Rule",
-   "Tài liệu đính kèm KPI: nhân viên (khi tự đánh giá ở menu 6) và L1 hoặc người làm thay (khi chấm ở menu 5) tải được file lên từng KPI, không bắt buộc, không ảnh hưởng điểm. Mid-Year và Year-End mỗi đợt một bộ file riêng. Mỗi bên tối đa 5 file mỗi KPI mỗi đợt, mỗi file tối đa 5 MB; loại file: PDF, Word, Excel, PowerPoint, ảnh JPG / PNG. Nhân viên thêm / xóa được khi bản tự đánh giá còn nháp và còn hạn; Submit hoặc quá hạn thì khóa. L1 thêm / xóa được tới khi Submit rating; Submit thì khóa (BR-37). Ai thấy rating của bên nào thì thấy và tải về được file của bên đó: file của nhân viên theo self rating (L1 hoặc người làm thay, Campus HR của campus, Corporate HR thấy từ lúc nhân viên Submit); file của L1 theo L1 rating (BR-36: Campus HR, Corporate HR thấy khi L1 Submit; nhân viên thấy ở Year-End sau publish, ở Mid-Year khi L1 Submit).",
+   "Tài liệu đính kèm KPI: nhân viên (khi tự đánh giá ở menu 6) và L1 hoặc người làm thay (khi đánh giá ở menu 5) tải được file lên từng KPI, không bắt buộc, không ảnh hưởng điểm. Mid-Year và Year-End mỗi đợt một bộ file riêng. Mỗi bên tối đa 5 file mỗi KPI mỗi đợt, mỗi file tối đa 5 MB; loại file: PDF, Word, Excel, PowerPoint, ảnh JPG / PNG. Nhân viên thêm / xóa được khi bản tự đánh giá còn nháp và còn hạn; Submit hoặc quá hạn thì khóa. L1 thêm / xóa được tới khi Submit rating; Submit thì khóa (BR-37). Ai thấy rating của bên nào thì thấy và tải về được file của bên đó: file của nhân viên theo self rating (L1 hoặc người làm thay, Campus HR của campus, Corporate HR thấy từ lúc nhân viên Submit); file của L1 theo L1 rating (BR-36: Campus HR, Corporate HR thấy khi L1 Submit; nhân viên thấy ở Year-End sau publish, ở Mid-Year khi L1 Submit).",
    "Cao Minh Quân tải kế hoạch bài giảng (PDF) lên ACA-01 khi tự đánh giá Year-End; Submit xong thì không thêm / xóa được; L1 mở menu 5 thấy và tải về được file đó."
   ],
-  "hash": "3ec363b452ef44ad"
+  "hash": "89960e4ac4278b9c"
+ },
+ {
+  "row": 51,
+  "key": "BR-47",
+  "cells": [
+   "BR-47",
+   "SP5, SP6",
+   "Rule",
+   "Tổng kết Mid-Year (tab Tổng kết ở menu 5, menu 6 và tab Mid-Year của menu 3). (1) Ai điền: nhân viên khi tự đánh giá; L1 hoặc người làm thay khi đánh giá. Mỗi bên 5 ô: Thành tích nổi bật, Điểm mạnh, Khó khăn gặp phải, Cần cải thiện, Kế hoạch nửa cuối năm; chữ thường, mỗi ô 0 - 1.000 chữ, không bắt buộc; Submit không kiểm các ô này. Year-End dùng lại tab này, ô thứ 5 khi đó tên là \"Kế hoạch năm tới\". (2) File: phần Tổng kết của mỗi bên tải file theo BR-46: tối đa 5 file mỗi bên mỗi đợt, mỗi file tối đa 5 MB, cùng loại file; không bắt buộc. (3) Lưu và khóa: lưu nháp được tới khi bên đó Submit; Submit hoặc qua ngày đóng Mid-Year (31/07) thì khóa, bản nháp chưa Submit giữ nguyên. Phần của nhân viên: người khác thấy từ khi nhân viên Submit. Phần của L1: người đánh giá luôn thấy; nhân viên, Campus HR, Corporate HR thấy từ khi L1 Submit (BR-36, BR-46). Người làm thay lưu thì ghi \"làm thay cho <L1 cũ>\" (BR-45). Hai người cùng sửa một goal sheet thì người lưu sau được báo và phải tải lại. (4) Bảng kết quả: tab Tổng kết có bảng \"Kết quả Mid-Year\", mỗi dòng một KRA, gồm trọng số KRA và mức từng KPI của nhân viên và của L1 (ai thấy mức thì theo BR-36); không có điểm vì Mid-Year không tính điểm (BR-33); dưới bảng ghi \"Điểm tổng tính ở Year-End\". Year-End thêm điểm vào bảng này.",
+   "EMP-022 (Cao Minh Quân) điền Thành tích nổi bật và Kế hoạch nửa cuối năm, tải 1 file PDF, Lưu, rồi Submit: trước Submit, L1 EMP-020 (Lâm Thị Thu) không thấy; sau Submit thì thấy 2 ô và file. L1 điền Điểm mạnh và Cần cải thiện rồi Submit: nhân viên thấy từ lúc L1 Submit; bảng Kết quả có mức từng KPI của hai bên, không có điểm."
+  ],
+  "hash": "4419d613bd248154"
  }
 ]

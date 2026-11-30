@@ -41,16 +41,16 @@ planned:
     sheet: Appraisal_Cycle
     key: 'Mid-Year: tự đánh giá | 01/06/2026'
     hash: f6b6c64078823d56
-- name: 'Mid-Year: L1 chấm'
+- name: 'Mid-Year: L1 đánh giá'
   from: 21/06/2026
   to: 15/07/2026
   actor: L1 Manager
   sub_process: SP6
-  note: Hạn để hệ thống nhắc; L1 chấm trễ được tới hết 31/07 (BR-43)
+  note: Hạn để hệ thống nhắc; L1 đánh giá trễ được tới hết 31/07 (BR-43)
   source:
     sheet: Appraisal_Cycle
-    key: 'Mid-Year: L1 chấm | 21/06/2026'
-    hash: e0d9c6639ac9e47d
+    key: 'Mid-Year: L1 đánh giá | 21/06/2026'
+    hash: e46ccc893e2588d6
 - name: 'Mid-Year: Submit trễ, hết 31/07 hệ thống tự đóng Mid-Year'
   from: 16/07/2026
   to: 31/07/2026
@@ -81,26 +81,26 @@ planned:
     sheet: Appraisal_Cycle
     key: 'Year-End: tự đánh giá | 01/10/2026'
     hash: b35f2d8f232c5d77
-- name: 'Year-End: L1 chấm điểm'
+- name: 'Year-End: L1 đánh giá'
   from: 01/11/2026
   to: 30/11/2026
   actor: L1 Manager
   sub_process: SP7
-  note: Chấm trễ được tới hết 15/12/2026 (hạn chấm tối đa của L1 ghi ở Appraisal Policy), không ai phải bấm gia hạn; hệ thống chỉ báo hạn và nhắc theo menu 8.4; quá hạn thì khóa (BR-44)
+  note: Đánh giá trễ được tới hết 15/12/2026 (hạn đánh giá tối đa của L1 ghi ở Appraisal Policy), không ai phải bấm gia hạn; hệ thống chỉ báo hạn và nhắc theo menu 8.4; quá hạn thì khóa (BR-44)
   source:
     sheet: Appraisal_Cycle
-    key: 'Year-End: L1 chấm điểm | 01/11/2026'
-    hash: af7d8ad4f3adb97e
+    key: 'Year-End: L1 đánh giá | 01/11/2026'
+    hash: 8c56c4ab2a14ceec
 - name: Tính điểm và chuẩn hóa (calibration)
   from: 01/12/2026
   to: 20/12/2026
   actor: System, Corporate HR
   sub_process: SP8
-  note: Chỉ chuẩn hóa người đã được L1 chấm xong; publish pool khi đủ người hoặc đã qua 15/12 (BR-44)
+  note: Chỉ chuẩn hóa người đã được L1 đánh giá xong; publish pool khi đủ người hoặc đã qua 15/12 (BR-44)
   source:
     sheet: Appraisal_Cycle
     key: Tính điểm và chuẩn hóa (calibration) | 01/12/2026
-    hash: f073ae31fdca3c9d
+    hash: fac21ddc0f25b285
 - name: Công bố điểm cuối cùng
   from: 21/12/2026
   to: 31/12/2026

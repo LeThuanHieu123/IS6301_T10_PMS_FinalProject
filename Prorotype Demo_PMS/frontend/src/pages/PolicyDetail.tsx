@@ -33,7 +33,7 @@ function Info({ p }: { p: Policy }) {
       ['Campus áp dụng', p.campuses.join(', ')],
       ['Self : L1', <>{p.self_weight} : {p.l1_weight}{lockNote('self_weight')}</>],
       ['Gia hạn tối đa', <>{p.self_ext_max_days} ngày làm việc{lockNote('self_ext_max_days')}</>],
-      ['Hạn chấm tối đa L1', <>{fmt(p.l1_late_last_date)}{lockNote('l1_late_last_date')}</>],
+      ['Hạn đánh giá tối đa L1', <>{fmt(p.l1_late_last_date)}{lockNote('l1_late_last_date')}</>],
       ['Số ngày khóa', <>{p.goal_lock_days} ngày trước ngày mở Mid-Year{lockNote('goal_lock_days')}</>],
       ['Submit lại', <>{p.goal_resubmit_days} ngày sau khi được áp lại{lockNote('goal_resubmit_days')}</>],
       ['Clone từ', p.cloned_from],

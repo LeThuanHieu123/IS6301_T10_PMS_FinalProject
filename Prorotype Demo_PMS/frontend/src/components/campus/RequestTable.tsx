@@ -18,7 +18,7 @@ export const requestLink = (code: string) => `/library/requests/${code}`
 export default function RequestTable({ rows, label, resetKey, paged = true, nested = false }: Props) {
   const navigate = useNavigate()
   return (
-    <DataTable<RequestRow> label={label} rows={rows} rowKey={(r) => r.req_code} resetKey={resetKey} paged={paged}
+    <DataTable<RequestRow> label={label} rows={rows} rowKey={(r) => r.req_code} resetKey={resetKey} paged={paged} onOpen={(r) => navigate(requestLink(r.req_code))}
       columns={[
         { key: 'req', header: 'Yêu cầu', cell: (r) => (
           <>

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { SearchX, TriangleAlert } from 'lucide-react'
 import { errorText } from '@/data/api'
 import { type TeamRow, useTeamReview } from '@/data/midyear'
@@ -8,6 +8,7 @@ import { FOCUS_RING } from '@/lib/focus'
 import { fmtAt } from '@/lib/stamps'
 import { useCycleParam, withCycle } from '@/lib/useCycleParam'
 import { useStampFilter } from '@/lib/useStampFilter'
+import { statusLabel } from '@/lib/status'
 import { STATES } from '@/lib/status.generated'
 import CountBadge from '@/components/ds/CountBadge'
 import CycleSelect from '@/components/ds/CycleSelect'
@@ -30,10 +31,10 @@ function cards(rows: TeamRow[]): FilterCard[] {
   const n = (c: string) => rows.filter((r) => r.card === c).length
   const flagged = n('incomplete')
   const out: FilterCard[] = [
-    { value: '', label: 'Tất cả', count: rows.length, hint: 'người bạn chấm trong chu kỳ' },
+    { value: '', label: 'Tất cả', count: rows.length, hint: 'người bạn đánh giá trong chu kỳ' },
     { value: 'waiting_self', label: 'Chờ tự đánh giá', count: n('waiting_self'), hint: 'nhân viên chưa Submit Mid-Year' },
-    { value: 'waiting_me', label: 'Chờ tôi chấm', count: n('waiting_me'), hint: 'đã tự đánh giá, chờ L1 chấm' },
-    { value: 'done', label: 'Đã chấm', count: n('done'), hint: 'L1 đã Submit rating Mid-Year' },
+    { value: 'waiting_me', label: 'Chờ tôi đánh giá', count: n('waiting_me'), hint: 'đã tự đánh giá, chờ L1 đánh giá' },
+    { value: 'done', label: 'Đã đánh giá', count: n('done'), hint: 'L1 đã Submit rating Mid-Year' },
   ]
   return flagged ? [...out, { value: 'incomplete', label: 'Mid-Year chưa hoàn tất', count: flagged, tone: 'danger', hint: 'hết ngày đóng còn thiếu một bên' }] : out
 }
@@ -42,6 +43,7 @@ function cards(rows: TeamRow[]): FilterCard[] {
  *  cycle (direct reports; those of an L1 who left that he backs up, with "Làm thay cho …", BR-45.2). Cards that filter,
  *  search and Bộ lọc, the table in CR-016 order; a row opens the goal sheet (tabs Mid-Year / Year-End). */
 export default function TeamReview() {
+  const navigate = useNavigate()
   const [cycle, setCycle] = useCycleParam()
   const list = useTeamReview(cycle)
   const [card, setCard] = useState('')
@@ -52,7 +54,7 @@ export default function TeamReview() {
   const stamp = useStampFilter(all)
   const statuses = STATES['Goal Sheet'].filter((s) => all.some((r) => r.status === s))
   const fields: FilterField[] = [
-    { key: 'status', label: 'Status', value: status, onChange: setStatus, options: [{ value: '', label: 'Tất cả' }, ...statuses.map((s) => ({ value: s, label: s }))] },
+    { key: 'status', label: 'Status', value: status, onChange: setStatus, options: [{ value: '', label: 'Tất cả' }, ...statuses.map((s) => ({ value: s, label: statusLabel(s) }))] },
     ...stamp.fields,
   ]
   const found = useMemo(() => {
@@ -69,8 +71,8 @@ export default function TeamReview() {
       </>
     ) },
     { key: 'gs', header: 'Goal sheet', width: '8.5rem', cell: (r) => <span className="font-mono text-sm">{r.goal_sheet_id}</span> },
-    { key: 'self', header: 'Tự đánh giá MY', width: '8.5rem', cell: (r) => day(r.self_submitted_at) },
-    { key: 'l1', header: 'L1 chấm MY', width: '8rem', cell: (r) => day(r.l1_submitted_at) },
+    { key: 'self', header: 'Tự đánh giá', width: '8.5rem', cell: (r) => day(r.self_submitted_at) },
+    { key: 'l1', header: 'L1 đánh giá', width: '8rem', cell: (r) => day(r.l1_submitted_at) },
     { key: 'talk', header: 'Comment', width: '6rem', align: 'center', cell: (r) => (r.comments ? <CountBadge n={r.comments} /> : <span className="text-muted-foreground">—</span>) },
     ...stampColumns<TeamRow>(),
     { key: 'status', header: 'Status', width: '10rem', cell: (r) => (
@@ -81,7 +83,7 @@ export default function TeamReview() {
   return (
     <div className="space-y-5">
       <PageHeader title="Team Appraisal Review" count={list.isSuccess ? `${rows.length} người` : undefined}
-        description="Người bạn chấm trong chu kỳ: direct report, và direct report của L1 đã nghỉ việc mà bạn là backup resource."
+        description="Người bạn đánh giá trong chu kỳ: direct report, và direct report của L1 đã nghỉ việc mà bạn là backup resource."
         actions={list.data && <CycleSelect cycles={list.data.cycles} value={shown} onChange={(v) => { setCycle(v); setCard('') }} />} />
       {list.isSuccess && all.length > 0 && <FilterCards label="Lọc theo bước Mid-Year" items={cards(found)} value={card} onChange={setCard} />}
       <ListPanel toolbar={<FilterBar fields={fields} onReset={() => { setStatus(''); stamp.reset() }}
@@ -89,9 +91,10 @@ export default function TeamReview() {
         {list.isError && <PanelNote><p className="text-sm text-destructive">Không tải được danh sách: {errorText(list.error)}</p></PanelNote>}
         {list.isLoading && <PanelNote><div className="space-y-2">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-12 w-full" />)}</div></PanelNote>}
         {list.isSuccess && (rows.length === 0
-          ? <EmptyState bare icon={SearchX} title={all.length ? 'Không có dòng nào khớp' : 'Chưa có ai để chấm trong chu kỳ này'}
+          ? <EmptyState bare icon={SearchX} title={all.length ? 'Không có dòng nào khớp' : 'Chưa có ai để đánh giá trong chu kỳ này'}
               text={all.length ? 'Thử bỏ chọn thẻ, bỏ bớt bộ lọc hoặc đổi từ khóa tìm.' : 'Danh sách theo Reports To ở HRMS.'} />
-          : <DataTable label="Người bạn chấm" rows={rows} columns={columns} rowKey={(r) => r.goal_sheet_id} resetKey={`${shown}|${card}|${q}|${status}|${stamp.key}`}
+          : <DataTable label="Người bạn đánh giá" rows={rows} columns={columns} rowKey={(r) => r.goal_sheet_id} resetKey={`${shown}|${card}|${q}|${status}|${stamp.key}`}
+              onOpen={(r) => navigate(link(r.goal_sheet_id, shown))}
               actions={(r) => <RowActions label={r.goal_sheet_id} detail={link(r.goal_sheet_id, shown)} actions={[]} />} />)}
       </ListPanel>
     </div>

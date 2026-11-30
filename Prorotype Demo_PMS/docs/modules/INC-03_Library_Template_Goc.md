@@ -103,7 +103,7 @@
 ## Không làm
 - Phần của campus: Apply, đề xuất, gửi duyệt, tab Chờ duyệt, rubric scope campus (INC-4).
 - `has_submitted_goal` thật: INC-3 chưa có goal sheet nên luôn "Chưa"; INC-5 tính từ goal sheet đã Submit (BR-38.8).
-- Tra mức theo progress (BR-08.3), chặn chọn mức đã tắt khi chấm (BR-09.2): INC-7.
+- Tra mức theo progress (BR-08.3), chặn chọn mức đã tắt khi đánh giá (BR-09.2): INC-7.
 - Thông báo khi publish: catalog 18 loại (design 05) không có loại này.
 
 ## Đã chốt (10/11/2026, decision 0007)

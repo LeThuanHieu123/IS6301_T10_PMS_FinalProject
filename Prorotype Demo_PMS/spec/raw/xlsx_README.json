@@ -9,11 +9,11 @@
  },
  {
   "row": 2,
-  "key": "Phiên bản 21 - 28/11/2026 - menu 8.4 Notification: mọi role xem (chỉ đọc), chỉ Corporate HR sửa. Chỉ giữ nội dung đã chốt. Dữ liệu là giả lập, đã ẩn danh; không chứa dữ liệu khách hàng thật.",
+  "key": "Phiên bản 23 - 29/11/2026 - comment Mid-Year trả lời tối đa 3 tầng và kèm file (BR-16); chữ \"L1 chưa đánh giá\" (BR-36). Chỉ giữ nội dung đã chốt. Dữ liệu là giả lập, đã ẩn danh; không chứa dữ liệu khách hàng thật.",
   "cells": [
-   "Phiên bản 21 - 28/11/2026 - menu 8.4 Notification: mọi role xem (chỉ đọc), chỉ Corporate HR sửa. Chỉ giữ nội dung đã chốt. Dữ liệu là giả lập, đã ẩn danh; không chứa dữ liệu khách hàng thật."
+   "Phiên bản 23 - 29/11/2026 - comment Mid-Year trả lời tối đa 3 tầng và kèm file (BR-16); chữ \"L1 chưa đánh giá\" (BR-36). Chỉ giữ nội dung đã chốt. Dữ liệu là giả lập, đã ẩn danh; không chứa dữ liệu khách hàng thật."
   ],
-  "hash": "7d1d0e5838822be5"
+  "hash": "ccd868aa5a3cb474"
  },
  {
   "row": 4,
@@ -47,21 +47,39 @@
   "key": "Phiên bản 9 (thay đổi so với v8)",
   "cells": [
    "Phiên bản 9 (thay đổi so với v8)",
-   "(1) Mid-Year: comment chung và trên từng KPI giữa Employee, L1, Campus HR / Corporate HR, không có nút Yes / No, khóa khi mở Year-End (BR-16); bỏ status MY Self-Rating Feedback, MY Rating Feedback; Feedback bỏ round_no, gộp phase MY. (2) Hết 31/07 hệ thống tự đóng Mid-Year, cờ \"Mid-Year chưa hoàn tất\" (BR-43). (3) Appraisal Policy thêm hạn chấm tối đa của L1 ở Year-End (POL-2026: 15/12/2026; tới hết ngày đó L1 vẫn chấm được, không ai phải bấm gia hạn); quá hạn thì khóa, status YE Manager-Missing (BR-44). (4) L1 luôn theo org chart; sheet Employee thêm Backup resource và Trạng thái; backup resource làm thay L1 đã nghỉ việc (BR-29, BR-30, BR-45). Thêm mốc ngày của chu kỳ và entity Notification Setting (Data_Dictionary). Thêm TS-31 đến TS-33; sửa TS-09, TS-30, TS-32."
+   "(1) Mid-Year: comment chung và trên từng KPI giữa Employee, L1, Campus HR / Corporate HR, không có nút Yes / No, khóa khi mở Year-End (BR-16); bỏ status MY Self-Rating Feedback, MY Rating Feedback; Feedback bỏ round_no, gộp phase MY. (2) Hết 31/07 hệ thống tự đóng Mid-Year, cờ \"Mid-Year chưa hoàn tất\" (BR-43). (3) Appraisal Policy thêm hạn đánh giá tối đa của L1 ở Year-End (POL-2026: 15/12/2026; tới hết ngày đó L1 vẫn đánh giá được, không ai phải bấm gia hạn); quá hạn thì khóa, status YE Manager-Missing (BR-44). (4) L1 luôn theo org chart; sheet Employee thêm Backup resource và Trạng thái; backup resource làm thay L1 đã nghỉ việc (BR-29, BR-30, BR-45). Thêm mốc ngày của chu kỳ và entity Notification Setting (Data_Dictionary). Thêm TS-31 đến TS-33; sửa TS-09, TS-30, TS-32."
   ],
-  "hash": "c5a99e40454c5c4b"
+  "hash": "1956bbcb397403a3"
  },
  {
   "row": 8,
   "key": "Phiên bản 9.2 (so với 9)",
   "cells": [
    "Phiên bản 9.2 (so với 9)",
-   "Hạn chấm tối đa của L1 là một ngày cụ thể, không tính bằng số ngày: field l1_late_last_date kiểu Date (Data_Dictionary), cột H của sheet Appraisal_Cycle; POL-2026 = 15/12/2026; tới hết ngày đó L1 vẫn chấm và Submit được, không ai phải bấm gia hạn. Sửa BR-35, BR-44, TS-30, TS-32."
+   "Hạn đánh giá tối đa của L1 là một ngày cụ thể, không tính bằng số ngày: field l1_late_last_date kiểu Date (Data_Dictionary), cột H của sheet Appraisal_Cycle; POL-2026 = 15/12/2026; tới hết ngày đó L1 vẫn đánh giá và Submit được, không ai phải bấm gia hạn. Sửa BR-35, BR-44, TS-30, TS-32."
   ],
-  "hash": "bfcc7a52c2d25c40"
+  "hash": "b4c60358eec3f0fd"
  },
  {
   "row": 9,
+  "key": "Phiên bản 23 (so với 22)",
+  "cells": [
+   "Phiên bản 23 (so với 22)",
+   "(1) Comment Mid-Year: trả lời nhiều tầng thay cho trả lời một cấp: dưới comment gốc có tối đa 3 tầng; trả lời một câu ở tầng 3 thì câu mới ở tầng 3 và ghi \"trả lời <tên>\" (BR-16). (2) File trên comment: tối đa 5 file mỗi comment, 5 MB mỗi file, cùng loại file với BR-46; comment phải có chữ hoặc ít nhất 1 file; không tính vào số file của KPI (BR-16). (3) Data_Dictionary: Feedback.parent_id là câu cha trực tiếp, thêm Feedback.reply_to_id; entity mới Comment Attachment (Entity_Overview E30). (4) BR-36: nhân viên chưa thấy phần của L1 ở Mid-Year thì ô ghi \"L1 chưa đánh giá\"; Year-End giữ \"Hiện sau khi công bố\". (5) Data_Flow dòng 14 và Role_Permission (dòng Comment) đổi câu mô tả, không thêm quyền mới. (6) Test_Scenarios: TS-09 bước (2) trả lời tới tầng 3, thêm bước (4) file trên comment. Không đổi status, không đổi dữ liệu mẫu nhân viên / KPI / template."
+  ],
+  "hash": "0cb850437beaf021"
+ },
+ {
+  "row": 10,
+  "key": "Phiên bản 22 (so với 21)",
+  "cells": [
+   "Phiên bản 22 (so với 21)",
+   "(1) Mid-Year: comment có trả lời một cấp và 5 loại cảm xúc (BR-16, TS-09). (2) Tab Tổng kết: mỗi bên (nhân viên, L1) điền 5 ô chữ thường kèm file; bảng Kết quả Mid-Year không có điểm (BR-47, TS-42; entity mới Review Summary E28, Comment Reaction E29). (3) Data_Dictionary: Feedback thêm parent_id, phase thêm MY-SELF, MY-L1; Goal Sheet thêm my_self_submitted_at, my_l1_submitted_at; KPI Attachment cho kpi_code để trống (file của phần Tổng kết). (4) Menu_Structure dòng 3, 5, 6 theo màn hình mới; Role_Permission đổi câu mô tả (không thêm PM mới); Data_Flow dòng 32. (5) Thống nhất dùng từ \"đánh giá\" toàn file. Không đổi status, dữ liệu mẫu nhân viên / KPI / template."
+  ],
+  "hash": "1fbd8b6f87711861"
+ },
+ {
+  "row": 11,
   "key": "Phiên bản 21 (so với 20)",
   "cells": [
    "Phiên bản 21 (so với 20)",
@@ -70,7 +88,7 @@
   "hash": "e8d7206d517e8109"
  },
  {
-  "row": 10,
+  "row": 12,
   "key": "Phiên bản 20 (so với 19)",
   "cells": [
    "Phiên bản 20 (so với 19)",
@@ -79,7 +97,7 @@
   "hash": "81c50f76edd34a10"
  },
  {
-  "row": 11,
+  "row": 13,
   "key": "Phiên bản 19 (so với 18)",
   "cells": [
    "Phiên bản 19 (so với 18)",
@@ -88,7 +106,7 @@
   "hash": "f76ee6f401bb40ac"
  },
  {
-  "row": 12,
+  "row": 14,
   "key": "Phiên bản 18 (so với 16.1; bản 17 đã hủy)",
   "cells": [
    "Phiên bản 18 (so với 16.1; bản 17 đã hủy)",
@@ -97,7 +115,7 @@
   "hash": "2f318e31adb15536"
  },
  {
-  "row": 13,
+  "row": 15,
   "key": "Phiên bản 16.1 (so với 16; chỉ đổi xlsx)",
   "cells": [
    "Phiên bản 16.1 (so với 16; chỉ đổi xlsx)",
@@ -106,7 +124,7 @@
   "hash": "57e55e9bebe2a266"
  },
  {
-  "row": 14,
+  "row": 16,
   "key": "Phiên bản 16 (so với 15)",
   "cells": [
    "Phiên bản 16 (so với 15)",
@@ -115,7 +133,7 @@
   "hash": "0bc69378b2c6917a"
  },
  {
-  "row": 15,
+  "row": 17,
   "key": "Phiên bản 15 (so với 14)",
   "cells": [
    "Phiên bản 15 (so với 14)",
@@ -124,7 +142,7 @@
   "hash": "ca29861ac0bfd7fc"
  },
  {
-  "row": 16,
+  "row": 18,
   "key": "Phiên bản 14 (so với 13)",
   "cells": [
    "Phiên bản 14 (so với 13)",
@@ -133,7 +151,7 @@
   "hash": "50f3635c156f5cb8"
  },
  {
-  "row": 17,
+  "row": 19,
   "key": "Phiên bản 13 (so với 11; bản 12 chỉ đổi docx)",
   "cells": [
    "Phiên bản 13 (so với 11; bản 12 chỉ đổi docx)",
@@ -142,7 +160,7 @@
   "hash": "4711a0a09ce9de03"
  },
  {
-  "row": 18,
+  "row": 20,
   "key": "Phiên bản 11 (so với 10)",
   "cells": [
    "Phiên bản 11 (so với 10)",
@@ -151,7 +169,7 @@
   "hash": "0e7dd6db8ba87083"
  },
  {
-  "row": 19,
+  "row": 21,
   "key": "Phiên bản 10 (so với 9.5)",
   "cells": [
    "Phiên bản 10 (so với 9.5)",
@@ -160,7 +178,7 @@
   "hash": "43222822553ebf59"
  },
  {
-  "row": 20,
+  "row": 22,
   "key": "Phiên bản 9.5 (so với 9.4)",
   "cells": [
    "Phiên bản 9.5 (so với 9.4)",
@@ -169,16 +187,16 @@
   "hash": "a37252bc44e9916b"
  },
  {
-  "row": 21,
+  "row": 23,
   "key": "Dữ liệu chu kỳ 2025",
   "cells": [
    "Dữ liệu chu kỳ 2025",
-   "Chu kỳ 2025 (5 chu kỳ CYC-2025, Closed, POL-2025 tỷ lệ 20 : 80) là chu kỳ đã xong. Bản demo dựng đủ mục tiêu, Mid-Year, Year-End, chuẩn hóa và publish của chu kỳ này cho cùng 43 người được đánh giá, với bộ KRA - KPI hiện tại; điểm 2025 do hệ thống tự tính từ mức chấm sinh sẵn nên không ghi trong workbook này. Mọi con số mẫu trong workbook là của chu kỳ 2026."
+   "Chu kỳ 2025 (5 chu kỳ CYC-2025, Closed, POL-2025 tỷ lệ 20 : 80) là chu kỳ đã xong. Bản demo dựng đủ mục tiêu, Mid-Year, Year-End, chuẩn hóa và publish của chu kỳ này cho cùng 43 người được đánh giá, với bộ KRA - KPI hiện tại; điểm 2025 do hệ thống tự tính từ mức đánh giá sinh sẵn nên không ghi trong workbook này. Mọi con số mẫu trong workbook là của chu kỳ 2026."
   ],
-  "hash": "c537c3215cd96a50"
+  "hash": "d6aca9c2b1c7fbab"
  },
  {
-  "row": 22,
+  "row": 24,
   "key": "Phiên bản 9.4 (so với 9.3)",
   "cells": [
    "Phiên bản 9.4 (so với 9.3)",
@@ -187,7 +205,7 @@
   "hash": "4d09f519b28d2409"
  },
  {
-  "row": 23,
+  "row": 25,
   "key": "Phiên bản 9.3 (so với 9.2)",
   "cells": [
    "Phiên bản 9.3 (so với 9.2)",
@@ -196,7 +214,7 @@
   "hash": "a8114069ec7e648a"
  },
  {
-  "row": 24,
+  "row": 26,
   "key": "Nguồn tham khảo",
   "cells": [
    "Nguồn tham khảo",
@@ -205,7 +223,7 @@
   "hash": "f095b828ea3b18c1"
  },
  {
-  "row": 25,
+  "row": 27,
   "key": "Ô màu vàng",
   "cells": [
    "Ô màu vàng",
@@ -214,7 +232,7 @@
   "hash": "08cda02685b0e040"
  },
  {
-  "row": 26,
+  "row": 28,
   "key": "Ô xanh lá",
   "cells": [
    "Ô xanh lá",
@@ -223,7 +241,7 @@
   "hash": "2cbec5afc4f13c91"
  },
  {
-  "row": 27,
+  "row": 29,
   "key": "Tài liệu đi kèm",
   "cells": [
    "Tài liệu đi kèm",
@@ -232,7 +250,7 @@
   "hash": "bfa9170cf90e1a24"
  },
  {
-  "row": 29,
+  "row": 31,
   "key": "Sheet",
   "cells": [
    "Sheet",
@@ -241,7 +259,7 @@
   "hash": "4928e1c6b5da0cfc"
  },
  {
-  "row": 30,
+  "row": 32,
   "key": "Menu_Structure",
   "cells": [
    "Menu_Structure",
@@ -250,7 +268,7 @@
   "hash": "60edbc95bb209a29"
  },
  {
-  "row": 31,
+  "row": 33,
   "key": "Entity_Overview",
   "cells": [
    "Entity_Overview",
@@ -259,7 +277,7 @@
   "hash": "932dd921536f360b"
  },
  {
-  "row": 32,
+  "row": 34,
   "key": "Data_Flow",
   "cells": [
    "Data_Flow",
@@ -268,7 +286,7 @@
   "hash": "09f1ec19adb129db"
  },
  {
-  "row": 33,
+  "row": 35,
   "key": "Status_Catalog",
   "cells": [
    "Status_Catalog",
@@ -277,7 +295,7 @@
   "hash": "2683275853dc787d"
  },
  {
-  "row": 34,
+  "row": 36,
   "key": "Data_Dictionary",
   "cells": [
    "Data_Dictionary",
@@ -286,7 +304,7 @@
   "hash": "507dd9886e92acd6"
  },
  {
-  "row": 35,
+  "row": 37,
   "key": "Business_Rules",
   "cells": [
    "Business_Rules",
@@ -295,7 +313,7 @@
   "hash": "4bc7cac239f18372"
  },
  {
-  "row": 36,
+  "row": 38,
   "key": "Role_Permission",
   "cells": [
    "Role_Permission",
@@ -304,7 +322,7 @@
   "hash": "46d8d294aca49369"
  },
  {
-  "row": 37,
+  "row": 39,
   "key": "Org_Unit",
   "cells": [
    "Org_Unit",
@@ -313,7 +331,7 @@
   "hash": "3cc4acd5471c0ead"
  },
  {
-  "row": 38,
+  "row": 40,
   "key": "Department",
   "cells": [
    "Department",
@@ -322,7 +340,7 @@
   "hash": "1ef81893d90fecb2"
  },
  {
-  "row": 39,
+  "row": 41,
   "key": "Designation",
   "cells": [
    "Designation",
@@ -331,7 +349,7 @@
   "hash": "b8c8256c74cb6c19"
  },
  {
-  "row": 40,
+  "row": 42,
   "key": "Employee",
   "cells": [
    "Employee",
@@ -340,7 +358,7 @@
   "hash": "9a4c24378bc7a835"
  },
  {
-  "row": 41,
+  "row": 43,
   "key": "User_Account",
   "cells": [
    "User_Account",
@@ -349,7 +367,7 @@
   "hash": "2ebae8a7e5d10089"
  },
  {
-  "row": 42,
+  "row": 44,
   "key": "Functional_Role",
   "cells": [
    "Functional_Role",
@@ -358,7 +376,7 @@
   "hash": "6788f68c40798ad2"
  },
  {
-  "row": 43,
+  "row": 45,
   "key": "KRA",
   "cells": [
    "KRA",
@@ -367,7 +385,7 @@
   "hash": "e6a571a2b40ba2e3"
  },
  {
-  "row": 44,
+  "row": 46,
   "key": "KPI_Library",
   "cells": [
    "KPI_Library",
@@ -376,7 +394,7 @@
   "hash": "365dfd9efcdae56c"
  },
  {
-  "row": 45,
+  "row": 47,
   "key": "Rating_Scale",
   "cells": [
    "Rating_Scale",
@@ -385,7 +403,7 @@
   "hash": "001eef0f79f1c883"
  },
  {
-  "row": 46,
+  "row": 48,
   "key": "Template_Library",
   "cells": [
    "Template_Library",
@@ -394,7 +412,7 @@
   "hash": "dea6b6d64cbd2c07"
  },
  {
-  "row": 47,
+  "row": 49,
   "key": "Template_KRA",
   "cells": [
    "Template_KRA",
@@ -403,7 +421,7 @@
   "hash": "d68a8b52707ca817"
  },
  {
-  "row": 48,
+  "row": 50,
   "key": "Template_KPI",
   "cells": [
    "Template_KPI",
@@ -412,7 +430,7 @@
   "hash": "0533aeda678172ef"
  },
  {
-  "row": 49,
+  "row": 51,
   "key": "Rubric_Custom",
   "cells": [
    "Rubric_Custom",
@@ -421,7 +439,7 @@
   "hash": "1983340a2e3be722"
  },
  {
-  "row": 50,
+  "row": 52,
   "key": "Local_Config_CR",
   "cells": [
    "Local_Config_CR",
@@ -430,7 +448,7 @@
   "hash": "3a22bcfab12c417d"
  },
  {
-  "row": 51,
+  "row": 53,
   "key": "Appraisal_Cycle",
   "cells": [
    "Appraisal_Cycle",
@@ -439,7 +457,7 @@
   "hash": "156ee51d04da7154"
  },
  {
-  "row": 52,
+  "row": 54,
   "key": "Normalization",
   "cells": [
    "Normalization",
@@ -448,7 +466,7 @@
   "hash": "aaf34ccd7779e902"
  },
  {
-  "row": 53,
+  "row": 55,
   "key": "Calibration_Pool",
   "cells": [
    "Calibration_Pool",
@@ -457,7 +475,7 @@
   "hash": "a73f50e874f2f725"
  },
  {
-  "row": 54,
+  "row": 56,
   "key": "Sample_Calculation",
   "cells": [
    "Sample_Calculation",
@@ -466,7 +484,7 @@
   "hash": "d1fb4c3f334ffaa4"
  },
  {
-  "row": 55,
+  "row": 57,
   "key": "Test_Scenarios",
   "cells": [
    "Test_Scenarios",

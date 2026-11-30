@@ -139,6 +139,23 @@ erDiagram
     VARCHAR updated_by
     DATETIME updated_at
   }
+  comment_attachment {
+    INTEGER id PK
+    INTEGER feedback_id FK
+    VARCHAR file_name
+    VARCHAR mime_type
+    INTEGER size_bytes
+    VARCHAR uploaded_by FK
+    DATETIME uploaded_at
+    BLOB content
+  }
+  comment_reaction {
+    INTEGER id PK
+    INTEGER feedback_id FK
+    VARCHAR emp_code FK
+    VARCHAR reaction
+    DATETIME reacted_at
+  }
   department {
     VARCHAR dept_code PK
     VARCHAR dept_name
@@ -176,6 +193,8 @@ erDiagram
     VARCHAR on_behalf_of FK
     TEXT content
     DATETIME created_at
+    INTEGER parent_id FK
+    INTEGER reply_to_id FK
   }
   goal_line {
     VARCHAR goal_sheet_id PK
@@ -346,6 +365,20 @@ erDiagram
     NUMERIC default_to
     VARCHAR default_description
   }
+  review_summary {
+    INTEGER id PK
+    VARCHAR goal_sheet_id FK
+    VARCHAR phase
+    VARCHAR side
+    TEXT achievements
+    TEXT strengths
+    TEXT challenges
+    TEXT improvements
+    TEXT action_plan
+    VARCHAR saved_by FK
+    VARCHAR on_behalf_of FK
+    DATETIME saved_at
+  }
   role {
     VARCHAR role_code PK
     VARCHAR role_name
@@ -468,6 +501,10 @@ erDiagram
   appraisal_cycle ||--o{ campus_template : cycle_id
   org_unit ||--o{ campus_template : org_code
   template ||--o{ campus_template : template_code
+  feedback ||--o{ comment_attachment : feedback_id
+  employee ||--o{ comment_attachment : uploaded_by
+  employee ||--o{ comment_reaction : emp_code
+  feedback ||--o{ comment_reaction : feedback_id
   department ||--o{ designation : dept_code
   employee ||--o{ employee : backup_resource
   department ||--o{ employee : dept_code
@@ -479,6 +516,8 @@ erDiagram
   goal_sheet ||--o{ feedback : goal_sheet_id
   kpi ||--o{ feedback : kpi_code
   employee ||--o{ feedback : on_behalf_of
+  feedback ||--o{ feedback : parent_id
+  feedback ||--o{ feedback : reply_to_id
   goal_sheet ||--o{ goal_line : goal_sheet_id
   kpi ||--o{ goal_line : kpi_code
   kra ||--o{ goal_line : kra_code
@@ -495,6 +534,9 @@ erDiagram
   employee ||--o{ kpi_attachment : uploaded_by
   employee ||--o{ notification_setting : updated_by
   org_unit ||--o{ org_unit : parent_org_code
+  goal_sheet ||--o{ review_summary : goal_sheet_id
+  employee ||--o{ review_summary : on_behalf_of
+  employee ||--o{ review_summary : saved_by
   kpi ||--o{ rubric_line : kpi_code
   rating_scale ||--o{ rubric_line : level_code
   template ||--o{ rubric_line : template_code

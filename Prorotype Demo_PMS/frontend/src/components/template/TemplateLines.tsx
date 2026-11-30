@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { ListPlus, SearchX } from 'lucide-react'
 import type { KpiLine, KraLine, Template } from '@/data/templates'
 import { useKpiStatus } from '@/data/useKpiStatus'
@@ -27,6 +27,7 @@ type Row = KraLine & { shown: KpiLine[] }
  *  except a KRA at 0%, BR-02.4). "Thêm KRA & KPI" (Corporate HR, Draft / Revoked: same right as Sửa) opens the big
  *  popup that adds KPI of the library straight away (CR-015 mục 7). */
 export default function TemplateLines({ t }: { t: Template }) {
+  const navigate = useNavigate()
   const setStatus = useKpiStatus()
   const [q, setQ] = useState('')
   const [opened, setOpened] = useState<Set<string>>(new Set())
@@ -85,6 +86,7 @@ export default function TemplateLines({ t }: { t: Template }) {
           : rows.length === 0
             ? <PanelNote><EmptyState bare icon={SearchX} title="Không có KRA hoặc KPI nào khớp" text="Thử đổi từ khóa tìm." /></PanelNote>
             : <DataTable label="KRA của template" rows={rows} columns={columns} rowKey={(r) => r.kra_code} paged={false} resetKey={openKey} lock={2}
+                onOpen={(r) => navigate(`/library/kra/${r.kra_code}`)}
                 actions={(r) => <RowActions label={r.kra_code} detail={`/library/kra/${r.kra_code}`} actions={[]} />}
                 expand={{
                   isOpen: (r) => opened.has(r.kra_code), toggle, label: (r) => r.kra_name,

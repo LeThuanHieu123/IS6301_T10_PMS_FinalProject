@@ -1,21 +1,21 @@
 {
  "docx": {
   "path": "Buiness Docs/PMS_Dinh_huong_Do_an_PTTK_HTTT_NC.docx",
-  "sha256": "61e1fe572be2c8cd1802b8f5e9a0673a0e7e3d75e8caa2b8b2598caa35d28a31"
+  "sha256": "936954d7f5ece801f9c9d335aebc7c241255545d490e8fcc17b8125ab7eaf981"
  },
  "xlsx": {
   "path": "Buiness Docs/Master Data_đồ án/PMS_Master_Data_Mau.xlsx",
-  "sha256": "71ca26540ccb386efb27fb504a1f11c665464bf3783cff39afb28b0131d64e27"
+  "sha256": "f86cab55fd0ec6588b9a771cdff00ed51a0bdc39b3e12aee6b08b0a44c094fb4"
  },
- "extracted": "2026-11-28T17:21:42",
+ "extracted": "2026-11-29T23:57:41",
  "sheets": {
-  "README": 53,
+  "README": 55,
   "Menu_Structure": 44,
-  "Entity_Overview": 30,
-  "Data_Flow": 34,
+  "Entity_Overview": 33,
+  "Data_Flow": 35,
   "Status_Catalog": 47,
-  "Data_Dictionary": 205,
-  "Business_Rules": 49,
+  "Data_Dictionary": 226,
+  "Business_Rules": 50,
   "Role_Permission": 47,
   "Org_Unit": 10,
   "Department": 13,
@@ -35,7 +35,7 @@
   "Normalization": 35,
   "Calibration_Pool": 46,
   "Sample_Calculation": 35,
-  "Test_Scenarios": 44
+  "Test_Scenarios": 45
  },
  "docx_sections": 52,
  "docx_tables": 46

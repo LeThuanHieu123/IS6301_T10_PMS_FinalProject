@@ -1,0 +1,37 @@
+// The five boxes of the Tổng kết tab of the side being rated (BR-47.1), as typed. The tab, the Submit button and the page all
+// read it from one place, so a Submit never loses what was typed and not yet saved. The draft goes back to what the backend
+// stored only when the stored text changes (not on every new revision: saving a KPI must not wipe a half-written box).
+import { useEffect, useState } from 'react'
+import { toast } from 'sonner'
+import { type ApiError, errorText } from '@/data/api'
+import { saveSummary, SUMMARY_BOXES, type MidYear, type Side, type SummaryBoxes } from '@/data/midyear'
+
+const EMPTY: SummaryBoxes = { achievements: '', strengths: '', challenges: '', improvements: '', action_plan: '' }
+
+export function useSummaryDraft(b: MidYear | undefined, side: Side | null) {
+  const stored = b && side ? b.summary[side === 'Employee' ? 'self' : 'l1'] : null
+  const [v, setV] = useState<SummaryBoxes>(EMPTY)
+  const [errors, setErrors] = useState<Record<string, string>>({})
+  const [busy, setBusy] = useState(false)
+  const key = stored ? SUMMARY_BOXES.map((k) => stored[k]).join('\u0000') : ''
+  useEffect(() => {
+    setV(stored ? Object.fromEntries(SUMMARY_BOXES.map((k) => [k, stored[k]])) as SummaryBoxes : EMPTY)
+    setErrors({})
+  }, [key, b?.goal_sheet_id, side]) // eslint-disable-line react-hooks/exhaustive-deps
+  const dirty = !!stored && SUMMARY_BOXES.some((k) => v[k] !== stored[k])
+  /** Saves the boxes; returns the block the backend answered with, or null when it refused (the reason is shown). */
+  const save = async (revision: number): Promise<MidYear | null> => {
+    if (!b || !side) return null
+    setBusy(true)
+    const { data, error } = await saveSummary(b.goal_sheet_id, side, revision, v)
+    setBusy(false)
+    if (error) {
+      setErrors((error as ApiError).fields ?? {})
+      toast.error(errorText(error))
+      return null
+    }
+    setErrors({})
+    return data ?? null
+  }
+  return { v, set: (k: keyof SummaryBoxes, text: string) => setV((old) => ({ ...old, [k]: text })), dirty, busy, errors, save }
+}

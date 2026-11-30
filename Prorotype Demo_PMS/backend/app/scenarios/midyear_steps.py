@@ -1,5 +1,6 @@
 """Steps of the INC-6 scenarios, each one a real service call as the right person (design 04 §6): numbers of the outside
-systems (achievement_feed, the only direct write) then the sync, self ratings, L1 ratings, comments. Sample numbers
+systems (achievement_feed, the only direct write) then the sync, self ratings, L1 ratings, comments with their replies and
+reactions, the Tổng kết tab of each side (CR-025). Sample numbers
 come from services/rating/sample.py (fixed seed)."""
 from decimal import Decimal
 
@@ -10,7 +11,7 @@ from app.core import stamps
 from app.data.goal_tables import GoalSheet
 from app.scenarios.inc4_campus import actor_of
 from app.services.goal import build
-from app.services.midyear import comments, rater, rating, sync
+from app.services.midyear import comment_files, comments, rater, rating, reactions, summary, sync
 from app.services.midyear.sides import L1, SELF
 from app.services.rating import progress, sample
 
@@ -33,8 +34,9 @@ def feed_all(db: Session, fixed: dict[tuple[str, str], Decimal] | None = None) -
     sync.run(db, 'MY')
 
 
-def rate_self(db: Session, gs: GoalSheet, typed: dict[str, Decimal] | None = None) -> None:
-    """The employee keeps the synced numbers, types the others (sample or `typed`), picks the suggested level, Submits."""
+def rate_self(db: Session, gs: GoalSheet, typed: dict[str, Decimal] | None = None, boxes: dict[str, str] | None = None) -> None:
+    """The employee keeps the synced numbers, types the others (sample or `typed`), picks the suggested level, fills the
+    boxes of Tổng kết when `boxes` is given, Submits."""
     typed = typed or {}
     rows = []
     for x in build.lines(db, gs):
@@ -47,13 +49,15 @@ def rate_self(db: Session, gs: GoalSheet, typed: dict[str, Decimal] | None = Non
         rows.append({'kpi_code': x.kpi_code, 'achievement': a, 'level': progress.evaluate(x, 'MY', a)['suggested']})
     me = actor_of(db, gs.emp_code)
     with stamps.acting(db, me):
+        if boxes:
+            summary.save(db, me, gs, SELF, gs.revision, boxes)
         rating.submit(db, me, gs, SELF, gs.revision, rows)
 
 
 def rate_l1(db: Session, gs: GoalSheet, typed: dict[str, Decimal] | None = None,
-            picks: dict[str, tuple[str, str]] | None = None) -> None:
+            picks: dict[str, tuple[str, str]] | None = None, boxes: dict[str, str] | None = None) -> None:
     """The person rating now keeps or moves the prefilled number (sample), picks the suggestion, except `picks`
-    {kpi: (level, nhận xét)} where he picks another level with a note (DR-18)."""
+    {kpi: (level, nhận xét)} where he picks another level with a note (DR-18); `boxes` = the Tổng kết boxes he fills first."""
     typed, picks = typed or {}, picks or {}
     rows = []
     for x in build.lines(db, gs):
@@ -68,10 +72,29 @@ def rate_l1(db: Session, gs: GoalSheet, typed: dict[str, Decimal] | None = None,
     who, _ = rater.rater_of(db, gs)
     act = actor_of(db, who)
     with stamps.acting(db, act):
+        if boxes:
+            summary.save(db, act, gs, L1, gs.revision, boxes)
         rating.submit(db, act, gs, L1, gs.revision, rows)
 
 
-def comment(db: Session, emp_code: str, gs: GoalSheet, kpi_code: str | None, text: str) -> None:
+def comment(db: Session, emp_code: str, gs: GoalSheet, kpi_code: str | None, text: str,
+            files: list[tuple[str, bytes]] | None = None) -> int:
+    """Returns the id of the comment, so a reply or a reaction can follow. `files` = (name, bytes) sent with it (BR-16.7)."""
     who = actor_of(db, emp_code)
     with stamps.acting(db, who):
-        comments.add(db, who, gs, kpi_code, text)
+        sent = [comment_files.Upload(name, data) for name, data in files or []]
+        return comments.add(db, who, gs, kpi_code, text, files=sent).feedback_id
+
+
+def reply(db: Session, emp_code: str, gs: GoalSheet, parent_id: int, text: str) -> int:
+    """A reply to a comment or to a reply, up to the 3rd tier (BR-16.5); the id of the new reply."""
+    who = actor_of(db, emp_code)
+    with stamps.acting(db, who):
+        return comments.add(db, who, gs, None, text, parent_id).feedback_id
+
+
+def react(db: Session, emp_code: str, gs: GoalSheet, comment_id: int, kind: str | None) -> None:
+    """One reaction on a comment or reply, or taken back with None (BR-16.6)."""
+    who = actor_of(db, emp_code)
+    with stamps.acting(db, who):
+        reactions.put(db, who, gs, comments.get(db, comment_id), kind)

@@ -1031,21 +1031,21 @@ Appraisal Cycle:
   key: ''
   required: Y
   example: 20/06/2026 / 15/07/2026 / 31/07/2026
-  note: Hạn nhắc tự đánh giá và L1 chấm Mid-Year; hết my_close_date hệ thống tự đóng Mid-Year (BR-43)
+  note: Hạn nhắc tự đánh giá và L1 đánh giá Mid-Year; hết my_close_date hệ thống tự đóng Mid-Year (BR-43)
   source:
     sheet: Data_Dictionary
     key: Appraisal Cycle | my_self_due / my_l1_due / my_close_date
-    hash: f207605546e7f1c8
+    hash: 573ce5fe711787c6
 - field: ye_start_date / ye_self_due / ye_l1_due
   type: Date
   key: ''
   required: Y
   example: 01/10/2026 / 31/10/2026 / 30/11/2026
-  note: Mở Year-End (khóa comment Mid-Year, BR-16); hạn tự đánh giá (BR-34); hạn L1 chấm; hạn chấm tối đa lấy từ Appraisal Policy (l1_late_last_date, BR-44)
+  note: Mở Year-End (khóa comment Mid-Year, BR-16); hạn tự đánh giá (BR-34); hạn L1 đánh giá; hạn đánh giá tối đa lấy từ Appraisal Policy (l1_late_last_date, BR-44)
   source:
     sheet: Data_Dictionary
     key: Appraisal Cycle | ye_start_date / ye_self_due / ye_l1_due
-    hash: 00667db47579d472
+    hash: 1a80a29fb0695d28
 - field: norm_start / publish_start
   type: Date
   key: ''
@@ -1152,12 +1152,12 @@ Appraisal Policy:
   key: ''
   required: Y
   example: 15/12/2026
-  note: 'Hạn chấm tối đa của L1 ở Year-End: tới hết ngày này L1 vẫn chấm và Submit được sau hạn ye_l1_due của chu kỳ, không ai phải bấm gia hạn; quá hạn thì khóa (BR-44). Tính tới hết ngày. Bắt buộc; khóa
-    khi chu kỳ đã chốt policy sang Year-End'
+  note: 'Hạn đánh giá tối đa của L1 ở Year-End: tới hết ngày này L1 vẫn đánh giá và Submit được sau hạn ye_l1_due của chu kỳ, không ai phải bấm gia hạn; quá hạn thì khóa (BR-44). Tính tới hết ngày. Bắt
+    buộc; khóa khi chu kỳ đã chốt policy sang Year-End'
   source:
     sheet: Data_Dictionary
     key: Appraisal Policy | l1_late_last_date
-    hash: f9c0cd27d2cea075
+    hash: 8dfeca0f094cfc73
 - field: goal_lock_days
   type: Int
   key: ''
@@ -1489,11 +1489,11 @@ Goal Sheet:
   key: ''
   required: Y
   example: N
-  note: 'Y khi quá hạn chấm tối đa mà L1 chưa Submit: status YE Manager-Missing, không vào chuẩn hóa (BR-44)'
+  note: 'Y khi quá hạn đánh giá tối đa mà L1 chưa Submit: status YE Manager-Missing, không vào chuẩn hóa (BR-44)'
   source:
     sheet: Data_Dictionary
     key: Goal Sheet | l1_missing
-    hash: 669966689f6d8949
+    hash: d025a0573b3557e9
 - field: my_l1_submitted_by / ye_l1_submitted_by
   type: Text(10)
   key: FK Employee
@@ -1504,6 +1504,16 @@ Goal Sheet:
     sheet: Data_Dictionary
     key: Goal Sheet | my_l1_submitted_by / ye_l1_submitted_by
     hash: d23da68632cc0e06
+- field: my_self_submitted_at / my_l1_submitted_at
+  type: Datetime
+  key: ''
+  required: N
+  example: ''
+  note: Thời điểm nhân viên / L1 Submit Mid-Year; từ lúc đó người khác thấy phần của bên đó (BR-36, BR-47)
+  source:
+    sheet: Data_Dictionary
+    key: Goal Sheet | my_self_submitted_at / my_l1_submitted_at
+    hash: 8588eef5aebd30d4
 - field: ye_self_score
   type: Decimal(6,4)
   key: ''
@@ -1650,12 +1660,12 @@ Goal Line:
   key: ''
   required: N
   example: '86'
-  note: 'Achievement (Manager): L1 nhập khi chấm Year-End ở menu 5; điền sẵn số của nhân viên (Auto Rating = On: số đồng bộ), L1 luôn sửa được; để trống khi nhân viên thiếu self-rating (BR-34). Nhân viên
-    chỉ thấy số này khi được thấy rating của L1 (BR-36)'
+  note: 'Achievement (Manager): L1 nhập khi đánh giá Year-End ở menu 5; điền sẵn số của nhân viên (Auto Rating = On: số đồng bộ), L1 luôn sửa được; để trống khi nhân viên thiếu self-rating (BR-34). Nhân
+    viên chỉ thấy số này khi được thấy rating của L1 (BR-36)'
   source:
     sheet: Data_Dictionary
     key: Goal Line | ye_l1_achievement
-    hash: 0e2058d404e6694b
+    hash: 22b46a853f77710f
 - field: my_self_achievement / my_l1_achievement
   type: Decimal
   key: ''
@@ -1737,16 +1747,26 @@ KPI Attachment:
     sheet: Data_Dictionary
     key: KPI Attachment | attachment_id
     hash: ee4260ef480d8616
-- field: goal_sheet_id / kpi_code
-  type: Text(20) / Text(10)
-  key: FK Goal Line
+- field: goal_sheet_id
+  type: Text(20)
+  key: FK Goal Sheet
   required: Y
-  example: ACA-01
-  note: File gắn với một KPI của một goal sheet
+  example: ''
+  note: File gắn với một goal sheet
   source:
     sheet: Data_Dictionary
-    key: KPI Attachment | goal_sheet_id / kpi_code
-    hash: 893b2ac9917279c0
+    key: KPI Attachment | goal_sheet_id
+    hash: 0c51a6bec6b48a24
+- field: kpi_code
+  type: Text(10)
+  key: FK KPI
+  required: N
+  example: ACA-01
+  note: KPI của file; để trống = file của phần Tổng kết (BR-47)
+  source:
+    sheet: Data_Dictionary
+    key: KPI Attachment | kpi_code
+    hash: 21c00f0121dda2aa
 - field: phase
   type: Enum
   key: ''
@@ -1762,11 +1782,11 @@ KPI Attachment:
   key: ''
   required: Y
   example: Employee
-  note: Employee (tải khi tự đánh giá) / L1 (tải khi chấm)
+  note: Employee (tải khi tự đánh giá) / L1 (tải khi đánh giá)
   source:
     sheet: Data_Dictionary
     key: KPI Attachment | side
-    hash: 68a00c6de1db965b
+    hash: 06f2286758a96bd9
 - field: file_name / file_type / file_size
   type: Text(200) / Text(10) / Int
   key: ''
@@ -1818,17 +1838,37 @@ Feedback:
     sheet: Data_Dictionary
     key: Feedback | kpi_code
     hash: 77cb7aa6c0e0ceba
+- field: parent_id
+  type: Int
+  key: FK Feedback
+  required: N
+  example: ''
+  note: Rỗng = comment gốc; có giá trị = câu trả lời, trỏ về câu cha trực tiếp (tầng 1 - 3; dưới comment gốc có tối đa 3 tầng, BR-16). Comment cũ trỏ thẳng về gốc nên là tầng 1
+  source:
+    sheet: Data_Dictionary
+    key: Feedback | parent_id
+    hash: 33ea45ea9ad40719
+- field: reply_to_id
+  type: Int
+  key: FK Feedback
+  required: N
+  example: ''
+  note: Câu được bấm Trả lời. Rỗng với comment gốc; khác parent_id khi trả lời câu ở tầng 3 (câu mới nằm ở tầng 3, cùng câu cha với câu được trả lời, và ghi "trả lời <tên>", BR-16)
+  source:
+    sheet: Data_Dictionary
+    key: Feedback | reply_to_id
+    hash: 123a8f1e61483772
 - field: phase
   type: Enum
   key: ''
   required: Y
   example: MY
-  note: MY (comment Mid-Year giữa Employee, L1, Campus HR, Corporate HR; khóa khi mở Year-End, BR-16); YE-L1 (nhận xét của L1, Employee thấy sau publish); YE-HR (trao đổi nội bộ L1 ↔ Campus HR / Corporate
-    HR, Employee không thấy) (BR-37)
+  note: MY (comment Mid-Year giữa Employee, L1, Campus HR, Corporate HR; khóa khi mở Year-End, BR-16); MY-SELF, MY-L1 (nhận xét khi chọn khác mức gợi ý ở Mid-Year, của nhân viên / của L1; Mid-Year làm giống
+    Year-End, DR-18); YE-L1 (nhận xét của L1, Employee thấy sau publish); YE-HR (trao đổi nội bộ L1 ↔ Campus HR / Corporate HR, Employee không thấy) (BR-37)
   source:
     sheet: Data_Dictionary
     key: Feedback | phase
-    hash: 4fffc09d170c81f6
+    hash: a9370cbf1f8922c4
 - field: from_emp_code / from_role
   type: Text(10) / Enum
   key: FK Employee
@@ -1859,17 +1899,190 @@ Feedback:
     sheet: Data_Dictionary
     key: Feedback | created_at
     hash: 9126c2647bb3170f
+Comment Reaction:
+- field: feedback_id
+  type: Int
+  key: PK, FK Feedback
+  required: Y
+  example: ''
+  note: Comment hoặc câu trả lời được thả cảm xúc
+  source:
+    sheet: Data_Dictionary
+    key: Comment Reaction | feedback_id
+    hash: 3336f222e12bc65a
+- field: emp_code
+  type: Text(10)
+  key: PK, FK Employee
+  required: Y
+  example: EMP-022
+  note: Người thả; mỗi người một cảm xúc trên mỗi comment (bấm lại đúng loại thì bỏ, chọn loại khác thì đổi), BR-16
+  source:
+    sheet: Data_Dictionary
+    key: Comment Reaction | emp_code
+    hash: ca82ce224fc371fc
+- field: reaction
+  type: Enum
+  key: ''
+  required: Y
+  example: like
+  note: like (Thích) / love (Yêu thích) / clap (Hoan hô) / wow (Wow) / sad (Buồn)
+  source:
+    sheet: Data_Dictionary
+    key: Comment Reaction | reaction
+    hash: e8001366c5aee741
+- field: reacted_at
+  type: Datetime
+  key: ''
+  required: Y
+  example: ''
+  note: Thời điểm thả hoặc đổi cảm xúc
+  source:
+    sheet: Data_Dictionary
+    key: Comment Reaction | reacted_at
+    hash: 0c32e069f30178e3
+Comment Attachment:
+- field: id
+  type: Int
+  key: PK
+  required: Y
+  example: ''
+  note: ''
+  source:
+    sheet: Data_Dictionary
+    key: Comment Attachment | id
+    hash: 88b485962750211d
+- field: feedback_id
+  type: Int
+  key: FK Feedback
+  required: Y
+  example: ''
+  note: Comment hoặc câu trả lời mà file kèm theo
+  source:
+    sheet: Data_Dictionary
+    key: Comment Attachment | feedback_id
+    hash: ffa45e1131012f9b
+- field: file_name
+  type: Text(200)
+  key: ''
+  required: Y
+  example: bang_diem.pdf
+  note: 'Tên file; loại: PDF, Word, Excel, PowerPoint, JPG, PNG (BR-16, BR-46)'
+  source:
+    sheet: Data_Dictionary
+    key: Comment Attachment | file_name
+    hash: c6e80abda912a55b
+- field: mime_type
+  type: Text(100)
+  key: ''
+  required: Y
+  example: application/pdf
+  note: Loại nội dung của file; ảnh JPG / PNG hiện ảnh nhỏ ngay trong comment
+  source:
+    sheet: Data_Dictionary
+    key: Comment Attachment | mime_type
+    hash: 3d7d4337f233236e
+- field: size_bytes
+  type: Int
+  key: ''
+  required: Y
+  example: '1048576'
+  note: Dung lượng tính bằng byte; mỗi file tối đa 5 MB, mỗi comment tối đa 5 file (BR-16)
+  source:
+    sheet: Data_Dictionary
+    key: Comment Attachment | size_bytes
+    hash: 4e627d7d034d0e8a
+- field: uploaded_by
+  type: Text(10)
+  key: FK Employee
+  required: Y
+  example: EMP-022
+  note: Người gửi comment kèm file; ai xem được comment thì xem và tải được file
+  source:
+    sheet: Data_Dictionary
+    key: Comment Attachment | uploaded_by
+    hash: 33c141deb350551a
+- field: uploaded_at
+  type: Datetime
+  key: ''
+  required: Y
+  example: ''
+  note: Thời điểm gửi; file gửi cùng comment, sau đó không thêm / xóa
+  source:
+    sheet: Data_Dictionary
+    key: Comment Attachment | uploaded_at
+    hash: 74a62673d98c3e44
+Review Summary:
+- field: goal_sheet_id
+  type: Text(20)
+  key: PK, FK Goal Sheet
+  required: Y
+  example: ''
+  note: ''
+  source:
+    sheet: Data_Dictionary
+    key: Review Summary | goal_sheet_id
+    hash: 1d27b720a6eb20ee
+- field: phase
+  type: Enum
+  key: PK
+  required: Y
+  example: MY
+  note: 'MY / YE: mỗi đợt một phần Tổng kết riêng'
+  source:
+    sheet: Data_Dictionary
+    key: Review Summary | phase
+    hash: 63926bf781510e2c
+- field: side
+  type: Enum
+  key: PK
+  required: Y
+  example: Employee
+  note: Employee (nhân viên điền khi tự đánh giá) / L1 (L1 hoặc người làm thay điền khi đánh giá)
+  source:
+    sheet: Data_Dictionary
+    key: Review Summary | side
+    hash: 80cd99ca0c40fb97
+- field: achievements / strengths / challenges / improvements / action_plan
+  type: Text(1000)
+  key: ''
+  required: N
+  example: ''
+  note: 'Thành tích nổi bật / Điểm mạnh / Khó khăn gặp phải / Cần cải thiện / Kế hoạch nửa cuối năm (Year-End: Kế hoạch năm tới); chữ thường, không bắt buộc (BR-47)'
+  source:
+    sheet: Data_Dictionary
+    key: Review Summary | achievements / strengths / challenges / improvements / action_plan
+    hash: 42cdd30d32b4fc22
+- field: saved_by / on_behalf_of
+  type: Text(10)
+  key: FK Employee
+  required: N
+  example: ''
+  note: Người lưu lần cuối; người làm thay ghi thêm làm thay cho L1 cũ (BR-45)
+  source:
+    sheet: Data_Dictionary
+    key: Review Summary | saved_by / on_behalf_of
+    hash: d08b9fc13dc80fb7
+- field: saved_at
+  type: Datetime
+  key: ''
+  required: Y
+  example: ''
+  note: Thời điểm lưu lần cuối
+  source:
+    sheet: Data_Dictionary
+    key: Review Summary | saved_at
+    hash: c5f61b4fd94d655b
 Notification Setting:
 - field: event_code
   type: Text(30)
   key: PK
   required: Y
   example: YE_L1_LATE_REMINDER
-  note: 'Loại thông báo: giao mục tiêu, nhắc hạn Mid-Year, nhắc tự đánh giá, nhắc L1 chấm, nhắc L1 chấm trễ, comment mới, publish…'
+  note: 'Loại thông báo: giao mục tiêu, nhắc hạn Mid-Year, nhắc tự đánh giá, nhắc L1 đánh giá, nhắc L1 đánh giá trễ, comment mới, publish…'
   source:
     sheet: Data_Dictionary
     key: Notification Setting | event_code
-    hash: 85f1636bc62fe868
+    hash: 2703f994a2b802b7
 - field: enabled
   type: Y/N
   key: ''
@@ -2016,12 +2229,12 @@ Normalization Record:
   type: Text(500)
   key: ''
   required: Y
-  example: Pool chấm cao hơn bell curve chuẩn
+  example: Pool đánh giá cao hơn bell curve chuẩn
   note: Bắt buộc
   source:
     sheet: Data_Dictionary
     key: Normalization Record | reason
-    hash: b33a0665871281ad
+    hash: 0a16b99ce03bc16b
 - field: round_no
   type: Int
   key: ''

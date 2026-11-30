@@ -81,7 +81,7 @@ export default function NotificationSettings() {
         {list.isSuccess && (rows.length === 0
           ? <EmptyState bare icon={SearchX} title="Không có loại thông báo nào khớp" text="Thử bỏ bớt bộ lọc hoặc đổi từ khóa tìm." />
           : <DataTable label="Danh sách loại thông báo" rows={rows} columns={columns} rowKey={(r) => r.event_code} resetKey={`${q}|${group}|${stage}|${state}|${stamp.key}`}
-              actions={actions} />)}
+              onOpen={setOpen} actions={actions} />)}
       </ListPanel>
       <NotificationDrawer row={open} readOnly={!canEdit} onClose={() => setOpen(null)} />
     </div>

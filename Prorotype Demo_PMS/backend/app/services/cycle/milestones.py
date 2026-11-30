@@ -13,8 +13,8 @@ from app.services.cycle.stage import cycles_with_policy
 
 ORDER = [   # (field, label) in time order
     ('start_date', 'Bắt đầu'), ('goal_deadline', 'Hạn nộp mục tiêu'), ('my_start_date', 'Ngày mở Mid-Year'),
-    ('my_self_due', 'Hạn tự đánh giá Mid-Year'), ('my_l1_due', 'Hạn L1 chấm Mid-Year'), ('my_close_date', 'Ngày đóng Mid-Year'),
-    ('ye_start_date', 'Ngày mở Year-End'), ('ye_self_due', 'Hạn tự đánh giá Year-End'), ('ye_l1_due', 'Hạn L1 chấm Year-End'),
+    ('my_self_due', 'Hạn tự đánh giá Mid-Year'), ('my_l1_due', 'Hạn L1 đánh giá Mid-Year'), ('my_close_date', 'Ngày đóng Mid-Year'),
+    ('ye_start_date', 'Ngày mở Year-End'), ('ye_self_due', 'Hạn tự đánh giá Year-End'), ('ye_l1_due', 'Hạn L1 đánh giá Year-End'),
     ('norm_start', 'Mở chuẩn hóa'), ('publish_start', 'Mở công bố'), ('end_date', 'Kết thúc'),
 ]
 DATE_FIELDS = [f for f, _ in ORDER]

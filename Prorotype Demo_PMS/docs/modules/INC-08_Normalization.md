@@ -55,8 +55,8 @@ Tổng: 62 mục. Gate G4 của INC-8 cần mọi mục dưới đây có test x
 - `BR-36.9@INC-8` Goal sheet của Campus HR: Campus HR mở goal sheet của chính mình thì chỉ có quyền Employee; goal sheet của Campus HR khác (kể cả cùng campus) thì Campus HR không xem (mục tiêu, tự đánh giá, rating, điểm, nhận xét, tài liệu), không comment, không trao đổi với L1. Mọi việc HR trên goal sheet của Campus HR do Corporate HR làm. Apply, giao tự động, áp lại trong cửa sổ điều chỉnh cho cả campus vẫn gồm các goal sheet này. Số liệu Dashboard của Campus HR không tính goal sheet của Campus HR. _(Decision 0009 O1 (CR004_2 Q1, BA lead 18/11/2026). Ví dụ EMP-027 không thấy điểm trước chuẩn hóa 8.10 (2A) của EMP-075; Corporate HR thấy. TS-37.)_
 - `BR-37.4` Publish thì đóng trao đổi L1 ↔ HR; Employee thấy nhận xét của L1, không thấy đoạn trao đổi.
 - `BR-39.9` Chặn của BR-39.6 kéo dài tới khi chu kỳ Closed. _(Q-06 chốt 10/11/2026: Corporate HR đóng ở menu 8.2 khi mọi pool đã publish (PM-41).)_
-- `BR-44.4` Người được L1 chấm trễ vào pool khi L1 Submit; mức gợi ý của pool tính lại; pool đã có mức chuẩn hóa thì người mới vào ở Pre-Normalized, không tự nhận mức của pool, Corporate HR áp mức (có lý do) rồi mới publish được (DR-25). _(Q-08 chốt 10/11/2026 (DR-25): không tự nhận mức; Corporate HR áp mức rồi mới publish.)_
-- `BR-44.5` Corporate HR publish một pool khi mọi người trong pool đã có L1 rating hoặc đã qua hạn chấm tối đa.
+- `BR-44.4` Người được L1 đánh giá trễ vào pool khi L1 Submit; mức gợi ý của pool tính lại; pool đã có mức chuẩn hóa thì người mới vào ở Pre-Normalized, không tự nhận mức của pool, Corporate HR áp mức (có lý do) rồi mới publish được (DR-25). _(Q-08 chốt 10/11/2026 (DR-25): không tự nhận mức; Corporate HR áp mức rồi mới publish.)_
+- `BR-44.5` Corporate HR publish một pool khi mọi người trong pool đã có L1 rating hoặc đã qua hạn đánh giá tối đa.
 - `BR-44.6` Sau publish, nhân viên YE Manager-Missing thấy 'Chưa có kết quả: thiếu L1 rating' ở menu 6.
 - `BR-46.4@INC-8` Ai thấy rating của bên nào thì thấy và tải về được file của bên đó: file của nhân viên theo self rating (L1 hoặc người làm thay, Campus HR của campus, Corporate HR thấy từ lúc nhân viên Submit); file của L1 theo L1 rating (BR-36: Campus HR, Corporate HR thấy khi L1 Submit; nhân viên thấy ở Year-End sau publish, ở Mid-Year khi L1 Submit).
 
@@ -64,7 +64,7 @@ Tổng: 62 mục. Gate G4 của INC-8 cần mọi mục dưới đây có test x
 
 - `DR-13` Người bị tính 5B phần self có cờ 'Thiếu self-rating' trên Calibration Board.
 - `DR-23` Normalization Record sang Confirmed khi Corporate HR publish pool; không có nút riêng.
-- `DR-25` L1 chấm trễ khi pool đã có mức: người mới ở Pre-Normalized, không tự nhận mức; Corporate HR áp mức (có lý do) rồi mới publish được.
+- `DR-25` L1 đánh giá trễ khi pool đã có mức: người mới ở Pre-Normalized, không tự nhận mức; Corporate HR áp mức (có lý do) rồi mới publish được.
 - `DR-26` Báo Corporate HR bắt đầu chuẩn hóa một lần ngày 01/12; L1 Submit trễ sau ngày đó thì báo có người mới vào pool.
 - `DR-28` Mức gợi ý rơi đúng giữa hai bước 5% thì làm tròn ra xa 0 (-7.5% thành -10%).
 - `DR-31` Goal sheet đã Published giữ L1 lúc publish; L1 hiện tại vẫn xem D9 (lịch sử) của direct report hiện tại.
@@ -80,7 +80,7 @@ Tổng: 62 mục. Gate G4 của INC-8 cần mọi mục dưới đây có test x
 - `TS-28.2` Sau publish, Employee EMP-022 mở tab Year-End. → Thấy nhận xét của L1 ở COM-02; không thấy đoạn trao đổi L1 ↔ HR.
 - `TS-32.2` Board pool C04 sau 10/12; Corporate HR thử publish pool C04 ngày 12/12 và 16/12; EMP-059 mở menu 6 sau publish. → 2 người Submit 10/12 vào board ở Pre-Normalized, mức gợi ý tính lại (pool đã có mức thì 2 người này không tự nhận mức của pool, Corporate HR áp mức kèm lý do rồi mới publish được); publish 12/12 bị chặn, 16/12 được; EMP-059 không có final rating, thấy 'Chưa có kết quả: thiếu L1 rating'. _(publish_start 21/12 chỉ là mốc kế hoạch (Q-01 chốt 10/11/2026, DR-21).)_
 - `TS-34.3` EMP-022 mở lại tab Year-End trước và sau publish. → Nhân viên chỉ thấy file của L1 sau publish.
-- `TS-35.3` Tới Year-End A tự đánh giá, L1 chấm; ngày 10/12 HRMS chuyển EMP-048 (đã có L1 rating Year-End, pool C03 chưa publish) sang Inactive; Corporate HR mở board pool C03 rồi publish. → A vào pool C03 và có final rating; B không được rating; EMP-048 ra khỏi pool C03, mức gợi ý tính lại, goal sheet giữ status lúc nghỉ, không có final rating, tài khoản tự Locked.
+- `TS-35.3` Tới Year-End A tự đánh giá, L1 đánh giá; ngày 10/12 HRMS chuyển EMP-048 (đã có L1 rating Year-End, pool C03 chưa publish) sang Inactive; Corporate HR mở board pool C03 rồi publish. → A vào pool C03 và có final rating; B không được rating; EMP-048 ra khỏi pool C03, mức gợi ý tính lại, goal sheet giữ status lúc nghỉ, không có final rating, tài khoản tự Locked.
 
 **Chuyển status**
 

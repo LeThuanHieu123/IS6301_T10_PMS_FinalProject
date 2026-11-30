@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { TriangleAlert } from 'lucide-react'
 import type { GoalRow } from '@/data/goals'
 import { fmt } from '@/lib/format'
@@ -50,6 +50,7 @@ function Mine() {
  *  Nộp mục tiêu | Tạo | Cập nhật | Status | Thao tác ⋮ (Xem chi tiết, Giao lại template). The name column is just wide
  *  enough (14rem, may wrap); the frame scrolls sideways with ☐ / # + Nhân viên and Thao tác locked (decision 0024 B5). */
 export default function GoalTable({ rows, resetKey, onReassign, picking, selected, onSelect }: Props) {
+  const navigate = useNavigate()
   const pickable = rows.filter(canPick).map((r) => r.goal_sheet_id!)
   const all = pickable.length > 0 && pickable.every((id) => selected.has(id))
   const some = pickable.some((id) => selected.has(id))
@@ -93,6 +94,7 @@ export default function GoalTable({ rows, resetKey, onReassign, picking, selecte
     ? [{ key: 'reassign', label: 'Giao lại template', onClick: () => onReassign(r) }] : [])
   return (
     <DataTable label="Danh sách nhân viên và goal sheet" rows={rows} columns={columns} rowKey={keyOf} resetKey={resetKey} lock={picking ? 2 : 1}
+      onOpen={(r) => r.goal_sheet_id && navigate(goalLink(r.goal_sheet_id))}
       actions={(r) => r.goal_sheet_id ? <RowActions label={r.goal_sheet_id} detail={goalLink(r.goal_sheet_id)} actions={actions(r)} /> : null} />
   )
 }

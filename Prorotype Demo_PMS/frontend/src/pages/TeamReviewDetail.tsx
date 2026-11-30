@@ -32,7 +32,7 @@ export default function TeamReviewDetail() {
         </TabsList>
         <TabsContent value="mid-year" className="pt-3"><MidYearPanel gsId={b.goal_sheet_id} place="rater" /></TabsContent>
         <TabsContent value="year-end" className="pt-3">
-          <EmptyState icon={CalendarClock} title="L1 chấm Year-End" text={`Mở từ ngày mở Year-End của ${b.cycle_code} (sau khi Mid-Year đóng ${fmt(b.dates.close)}).`} />
+          <EmptyState icon={CalendarClock} title="L1 đánh giá Year-End" text={`Mở từ ngày mở Year-End của ${b.cycle_code} (sau khi Mid-Year đóng ${fmt(b.dates.close)}).`} />
         </TabsContent>
       </Tabs>
     </div>

@@ -30,10 +30,10 @@
 | TEMPLATE_APPLY_REMINDER | Hạn nộp mục tiêu của chu kỳ (28/02); chỉ khi còn nhân viên chưa được giao vì template chưa Apply ở campus | Campus HR của campus | -3, 0, +7, +14 (dừng khi đã giao đủ hoặc sau 31/07) | BR-39.12, decision 0023 B2 | INC-5 |
 | RESUBMIT_OVERDUE | Hạn Submit lại (BR-39.4) | Employee chưa Submit lại, Campus HR | +1, +3 | BR-39.8 | INC-5 |
 | MY_SELF_REMINDER | Hạn tự đánh giá Mid-Year (20/06) | Employee chưa Submit | -3, 0, +7, +14 (tới hết 31/07) | BR-43.1 | INC-6 |
-| MY_L1_REMINDER | Hạn L1 chấm Mid-Year (15/07) | L1 còn người chưa chấm | -3, 0, +7 (tới hết 31/07) | BR-43.1 | INC-6 |
+| MY_L1_REMINDER | Hạn L1 đánh giá Mid-Year (15/07) | L1 còn người chưa đánh giá | -3, 0, +7 (tới hết 31/07) | BR-43.1 | INC-6 |
 | YE_SELF_REMINDER | Hạn tự đánh giá Year-End (31/10, hoặc hạn đã gia hạn) | Employee chưa Submit | -3, 0 | BR-34.1 | INC-7 |
-| YE_L1_REMINDER | Hạn L1 chấm Year-End (30/11) | L1 còn người chưa chấm | -3, 0 | BR-44.1 | INC-7 |
-| YE_L1_LATE_REMINDER | Sau hạn 30/11, tới hết hạn chấm tối đa (15/12) | L1 còn người chưa chấm, Campus HR | +1, +7, +14 (giống ví dụ Data_Dictionary: tới 14/12, vẫn trước 15/12) | BR-44.2 (ví dụ của Data_Dictionary) | INC-7 |
+| YE_L1_REMINDER | Hạn L1 đánh giá Year-End (30/11) | L1 còn người chưa đánh giá | -3, 0 | BR-44.1 | INC-7 |
+| YE_L1_LATE_REMINDER | Sau hạn 30/11, tới hết hạn đánh giá tối đa (15/12) | L1 còn người chưa đánh giá, Campus HR | +1, +7, +14 (giống ví dụ Data_Dictionary: tới 14/12, vẫn trước 15/12) | BR-44.2 (ví dụ của Data_Dictionary) | INC-7 |
 
 ## C. Ghi chú
 

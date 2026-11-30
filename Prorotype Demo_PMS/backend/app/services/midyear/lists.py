@@ -2,7 +2,7 @@
 
 - Menu 5 (role L1, PM-19 R/team): the goal sheets of the people the reader rates in the chosen cycle (his Active direct
   reports, plus those of an L1 who left that he backs up, with "Làm thay cho …", BR-45.2; never his own, BR-45.4).
-  Cards (decision 0024 B3 style): Chờ tự đánh giá (Assigned, Goal Submitted), Chờ tôi chấm (MY Self-Rated), Đã chấm
+  Cards (decision 0024 B3 style): Chờ tự đánh giá (Assigned, Goal Submitted), Chờ tôi đánh giá (MY Self-Rated), Đã đánh giá
   (L1 rating submitted), Mid-Year chưa hoàn tất (flag, shown only when there is one).
 - Menu 6 (role Employee): the reader's own goal sheet of the chosen cycle (newest by default)."""
 from sqlalchemy import func, select

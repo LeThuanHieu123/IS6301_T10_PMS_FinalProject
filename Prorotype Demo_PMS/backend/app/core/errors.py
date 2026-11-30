@@ -34,6 +34,11 @@ class RuleError(AppError):
     status = 409
 
 
+class Invalid(AppError):
+    """What was sent cannot be taken, e.g. a file of the wrong type or size (BR-16.7): 422, nothing is saved."""
+    status = 422
+
+
 class NotFound(AppError):
     status = 404
 

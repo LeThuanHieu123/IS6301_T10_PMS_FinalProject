@@ -5,6 +5,7 @@ from app.core import audit
 from app.core.context import Actor
 from app.core.errors import TransitionError
 from app.core.spec import Transition, get_spec
+from app.core.status_label import label
 
 PSEUDO_START = '-'
 
@@ -17,9 +18,9 @@ def find(entity: str, current: str | None, event: str, to: str | None = None) ->
     hits = [t for t in spec.transitions[entity] if t.event == event and cur in t.sources and (to is None or t.to == to)]
     targets = {t.to for t in hits}
     if not hits:
-        raise TransitionError(f'{entity}: không có bước chuyển "{event}" từ status "{cur}"')
+        raise TransitionError(f'{entity}: không có bước chuyển "{event}" từ status "{label(cur)}"')
     if len(targets) > 1:
-        raise TransitionError(f'{entity}: sự kiện "{event}" từ "{cur}" có nhiều đích {sorted(targets)}, cần chỉ rõ')
+        raise TransitionError(f'{entity}: sự kiện "{event}" từ "{label(cur)}" có nhiều đích {sorted(label(x) for x in targets)}, cần chỉ rõ')
     return hits[0]
 
 
@@ -48,7 +49,7 @@ def transition(db: Session, entity: str, obj, key: str, event: str, actor: Actor
         # the real status must be one the object could have come from (e.g. Withdraw -> a status before sending)
         back = {s for x in get_spec().transitions[entity] if x.to == before for s in x.sources if not s.startswith(('(', '-', '*'))}
         if not resolved or resolved not in back:
-            raise TransitionError(f'{entity}: "{event}" cần status đích thật (một trong {sorted(back)}) thay cho {t.to}')
+            raise TransitionError(f'{entity}: "{event}" cần status đích thật (một trong {sorted(label(x) for x in back)}) thay cho {t.to}')
         target = resolved
     if not target.startswith('('):
         obj.status = target

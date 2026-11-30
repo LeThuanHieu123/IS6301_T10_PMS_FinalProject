@@ -1413,9 +1413,9 @@
    "",
    "Y",
    "20/06/2026 / 15/07/2026 / 31/07/2026",
-   "Hạn nhắc tự đánh giá và L1 chấm Mid-Year; hết my_close_date hệ thống tự đóng Mid-Year (BR-43)"
+   "Hạn nhắc tự đánh giá và L1 đánh giá Mid-Year; hết my_close_date hệ thống tự đóng Mid-Year (BR-43)"
   ],
-  "hash": "f207605546e7f1c8"
+  "hash": "573ce5fe711787c6"
  },
  {
   "row": 107,
@@ -1427,9 +1427,9 @@
    "",
    "Y",
    "01/10/2026 / 31/10/2026 / 30/11/2026",
-   "Mở Year-End (khóa comment Mid-Year, BR-16); hạn tự đánh giá (BR-34); hạn L1 chấm; hạn chấm tối đa lấy từ Appraisal Policy (l1_late_last_date, BR-44)"
+   "Mở Year-End (khóa comment Mid-Year, BR-16); hạn tự đánh giá (BR-34); hạn L1 đánh giá; hạn đánh giá tối đa lấy từ Appraisal Policy (l1_late_last_date, BR-44)"
   ],
-  "hash": "00667db47579d472"
+  "hash": "1a80a29fb0695d28"
  },
  {
   "row": 108,
@@ -1578,9 +1578,9 @@
    "",
    "Y",
    "15/12/2026",
-   "Hạn chấm tối đa của L1 ở Year-End: tới hết ngày này L1 vẫn chấm và Submit được sau hạn ye_l1_due của chu kỳ, không ai phải bấm gia hạn; quá hạn thì khóa (BR-44). Tính tới hết ngày. Bắt buộc; khóa khi chu kỳ đã chốt policy sang Year-End"
+   "Hạn đánh giá tối đa của L1 ở Year-End: tới hết ngày này L1 vẫn đánh giá và Submit được sau hạn ye_l1_due của chu kỳ, không ai phải bấm gia hạn; quá hạn thì khóa (BR-44). Tính tới hết ngày. Bắt buộc; khóa khi chu kỳ đã chốt policy sang Year-End"
   ],
-  "hash": "f9c0cd27d2cea075"
+  "hash": "8dfeca0f094cfc73"
  },
  {
   "row": 119,
@@ -2036,9 +2036,9 @@
    "",
    "Y",
    "N",
-   "Y khi quá hạn chấm tối đa mà L1 chưa Submit: status YE Manager-Missing, không vào chuẩn hóa (BR-44)"
+   "Y khi quá hạn đánh giá tối đa mà L1 chưa Submit: status YE Manager-Missing, không vào chuẩn hóa (BR-44)"
   ],
-  "hash": "669966689f6d8949"
+  "hash": "d025a0573b3557e9"
  },
  {
   "row": 152,
@@ -2056,6 +2056,20 @@
  },
  {
   "row": 153,
+  "key": "Goal Sheet | my_self_submitted_at / my_l1_submitted_at",
+  "cells": [
+   "Goal Sheet",
+   "my_self_submitted_at / my_l1_submitted_at",
+   "Datetime",
+   "",
+   "N",
+   "",
+   "Thời điểm nhân viên / L1 Submit Mid-Year; từ lúc đó người khác thấy phần của bên đó (BR-36, BR-47)"
+  ],
+  "hash": "8588eef5aebd30d4"
+ },
+ {
+  "row": 154,
   "key": "Goal Sheet | ye_self_score",
   "cells": [
    "Goal Sheet",
@@ -2069,7 +2083,7 @@
   "hash": "18103a013d197bf7"
  },
  {
-  "row": 154,
+  "row": 155,
   "key": "Goal Sheet | ye_l1_score",
   "cells": [
    "Goal Sheet",
@@ -2083,7 +2097,7 @@
   "hash": "462ebc749879e623"
  },
  {
-  "row": 155,
+  "row": 156,
   "key": "Goal Sheet | pre_norm_score",
   "cells": [
    "Goal Sheet",
@@ -2097,7 +2111,7 @@
   "hash": "85856b4927517157"
  },
  {
-  "row": 156,
+  "row": 157,
   "key": "Goal Sheet | pre_norm_level",
   "cells": [
    "Goal Sheet",
@@ -2111,7 +2125,7 @@
   "hash": "39ca9baaa3ee1e19"
  },
  {
-  "row": 157,
+  "row": 158,
   "key": "Goal Sheet | norm_pct",
   "cells": [
    "Goal Sheet",
@@ -2124,7 +2138,7 @@
   "hash": "6839a1cc886b011e"
  },
  {
-  "row": 158,
+  "row": 159,
   "key": "Goal Sheet | final_score",
   "cells": [
    "Goal Sheet",
@@ -2138,7 +2152,7 @@
   "hash": "e9e489f525c8ab7e"
  },
  {
-  "row": 159,
+  "row": 160,
   "key": "Goal Sheet | final_level",
   "cells": [
    "Goal Sheet",
@@ -2152,7 +2166,7 @@
   "hash": "239a9befb02a1500"
  },
  {
-  "row": 160,
+  "row": 161,
   "key": "Goal Sheet | published_date",
   "cells": [
    "Goal Sheet",
@@ -2164,7 +2178,7 @@
   "hash": "31759c6beced7022"
  },
  {
-  "row": 161,
+  "row": 162,
   "key": "Goal Line | goal_sheet_id",
   "cells": [
    "Goal Line",
@@ -2176,7 +2190,7 @@
   "hash": "948c109f837c38e3"
  },
  {
-  "row": 162,
+  "row": 163,
   "key": "Goal Line | kpi_code",
   "cells": [
    "Goal Line",
@@ -2189,7 +2203,7 @@
   "hash": "7cb833e8e430ddd3"
  },
  {
-  "row": 163,
+  "row": 164,
   "key": "Goal Line | kra_code",
   "cells": [
    "Goal Line",
@@ -2202,7 +2216,7 @@
   "hash": "33f418518ac1eb75"
  },
  {
-  "row": 164,
+  "row": 165,
   "key": "Goal Line | kra_weight / weight_in_kra",
   "cells": [
    "Goal Line",
@@ -2216,7 +2230,7 @@
   "hash": "aab0b028ea314e4f"
  },
  {
-  "row": 165,
+  "row": 166,
   "key": "Goal Line | target",
   "cells": [
    "Goal Line",
@@ -2229,7 +2243,7 @@
   "hash": "232e00801572d2fd"
  },
  {
-  "row": 166,
+  "row": 167,
   "key": "Goal Line | ye_self_achievement",
   "cells": [
    "Goal Line",
@@ -2243,7 +2257,7 @@
   "hash": "5d74505ceac888ae"
  },
  {
-  "row": 167,
+  "row": 168,
   "key": "Goal Line | ye_l1_achievement",
   "cells": [
    "Goal Line",
@@ -2252,12 +2266,12 @@
    "",
    "N",
    "86",
-   "Achievement (Manager): L1 nhập khi chấm Year-End ở menu 5; điền sẵn số của nhân viên (Auto Rating = On: số đồng bộ), L1 luôn sửa được; để trống khi nhân viên thiếu self-rating (BR-34). Nhân viên chỉ thấy số này khi được thấy rating của L1 (BR-36)"
+   "Achievement (Manager): L1 nhập khi đánh giá Year-End ở menu 5; điền sẵn số của nhân viên (Auto Rating = On: số đồng bộ), L1 luôn sửa được; để trống khi nhân viên thiếu self-rating (BR-34). Nhân viên chỉ thấy số này khi được thấy rating của L1 (BR-36)"
   ],
-  "hash": "0e2058d404e6694b"
+  "hash": "22b46a853f77710f"
  },
  {
-  "row": 168,
+  "row": 169,
   "key": "Goal Line | my_self_achievement / my_l1_achievement",
   "cells": [
    "Goal Line",
@@ -2271,7 +2285,7 @@
   "hash": "759ca0dbf46b2f17"
  },
  {
-  "row": 169,
+  "row": 170,
   "key": "Goal Line | progress",
   "cells": [
    "Goal Line",
@@ -2285,7 +2299,7 @@
   "hash": "31c0ba5aab43ec90"
  },
  {
-  "row": 170,
+  "row": 171,
   "key": "Goal Line | suggested_level",
   "cells": [
    "Goal Line",
@@ -2299,7 +2313,7 @@
   "hash": "3640bf01e3443ff6"
  },
  {
-  "row": 171,
+  "row": 172,
   "key": "Goal Line | my_self_level / my_l1_level",
   "cells": [
    "Goal Line",
@@ -2313,7 +2327,7 @@
   "hash": "697c4de93234cb19"
  },
  {
-  "row": 172,
+  "row": 173,
   "key": "Goal Line | ye_self_level",
   "cells": [
    "Goal Line",
@@ -2327,7 +2341,7 @@
   "hash": "67fd3503955cb347"
  },
  {
-  "row": 173,
+  "row": 174,
   "key": "Goal Line | ye_l1_level",
   "cells": [
    "Goal Line",
@@ -2341,7 +2355,7 @@
   "hash": "8d51745e944781f8"
  },
  {
-  "row": 174,
+  "row": 175,
   "key": "Goal Line | ye_kpi_score",
   "cells": [
    "Goal Line",
@@ -2355,7 +2369,7 @@
   "hash": "0d17e909305e4c42"
  },
  {
-  "row": 175,
+  "row": 176,
   "key": "KPI Attachment | attachment_id",
   "cells": [
    "KPI Attachment",
@@ -2367,21 +2381,35 @@
   "hash": "ee4260ef480d8616"
  },
  {
-  "row": 176,
-  "key": "KPI Attachment | goal_sheet_id / kpi_code",
+  "row": 177,
+  "key": "KPI Attachment | goal_sheet_id",
   "cells": [
    "KPI Attachment",
-   "goal_sheet_id / kpi_code",
-   "Text(20) / Text(10)",
-   "FK Goal Line",
+   "goal_sheet_id",
+   "Text(20)",
+   "FK Goal Sheet",
    "Y",
-   "ACA-01",
-   "File gắn với một KPI của một goal sheet"
+   "",
+   "File gắn với một goal sheet"
   ],
-  "hash": "893b2ac9917279c0"
+  "hash": "0c51a6bec6b48a24"
  },
  {
-  "row": 177,
+  "row": 178,
+  "key": "KPI Attachment | kpi_code",
+  "cells": [
+   "KPI Attachment",
+   "kpi_code",
+   "Text(10)",
+   "FK KPI",
+   "N",
+   "ACA-01",
+   "KPI của file; để trống = file của phần Tổng kết (BR-47)"
+  ],
+  "hash": "21c00f0121dda2aa"
+ },
+ {
+  "row": 179,
   "key": "KPI Attachment | phase",
   "cells": [
    "KPI Attachment",
@@ -2395,7 +2423,7 @@
   "hash": "a4bf75597d91a20b"
  },
  {
-  "row": 178,
+  "row": 180,
   "key": "KPI Attachment | side",
   "cells": [
    "KPI Attachment",
@@ -2404,12 +2432,12 @@
    "",
    "Y",
    "Employee",
-   "Employee (tải khi tự đánh giá) / L1 (tải khi chấm)"
+   "Employee (tải khi tự đánh giá) / L1 (tải khi đánh giá)"
   ],
-  "hash": "68a00c6de1db965b"
+  "hash": "06f2286758a96bd9"
  },
  {
-  "row": 179,
+  "row": 181,
   "key": "KPI Attachment | file_name / file_type / file_size",
   "cells": [
    "KPI Attachment",
@@ -2423,7 +2451,7 @@
   "hash": "c68cdc8c95d18b01"
  },
  {
-  "row": 180,
+  "row": 182,
   "key": "KPI Attachment | uploaded_by / uploaded_at",
   "cells": [
    "KPI Attachment",
@@ -2437,7 +2465,7 @@
   "hash": "cbbc9cd5d3ec3897"
  },
  {
-  "row": 181,
+  "row": 183,
   "key": "Feedback | feedback_id",
   "cells": [
    "Feedback",
@@ -2449,7 +2477,7 @@
   "hash": "03fef0dd0eecdf66"
  },
  {
-  "row": 182,
+  "row": 184,
   "key": "Feedback | goal_sheet_id",
   "cells": [
    "Feedback",
@@ -2461,7 +2489,7 @@
   "hash": "4583cc5232193fe5"
  },
  {
-  "row": 183,
+  "row": 185,
   "key": "Feedback | kpi_code",
   "cells": [
    "Feedback",
@@ -2475,7 +2503,35 @@
   "hash": "77cb7aa6c0e0ceba"
  },
  {
-  "row": 184,
+  "row": 186,
+  "key": "Feedback | parent_id",
+  "cells": [
+   "Feedback",
+   "parent_id",
+   "Int",
+   "FK Feedback",
+   "N",
+   "",
+   "Rỗng = comment gốc; có giá trị = câu trả lời, trỏ về câu cha trực tiếp (tầng 1 - 3; dưới comment gốc có tối đa 3 tầng, BR-16). Comment cũ trỏ thẳng về gốc nên là tầng 1"
+  ],
+  "hash": "33ea45ea9ad40719"
+ },
+ {
+  "row": 187,
+  "key": "Feedback | reply_to_id",
+  "cells": [
+   "Feedback",
+   "reply_to_id",
+   "Int",
+   "FK Feedback",
+   "N",
+   "",
+   "Câu được bấm Trả lời. Rỗng với comment gốc; khác parent_id khi trả lời câu ở tầng 3 (câu mới nằm ở tầng 3, cùng câu cha với câu được trả lời, và ghi \"trả lời <tên>\", BR-16)"
+  ],
+  "hash": "123a8f1e61483772"
+ },
+ {
+  "row": 188,
   "key": "Feedback | phase",
   "cells": [
    "Feedback",
@@ -2484,12 +2540,12 @@
    "",
    "Y",
    "MY",
-   "MY (comment Mid-Year giữa Employee, L1, Campus HR, Corporate HR; khóa khi mở Year-End, BR-16); YE-L1 (nhận xét của L1, Employee thấy sau publish); YE-HR (trao đổi nội bộ L1 ↔ Campus HR / Corporate HR, Employee không thấy) (BR-37)"
+   "MY (comment Mid-Year giữa Employee, L1, Campus HR, Corporate HR; khóa khi mở Year-End, BR-16); MY-SELF, MY-L1 (nhận xét khi chọn khác mức gợi ý ở Mid-Year, của nhân viên / của L1; Mid-Year làm giống Year-End, DR-18); YE-L1 (nhận xét của L1, Employee thấy sau publish); YE-HR (trao đổi nội bộ L1 ↔ Campus HR / Corporate HR, Employee không thấy) (BR-37)"
   ],
-  "hash": "4fffc09d170c81f6"
+  "hash": "a9370cbf1f8922c4"
  },
  {
-  "row": 185,
+  "row": 189,
   "key": "Feedback | from_emp_code / from_role",
   "cells": [
    "Feedback",
@@ -2503,7 +2559,7 @@
   "hash": "48d99b967fb1afc2"
  },
  {
-  "row": 186,
+  "row": 190,
   "key": "Feedback | content",
   "cells": [
    "Feedback",
@@ -2515,7 +2571,7 @@
   "hash": "1b79195424abe252"
  },
  {
-  "row": 187,
+  "row": 191,
   "key": "Feedback | created_at",
   "cells": [
    "Feedback",
@@ -2527,7 +2583,241 @@
   "hash": "9126c2647bb3170f"
  },
  {
-  "row": 188,
+  "row": 192,
+  "key": "Comment Reaction | feedback_id",
+  "cells": [
+   "Comment Reaction",
+   "feedback_id",
+   "Int",
+   "PK, FK Feedback",
+   "Y",
+   "",
+   "Comment hoặc câu trả lời được thả cảm xúc"
+  ],
+  "hash": "3336f222e12bc65a"
+ },
+ {
+  "row": 193,
+  "key": "Comment Reaction | emp_code",
+  "cells": [
+   "Comment Reaction",
+   "emp_code",
+   "Text(10)",
+   "PK, FK Employee",
+   "Y",
+   "EMP-022",
+   "Người thả; mỗi người một cảm xúc trên mỗi comment (bấm lại đúng loại thì bỏ, chọn loại khác thì đổi), BR-16"
+  ],
+  "hash": "ca82ce224fc371fc"
+ },
+ {
+  "row": 194,
+  "key": "Comment Reaction | reaction",
+  "cells": [
+   "Comment Reaction",
+   "reaction",
+   "Enum",
+   "",
+   "Y",
+   "like",
+   "like (Thích) / love (Yêu thích) / clap (Hoan hô) / wow (Wow) / sad (Buồn)"
+  ],
+  "hash": "e8001366c5aee741"
+ },
+ {
+  "row": 195,
+  "key": "Comment Reaction | reacted_at",
+  "cells": [
+   "Comment Reaction",
+   "reacted_at",
+   "Datetime",
+   "",
+   "Y",
+   "",
+   "Thời điểm thả hoặc đổi cảm xúc"
+  ],
+  "hash": "0c32e069f30178e3"
+ },
+ {
+  "row": 196,
+  "key": "Comment Attachment | id",
+  "cells": [
+   "Comment Attachment",
+   "id",
+   "Int",
+   "PK",
+   "Y"
+  ],
+  "hash": "88b485962750211d"
+ },
+ {
+  "row": 197,
+  "key": "Comment Attachment | feedback_id",
+  "cells": [
+   "Comment Attachment",
+   "feedback_id",
+   "Int",
+   "FK Feedback",
+   "Y",
+   "",
+   "Comment hoặc câu trả lời mà file kèm theo"
+  ],
+  "hash": "ffa45e1131012f9b"
+ },
+ {
+  "row": 198,
+  "key": "Comment Attachment | file_name",
+  "cells": [
+   "Comment Attachment",
+   "file_name",
+   "Text(200)",
+   "",
+   "Y",
+   "bang_diem.pdf",
+   "Tên file; loại: PDF, Word, Excel, PowerPoint, JPG, PNG (BR-16, BR-46)"
+  ],
+  "hash": "c6e80abda912a55b"
+ },
+ {
+  "row": 199,
+  "key": "Comment Attachment | mime_type",
+  "cells": [
+   "Comment Attachment",
+   "mime_type",
+   "Text(100)",
+   "",
+   "Y",
+   "application/pdf",
+   "Loại nội dung của file; ảnh JPG / PNG hiện ảnh nhỏ ngay trong comment"
+  ],
+  "hash": "3d7d4337f233236e"
+ },
+ {
+  "row": 200,
+  "key": "Comment Attachment | size_bytes",
+  "cells": [
+   "Comment Attachment",
+   "size_bytes",
+   "Int",
+   "",
+   "Y",
+   "1048576",
+   "Dung lượng tính bằng byte; mỗi file tối đa 5 MB, mỗi comment tối đa 5 file (BR-16)"
+  ],
+  "hash": "4e627d7d034d0e8a"
+ },
+ {
+  "row": 201,
+  "key": "Comment Attachment | uploaded_by",
+  "cells": [
+   "Comment Attachment",
+   "uploaded_by",
+   "Text(10)",
+   "FK Employee",
+   "Y",
+   "EMP-022",
+   "Người gửi comment kèm file; ai xem được comment thì xem và tải được file"
+  ],
+  "hash": "33c141deb350551a"
+ },
+ {
+  "row": 202,
+  "key": "Comment Attachment | uploaded_at",
+  "cells": [
+   "Comment Attachment",
+   "uploaded_at",
+   "Datetime",
+   "",
+   "Y",
+   "",
+   "Thời điểm gửi; file gửi cùng comment, sau đó không thêm / xóa"
+  ],
+  "hash": "74a62673d98c3e44"
+ },
+ {
+  "row": 203,
+  "key": "Review Summary | goal_sheet_id",
+  "cells": [
+   "Review Summary",
+   "goal_sheet_id",
+   "Text(20)",
+   "PK, FK Goal Sheet",
+   "Y"
+  ],
+  "hash": "1d27b720a6eb20ee"
+ },
+ {
+  "row": 204,
+  "key": "Review Summary | phase",
+  "cells": [
+   "Review Summary",
+   "phase",
+   "Enum",
+   "PK",
+   "Y",
+   "MY",
+   "MY / YE: mỗi đợt một phần Tổng kết riêng"
+  ],
+  "hash": "63926bf781510e2c"
+ },
+ {
+  "row": 205,
+  "key": "Review Summary | side",
+  "cells": [
+   "Review Summary",
+   "side",
+   "Enum",
+   "PK",
+   "Y",
+   "Employee",
+   "Employee (nhân viên điền khi tự đánh giá) / L1 (L1 hoặc người làm thay điền khi đánh giá)"
+  ],
+  "hash": "80cd99ca0c40fb97"
+ },
+ {
+  "row": 206,
+  "key": "Review Summary | achievements / strengths / challenges / improvements / action_plan",
+  "cells": [
+   "Review Summary",
+   "achievements / strengths / challenges / improvements / action_plan",
+   "Text(1000)",
+   "",
+   "N",
+   "",
+   "Thành tích nổi bật / Điểm mạnh / Khó khăn gặp phải / Cần cải thiện / Kế hoạch nửa cuối năm (Year-End: Kế hoạch năm tới); chữ thường, không bắt buộc (BR-47)"
+  ],
+  "hash": "42cdd30d32b4fc22"
+ },
+ {
+  "row": 207,
+  "key": "Review Summary | saved_by / on_behalf_of",
+  "cells": [
+   "Review Summary",
+   "saved_by / on_behalf_of",
+   "Text(10)",
+   "FK Employee",
+   "N",
+   "",
+   "Người lưu lần cuối; người làm thay ghi thêm làm thay cho L1 cũ (BR-45)"
+  ],
+  "hash": "d08b9fc13dc80fb7"
+ },
+ {
+  "row": 208,
+  "key": "Review Summary | saved_at",
+  "cells": [
+   "Review Summary",
+   "saved_at",
+   "Datetime",
+   "",
+   "Y",
+   "",
+   "Thời điểm lưu lần cuối"
+  ],
+  "hash": "c5f61b4fd94d655b"
+ },
+ {
+  "row": 209,
   "key": "Notification Setting | event_code",
   "cells": [
    "Notification Setting",
@@ -2536,12 +2826,12 @@
    "PK",
    "Y",
    "YE_L1_LATE_REMINDER",
-   "Loại thông báo: giao mục tiêu, nhắc hạn Mid-Year, nhắc tự đánh giá, nhắc L1 chấm, nhắc L1 chấm trễ, comment mới, publish…"
+   "Loại thông báo: giao mục tiêu, nhắc hạn Mid-Year, nhắc tự đánh giá, nhắc L1 đánh giá, nhắc L1 đánh giá trễ, comment mới, publish…"
   ],
-  "hash": "85f1636bc62fe868"
+  "hash": "2703f994a2b802b7"
  },
  {
-  "row": 189,
+  "row": 210,
   "key": "Notification Setting | enabled",
   "cells": [
    "Notification Setting",
@@ -2555,7 +2845,7 @@
   "hash": "b5da2a10a39a8414"
  },
  {
-  "row": 190,
+  "row": 211,
   "key": "Notification Setting | template",
   "cells": [
    "Notification Setting",
@@ -2569,7 +2859,7 @@
   "hash": "2766c74c967e958c"
  },
  {
-  "row": 191,
+  "row": 212,
   "key": "Notification Setting | offset_days",
   "cells": [
    "Notification Setting",
@@ -2583,7 +2873,7 @@
   "hash": "ebf10f3155435af3"
  },
  {
-  "row": 192,
+  "row": 213,
   "key": "Notification Setting | recipients",
   "cells": [
    "Notification Setting",
@@ -2597,7 +2887,7 @@
   "hash": "2bb8682eabe24307"
  },
  {
-  "row": 193,
+  "row": 214,
   "key": "Notification Setting | updated_by",
   "cells": [
    "Notification Setting",
@@ -2611,7 +2901,7 @@
   "hash": "69bd5160b4131620"
  },
  {
-  "row": 194,
+  "row": 215,
   "key": "Guideline Distribution | level_code",
   "cells": [
    "Guideline Distribution",
@@ -2624,7 +2914,7 @@
   "hash": "0cd59e5a54c309d9"
  },
  {
-  "row": 195,
+  "row": 216,
   "key": "Guideline Distribution | standard_share",
   "cells": [
    "Guideline Distribution",
@@ -2638,7 +2928,7 @@
   "hash": "2d62847c3464ebb5"
  },
  {
-  "row": 196,
+  "row": 217,
   "key": "Guideline Distribution | tolerance",
   "cells": [
    "Guideline Distribution",
@@ -2652,7 +2942,7 @@
   "hash": "522a69a5ae5b3e1d"
  },
  {
-  "row": 197,
+  "row": 218,
   "key": "Normalization Record | norm_id",
   "cells": [
    "Normalization Record",
@@ -2664,7 +2954,7 @@
   "hash": "1b1483d778eb2612"
  },
  {
-  "row": 198,
+  "row": 219,
   "key": "Normalization Record | cycle_code",
   "cells": [
    "Normalization Record",
@@ -2677,7 +2967,7 @@
   "hash": "f01ea74cb8f91b04"
  },
  {
-  "row": 199,
+  "row": 220,
   "key": "Normalization Record | scope_type",
   "cells": [
    "Normalization Record",
@@ -2691,7 +2981,7 @@
   "hash": "3b0da1ca72aa8a35"
  },
  {
-  "row": 200,
+  "row": 221,
   "key": "Normalization Record | pool_or_emp",
   "cells": [
    "Normalization Record",
@@ -2704,7 +2994,7 @@
   "hash": "93bc18a74bd4e90c"
  },
  {
-  "row": 201,
+  "row": 222,
   "key": "Normalization Record | level_code",
   "cells": [
    "Normalization Record",
@@ -2717,7 +3007,7 @@
   "hash": "4a7bab923d3b2724"
  },
  {
-  "row": 202,
+  "row": 223,
   "key": "Normalization Record | suggested_level",
   "cells": [
    "Normalization Record",
@@ -2731,7 +3021,7 @@
   "hash": "262874cf6b9488eb"
  },
  {
-  "row": 203,
+  "row": 224,
   "key": "Normalization Record | reason",
   "cells": [
    "Normalization Record",
@@ -2739,13 +3029,13 @@
    "Text(500)",
    "",
    "Y",
-   "Pool chấm cao hơn bell curve chuẩn",
+   "Pool đánh giá cao hơn bell curve chuẩn",
    "Bắt buộc"
   ],
-  "hash": "b33a0665871281ad"
+  "hash": "0a16b99ce03bc16b"
  },
  {
-  "row": 204,
+  "row": 225,
   "key": "Normalization Record | round_no",
   "cells": [
    "Normalization Record",
@@ -2758,7 +3048,7 @@
   "hash": "a47fa6b60e9de199"
  },
  {
-  "row": 205,
+  "row": 226,
   "key": "Normalization Record | applied_by",
   "cells": [
    "Normalization Record",
@@ -2771,7 +3061,7 @@
   "hash": "a6d62a1866cd08b2"
  },
  {
-  "row": 206,
+  "row": 227,
   "key": "Normalization Record | status",
   "cells": [
    "Normalization Record",

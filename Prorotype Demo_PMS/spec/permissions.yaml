@@ -28,17 +28,17 @@ rows:
   - {id: PM-15, key: "Giao mục tiêu tự động | SP3", owner: INC-5, CAHR: R/campus, SYS: X}
   - {id: PM-16, key: "Giao lại mục tiêu thủ công (tới hết 31/07) | SP3", owner: INC-5, CHR: "X/all (goal sheet của Campus HR)", CAHR: "X/campus (trừ goal sheet của Campus HR)", note: "DR-24, DR-29; kể cả Campus HR khác cùng campus (0009 L3)."}
   - {id: PM-17, key: "Xem mục tiêu và rubric; nộp mục tiêu | SP4", owner: INC-5, CHR: R/all, CAHR: "R/campus (trừ goal sheet của Campus HR)", L1: R/team, EMP: X/self}
-  - {id: PM-18, key: "Tự đánh giá (Mid-Year, Year-End): nhập Achievement (Emp.), chọn mức, ghi nhận xét | SP5, SP7", owner: INC-6, also: [INC-7], EMP: "CU/self (tới khi Submit hoặc hết hạn)"}
+  - {id: PM-18, key: "Tự đánh giá (Mid-Year, Year-End): nhập Achievement (Emp.), chọn mức, ghi nhận xét; điền phần Tổng kết Mid-Year | SP5, SP7", owner: INC-6, also: [INC-7], EMP: "CU/self (tới khi Submit hoặc hết hạn)"}
   - {id: PM-19, key: "Xem tự đánh giá của nhân viên | SP5, SP7", owner: INC-6, also: [INC-7], CHR: R/all, CAHR: "R/campus (trừ goal sheet của Campus HR)", L1: R/team, note: "CR004_2 Q1, decision 0009 O1."}
-  - {id: PM-20, key: "Comment Mid-Year (chung và trên từng KPI) | SP5, SP6", owner: INC-6, CHR: CR/all, CAHR: "CR/campus (trừ goal sheet của Campus HR)", L1: CR/team, EMP: CR/self, SYS: X, note: "CR004_2 Q1, decision 0009 O1."}
+  - {id: PM-20, key: "Comment Mid-Year (chung và trên từng KPI), trả lời, kèm file, thả cảm xúc | SP5, SP6", owner: INC-6, CHR: CR/all, CAHR: "CR/campus (trừ goal sheet của Campus HR)", L1: CR/team, EMP: CR/self, SYS: X, note: "CR004_2 Q1, decision 0009 O1."}
   - {id: PM-21, key: "Nhận xét của L1 trên từng KPI (Year-End) | SP7", owner: INC-7, CHR: R/all, CAHR: "R/campus (trừ goal sheet của Campus HR)", L1: "CU/team (tới khi Submit)", EMP: "R/self (sau publish)", also: [INC-8], note: "Ô EMP (sau publish) test ở INC-8."}
   - {id: PM-22, key: "Trao đổi Year-End nội bộ L1 ↔ HR | SP7, SP8", owner: INC-7, CHR: CR/all, CAHR: "CR/campus (trừ goal sheet của Campus HR)", L1: CR/team, note: "CR004_2 Q1, decision 0009 O1: trên goal sheet của Campus HR chỉ Corporate HR trao đổi với L1."}
   - {id: PM-23, key: "Gia hạn tự đánh giá Year-End (tối đa số ngày làm việc của Appraisal Policy) | SP7", owner: INC-7, CHR: "RX/all (X chỉ với goal sheet của Campus HR)", CAHR: "X/campus (trừ goal sheet của Campus HR)", L1: R/team, EMP: R/self, note: "DR-29."}
   - {id: PM-24, key: "Khóa tự đánh giá quá hạn, ghi 5B phần self | SP7", owner: INC-7, SYS: X}
   - {id: PM-25, key: "Tự đóng Mid-Year hết 31/07, gắn cờ \"Mid-Year chưa hoàn tất\" | SP5, SP6", owner: INC-6, SYS: X}
-  - {id: PM-26, key: "Khóa phần chấm của L1 quá hạn chấm tối đa | SP7", owner: INC-7, SYS: X}
+  - {id: PM-26, key: "Khóa phần đánh giá của L1 quá hạn đánh giá tối đa | SP7", owner: INC-7, SYS: X}
   - {id: PM-27, key: "Làm thay L1 đã nghỉ việc (backup resource) | SP5 - SP7", owner: INC-6, CHR: R/all, CAHR: "R/campus (trừ goal sheet của Campus HR)", L1: "X/team (khi là backup của L1 đã nghỉ việc)", SYS: X, also: [INC-7]}
-  - {id: PM-28, key: "Nhập / sửa Achievement (Manager), chọn mức điểm KPI | SP6, SP7", owner: INC-6, also: [INC-7], L1: "CU/team (tới khi Submit)", EMP: "R/self (khi được thấy rating của L1, BR-36)", note: "Mid-Year và Year-End đều có ô Achievement (Manager) (BR-17.3, BR-36.7)."}
+  - {id: PM-28, key: "Nhập / sửa Achievement (Manager), chọn mức điểm KPI; điền phần Tổng kết Mid-Year | SP6, SP7", owner: INC-6, also: [INC-7], L1: "CU/team (tới khi Submit)", EMP: "R/self (khi được thấy rating của L1, BR-36)", note: "Mid-Year và Year-End đều có ô Achievement (Manager) (BR-17.3, BR-36.7)."}
   - {id: PM-29, key: "Đồng bộ achievement vào hai ô, gợi ý mức (Auto Rating = On) | SP5 - SP7", owner: INC-7, also: [INC-6], L1: R/team, EMP: R/self, SYS: X}
   - {id: PM-30, key: "Tính điểm trước / sau chuẩn hóa, gợi ý mức chuẩn hóa | SP8", owner: INC-8, also: [INC-7], CHR: R/all, SYS: X, note: "Vế tính điểm trước chuẩn hóa test ở INC-7 (BR-32.3)."}
   - {id: PM-31, key: "Xem L1 rating đã Submit và điểm Year-End trước chuẩn hóa | SP7, SP8", owner: INC-7, CHR: R/all, CAHR: "R/campus (trừ goal sheet của Campus HR; mọi lúc)", L1: "R/team (mọi lúc)", EMP: "R/self sau publish: mức L1, điểm L1 tổng, số ở ô Achievement (Manager); không thấy điểm Year-End trước chuẩn hóa", also: [INC-8], note: "Ô EMP test ở INC-8 (Q-04 chốt 10/11/2026)."}
@@ -52,20 +52,22 @@ rows:
   - {id: PM-39, key: "Gửi thông báo | Tất cả", owner: P3, SYS: X}
   - {id: PM-40, key: "Bật / tắt PMS eligible của designation (menu 7.1, tab Designation) | SP3", owner: INC-1, CHR: U/all, CAHR: R/all, note: "Q-11 (BA lead 10/11/2026): field duy nhất của Department / Designation mà PMS sửa; chỉ ảnh hưởng lần giao mục tiêu sau."}
   - {id: PM-41, key: "Đóng chu kỳ (Published → Closed, menu 8.2) khi mọi pool của chu kỳ đã publish | SP8", owner: INC-8, CHR: X/all, CAHR: R/campus, note: "Q-06 chốt 10/11/2026."}
-  - {id: PM-42, key: "Tải / xóa tài liệu trên KPI khi tự đánh giá (BR-46) | SP5, SP7", owner: INC-6, also: [INC-7], EMP: "CU/self (tới khi Submit hoặc hết hạn)"}
-  - {id: PM-43, key: "Tải / xóa tài liệu trên KPI khi chấm (BR-46) | SP6, SP7", owner: INC-6, also: [INC-7], L1: "CU/team (tới khi Submit)"}
+  - {id: PM-42, key: "Tải / xóa tài liệu trên KPI hoặc phần Tổng kết khi tự đánh giá (BR-46, BR-47) | SP5, SP7", owner: INC-6, also: [INC-7], EMP: "CU/self (tới khi Submit hoặc hết hạn)"}
+  - {id: PM-43, key: "Tải / xóa tài liệu trên KPI hoặc phần Tổng kết khi đánh giá (BR-46, BR-47) | SP6, SP7", owner: INC-6, also: [INC-7], L1: "CU/team (tới khi Submit)"}
   - {id: PM-44, key: "Xem, tải về tài liệu trên KPI (BR-46) | SP5 - SP8", owner: INC-6, also: [INC-7, INC-8], CHR: "R/all (file của bên nào thì từ lúc bên đó Submit)", CAHR: "R/campus (trừ goal sheet của Campus HR; file của bên nào thì từ lúc bên đó Submit)", L1: "R/team (file của mình; file của nhân viên từ lúc nhân viên Submit)", EMP: "R/self (file của mình; file của L1 khi được thấy rating của L1)"}
 
 # Bảng 3 (docx 5.1.1): ai thấy dữ liệu nào ở giai đoạn nào. Owner per row; tests in the owner increment, re-run on Dashboard at INC-9.
 visibility_source: "docx 5.1.1, Bảng 3; BR-36"
 visibility:   # docx Bảng 3 (mục 5.1.1), chép nguyên văn; owner theo increment; hash do check_drift theo dõi
-  source: {docx_table_contains: "L1 rating đang chấm dở"}
+  source: {docx_table_contains: "L1 rating đang đánh giá dở"}
   rows:
-    - {id: VIS-1, data: "Comment Mid-Year (chung và trên từng KPI)", owner: INC-6, CHR: "Xem, viết tới khi mở Year-End", CAHR: "Xem, viết tới khi mở Year-End", L1: "Xem, viết tới khi mở Year-End", EMP: "Xem, viết tới khi mở Year-End"}
+    - {id: VIS-1, data: "Comment Mid-Year (chung và trên từng KPI), trả lời và cảm xúc", owner: INC-6, CHR: "Xem, viết tới khi mở Year-End", CAHR: "Xem, viết tới khi mở Year-End", L1: "Xem, viết tới khi mở Year-End", EMP: "Xem, viết tới khi mở Year-End"}
     - {id: VIS-2, data: "Self rating Year-End đã Submit", owner: INC-7, CHR: "Xem", CAHR: "Xem", L1: "Xem", EMP: "Xem (cả bản nháp)"}
-    - {id: VIS-3, data: "L1 rating đang chấm dở (chưa Submit)", owner: INC-7, CHR: "Không", CAHR: "Không", L1: "Xem, sửa (người đang chấm: L1 hoặc người làm thay)", EMP: "Không"}
+    - {id: VIS-3, data: "L1 rating đang đánh giá dở (chưa Submit)", owner: INC-7, CHR: "Không", CAHR: "Không", L1: "Xem, sửa (người đang đánh giá: L1 hoặc người làm thay)", EMP: "Không"}
     - {id: VIS-4, data: "L1 rating đã Submit, điểm L1 tổng, điểm Year-End trước chuẩn hóa (30 : 70)", owner: INC-7, CHR: "Xem", CAHR: "Xem, bất cứ lúc nào", L1: "Xem, bất cứ lúc nào", EMP: "Không, tới khi publish. Sau publish: mức L1 từng KPI và điểm L1 tổng; không bao giờ thấy điểm Year-End trước chuẩn hóa", note: "Q-04 chốt 10/11/2026."}
     - {id: VIS-5, data: "Nhận xét của L1 trên từng KPI (Year-End)", owner: INC-7, CHR: "Xem khi L1 Submit", CAHR: "Xem khi L1 Submit", L1: "Viết, sửa tới khi Submit", EMP: "Không, tới khi publish"}
     - {id: VIS-6, data: "Trao đổi Year-End nội bộ L1 ↔ HR", owner: INC-7, CHR: "Xem, viết", CAHR: "Xem, viết", L1: "Xem, viết", EMP: "Không bao giờ"}
     - {id: VIS-7, data: "Đang chuẩn hóa: mức % pool / từng người, mức gợi ý, Post Norm, phân bố sau chuẩn hóa", owner: INC-8, CHR: "Xem, sửa", CAHR: "Không", L1: "Không", EMP: "Không"}
     - {id: VIS-8, data: "Sau publish: final rating, mức chuẩn hóa đã áp, phân bố sau chuẩn hóa (D7, D10)", owner: INC-8, CHR: "Xem", CAHR: "Xem", L1: "Xem (team)", EMP: "Xem final rating, điểm self tổng, điểm L1 tổng, mức self / L1 từng KPI, nhận xét của L1; không thấy mức % chuẩn hóa", note: "Q-04 chốt 10/11/2026."}
+    - {id: VIS-9, data: "Tổng kết Mid-Year của nhân viên (5 ô, file; BR-47)", owner: INC-6, CHR: "Xem từ khi nhân viên Submit", CAHR: "Xem từ khi nhân viên Submit", L1: "Xem từ khi nhân viên Submit", EMP: "Viết, sửa tới khi Submit; luôn xem (cả bản nháp)"}
+    - {id: VIS-10, data: "Tổng kết Mid-Year của L1 (5 ô, file; BR-47)", owner: INC-6, CHR: "Xem từ khi L1 Submit", CAHR: "Xem từ khi L1 Submit", L1: "Viết, sửa tới khi Submit (người đang đánh giá: L1 hoặc người làm thay)", EMP: "Xem từ khi L1 Submit"}

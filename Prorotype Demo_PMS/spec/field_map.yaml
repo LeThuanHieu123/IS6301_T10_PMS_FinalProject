@@ -572,6 +572,12 @@ goal_sheet:
     ye_l1_submitted_by:
       from_field: my_l1_submitted_by / ye_l1_submitted_by
       type: Text(10)
+    my_self_submitted_at:
+      from_field: my_self_submitted_at / my_l1_submitted_at
+      type: Datetime
+    my_l1_submitted_at:
+      from_field: my_self_submitted_at / my_l1_submitted_at
+      type: Datetime
     ye_self_score:
       from_field: ye_self_score
       type: Decimal(6,4)
@@ -657,10 +663,10 @@ kpi_attachment:
       from_field: attachment_id
       type: Int
     goal_sheet_id:
-      from_field: goal_sheet_id / kpi_code
+      from_field: goal_sheet_id
       type: Text(20)
     kpi_code:
-      from_field: goal_sheet_id / kpi_code
+      from_field: kpi_code
       type: Text(10)
     phase:
       from_field: phase
@@ -695,6 +701,12 @@ feedback:
     kpi_code:
       from_field: kpi_code
       type: Text(10)
+    parent_id:
+      from_field: parent_id
+      type: Int
+    reply_to_id:
+      from_field: reply_to_id
+      type: Int
     phase:
       from_field: phase
       type: Enum
@@ -709,6 +721,81 @@ feedback:
       type: Text(1000)
     created_at:
       from_field: created_at
+      type: Datetime
+comment_reaction:
+  entity: Comment Reaction
+  columns:
+    feedback_id:
+      from_field: feedback_id
+      type: Int
+    emp_code:
+      from_field: emp_code
+      type: Text(10)
+    reaction:
+      from_field: reaction
+      type: Enum
+    reacted_at:
+      from_field: reacted_at
+      type: Datetime
+comment_attachment:
+  entity: Comment Attachment
+  columns:
+    id:
+      from_field: id
+      type: Int
+    feedback_id:
+      from_field: feedback_id
+      type: Int
+    file_name:
+      from_field: file_name
+      type: Text(200)
+    mime_type:
+      from_field: mime_type
+      type: Text(100)
+    size_bytes:
+      from_field: size_bytes
+      type: Int
+    uploaded_by:
+      from_field: uploaded_by
+      type: Text(10)
+    uploaded_at:
+      from_field: uploaded_at
+      type: Datetime
+review_summary:
+  entity: Review Summary
+  columns:
+    goal_sheet_id:
+      from_field: goal_sheet_id
+      type: Text(20)
+    phase:
+      from_field: phase
+      type: Enum
+    side:
+      from_field: side
+      type: Enum
+    achievements:
+      from_field: achievements / strengths / challenges / improvements / action_plan
+      type: Text(1000)
+    strengths:
+      from_field: achievements / strengths / challenges / improvements / action_plan
+      type: Text(1000)
+    challenges:
+      from_field: achievements / strengths / challenges / improvements / action_plan
+      type: Text(1000)
+    improvements:
+      from_field: achievements / strengths / challenges / improvements / action_plan
+      type: Text(1000)
+    action_plan:
+      from_field: achievements / strengths / challenges / improvements / action_plan
+      type: Text(1000)
+    saved_by:
+      from_field: saved_by / on_behalf_of
+      type: Text(10)
+    on_behalf_of:
+      from_field: saved_by / on_behalf_of
+      type: Text(10)
+    saved_at:
+      from_field: saved_at
       type: Datetime
 notification_setting:
   entity: Notification Setting

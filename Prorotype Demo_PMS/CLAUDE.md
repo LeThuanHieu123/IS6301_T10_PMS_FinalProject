@@ -2,6 +2,7 @@
 
 Kế hoạch đầy đủ: `docs/00_SDLC_Plan.md` (v0.5). Trạng thái hiện tại: `docs/PROGRESS.md`. Mốc nộp báo cáo đồ án: **trước 07/12/2026** (BA lead, 29/11/2026; hạn cũ 22/11 đã qua). Prototype là sản phẩm demo chính của nhóm.
 Từ 29/11/2026 cả nhóm cùng build trên repo GitHub `LeThuanHieu123/IS6301_T10_PMS_FinalProject` (gốc repo = thư mục cha `2. Đồ án cuối kỳ`); đọc thêm `../AGENTS.md`, `../CONTRIBUTING.md` và luật đã chốt ở `docs/rules/`.
+**Session của BA lead** (Opus điều phối ở session chính, Sonnet 5.5 build ở một session con; decision 0027 B1): `../AGENTS.md`, `../CONTRIBUTING.md` và các bước git trong file này chỉ dành cho các thành viên khác của nhóm. Session của BA lead giữ quy trình gốc: không tạo branch, không commit / push / PR khi BA lead chưa bảo; mốc trước / sau dùng `scripts/snapshot.py`; reviewer luôn là session Opus mới mỗi lượt, recheck về đúng session đó.
 
 ## Nguồn sự thật (cao xuống thấp)
 1. Quyết định của BA lead: `docs/decisions/` (có trích lời gốc).
@@ -15,7 +16,7 @@ Từ 29/11/2026 cả nhóm cùng build trên repo GitHub `LeThuanHieu123/IS6301_
 Hai nguồn mâu thuẫn: ghi vào `docs/PROGRESS.md` mục "Mâu thuẫn chờ chốt" và hỏi BA lead. Không tự chọn.
 
 ## Bắt đầu mỗi session
-0. `git pull`, làm trên branch riêng (không commit vào `main`; `../CONTRIBUTING.md`).
+0. (Thành viên nhóm, không áp cho session của BA lead) `git pull`, làm trên branch riêng (không commit vào `main`; `../CONTRIBUTING.md`).
 1. Đọc file này, `docs/PROGRESS.md`, `docs/rules/README.md`, module brief đang làm.
 2. `python scripts/doctor.py`
 3. `python tools/check_drift.py` (từ P1)
@@ -29,7 +30,7 @@ Hai nguồn mâu thuẫn: ghi vào `docs/PROGRESS.md` mục "Mâu thuẫn chờ 
 - Mỗi loại logic một chỗ: state machine, scope + quyền, scoring, clock, jobs.
 - Tính điểm bằng `Decimal`, làm tròn 6 chữ số rồi half-up.
 - Test trước. Mỗi task xong ghi một dòng `docs/CHANGELOG.md` (mã INC / CR / BUG, vế BR / bước TS, ID test, file đã đổi).
-- Dùng git (BA lead, 29/11/2026, thay cho snapshot zip): ở mỗi gate, trước và sau mỗi CR đánh `git tag <tên>` (vd `G4.7`, `before-CR-025`) rồi `git push origin --tags`; xem phần đã đổi bằng `git diff <tag>`. `scripts/snapshot.py` / `tools/snapdiff.py` vẫn chạy được nếu cần.
+- Thành viên nhóm dùng git (BA lead, 29/11/2026, thay cho snapshot zip; session của BA lead vẫn dùng `scripts/snapshot.py`): ở mỗi gate, trước và sau mỗi CR đánh `git tag <tên>` (vd `G4.7`, `before-CR-025`) rồi `git push origin --tags`; xem phần đã đổi bằng `git diff <tag>`. `scripts/snapshot.py` / `tools/snapdiff.py` vẫn chạy được nếu cần.
 - Một increment một lượt; BA lead xem demo xong mới sang increment sau.
 - Reviewer: định nghĩa ở `reviewer/pms-reviewer.md`. Chạy ở **session riêng song song**, model **Opus**, không chạy như sub-agent trong session đang làm. Mỗi increment 1 lượt sau code + tối đa 1 recheck (chỉ Blocker / Major); lượt trước code chỉ cho INC-7, INC-8 (plan mục 9). Báo cáo ở `docs/reviews/`.
 - Mỗi increment một session làm việc mới; không đọc nguyên file lớn, output lệnh chỉ lấy phần cuối.

@@ -81,6 +81,12 @@ def status_of(lines) -> str:
     return 'Default' if all(x.is_default_range == 'Y' and x.is_default_desc == 'Y' for x in lines) else 'Customized'
 
 
+def status_of_levels(levels: list[dict]) -> str:
+    """The same rule as status_of for a rubric kept as dicts with the two flags (goal line, bản đang dùng): Default only
+    while every level still has both flags Y (Mid-Year drawer, CR-026)."""
+    return 'Default' if all(lv.get('is_default_range') == 'Y' and lv.get('is_default_desc') == 'Y' for lv in levels) else 'Customized'
+
+
 def _bad_number(v: Decimal) -> bool:
     return not v.is_finite() or v.as_tuple().exponent < -4 or abs(v) >= Decimal('1e10')
 

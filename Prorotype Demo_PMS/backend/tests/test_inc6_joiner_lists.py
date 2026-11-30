@@ -55,7 +55,7 @@ def test_menu_5_and_menu_6(client, db):
     cards = {r['emp_code']: r['card'] for r in t['rows']}
     assert cards == {'EMP-038': 'waiting_self', 'EMP-039': 'done', 'EMP-040': 'waiting_self'}
     row39 = next(r for r in t['rows'] if r['emp_code'] == 'EMP-039')
-    assert row39['comments'] == 5 and row39['self_submitted_at'] and row39['l1_submitted_at'] and row39['acting_for'] is None
+    assert row39['comments'] == 10 and row39['self_submitted_at'] and row39['l1_submitted_at'] and row39['acting_for'] is None
     assert client.get('/api/team-review?cycle=CYC-2025', headers=l1).json()['rows'][0]['status'] == 'MY Completed'
     me = login(client, EMP_022)
     assert client.get('/api/team-review', headers=me).status_code == 403                    # menu 5: L1 only
