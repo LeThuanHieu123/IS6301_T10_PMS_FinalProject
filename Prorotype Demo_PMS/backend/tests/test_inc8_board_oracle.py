@@ -4,7 +4,8 @@ TS-13.1, TS-14.1, TS-15.1). Written BEFORE the code (plan mục 9), so the modul
 removes the mark.
 
 Why not the numbers of sheet Calibration_Pool: the TS of INC-7 leave a few people different from the sheet (EMP-027,
-EMP-074 at 5B in TS-18.1, EMP-023 at 5B in S-YE2026L1; EMP-059 has no L1 rating, TS-32.1, so she is not in pool C04).
+EMP-074 at 5B in TS-18.1; EMP-059 has no L1 rating, TS-32.1, so she is not in pool C04). EMP-023 self-rated on 20/10
+(S-YE2026L1), so she keeps 5.0 as in the sheet.
 Review G4.7b proposed: the sheet stays the golden of the formulas (test_inc8_norm_oracle.py); the golden of the board is
 the real pool of the scenario. GOLDEN below was computed on 01/12/2026 by running S-YELATE2026 and reading
 goal_sheet.pre_norm_score of every Pre-Normalized goal sheet of an Active employee (brief INC-08 mục Dữ liệu, bảng golden),
@@ -13,7 +14,7 @@ import datetime as dt
 from decimal import Decimal
 
 import pytest
-from inc5_helpers import CAHR_C01, CHR_004, go
+from inc5_helpers import CAHR_C01, CHR_004, L1_020, go
 from inc7a_helpers import GS_022, login
 
 from app.scenarios.inc7b_yearend import ye_late_2026
@@ -143,10 +144,17 @@ def test_c01_apply_redo_and_person_override_from_the_score_before(client, late):
 @pytest.mark.br('BR-24.1')
 @pytest.mark.req('PM-32', 'PM-33')
 def test_only_corporate_hr_sees_and_normalizes(client, late):
-    h_chr, h_cahr = login(client, CHR_004), login(client, CAHR_C01)
+    """Menu 4 is Corporate HR only (MN-4, BR-36.3, VIS-7): the pool list already carries suggested / applied levels, so
+    Campus HR and the L1 get 403 on every /pools call; the cycle id is read by Corporate HR (review G4.8 lượt 0 F2)."""
+    h_chr, h_cahr, h_l1 = login(client, CHR_004), login(client, CAHR_C01), login(client, L1_020)
     cid = pools(client, h_chr)['C01']['cycle_id']
-    assert client.get(f'/api/pools/{cid}/board', headers=h_cahr).status_code == 403
-    assert apply_pool(client, h_cahr, 'C01', 'NL-M15').status_code == 403
+    for h in (h_cahr, h_l1):
+        assert client.get('/api/pools', params={'year': 2026}, headers=h).status_code == 403
+        assert client.get(f'/api/pools/{cid}/board', headers=h).status_code == 403
+        assert client.post(f'/api/pools/{cid}/preview', json={'level_code': 'NL-M15'}, headers=h).status_code == 403
+        r = client.post(f'/api/pools/{cid}/level', json={'level_code': 'NL-M15', 'reason': REASON}, headers=h)
+        assert r.status_code == 403
+        assert apply_person(client, h, GS_022, 'NL-000').status_code == 403
 
 
 @pytest.mark.br('BR-23.1')

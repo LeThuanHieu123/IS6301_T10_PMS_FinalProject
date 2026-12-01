@@ -106,7 +106,7 @@ def test_pool_below_minimum_people_has_no_suggestion():
     assert c.suggest([], ideal, 5) is None
 
 
-@pytest.mark.br('BR-26.2', 'BR-34.2')
+@pytest.mark.br('BR-26.2')
 @pytest.mark.ts('TS-18.2')
 def test_self_missing_5b_score_counts_in_pool_mean():
     """TS-18.2: EMP-022 at 5B on the self side scores 5.634 (INC-7b); it still counts in the mean of C01."""

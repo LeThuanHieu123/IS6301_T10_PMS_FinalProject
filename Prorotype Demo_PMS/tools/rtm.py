@@ -6,6 +6,10 @@ Tests declare coverage with pytest markers, e.g.
 Usage: python tools/rtm.py [--gate INC-x] [--check]
   --gate INC-x: exit 1 unless every item owned by INC-x has a test
   --check: do not write; exit 1 if docs/RTM.md is out of date
+
+A test file whose module carries `pytestmark = pytest.mark.xfail(...)` (a test oracle written before the code, e.g. INC-8
+phase 1) is skipped: pytest counts an xfail as a success, so its markers would make a gate look covered while the code is
+missing or wrong (review G4.8 lượt 0 F3). Its markers count once the code lands and the mark is removed.
 """
 import re
 import sys
@@ -16,6 +20,7 @@ from speclib import ROOT, items
 
 TEST_DIRS = [ROOT / 'backend' / 'tests', ROOT / 'e2e']
 MARK = re.compile(r'mark\.(br|ts|req)\(([^)]*)\)')
+XFAIL_MODULE = re.compile(r'^pytestmark\s*=\s*pytest\.mark\.xfail\b', re.MULTILINE)
 OWNER_OF_FILE = re.compile(r'test_(p\d|inc\d)_')   # test_p3_*.py -> P3, test_inc1_*.py -> INC-1 (G3 finding 2)
 
 
@@ -34,7 +39,10 @@ def scan_tests():
     for d in TEST_DIRS:
         if d.exists():
             for p in d.rglob('test_*.py'):
-                for m in MARK.finditer(p.read_text(encoding='utf-8')):
+                text = p.read_text(encoding='utf-8')
+                if XFAIL_MODULE.search(text):
+                    continue
+                for m in MARK.finditer(text):
                     for i in QUOTED.findall(m.group(2)):
                         cov[i].add((p.relative_to(ROOT).as_posix(), owner_of(p)))
     return cov
