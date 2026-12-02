@@ -48,8 +48,8 @@ export default function Normalization() {
   const rows = preview?.distribution ?? b?.distribution ?? []
   const warns = rows.filter((r) => r.warn || r.post_warn)
   const doPublish = async () => {
-    const { error } = await publishPool(b!.cycle_id)
-    if (error) { toast.error(errorText(error)); return }
+    const { error } = await publishPool(b!.cycle_id, b!.revision)
+    if (error) { toast.error(errorText(error)); await qc.invalidateQueries({ queryKey: ['board'] }); return }
     await Promise.all(['board', 'pools', 'norm-records'].map((k) => qc.invalidateQueries({ queryKey: [k] })))
     toast.success(`Đã publish pool ${b!.org_code} (${b!.people} người)`)
     setConfirm(false)

@@ -194,7 +194,7 @@
 | BR-44.3 | INC-7 | Quá hạn tối đa mà L1 chưa Submit: khóa phần đánh giá, goal sheet sang YE Manager-Missing, cờ 'Thiếu  | backend/tests/test_inc7_l1_late_backup.py |
 | BR-44.4 | INC-8 | Người được L1 đánh giá trễ vào pool khi L1 Submit; mức gợi ý của pool tính lại; pool đã có mức chuẩn | backend/tests/test_inc8_late_leave.py |
 | BR-44.5 | INC-8 | Corporate HR publish một pool khi mọi người trong pool đã có L1 rating hoặc đã qua hạn đánh giá tối  | backend/tests/test_inc8_late_leave.py, backend/tests/test_inc8_publish.py |
-| BR-44.6 | INC-8 | Sau publish, nhân viên YE Manager-Missing thấy 'Chưa có kết quả: thiếu L1 rating' ở menu 6. | backend/tests/test_inc8_visibility.py |
+| BR-44.6 | INC-8 | Sau publish, nhân viên YE Manager-Missing thấy 'Chưa có kết quả: thiếu L1 rating' ở menu 6. | backend/tests/test_inc8_publish.py, backend/tests/test_inc8_visibility.py |
 | BR-45.1 | INC-1 | Mỗi nhân viên có thể có một backup resource, dữ liệu từ HRMS, PMS chỉ đọc, không có chức năng gán; b | backend/tests/test_inc1_hrms.py, backend/tests/test_inc1_org_structure.py |
 | BR-45.2 | INC-6 | L1 Inactive mà chưa có người thay: backup resource của L1 làm thay mọi việc Mid-Year của L1 với các  | backend/tests/test_inc6_backup.py, backend/tests/test_inc6_cr025_summary_rules.py |
 | BR-45.3 | INC-7 | Như BR-45.2 ở Year-End, kể cả bản L1 đang đánh giá dở và trao đổi với HR. | backend/tests/test_inc7_l1_late_backup.py |
@@ -402,7 +402,7 @@
 | PM-31 | INC-7 | Xem L1 rating đã Submit và điểm Year-End trước chuẩn hóa / SP7, SP8 / CHR: R/all, CAHR: R/campus (tr | backend/tests/test_inc7_l1_rating.py, backend/tests/test_inc7_l1_view_talk.py |
 | PM-31@INC-8 | INC-8 | Xem L1 rating đã Submit và điểm Year-End trước chuẩn hóa / SP7, SP8 / CHR: R/all, CAHR: R/campus (tr | backend/tests/test_inc8_visibility.py |
 | PM-32 | INC-8 | Calibration Board (bell curve, pool, mức gợi ý, Post Norm) trước publish / SP8 / CHR: RU/all | backend/tests/test_inc8_board_api.py, backend/tests/test_inc8_board_oracle.py |
-| PM-33 | INC-8 | Chuẩn hóa (Scale Up / No Change / Scale Down) / SP8 / CHR: X/all | backend/tests/test_inc8_board_oracle.py |
+| PM-33 | INC-8 | Chuẩn hóa (Scale Up / No Change / Scale Down) / SP8 / CHR: X/all | backend/tests/test_inc8_board_api.py, backend/tests/test_inc8_board_oracle.py |
 | PM-34 | INC-8 | Công bố điểm cuối cùng / SP8 / CHR: X/all | backend/tests/test_inc8_board_api.py, backend/tests/test_inc8_publish.py |
 | PM-35 | INC-8 | Xem điểm cuối cùng / SP8 / CHR: R/all, CAHR: R/campus (trừ goal sheet của Campus HR), L1: R/team, EM | backend/tests/test_inc8_visibility.py |
 | PM-35@INC-9 | INC-9 | Xem điểm cuối cùng / SP8 / CHR: R/all, CAHR: R/campus (trừ goal sheet của Campus HR), L1: R/team, EM | - |

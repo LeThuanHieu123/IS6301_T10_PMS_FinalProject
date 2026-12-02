@@ -155,6 +155,10 @@
   - Seed 2025: chu kỳ 2025 đã Closed nên seed ghi thẳng kết quả (mức gợi ý của từng pool, ngày áp 10/12/2025, publish 12/12/2025) kèm dòng History, cùng công thức với board; không chạy lệnh của màn hình.
   - Nút Đóng chu kỳ nằm ở ⋮ đầu trang chi tiết chu kỳ (8.2); danh sách 8.2 chưa có nút này.
   - Người vào pool muộn: thông báo dùng loại `NORMALIZATION_START` như INC-7b (8.4 không có loại riêng).
+- **Sau review G4.8 lượt 1 (02/12/2026):**
+  - Board có `revision` = tổng số vòng của các Normalization Record của pool; Áp mức / Chỉnh mức riêng / Publish gửi kèm, lệch thì 409 DR-05 "tải lại board" (hai Corporate HR cùng phụ trách một campus). Lệnh không kèm `revision` (scenario, service nội bộ) thì không kiểm; màn hình luôn gửi.
+  - `RESULT_PUBLISHED` chỉ gửi người YE Manager-Missing còn Active (người đã nghỉ, tài khoản Locked, không nhận).
+  - Guideline: tỷ lệ chuẩn và dung sai tối đa 2 chữ số lẻ ở % (cột lưu 4 chữ số lẻ ở phân số), quá thì báo lỗi ở ô đó.
 
 ### Không làm ở INC-8
 - Dashboard D7, D10 (INC-9; TS-22.1 ở INC-8 kiểm bằng API và màn hình menu 4, 5, 6).

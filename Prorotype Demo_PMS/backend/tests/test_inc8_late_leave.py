@@ -10,6 +10,7 @@ from app.data.access_tables import UserAccount
 from app.scenarios import yearend_l1_steps as steps
 from app.scenarios.inc4_campus import requests_2026
 from app.scenarios.inc5_goal import submit_as_employee
+from app.services.access.hr_people import corporate_hr_for_campus
 
 D = Decimal
 
@@ -27,12 +28,14 @@ def test_late_l1_rating_enters_pre_normalized_without_the_pool_level(client, db)
     assert b['people'] == 5 and [w['emp_code'] for w in b['waiting']] == ['EMP-059']
     r = publish(client, h, 'C04')
     assert r.status_code == 409 and r.json()['code'] == 'BR-44.5'                       # TS-32.2: 12/12 blocked
-    before = {n.recipient_emp for n in told(db, 'NORMALIZATION_START')}
+    before = {n.id for n in told(db, 'NORMALIZATION_START')}
     go(db, dt.date(2026, 12, 13))
     assert steps.rate_l1(db, sheet(db, 'EMP-059')) is True
     db.expire_all()
-    after = [n.recipient_emp for n in told(db, 'NORMALIZATION_START')]
-    assert len(after) > len(before) and 'EMP-011' in after                              # DR-43: EMP-011 is in charge of C04
+    new = {n.recipient_emp for n in told(db, 'NORMALIZATION_START') if n.id not in before}
+    assert new == set(corporate_hr_for_campus(db, 'C04')) and 'EMP-011' in new          # DR-43: exactly those in charge of C04
+    c01 = set(corporate_hr_for_campus(db, 'C01'))                                        # DR-43 example: C01 → EMP-003 … 006
+    assert {'EMP-003', 'EMP-004', 'EMP-005', 'EMP-006'} <= c01 and 'EMP-011' not in c01
     b = board(client, h, 'C04')
     m = member(b, 'EMP-059')
     assert (m['status'], m['late_entry'], m['pct'], m['post_score']) == ('Pre-Normalized', True, None, None)

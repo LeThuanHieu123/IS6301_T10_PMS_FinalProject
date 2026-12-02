@@ -86,7 +86,8 @@ def board(db: Session, c: AppraisalCycle, allowed: list[str], block: tuple[str, 
     rows = _rows(db, c, _pcts(db, c))
     rec, parts = P.pool_record(db, c), P.split(db, c)
     s = n['suggested']
-    return {'cycle_id': c.id, 'cycle_code': c.cycle_code, 'org_code': c.org_code, 'org_name': db.get(OrgUnit, c.org_code).org_name,
+    return {'cycle_id': c.id, 'revision': P.revision(db, c),
+            'cycle_code': c.cycle_code, 'org_code': c.org_code, 'org_name': db.get(OrgUnit, c.org_code).org_name,
             'year': c.appraisal_year, 'cycle_status': c.status, 'people': len(rows),
             'ideal_mean': s6(n['ideal']), 'pool_mean': s6(n['mean']), 'gap': s6(n['gap']),
             'suggested_pct': s4(s), 'suggested_code': calc.level_code_of(s) if s is not None else None,

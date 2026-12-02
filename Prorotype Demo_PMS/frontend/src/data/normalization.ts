@@ -37,13 +37,14 @@ export const useNormSettings = (enabled = true) => useQuery({
 export const previewLevels = (id: number, level_code: string | null, people: Record<string, string> | null) =>
   unwrap(api.POST('/api/pools/{cycle_id}/preview', { ...path(id), body: { level_code, people } }))
 
-export const applyPool = (id: number, level_code: string, reason: string) =>
-  api.POST('/api/pools/{cycle_id}/level', { ...path(id), body: { level_code, reason } })
+// `revision` = the board revision the screen read: a board another Corporate HR changed since is refused (409 DR-05).
+export const applyPool = (id: number, level_code: string, reason: string, revision: number) =>
+  api.POST('/api/pools/{cycle_id}/level', { ...path(id), body: { level_code, reason, revision } })
 
-export const applyPerson = (gs_id: string, level_code: string, reason: string) =>
-  api.POST('/api/goal-sheets/{gs_id}/norm-level', { params: { path: { gs_id } }, body: { level_code, reason } })
+export const applyPerson = (gs_id: string, level_code: string, reason: string, revision: number) =>
+  api.POST('/api/goal-sheets/{gs_id}/norm-level', { params: { path: { gs_id } }, body: { level_code, reason, revision } })
 
-export const publishPool = (id: number) => api.POST('/api/pools/{cycle_id}/publish', path(id))
+export const publishPool = (id: number, revision: number) => api.POST('/api/pools/{cycle_id}/publish', { ...path(id), body: { revision } })
 
 export const saveNormSettings = (guideline: GuidelineIn[], min_pool_size: number | null) =>
   api.PUT('/api/normalization/settings', { body: { guideline, min_pool_size } })

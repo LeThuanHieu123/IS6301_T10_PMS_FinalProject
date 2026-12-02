@@ -6,7 +6,7 @@ YE Manager-Rated of an Active employee. Missing: YE Manager-Missing. Academic an
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.core.errors import NotFound
+from app.core.errors import NotFound, RuleError
 from app.data.config_tables import AppraisalCycle
 from app.data.goal_tables import GoalSheet
 from app.data.norm_tables import NormalizationRecord
@@ -63,6 +63,21 @@ def person_records(db: Session, c: AppraisalCycle) -> dict[str, NormalizationRec
 def records(db: Session, c: AppraisalCycle) -> list[NormalizationRecord]:
     return list(db.scalars(select(NormalizationRecord).where(NormalizationRecord.cycle_id == c.id)
                            .order_by(NormalizationRecord.scope_type.desc(), NormalizationRecord.pool_or_emp)))
+
+
+def revision(db: Session, c: AppraisalCycle) -> int:
+    """Revision of the normalization of a pool: Σ round_no of its records; every level applied (pool or person, first time
+    or redo) raises it by one, publish ends the work (review G4.8 lượt 1 F1)."""
+    return sum(r.round_no for r in records(db, c))
+
+
+def check_revision(db: Session, c: AppraisalCycle, rev: int | None) -> None:
+    """DR-05 on menu 4: a command sent from a board that another Corporate HR changed since is refused. No revision sent
+    (scenarios, services) = no check; the screen always sends it."""
+    now = revision(db, c)
+    if rev is not None and rev != now:
+        raise RuleError('DR-05', f'Pool {c.org_code} vừa được người khác chuẩn hóa (lần {now}, bạn đang xem lần {rev}): '
+                                 'tải lại board để xem mức mới rồi làm lại (DR-05).')
 
 
 def cycles_of_year(db: Session, year: int) -> list[AppraisalCycle]:

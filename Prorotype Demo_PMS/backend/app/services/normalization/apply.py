@@ -67,8 +67,9 @@ def _record(db: Session, actor: Actor, c: AppraisalCycle, scope: str, target: st
     return rec
 
 
-def apply_pool(db: Session, actor: Actor, c: AppraisalCycle, code: str | None, reason: str | None) -> None:
+def apply_pool(db: Session, actor: Actor, c: AppraisalCycle, code: str | None, reason: str | None, rev: int | None = None) -> None:
     actions.ensure(db, actor, APPLY_POOL, c, set())
+    P.check_revision(db, c, rev)
     lv, why = settings.level(db, code), _reason(reason)
     s = B.numbers(db, c)['suggested']
     _record(db, actor, c, P.POOL, c.org_code, lv.level_code, why, calc.level_code_of(s) if s is not None else None)
@@ -79,9 +80,11 @@ def apply_pool(db: Session, actor: Actor, c: AppraisalCycle, code: str | None, r
     db.flush()
 
 
-def apply_person(db: Session, actor: Actor, gs: GoalSheet, code: str | None, reason: str | None) -> AppraisalCycle:
+def apply_person(db: Session, actor: Actor, gs: GoalSheet, code: str | None, reason: str | None,
+                 rev: int | None = None) -> AppraisalCycle:
     c = P.cycle(db, gs.cycle_id)
     actions.ensure(db, actor, APPLY_PERSON, c, set())
+    P.check_revision(db, c, rev)
     if gs.goal_sheet_id not in {x.goal_sheet_id for x in P.members(db, c)} or gs.status not in P.IN_POOL:
         raise RuleError('BR-19.2', f'{gs.emp_code} không ở trong pool {c.org_code}: chưa có L1 rating Submit hoặc đã nghỉ việc')
     lv, why = settings.level(db, code), _reason(reason)

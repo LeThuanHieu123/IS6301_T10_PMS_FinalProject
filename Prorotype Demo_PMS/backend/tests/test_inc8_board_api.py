@@ -18,6 +18,7 @@ from inc8_helpers import (
     member,
     ok,
     publish,
+    user,
 )
 
 D = Decimal
@@ -83,6 +84,24 @@ def test_only_corporate_hr_publishes(client, db):
                        headers=h).status_code == 409
 
 
+@pytest.mark.req('PM-33', 'PM-34')
+def test_stale_board_revision_is_refused(client, db):
+    """Review G4.8 lượt 1 F1: two Corporate HR on C01; A reads the board (revision r), B applies −5%; A applies or publishes with
+    r → 409 DR-05 "tải lại board", nothing changed; with the new revision it goes through."""
+    late(db)
+    a, b = login(client, CHR_004), login(client, user(db, 'EMP-005'))
+    seen = board(client, a, 'C01')['revision']
+    c01 = cid(client, a, 'C01')
+    ok(client.post(f'/api/pools/{c01}/level', json={'level_code': 'NL-M05', 'reason': 'B áp trước', 'revision': seen}, headers=b))
+    for r in (client.post(f'/api/pools/{c01}/level', json={'level_code': 'NL-M15', 'reason': 'A áp sau', 'revision': seen}, headers=a),
+              client.post(f'/api/goal-sheets/{GS_022}/norm-level', json={'level_code': 'NL-000', 'reason': 'x', 'revision': seen}, headers=a),
+              client.post(f'/api/pools/{c01}/publish', json={'revision': seen}, headers=a)):
+        assert r.status_code == 409 and r.json()['code'] == 'DR-05'
+    now = board(client, a, 'C01')
+    assert now['pool_level']['level_code'] == 'NL-M05' and now['revision'] != seen and now['cycle_status'] == 'Normalization'
+    assert ok(client.post(f'/api/pools/{c01}/publish', json={'revision': now['revision']}, headers=a))['cycle_status'] == 'Published'
+
+
 def _settings(client, h) -> dict:
     return ok(client.get('/api/normalization/settings', headers=h))
 
@@ -107,6 +126,10 @@ def test_settings_guideline_and_minimum_people(client, db):
     r = client.put('/api/normalization/settings', json={'guideline': neg, 'min_pool_size': 5}, headers=h)
     assert r.status_code == 409 and '3A.tolerance' in r.json()['fields']
     assert client.put('/api/normalization/settings', json={'guideline': rows, 'min_pool_size': 0}, headers=h).status_code == 409
+    fine = [dict(r, standard_share=0.12345) if r['level_code'] == '2B' else dict(r, standard_share=0.22655) if r['level_code'] == '3A' else r
+            for r in rows]                                    # adds up to 100% but 12.345% has 3 decimals (review G4.8 lượt 1 F4)
+    r = client.put('/api/normalization/settings', json={'guideline': fine, 'min_pool_size': 5}, headers=h)
+    assert r.status_code == 409 and '2B.standard_share' in r.json()['fields']
     moved = [dict(r, standard_share=r['standard_share'] + (0.02 if r['level_code'] == '1A' else -0.02 if r['level_code'] == '5B' else 0))
              for r in rows]                                   # 1A 4%, 5B 0%: ideal 5.5 + 0.02 × 10 − 0.02 × 1 = 5.68
     out = ok(client.put('/api/normalization/settings', json={'guideline': moved, 'min_pool_size': 6}, headers=h))

@@ -5,7 +5,9 @@ Allowed by actions.PUBLISH (nobody waits for the L1, nobody without a level; a p
   BR-37.4) and the employee sees his result (core/visibility.py);
 - Normalization Records Applied → Confirmed (system, DR-23);
 - the cycle of the campus Normalization → Published;
-- RESULT_PUBLISHED to the people of the pool and to those with YE Manager-Missing (they read "Chưa có kết quả")."""
+- RESULT_PUBLISHED to the people of the pool and to those with YE Manager-Missing still Active (they read "Chưa có kết quả";
+  a person who left is not told, review G4.8 lượt 1 F3).
+A board revision that changed since the screen read it is refused (DR-05, pool.check_revision)."""
 from sqlalchemy.orm import Session
 
 from app.core import actions, clock, state_machine
@@ -17,8 +19,9 @@ from app.services.normalization.apply import record_key
 from app.services.notify.send import notify
 
 
-def publish(db: Session, actor: Actor, c: AppraisalCycle) -> int:
+def publish(db: Session, actor: Actor, c: AppraisalCycle, rev: int | None = None) -> int:
     actions.ensure(db, actor, PUBLISH, c, set())
+    P.check_revision(db, c, rev)
     today = clock.today(db)
     parts = P.split(db, c)
     done = 0
@@ -34,7 +37,8 @@ def publish(db: Session, actor: Actor, c: AppraisalCycle) -> int:
                                      'publish_pool', SYSTEM, 'SYS')
     state_machine.transition(db, 'Appraisal Cycle', c, f'{c.cycle_code} {c.org_code}', 'publish_pool', actor, 'CHR',
                              reason=f'Publish pool {c.org_code}: {done} người')
-    people = [gs.emp_code for gs, _ in parts['members'] if gs.status == 'Published'] + [gs.emp_code for gs, _ in parts['missing']]
+    people = [gs.emp_code for gs, _ in parts['members'] if gs.status == 'Published']
+    people += [gs.emp_code for gs, e in parts['missing'] if e.status == 'Active']
     notify(db, 'RESULT_PUBLISHED', people, {'chu kỳ': c.cycle_name}, link='/my-review')
     db.flush()
     return done

@@ -1970,6 +1970,8 @@ export interface components {
             publish_block: components["schemas"]["PublishBlock"] | null;
             /** Recommended */
             recommended: number;
+            /** Revision */
+            revision: number;
             /** Suggested Code */
             suggested_code: string | null;
             /** Suggested Pct */
@@ -3660,6 +3662,8 @@ export interface components {
             level_code?: string | null;
             /** Reason */
             reason?: string | null;
+            /** Revision */
+            revision?: number | null;
         };
         /** NotificationOut */
         NotificationOut: {
@@ -3978,6 +3982,11 @@ export interface components {
             emp_codes: string[];
             /** Message */
             message: string;
+        };
+        /** PublishIn */
+        PublishIn: {
+            /** Revision */
+            revision?: number | null;
         };
         /** Rater */
         Rater: {
@@ -8546,7 +8555,11 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PublishIn"] | null;
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {

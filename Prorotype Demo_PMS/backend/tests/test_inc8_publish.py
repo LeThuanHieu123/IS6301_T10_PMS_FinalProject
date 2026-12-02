@@ -68,6 +68,35 @@ def test_published_goal_sheet_keeps_the_l1_of_the_publish_day(client, db):
     assert db.get(Employee, 'EMP-022').reports_to == 'EMP-024' and sheet(db, 'EMP-022').l1_emp_code == 'EMP-020'
 
 
+@pytest.mark.br('BR-44.6')
+def test_result_published_goes_to_the_pool_and_the_active_l1_missing_only(client, db):
+    """C04 on 16/12: the 5 people of the pool and EMP-059 (YE Manager-Missing, reads "Chưa có kết quả") are told; after
+    EMP-059 leaves (Inactive, account locked) she is not (review G4.8 lượt 1 F3)."""
+    late(db)
+    h = login(client, CHR_004)
+    ok(apply_pool(client, h, 'C04', 'NL-P15'))
+    ok(publish(client, h, 'C04'))
+    assert {n.recipient_emp for n in told(db, 'RESULT_PUBLISHED')} == {'EMP-056', 'EMP-057', 'EMP-058', 'EMP-060', 'EMP-078', 'EMP-059'}
+    db.get(Employee, 'EMP-065').status = 'Inactive'                  # C05: a member who left is not told either (BR-13.5)
+    db.get(Employee, 'EMP-068').status = 'Inactive'
+    before = {n.id for n in told(db, 'RESULT_PUBLISHED')}
+    ok(apply_pool(client, h, 'C05', 'NL-P05'))
+    ok(publish(client, h, 'C05'))
+    new = {n.recipient_emp for n in told(db, 'RESULT_PUBLISHED') if n.id not in before}
+    assert new == {'EMP-066', 'EMP-067', 'EMP-069', 'EMP-079'}
+
+
+@pytest.mark.br('BR-44.6')
+def test_l1_missing_who_left_is_not_told(client, db):
+    late(db)
+    db.get(Employee, 'EMP-059').status = 'Inactive'
+    db.flush()
+    h = login(client, CHR_004)
+    ok(apply_pool(client, h, 'C04', 'NL-P15'))
+    ok(publish(client, h, 'C04'))
+    assert 'EMP-059' not in {n.recipient_emp for n in told(db, 'RESULT_PUBLISHED')}
+
+
 def test_a_pool_with_nobody_in_it_can_be_published(client, db):
     """Review G4.8 lượt 0 F8: every person of C02 left before publish: the pool has nobody, publish still closes the stage."""
     late(db)

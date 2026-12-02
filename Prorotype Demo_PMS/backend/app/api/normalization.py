@@ -4,7 +4,17 @@ the Settings (PM-36). Rules live in services/normalization."""
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
-from app.api.normalization_models import Board, NormLevelIn, PoolRow, Preview, PreviewIn, RecordRow, SettingsIn, SettingsOut
+from app.api.normalization_models import (
+    Board,
+    NormLevelIn,
+    PoolRow,
+    Preview,
+    PreviewIn,
+    PublishIn,
+    RecordRow,
+    SettingsIn,
+    SettingsOut,
+)
 from app.core import actions as A
 from app.core.context import Actor
 from app.core.errors import NotFound
@@ -52,7 +62,7 @@ def preview(cycle_id: int, data: PreviewIn, found: list[Granted] = Depends(requi
 @router.post('/pools/{cycle_id}/level', response_model=Board)
 def level_pool(cycle_id: int, data: NormLevelIn, found: list[Granted] = Depends(require('PM-33', 'X')), db: Session = Depends(get_db)):
     c = P.cycle(db, cycle_id)
-    apply.apply_pool(db, found[0].actor, c, data.level_code, data.reason)
+    apply.apply_pool(db, found[0].actor, c, data.level_code, data.reason, data.revision)
     return _board(db, found[0].actor, c)
 
 
@@ -61,14 +71,15 @@ def level_person(gs_id: str, data: NormLevelIn, found: list[Granted] = Depends(r
     gs = db.get(GoalSheet, gs_id)
     if gs is None:
         raise NotFound('Không có goal sheet này')
-    c = apply.apply_person(db, found[0].actor, gs, data.level_code, data.reason)
+    c = apply.apply_person(db, found[0].actor, gs, data.level_code, data.reason, data.revision)
     return _board(db, found[0].actor, c)
 
 
 @router.post('/pools/{cycle_id}/publish', response_model=Board)
-def publish_pool(cycle_id: int, found: list[Granted] = Depends(require('PM-34', 'X')), db: Session = Depends(get_db)):
+def publish_pool(cycle_id: int, data: PublishIn | None = None, found: list[Granted] = Depends(require('PM-34', 'X')),
+                 db: Session = Depends(get_db)):
     c = P.cycle(db, cycle_id)
-    publish.publish(db, found[0].actor, c)
+    publish.publish(db, found[0].actor, c, data.revision if data else None)
     return _board(db, found[0].actor, c)
 
 

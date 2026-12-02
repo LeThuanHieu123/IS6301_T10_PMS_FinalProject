@@ -76,6 +76,7 @@ class PublishBlock(BaseModel):
 
 class Board(BaseModel):
     cycle_id: int
+    revision: int                       # Σ round_no of the records: sent back by level / publish (DR-05)
     cycle_code: str
     org_code: str
     org_name: str
@@ -113,6 +114,11 @@ class PreviewIn(Strict):
 class NormLevelIn(Strict):
     level_code: str | None = None
     reason: str | None = None
+    revision: int | None = None         # board revision the screen read (DR-05)
+
+
+class PublishIn(Strict):
+    revision: int | None = None
 
 
 class RecordRow(BaseModel):

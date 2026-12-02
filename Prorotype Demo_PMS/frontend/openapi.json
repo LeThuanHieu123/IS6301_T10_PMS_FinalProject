@@ -408,6 +408,10 @@
       "title": "Recommended",
       "type": "integer"
      },
+     "revision": {
+      "title": "Revision",
+      "type": "integer"
+     },
      "suggested_code": {
       "anyOf": [
        {
@@ -444,6 +448,7 @@
     },
     "required": [
      "cycle_id",
+     "revision",
      "cycle_code",
      "org_code",
      "org_name",
@@ -6292,6 +6297,17 @@
        }
       ],
       "title": "Reason"
+     },
+     "revision": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Revision"
      }
     },
     "title": "NormLevelIn",
@@ -7303,6 +7319,24 @@
      "emp_codes"
     ],
     "title": "PublishBlock",
+    "type": "object"
+   },
+   "PublishIn": {
+    "additionalProperties": false,
+    "properties": {
+     "revision": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Revision"
+     }
+    },
+    "title": "PublishIn",
     "type": "object"
    },
    "Rater": {
@@ -17006,6 +17040,23 @@
       }
      }
     ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/PublishIn"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Data"
+       }
+      }
+     }
+    },
     "responses": {
      "200": {
       "content": {

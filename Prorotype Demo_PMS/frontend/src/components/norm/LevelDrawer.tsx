@@ -44,9 +44,13 @@ export default function LevelDrawer({ b, open, onClose, onPreview }: Props) {
   const warns = (preview?.distribution ?? []).filter((r) => r.post_warn)
   const save = async () => {
     setBusy(true)
-    const { error } = person ? await applyPerson(person.goal_sheet_id, code, reason) : await applyPool(b.cycle_id, code, reason)
+    const { error } = person ? await applyPerson(person.goal_sheet_id, code, reason, b.revision) : await applyPool(b.cycle_id, code, reason, b.revision)
     setBusy(false)
-    if (error) { setErrors(fieldErrors(error)); toast.error(errorText(error)); return }
+    if (error) {
+      setErrors(fieldErrors(error)); toast.error(errorText(error))
+      if ((error as { code?: string }).code === 'DR-05') await qc.invalidateQueries({ queryKey: ['board'] })    // reload the board
+      return
+    }
     await Promise.all(['board', 'pools', 'norm-records'].map((k) => qc.invalidateQueries({ queryKey: [k] })))
     toast.success(person ? `Đã áp ${pctText(String(LEVEL_CODES.indexOf(code) * 0.05 - 0.15))} cho ${person.full_name}`
       : `Đã áp ${NAME[code]} cho pool ${b.org_code}`)
