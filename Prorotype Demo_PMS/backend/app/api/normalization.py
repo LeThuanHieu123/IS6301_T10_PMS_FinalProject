@@ -1,0 +1,87 @@
+"""Menu 4 Normalization (brief INC-08 "INC-8" mục API; Corporate HR only, MN-4): pools of a year, Calibration Board of a
+pool (PM-32), preview (BR-28.1), level for the pool or one person (PM-33), publish (PM-34), the history of the rounds and
+the Settings (PM-36). Rules live in services/normalization."""
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+
+from app.api.normalization_models import Board, NormLevelIn, PoolRow, Preview, PreviewIn, RecordRow, SettingsIn, SettingsOut
+from app.core import actions as A
+from app.core.context import Actor
+from app.core.errors import NotFound
+from app.core.permissions import Granted, require
+from app.data.config_tables import AppraisalCycle
+from app.data.db import get_db
+from app.data.goal_tables import GoalSheet
+from app.data.org_tables import OrgUnit
+from app.services.normalization import actions, apply, board, history, publish, settings
+from app.services.normalization import pool as P
+
+router = APIRouter(prefix='/api')
+
+
+def _board(db: Session, actor: Actor, c: AppraisalCycle) -> dict:
+    return board.board(db, c, A.allowed_actions(db, actor, actions.ALL, c, set()), actions.publish_block(db, c))
+
+
+@router.get('/pools', response_model=list[PoolRow])
+def list_pools(year: int, found: list[Granted] = Depends(require('PM-32', 'R')), db: Session = Depends(get_db)):
+    out = []
+    for c in P.cycles_of_year(db, year):
+        if c.status == 'Draft':
+            continue
+        parts, n, rec = P.split(db, c), board.numbers(db, c), P.pool_record(db, c)
+        out.append({'cycle_id': c.id, 'cycle_code': c.cycle_code, 'org_code': c.org_code,
+                    'org_name': db.get(OrgUnit, c.org_code).org_name, 'cycle_status': c.status, 'people': len(parts['members']),
+                    'waiting': len(parts['waiting']), 'missing': len(parts['missing']),
+                    'suggested_pct': board.s4(n['suggested']),
+                    'pool_pct': board.s4(settings.level(db, rec.level_code).pct) if rec else None,
+                    'published': c.status in ('Published', 'Closed')})
+    return out
+
+
+@router.get('/pools/{cycle_id}/board', response_model=Board)
+def get_board(cycle_id: int, found: list[Granted] = Depends(require('PM-32', 'R')), db: Session = Depends(get_db)):
+    return _board(db, found[0].actor, P.cycle(db, cycle_id))
+
+
+@router.post('/pools/{cycle_id}/preview', response_model=Preview)
+def preview(cycle_id: int, data: PreviewIn, found: list[Granted] = Depends(require('PM-32', 'R')), db: Session = Depends(get_db)):
+    return board.preview(db, P.cycle(db, cycle_id), data.level_code, data.people)
+
+
+@router.post('/pools/{cycle_id}/level', response_model=Board)
+def level_pool(cycle_id: int, data: NormLevelIn, found: list[Granted] = Depends(require('PM-33', 'X')), db: Session = Depends(get_db)):
+    c = P.cycle(db, cycle_id)
+    apply.apply_pool(db, found[0].actor, c, data.level_code, data.reason)
+    return _board(db, found[0].actor, c)
+
+
+@router.post('/goal-sheets/{gs_id}/norm-level', response_model=Board)
+def level_person(gs_id: str, data: NormLevelIn, found: list[Granted] = Depends(require('PM-33', 'X')), db: Session = Depends(get_db)):
+    gs = db.get(GoalSheet, gs_id)
+    if gs is None:
+        raise NotFound('Không có goal sheet này')
+    c = apply.apply_person(db, found[0].actor, gs, data.level_code, data.reason)
+    return _board(db, found[0].actor, c)
+
+
+@router.post('/pools/{cycle_id}/publish', response_model=Board)
+def publish_pool(cycle_id: int, found: list[Granted] = Depends(require('PM-34', 'X')), db: Session = Depends(get_db)):
+    c = P.cycle(db, cycle_id)
+    publish.publish(db, found[0].actor, c)
+    return _board(db, found[0].actor, c)
+
+
+@router.get('/pools/{cycle_id}/records', response_model=list[RecordRow])
+def records(cycle_id: int, found: list[Granted] = Depends(require('PM-32', 'R')), db: Session = Depends(get_db)):
+    return history.rows(db, P.cycle(db, cycle_id))
+
+
+@router.get('/normalization/settings', response_model=SettingsOut)
+def get_settings(found: list[Granted] = Depends(require('PM-36', 'R')), db: Session = Depends(get_db)):
+    return settings.view(db)
+
+
+@router.put('/normalization/settings', response_model=SettingsOut)
+def save_settings(data: SettingsIn, found: list[Granted] = Depends(require('PM-36', 'U')), db: Session = Depends(get_db)):
+    return settings.save(db, found[0].actor, [x.model_dump() for x in data.guideline], data.min_pool_size)

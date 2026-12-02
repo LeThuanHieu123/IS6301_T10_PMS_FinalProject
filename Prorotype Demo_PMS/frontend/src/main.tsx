@@ -30,6 +30,7 @@ import RequestDetail from '@/pages/RequestDetail'
 import GoalSheetList from '@/pages/GoalSheetList'
 import GoalSheetDetail from '@/pages/GoalSheetDetail'
 import MyReview from '@/pages/MyReview'
+import Normalization from '@/pages/Normalization'
 import TeamReview from '@/pages/TeamReview'
 import TeamReviewDetail from '@/pages/TeamReviewDetail'
 import DemoAchievements from '@/pages/DemoAchievements'
@@ -41,7 +42,7 @@ const SCREENS: Record<string, ReactNode> = {
   'MN-7.1': <OrgStructure />, 'MN-7.2': <EmployeeDirectory />, 'MN-8.3': <AccessManagement />,
   'MN-8.1': <PolicyList />, 'MN-8.2': <CycleList />, 'MN-8.4': <NotificationSettings />,
   'MN-2.1': <KpiLibrary />, 'MN-2.2': <TemplateList />, 'MN-3': <GoalSheetList />,
-  'MN-5': <TeamReview />, 'MN-6': <MyReview />,
+  'MN-4': <Normalization />, 'MN-5': <TeamReview />, 'MN-6': <MyReview />,
 }
 // Pages under a menu (detail, create): only routed when the user has that menu.
 const SUB_SCREENS: Record<string, [string, ReactNode][]> = {

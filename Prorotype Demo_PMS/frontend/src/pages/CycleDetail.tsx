@@ -1,3 +1,7 @@
+import { useQueryClient } from '@tanstack/react-query'
+import { toast } from 'sonner'
+import { closeCycle } from '@/data/normalization'
+import ConfirmBox from '@/components/ds/ConfirmBox'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { Play, TriangleAlert } from 'lucide-react'
@@ -60,7 +64,7 @@ function HistoryTab({ id }: { id: number }) {
   if (h.isLoading) return <Skeleton className="h-24 w-full" />
   if (h.isError) return <p className="text-sm text-destructive">Không tải được History: {errorText(h.error)}</p>
   if (!h.data?.length) return <p className="text-sm text-muted-foreground">Chưa có dòng History nào cho chu kỳ này.</p>
-  const text: Record<string, string> = { create_or_clone_cycle: 'Tạo', activate_cycle: 'Kích hoạt', edit_cycle: 'Sửa mốc' }
+  const text: Record<string, string> = { create_or_clone_cycle: 'Tạo', activate_cycle: 'Kích hoạt', edit_cycle: 'Sửa mốc', publish_pool: 'Publish pool', close_cycle: 'Đóng chu kỳ' }
   type Entry = NonNullable<typeof h.data>[number]
   return (
     <ListPanel>
@@ -83,6 +87,8 @@ export default function CycleDetail() {
   const { me } = useAuth()
   const { activate, refused } = useActivate()
   const [drawer, setDrawer] = useState<CycleDrawerOpen>(null)
+  const [closing, setClosing] = useState(false)
+  const qc = useQueryClient()
   if (q.isLoading) return <Skeleton className="h-96 w-full" />
   if (q.isError || !q.data) return <p className="text-sm text-destructive">Không mở được chu kỳ: {errorText(q.error)}</p>
   const c = q.data
@@ -99,8 +105,18 @@ export default function CycleDetail() {
           <RowActions label={`${c.cycle_code} ${c.org_code}`} actions={[
             ...(can('edit') ? [{ key: 'edit', label: 'Sửa', onClick: () => setDrawer({ mode: 'edit', cycle: c }) }] : []),
             ...(can('clone') ? [{ key: 'clone', label: 'Clone', onClick: () => setDrawer({ mode: 'clone', from: c.id, year: c.appraisal_year + 1 }) }] : []),
+            ...(can('close') ? [{ key: 'lock', label: 'Đóng chu kỳ', onClick: () => setClosing(true) }] : []),
           ]} />
         </>} />
+      <ConfirmBox open={closing} title={`Đóng chu kỳ ${c.cycle_code} ${c.org_code}?`} confirm="Đóng chu kỳ" onClose={() => setClosing(false)}
+        text="Pool của chu kỳ đã publish. Đóng xong thì chu kỳ chỉ còn để xem (PM-41)."
+        onConfirm={async () => {
+          const { error } = await closeCycle(c.id)
+          if (error) { toast.error(errorText(error)); return }
+          await qc.invalidateQueries({ queryKey: ['cycle', c.id] })
+          toast.success(`Đã đóng chu kỳ ${c.cycle_code} ${c.org_code}`)
+          setClosing(false)
+        }} />
       {blockedActivate && <p id="activate-blocked" className="text-sm text-muted-foreground">Chưa kích hoạt được: {blockedActivate}.</p>}
       {refused && <p role="alert" className="text-sm text-destructive">{refused}</p>}
       {c.warnings.map((w) => (

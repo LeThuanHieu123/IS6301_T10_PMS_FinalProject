@@ -64,11 +64,26 @@ class TalkOut(BaseModel):
     mine: bool
 
 
+class FinalResult(BaseModel):
+    """Result after publish (PM-35, BR-36.5, BR-36.8, BR-44.6; INC-8): pct / score only for the L1 and HR."""
+    missing: bool                               # YE Manager-Missing of a published pool: "Chưa có kết quả"
+    message: str | None
+    level: str | None                           # final rating
+    self_total: float | None
+    l1_total: float | None
+    adjusted: bool                              # final rating ≠ level of the totals (BR-36.8)
+    note: str | None                            # "Đã điều chỉnh khi chuẩn hóa" for the employee
+    pct: float | None                           # level applied (-0.15); null for the employee
+    score: float | None                         # score after normalization; null for the employee
+    published_date: str | None
+
+
 class YearEnd(MidYear):
     phase: str                                  # YE
     ye: YearEndInfo
     score: YearEndScore | None
     talk: list[TalkOut] | None                  # null: the viewer may not see the talk (the employee, VIS-6)
+    final: FinalResult | None = None            # null before publish (INC-8)
 
 
 class ExtendIn(Strict):

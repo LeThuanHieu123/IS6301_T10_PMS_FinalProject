@@ -1,7 +1,7 @@
 """INC-8 test oracle, pure calculations of normalization (brief INC-08 "INC-8" mục Khái niệm, AC-n1 .. AC-n4; BR-22.1,
-BR-23.1, BR-25.2, BR-26.1, BR-26.2, BR-27.1, DR-28; TS-13.1, TS-14.1, TS-18.2). Written BEFORE the code (plan mục 9: INC-8 has
-a reviewer turn before code), so the module is xfail(strict) until phase 2 builds `app.services.normalization.calc`; phase 2
-removes the mark (strict: a test that starts passing while still marked fails the run, so the mark cannot be forgotten).
+BR-23.1, BR-25.2, BR-26.1, BR-26.2, BR-27.1, DR-28; TS-13.1, TS-14.1, TS-18.2).
+Written BEFORE the code (plan mục 9; reviewed G4.8 lượt 0); the xfail mark of phase 1 was removed
+when phase 2 landed.
 
 Golden numbers are read from the xlsx (spec/raw), never typed by hand: the level catalog and the guideline of sheet
 Normalization (rows 5 - 11, 16 - 25; ideal mean 5.5 = row 26), the impact table (rows 31 - 40: 10 scores × 7 levels), sheet
@@ -25,8 +25,6 @@ from decimal import ROUND_HALF_UP, Decimal
 import pytest
 
 from app.core.config import settings
-
-pytestmark = pytest.mark.xfail(reason='INC-8 pha 2 chưa code services/normalization/calc.py', strict=True)
 
 D = Decimal
 Q6 = D('0.000001')

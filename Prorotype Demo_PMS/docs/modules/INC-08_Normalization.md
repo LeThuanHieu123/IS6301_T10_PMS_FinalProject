@@ -2,7 +2,7 @@
 
 - **Nguồn:** docx 4.10 (SP8), 6.6 - 6.7 (bell curve, chuẩn hóa); xlsx Normalization, Calibration_Pool; BR-19 (vế vào chuẩn hóa), BR-22 - BR-28, BR-32 (Re-Calculate), BR-36 (vế chuẩn hóa, publish), BR-37 (vế publish), BR-44 (vế pool, publish).
 - **Phụ thuộc:** INC-7 (Pre-Normalized, điểm trước chuẩn hóa); INC-2 (chu kỳ sang Normalization ngày 01/12).
-- **Trạng thái brief:** chi tiết (DoR 01/12/2026, pha 1 trước code): mục "INC-8" bên dưới; test oracle `backend/tests/test_inc8_norm_oracle.py`, `test_inc8_board_oracle.py`.
+- **Trạng thái brief:** chi tiết (DoR 01/12/2026), pha 1 review G4.8 trước code PASS; pha 2 code xong 02/12/2026 (mục "INC-8" bên dưới; test `backend/tests/test_inc8_*.py`, E2E `e2e/test_inc8_norm.py`).
 
 ## Màn hình
 - **Calibration Board:**
@@ -147,6 +147,14 @@
 - Tab "Lịch sử chuẩn hóa" nằm trong menu 4 (Menu_Structure ghi menu 4 "một màn hình"): là cách hiện Normalization Record (`round_no`, lý do) ngay trong menu 4, không thêm menu (review G4.8 lượt 0 Q4, đề xuất giữ; chờ BA lead xác nhận).
 - Pool 0 người vẫn publish được (chỉ đổi status chu kỳ, báo người YE Manager-Missing) để chu kỳ đóng được (review G4.8 lượt 0 F8).
 - Guideline lưu phân số, nhập %; tỷ lệ chuẩn 0 … 100%, dung sai ≥ 0 (review G4.8 lượt 0 F9).
+- **Pha 2 (code, 02/12/2026):**
+  - Nút ↑ ↓ trên Final Rating mở drawer "Chỉnh mức riêng" đã điền sẵn mức kế bên (một bước); chỉ lưu khi bấm Áp mức kèm lý do. Hết bước (−15% hoặc +15%) thì nút tắt.
+  - Lọc Category và bấm thẻ mức chỉ lọc bảng người trên màn hình; API board không nhận tham số lọc (tham số lạ bị bỏ qua), nên số liệu pool không đổi.
+  - Sau publish, board liệt kê người Published (kể cả người nghỉ việc sau publish); người nghỉ trước publish không có trong board.
+  - Lịch sử chuẩn hóa: dòng Áp mức / Áp lại ghi status Applied (bản ghi Draft chỉ có trong lệnh), dòng Publish ghi Confirmed; lý do của từng vòng đọc từ audit log.
+  - Seed 2025: chu kỳ 2025 đã Closed nên seed ghi thẳng kết quả (mức gợi ý của từng pool, ngày áp 10/12/2025, publish 12/12/2025) kèm dòng History, cùng công thức với board; không chạy lệnh của màn hình.
+  - Nút Đóng chu kỳ nằm ở ⋮ đầu trang chi tiết chu kỳ (8.2); danh sách 8.2 chưa có nút này.
+  - Người vào pool muộn: thông báo dùng loại `NORMALIZATION_START` như INC-7b (8.4 không có loại riêng).
 
 ### Không làm ở INC-8
 - Dashboard D7, D10 (INC-9; TS-22.1 ở INC-8 kiểm bằng API và màn hình menu 4, 5, 6).

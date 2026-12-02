@@ -20,6 +20,7 @@ from app.core.scope import org_subtree
 from app.data.config_tables import AppraisalCycle, AppraisalPolicy
 from app.data.org_tables import OrgUnit
 from app.services.cycle import milestones as ms
+from app.services.cycle.close import CLOSE
 from app.services.cycle.stage import goal_assignment_started, running_cycle
 
 ENTITY = 'Appraisal Cycle'
@@ -75,7 +76,7 @@ CREATE = Action('create', 'PM-09', 'C')
 EDIT = Action('edit', 'PM-09', 'U', _edit_guard)
 CLONE = Action('clone', 'PM-09', 'C')
 ACTIVATE = Action('activate', 'PM-09', 'U', _activate_guard)
-ALL = [EDIT, CLONE, ACTIVATE]
+ALL = [EDIT, CLONE, ACTIVATE, CLOSE]             # CLOSE: menu 8.2 Đóng chu kỳ (PM-41, INC-8)
 
 
 def acting_role(found: list[Granted]) -> str:

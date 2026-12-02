@@ -185,14 +185,14 @@
      },
      "multiple": {
       "items": {
-       "$ref": "#/components/schemas/Person"
+       "$ref": "#/components/schemas/app__api__goal_models__Person"
       },
       "title": "Multiple",
       "type": "array"
      },
      "no_template": {
       "items": {
-       "$ref": "#/components/schemas/Person"
+       "$ref": "#/components/schemas/app__api__goal_models__Person"
       },
       "title": "No Template",
       "type": "array"
@@ -294,6 +294,179 @@
      "milestone"
     ],
     "title": "Bar",
+    "type": "object"
+   },
+   "Board": {
+    "properties": {
+     "allowed_actions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Allowed Actions",
+      "type": "array"
+     },
+     "cycle_code": {
+      "title": "Cycle Code",
+      "type": "string"
+     },
+     "cycle_id": {
+      "title": "Cycle Id",
+      "type": "integer"
+     },
+     "cycle_status": {
+      "title": "Cycle Status",
+      "type": "string"
+     },
+     "distribution": {
+      "items": {
+       "$ref": "#/components/schemas/LevelRow"
+      },
+      "title": "Distribution",
+      "type": "array"
+     },
+     "gap": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gap"
+     },
+     "ideal_mean": {
+      "title": "Ideal Mean",
+      "type": "string"
+     },
+     "members": {
+      "items": {
+       "$ref": "#/components/schemas/Member"
+      },
+      "title": "Members",
+      "type": "array"
+     },
+     "min_pool_size": {
+      "title": "Min Pool Size",
+      "type": "integer"
+     },
+     "missing": {
+      "items": {
+       "$ref": "#/components/schemas/app__api__normalization_models__Person"
+      },
+      "title": "Missing",
+      "type": "array"
+     },
+     "normalized_for": {
+      "title": "Normalized For",
+      "type": "integer"
+     },
+     "org_code": {
+      "title": "Org Code",
+      "type": "string"
+     },
+     "org_name": {
+      "title": "Org Name",
+      "type": "string"
+     },
+     "people": {
+      "title": "People",
+      "type": "integer"
+     },
+     "pool_level": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/PoolLevel"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "pool_mean": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pool Mean"
+     },
+     "publish_block": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/PublishBlock"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "recommended": {
+      "title": "Recommended",
+      "type": "integer"
+     },
+     "suggested_code": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Suggested Code"
+     },
+     "suggested_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Suggested Pct"
+     },
+     "waiting": {
+      "items": {
+       "$ref": "#/components/schemas/app__api__normalization_models__Person"
+      },
+      "title": "Waiting",
+      "type": "array"
+     },
+     "year": {
+      "title": "Year",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "cycle_id",
+     "cycle_code",
+     "org_code",
+     "org_name",
+     "year",
+     "cycle_status",
+     "people",
+     "ideal_mean",
+     "pool_mean",
+     "gap",
+     "suggested_pct",
+     "suggested_code",
+     "min_pool_size",
+     "pool_level",
+     "recommended",
+     "normalized_for",
+     "distribution",
+     "members",
+     "waiting",
+     "missing",
+     "allowed_actions",
+     "publish_block"
+    ],
+    "title": "Board",
     "type": "object"
    },
    "Body_add_comment_api_goal_sheets__gs_id__comments_post": {
@@ -2713,6 +2886,121 @@
     "title": "FileOut",
     "type": "object"
    },
+   "FinalResult": {
+    "description": "Result after publish (PM-35, BR-36.5, BR-36.8, BR-44.6; INC-8): pct / score only for the L1 and HR.",
+    "properties": {
+     "adjusted": {
+      "title": "Adjusted",
+      "type": "boolean"
+     },
+     "l1_total": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "L1 Total"
+     },
+     "level": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Level"
+     },
+     "message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Message"
+     },
+     "missing": {
+      "title": "Missing",
+      "type": "boolean"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "pct": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pct"
+     },
+     "published_date": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Published Date"
+     },
+     "score": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Score"
+     },
+     "self_total": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Self Total"
+     }
+    },
+    "required": [
+     "missing",
+     "message",
+     "level",
+     "self_total",
+     "l1_total",
+     "adjusted",
+     "note",
+     "pct",
+     "score",
+     "published_date"
+    ],
+    "title": "FinalResult",
+    "type": "object"
+   },
    "FixedPolicy": {
     "properties": {
      "fixed_at": {
@@ -3577,6 +3865,58 @@
      "allowed_actions"
     ],
     "title": "GoalRow",
+    "type": "object"
+   },
+   "GuidelineIn": {
+    "additionalProperties": false,
+    "properties": {
+     "level_code": {
+      "title": "Level Code",
+      "type": "string"
+     },
+     "standard_share": {
+      "title": "Standard Share",
+      "type": "number"
+     },
+     "tolerance": {
+      "title": "Tolerance",
+      "type": "number"
+     }
+    },
+    "required": [
+     "level_code",
+     "standard_share",
+     "tolerance"
+    ],
+    "title": "GuidelineIn",
+    "type": "object"
+   },
+   "GuidelineRow": {
+    "properties": {
+     "level_code": {
+      "title": "Level Code",
+      "type": "string"
+     },
+     "points": {
+      "title": "Points",
+      "type": "integer"
+     },
+     "standard_share": {
+      "title": "Standard Share",
+      "type": "string"
+     },
+     "tolerance": {
+      "title": "Tolerance",
+      "type": "string"
+     }
+    },
+    "required": [
+     "level_code",
+     "points",
+     "standard_share",
+     "tolerance"
+    ],
+    "title": "GuidelineRow",
     "type": "object"
    },
    "HTTPValidationError": {
@@ -4797,6 +5137,102 @@
     "title": "LevelIn",
     "type": "object"
    },
+   "LevelItem": {
+    "properties": {
+     "level_code": {
+      "title": "Level Code",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "pct": {
+      "title": "Pct",
+      "type": "string"
+     }
+    },
+    "required": [
+     "level_code",
+     "name",
+     "pct"
+    ],
+    "title": "LevelItem",
+    "type": "object"
+   },
+   "LevelRow": {
+    "properties": {
+     "count": {
+      "title": "Count",
+      "type": "integer"
+     },
+     "deviation": {
+      "title": "Deviation",
+      "type": "string"
+     },
+     "expected": {
+      "title": "Expected",
+      "type": "string"
+     },
+     "level_code": {
+      "title": "Level Code",
+      "type": "string"
+     },
+     "points": {
+      "title": "Points",
+      "type": "integer"
+     },
+     "post_count": {
+      "title": "Post Count",
+      "type": "integer"
+     },
+     "post_deviation": {
+      "title": "Post Deviation",
+      "type": "string"
+     },
+     "post_share": {
+      "title": "Post Share",
+      "type": "string"
+     },
+     "post_warn": {
+      "title": "Post Warn",
+      "type": "boolean"
+     },
+     "share": {
+      "title": "Share",
+      "type": "string"
+     },
+     "standard_share": {
+      "title": "Standard Share",
+      "type": "string"
+     },
+     "tolerance": {
+      "title": "Tolerance",
+      "type": "string"
+     },
+     "warn": {
+      "title": "Warn",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "level_code",
+     "points",
+     "standard_share",
+     "tolerance",
+     "expected",
+     "count",
+     "share",
+     "deviation",
+     "warn",
+     "post_count",
+     "post_share",
+     "post_deviation",
+     "post_warn"
+    ],
+    "title": "LevelRow",
+    "type": "object"
+   },
    "Line": {
     "properties": {
      "item": {
@@ -5185,6 +5621,138 @@
      "demo_mode"
     ],
     "title": "MeOut",
+    "type": "object"
+   },
+   "Member": {
+    "properties": {
+     "category": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Category"
+     },
+     "changed": {
+      "title": "Changed",
+      "type": "boolean"
+     },
+     "designation": {
+      "title": "Designation",
+      "type": "string"
+     },
+     "emp_code": {
+      "title": "Emp Code",
+      "type": "string"
+     },
+     "full_name": {
+      "title": "Full Name",
+      "type": "string"
+     },
+     "goal_sheet_id": {
+      "title": "Goal Sheet Id",
+      "type": "string"
+     },
+     "late_entry": {
+      "title": "Late Entry",
+      "type": "boolean"
+     },
+     "own_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Own Pct"
+     },
+     "pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pct"
+     },
+     "post_level": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Post Level"
+     },
+     "post_score": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Post Score"
+     },
+     "pre_norm_level": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pre Norm Level"
+     },
+     "pre_norm_score": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pre Norm Score"
+     },
+     "self_missing": {
+      "title": "Self Missing",
+      "type": "boolean"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "goal_sheet_id",
+     "emp_code",
+     "full_name",
+     "designation",
+     "category",
+     "status",
+     "self_missing",
+     "late_entry",
+     "pre_norm_score",
+     "pre_norm_level",
+     "own_pct",
+     "pct",
+     "post_score",
+     "post_level",
+     "changed"
+    ],
+    "title": "Member",
     "type": "object"
    },
    "MenuItem": {
@@ -5700,6 +6268,35 @@
     "title": "MyKra",
     "type": "object"
    },
+   "NormLevelIn": {
+    "additionalProperties": false,
+    "properties": {
+     "level_code": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Level Code"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     }
+    },
+    "title": "NormLevelIn",
+    "type": "object"
+   },
    "NotificationOut": {
     "properties": {
      "biz_date": {
@@ -6009,29 +6606,6 @@
      "system"
     ],
     "title": "PermissionInfo",
-    "type": "object"
-   },
-   "Person": {
-    "properties": {
-     "emp_code": {
-      "title": "Emp Code",
-      "type": "string"
-     },
-     "name": {
-      "title": "Name",
-      "type": "string"
-     },
-     "note": {
-      "title": "Note",
-      "type": "string"
-     }
-    },
-    "required": [
-     "emp_code",
-     "name",
-     "note"
-    ],
-    "title": "Person",
     "type": "object"
    },
    "PersonRef": {
@@ -6479,6 +7053,177 @@
     "title": "PolicyRow",
     "type": "object"
    },
+   "PoolLevel": {
+    "properties": {
+     "level_code": {
+      "title": "Level Code",
+      "type": "string"
+     },
+     "pct": {
+      "title": "Pct",
+      "type": "string"
+     },
+     "reason": {
+      "title": "Reason",
+      "type": "string"
+     },
+     "round_no": {
+      "title": "Round No",
+      "type": "integer"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "level_code",
+     "pct",
+     "reason",
+     "round_no",
+     "status"
+    ],
+    "title": "PoolLevel",
+    "type": "object"
+   },
+   "PoolRow": {
+    "properties": {
+     "cycle_code": {
+      "title": "Cycle Code",
+      "type": "string"
+     },
+     "cycle_id": {
+      "title": "Cycle Id",
+      "type": "integer"
+     },
+     "cycle_status": {
+      "title": "Cycle Status",
+      "type": "string"
+     },
+     "missing": {
+      "title": "Missing",
+      "type": "integer"
+     },
+     "org_code": {
+      "title": "Org Code",
+      "type": "string"
+     },
+     "org_name": {
+      "title": "Org Name",
+      "type": "string"
+     },
+     "people": {
+      "title": "People",
+      "type": "integer"
+     },
+     "pool_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pool Pct"
+     },
+     "published": {
+      "title": "Published",
+      "type": "boolean"
+     },
+     "suggested_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Suggested Pct"
+     },
+     "waiting": {
+      "title": "Waiting",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "cycle_id",
+     "cycle_code",
+     "org_code",
+     "org_name",
+     "cycle_status",
+     "people",
+     "waiting",
+     "missing",
+     "suggested_pct",
+     "pool_pct",
+     "published"
+    ],
+    "title": "PoolRow",
+    "type": "object"
+   },
+   "Preview": {
+    "properties": {
+     "changed_count": {
+      "title": "Changed Count",
+      "type": "integer"
+     },
+     "distribution": {
+      "items": {
+       "$ref": "#/components/schemas/LevelRow"
+      },
+      "title": "Distribution",
+      "type": "array"
+     },
+     "members": {
+      "items": {
+       "$ref": "#/components/schemas/Member"
+      },
+      "title": "Members",
+      "type": "array"
+     }
+    },
+    "required": [
+     "distribution",
+     "members",
+     "changed_count"
+    ],
+    "title": "Preview",
+    "type": "object"
+   },
+   "PreviewIn": {
+    "additionalProperties": false,
+    "properties": {
+     "level_code": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Level Code"
+     },
+     "people": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "string"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "People"
+     }
+    },
+    "title": "PreviewIn",
+    "type": "object"
+   },
    "ProposalIn": {
     "additionalProperties": false,
     "properties": {
@@ -6532,6 +7277,32 @@
      "kras"
     ],
     "title": "ProposalIn",
+    "type": "object"
+   },
+   "PublishBlock": {
+    "properties": {
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "emp_codes": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Emp Codes",
+      "type": "array"
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "message",
+     "emp_codes"
+    ],
+    "title": "PublishBlock",
     "type": "object"
    },
    "Rater": {
@@ -6798,6 +7569,92 @@
      "goal_sheet_id"
     ],
     "title": "ReassignOut",
+    "type": "object"
+   },
+   "RecordRow": {
+    "properties": {
+     "at": {
+      "title": "At",
+      "type": "string"
+     },
+     "by": {
+      "title": "By",
+      "type": "string"
+     },
+     "event": {
+      "title": "Event",
+      "type": "string"
+     },
+     "level_code": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Level Code"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "round_no": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Round No"
+     },
+     "scope_type": {
+      "title": "Scope Type",
+      "type": "string"
+     },
+     "status": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Status"
+     },
+     "target": {
+      "title": "Target",
+      "type": "string"
+     },
+     "target_name": {
+      "title": "Target Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "round_no",
+     "level_code",
+     "scope_type",
+     "target",
+     "target_name",
+     "event",
+     "note",
+     "by",
+     "at",
+     "status"
+    ],
+    "title": "RecordRow",
     "type": "object"
    },
    "RejectIn": {
@@ -7948,6 +8805,92 @@
      "updated_by"
     ],
     "title": "SettingOut",
+    "type": "object"
+   },
+   "SettingsIn": {
+    "additionalProperties": false,
+    "properties": {
+     "guideline": {
+      "items": {
+       "$ref": "#/components/schemas/GuidelineIn"
+      },
+      "title": "Guideline",
+      "type": "array"
+     },
+     "min_pool_size": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Min Pool Size"
+     }
+    },
+    "required": [
+     "guideline"
+    ],
+    "title": "SettingsIn",
+    "type": "object"
+   },
+   "SettingsOut": {
+    "properties": {
+     "guideline": {
+      "items": {
+       "$ref": "#/components/schemas/GuidelineRow"
+      },
+      "title": "Guideline",
+      "type": "array"
+     },
+     "ideal_mean": {
+      "title": "Ideal Mean",
+      "type": "string"
+     },
+     "levels": {
+      "items": {
+       "$ref": "#/components/schemas/LevelItem"
+      },
+      "title": "Levels",
+      "type": "array"
+     },
+     "min_pool_size": {
+      "title": "Min Pool Size",
+      "type": "integer"
+     },
+     "updated_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Updated At"
+     },
+     "updated_by": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Updated By"
+     }
+    },
+    "required": [
+     "guideline",
+     "ideal_mean",
+     "min_pool_size",
+     "levels",
+     "updated_by",
+     "updated_at"
+    ],
+    "title": "SettingsOut",
     "type": "object"
    },
    "SheetRevision": {
@@ -9797,6 +10740,16 @@
       "title": "Emp Code",
       "type": "string"
      },
+     "final": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/FinalResult"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
      "full_name": {
       "title": "Full Name",
       "type": "string"
@@ -10166,6 +11119,57 @@
      "new_value"
     ],
     "title": "Change",
+    "type": "object"
+   },
+   "app__api__goal_models__Person": {
+    "properties": {
+     "emp_code": {
+      "title": "Emp Code",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "note": {
+      "title": "Note",
+      "type": "string"
+     }
+    },
+    "required": [
+     "emp_code",
+     "name",
+     "note"
+    ],
+    "title": "Person",
+    "type": "object"
+   },
+   "app__api__normalization_models__Person": {
+    "properties": {
+     "emp_code": {
+      "title": "Emp Code",
+      "type": "string"
+     },
+     "full_name": {
+      "title": "Full Name",
+      "type": "string"
+     },
+     "goal_sheet_id": {
+      "title": "Goal Sheet Id",
+      "type": "string"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "goal_sheet_id",
+     "emp_code",
+     "full_name",
+     "status"
+    ],
+    "title": "Person",
     "type": "object"
    },
    "app__api__policies__Change": {
@@ -11495,6 +12499,62 @@
      }
     },
     "summary": "Clone Preview"
+   }
+  },
+  "/api/cycles/{cycle_id}/close": {
+   "post": {
+    "description": "Đóng chu kỳ (PM-41, Q-06): Corporate HR, a Published cycle → Closed.",
+    "operationId": "close_cycle_api_cycles__cycle_id__close_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "cycle_id",
+      "required": true,
+      "schema": {
+       "title": "Cycle Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CycleDetail"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Close Cycle"
    }
   },
   "/api/cycles/{cycle_id}/history": {
@@ -13313,6 +14373,71 @@
     "summary": "Save Summary"
    }
   },
+  "/api/goal-sheets/{gs_id}/norm-level": {
+   "post": {
+    "operationId": "level_person_api_goal_sheets__gs_id__norm_level_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "gs_id",
+      "required": true,
+      "schema": {
+       "title": "Gs Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NormLevelIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Board"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Level Person"
+   }
+  },
   "/api/goal-sheets/{gs_id}/reassign": {
    "post": {
     "operationId": "reassign_goals_api_goal_sheets__gs_id__reassign_post",
@@ -14782,6 +15907,106 @@
     "summary": "My Appraisal"
    }
   },
+  "/api/normalization/settings": {
+   "get": {
+    "operationId": "get_settings_api_normalization_settings_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SettingsOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Settings"
+   },
+   "put": {
+    "operationId": "save_settings_api_normalization_settings_put",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SettingsIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SettingsOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Save Settings"
+   }
+  },
   "/api/notification-settings": {
    "get": {
     "operationId": "list_settings_api_notification_settings_get",
@@ -15505,6 +16730,364 @@
      }
     },
     "summary": "Toggle Policy"
+   }
+  },
+  "/api/pools": {
+   "get": {
+    "operationId": "list_pools_api_pools_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "year",
+      "required": true,
+      "schema": {
+       "title": "Year",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/PoolRow"
+         },
+         "title": "Response List Pools Api Pools Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Pools"
+   }
+  },
+  "/api/pools/{cycle_id}/board": {
+   "get": {
+    "operationId": "get_board_api_pools__cycle_id__board_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "cycle_id",
+      "required": true,
+      "schema": {
+       "title": "Cycle Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Board"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Board"
+   }
+  },
+  "/api/pools/{cycle_id}/level": {
+   "post": {
+    "operationId": "level_pool_api_pools__cycle_id__level_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "cycle_id",
+      "required": true,
+      "schema": {
+       "title": "Cycle Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NormLevelIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Board"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Level Pool"
+   }
+  },
+  "/api/pools/{cycle_id}/preview": {
+   "post": {
+    "operationId": "preview_api_pools__cycle_id__preview_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "cycle_id",
+      "required": true,
+      "schema": {
+       "title": "Cycle Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PreviewIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Preview"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Preview"
+   }
+  },
+  "/api/pools/{cycle_id}/publish": {
+   "post": {
+    "operationId": "publish_pool_api_pools__cycle_id__publish_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "cycle_id",
+      "required": true,
+      "schema": {
+       "title": "Cycle Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Board"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Publish Pool"
+   }
+  },
+  "/api/pools/{cycle_id}/records": {
+   "get": {
+    "operationId": "records_api_pools__cycle_id__records_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "cycle_id",
+      "required": true,
+      "schema": {
+       "title": "Cycle Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/RecordRow"
+         },
+         "title": "Response Records Api Pools  Cycle Id  Records Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Records"
    }
   },
   "/api/roles/scopes": {

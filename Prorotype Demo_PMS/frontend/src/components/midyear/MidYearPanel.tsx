@@ -8,6 +8,7 @@ import { useKpiSave } from '@/data/useKpiSave'
 import { useSideDraft } from '@/data/useSideDraft'
 import { useSummaryDraft } from '@/data/useSummaryDraft'
 import { type Phase, useYearEnd } from '@/data/yearend'
+import FinalResultCard from '@/components/yearend/FinalResultCard'
 import TalkDrawer from '@/components/yearend/TalkDrawer'
 import ConfirmBox from '@/components/ds/ConfirmBox'
 import CountBadge from '@/components/ds/CountBadge'
@@ -98,6 +99,7 @@ export default function MidYearPanel({ gsId, place, phase = 'MY' }: Props) {
     <div className="space-y-5">
       <ReviewHeader b={b} wanted={wanted} editing={editing} busy={busy} submitText={wanted ? words(wanted)[0] : ''}
         onComment={() => setComments(true)} onTalk={() => setTalk(true)} onSubmit={() => setConfirm(true)} />
+      {phase === 'YE' && <FinalResultCard b={b} />}
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList>
           <TabsTrigger value="kpi" className="gap-2">KPI<CountBadge n={b.counts.kpis} /></TabsTrigger>

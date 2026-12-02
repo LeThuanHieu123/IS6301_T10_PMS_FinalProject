@@ -56,14 +56,14 @@ def test_menu_5_and_menu_6(client, db):
     assert cards == {'EMP-038': 'waiting_self', 'EMP-039': 'done', 'EMP-040': 'waiting_self'}
     row39 = next(r for r in t['rows'] if r['emp_code'] == 'EMP-039')
     assert row39['comments'] == 10 and row39['self_submitted_at'] and row39['l1_submitted_at'] and row39['acting_for'] is None
-    assert client.get('/api/team-review?cycle=CYC-2025', headers=l1).json()['rows'][0]['status'] == 'Pre-Normalized'   # seed L5 (INC-7b)
+    assert client.get('/api/team-review?cycle=CYC-2025', headers=l1).json()['rows'][0]['status'] == 'Published'        # seed L6 (INC-8)
     me = login(client, EMP_022)
     assert client.get('/api/team-review', headers=me).status_code == 403                    # menu 5: L1 only
     m = client.get('/api/my-appraisal', headers=me).json()
     assert (m['cycle'], m['goal_sheet_id']) == ('CYC-2026', 'GS-2026-022')
     assert client.get('/api/my-appraisal?cycle=CYC-2025', headers=me).json()['goal_sheet_id'] == 'GS-2025-022'
     old = block(client, me, 'GS-2025-022')
-    assert old['allowed_actions'] == [] and old['status'] == 'Pre-Normalized'                # 2025: read only (seed L5, INC-7b)
+    assert old['allowed_actions'] == [] and old['status'] == 'Published'                     # 2025: read only (seed L6, INC-8)
     assert client.get('/api/my-appraisal', headers=login(client, L1_036)).status_code == 403    # Principal: L1 only (DR-52)
 
 
@@ -80,7 +80,7 @@ def test_seed_l4_and_the_2026_scenario(db):
     """AC-1: the 43 goal sheets of 2025 went through Mid-Year (MY Completed, now Pre-Normalized after seed L5 of INC-7b) with
     both sides on every KPI, each level = its suggestion."""
     s25 = list(db.scalars(select(GoalSheet).where(GoalSheet.cycle_code == 'CYC-2025')))
-    assert len(s25) == 43 and {g.status for g in s25} == {'Pre-Normalized'} and {g.my_incomplete for g in s25} == {'N'}
+    assert len(s25) == 43 and {g.status for g in s25} == {'Published'} and {g.my_incomplete for g in s25} == {'N'}
     for g in s25[:10]:
         assert g.my_l1_submitted_by == g.l1_emp_code
         for x in lines(db, g).values():

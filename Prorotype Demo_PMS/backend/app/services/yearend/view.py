@@ -19,6 +19,7 @@ from app.data.org_tables import Designation, Employee
 from app.services.goal import build
 from app.services.midyear import attachments, my_actions, notes, rater, summary
 from app.services.midyear.view_parts import at, bar, file_view, kpi_head, num, side_view
+from app.services.normalization.final_view import final
 from app.services.org.people import display_name
 from app.services.yearend import l1_rating, rating, scoring, talk, window, ye_actions
 from app.services.yearend.sides import L1, SELF
@@ -96,4 +97,4 @@ def block(db: Session, actor: Actor, gs: GoalSheet, kind: str) -> dict:
         'phase': PHASE, 'ye': {**window.info(db, c, gs), 'l1_due': c.ye_l1_due.isoformat(), 'l1_last': last.isoformat(),
                'l1_missing': gs.l1_missing == 'Y'},
         'score': scoring.view(db, gs) if visibility.can_see(kind, visibility.YE_SCORE, gs) else None,
-        'talk': talk_rows}
+        'talk': talk_rows, 'final': final(db, kind, gs)}

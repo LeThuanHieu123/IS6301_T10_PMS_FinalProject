@@ -164,6 +164,6 @@ def test_s_yelate2026_and_seed_2025(db):
     assert {sheet(db, e).status for e in ('EMP-057', 'EMP-058', 'EMP-022', 'EMP-075')} == {'Pre-Normalized'}
     assert (sheet(db, 'EMP-022').pre_norm_score, sheet(db, 'EMP-075').pre_norm_score) == (Decimal('7.758'), Decimal('8.1'))
     s25 = list(db.scalars(select(GoalSheet).where(GoalSheet.cycle_code == 'CYC-2025')))
-    assert len(s25) == 43 and {g.status for g in s25} == {'Pre-Normalized'}
+    assert len(s25) == 43 and {g.status for g in s25} == {'Published'}                     # seed L6 (INC-8) published 2025
     g = s25[0]
     assert g.pre_norm_score == scoring.result(db, g)['total'] and scoring.weights(db, g) == (Decimal(20), Decimal(80))

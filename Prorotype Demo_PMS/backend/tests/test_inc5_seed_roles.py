@@ -26,7 +26,7 @@ def _count(db, year: int, status: str | None = None) -> int:
 
 def test_seed_2025_goal_sheets(db):
     """decision 0009 F3: cycle 2025 (Closed) with the goals of the same 43 people (v20, DR-52), from the bản gốc of their template."""
-    assert _count(db, 2025) == _count(db, 2025, 'Pre-Normalized') == 43      # seed L4 (INC-6) Mid-Year, L5 (INC-7b) Year-End
+    assert _count(db, 2025) == _count(db, 2025, 'Published') == 43           # seed L4 Mid-Year, L5 Year-End, L6 (INC-8) publish
     gs = sheet(db, 'EMP-022', 2025)
     assert (gs.goal_sheet_id, gs.template_code, gs.source_version) == ('GS-2025-022', 'TPL-TCH', 'TPL-TCH (C01, dữ liệu 2025)')
     assert gs.goal_submitted_by == 'EMP-022' and gs.goal_submitted_at.astimezone(clock.TZ).date() == dt.date(2025, 2, 25)  # 03/02 + 22

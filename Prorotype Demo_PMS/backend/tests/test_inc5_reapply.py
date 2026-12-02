@@ -63,7 +63,7 @@ def test_ts27_1_nas_v2_reapplied_to_the_8_goal_sheets_of_c01(client, db):
     gs19 = sheet(db, 'EMP-019')
     assert told[gs19.goal_sheet_id] == {'EMP-019', 'EMP-017'}                             # DR-08: the employee and his L1
     assert len([k for k in told if k.startswith('GS-2026')]) == 8
-    assert sheet(db, 'EMP-019', 2025).status == 'Pre-Normalized'                           # other cycles never move (2025: seed L5)
+    assert sheet(db, 'EMP-019', 2025).status == 'Published'                                # other cycles never move (2025: seed L6)
     d = detail(client, login(client, 'tram.ln.032@growthgroup.demo'), sheet(db, 'EMP-032').goal_sheet_id)
     ops = next(p for k in d['kras'] for p in k['kpis'] if p['kpi_code'] == 'OPS-01')
     assert ops['change']['kinds'] == ['Rubric'] and ops['change']['old']['rubric'][4]['description'] != ops['rubric'][4]['description']

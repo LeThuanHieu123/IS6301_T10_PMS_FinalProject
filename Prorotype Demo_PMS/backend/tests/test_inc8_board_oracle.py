@@ -1,7 +1,7 @@
 """INC-8 test oracle on the real pools of scenario S-YELATE2026 (16/12/2026), through the API of brief INC-08 "INC-8"
 (AC-n2, AC-n3, AC-n4; BR-19.2, BR-22.1, BR-23.1, BR-23.2, BR-24.1, BR-24.2, BR-25.1, BR-26.1, BR-26.2, BR-28.1, BR-32.4;
-TS-13.1, TS-14.1, TS-15.1). Written BEFORE the code (plan mục 9), so the module is xfail(strict) until phase 2; phase 2
-removes the mark.
+TS-13.1, TS-14.1, TS-15.1). Written BEFORE the code (plan mục 9; reviewed G4.8 lượt 0); the xfail mark of phase 1 was removed
+when phase 2 landed.
 
 Why not the numbers of sheet Calibration_Pool: the TS of INC-7 leave a few people different from the sheet (EMP-027,
 EMP-074 at 5B in TS-18.1; EMP-059 has no L1 rating, TS-32.1, so she is not in pool C04). EMP-023 self-rated on 20/10
@@ -18,8 +18,6 @@ from inc5_helpers import CAHR_C01, CHR_004, L1_020, go
 from inc7a_helpers import GS_022, login
 
 from app.scenarios.inc7b_yearend import ye_late_2026
-
-pytestmark = pytest.mark.xfail(reason='INC-8 pha 2 chưa code API /pools', strict=True)
 
 D = Decimal
 REASON = 'Pool đánh giá cao hơn bell curve chuẩn'

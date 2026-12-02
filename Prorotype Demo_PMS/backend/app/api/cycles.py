@@ -7,9 +7,9 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from app.api.stamp_models import Stamps
-from app.core.permissions import Granted, require
+from app.core.permissions import Granted, grants, require
 from app.data.db import get_db
-from app.services.cycle import activate, cycles, history
+from app.services.cycle import activate, close, cycles, history
 
 router = APIRouter(prefix='/api')
 
@@ -132,3 +132,12 @@ def activate_cycle(cycle_id: int, found: list[Granted] = Depends(require('PM-09'
     except activate.ActivationRefused:
         db.commit()            # keep the CYCLE_NO_POLICY notification to Corporate HR; nothing else was written (TS-21.2)
         raise
+
+
+@router.post('/cycles/{cycle_id}/close', response_model=CycleDetail)
+def close_cycle(cycle_id: int, found: list[Granted] = Depends(require('PM-41', 'X')), db: Session = Depends(get_db)):
+    """Đóng chu kỳ (PM-41, Q-06): Corporate HR, a Published cycle → Closed."""
+    actor = found[0].actor
+    c = cycles.get(db, actor, found, cycle_id)
+    close.close(db, actor, c, cycles.relations(db, actor, c.org_code))
+    return cycles.detail(db, actor, grants(actor, 'PM-09', 'R'), cycle_id)

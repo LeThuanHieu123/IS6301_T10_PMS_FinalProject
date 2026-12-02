@@ -6,6 +6,7 @@ from app.data import (  # noqa: F401
     feedback_tables,
     goal_tables,
     library_tables,
+    norm_tables,
     org_tables,
     system_tables,
     template_tables,

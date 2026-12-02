@@ -64,3 +64,7 @@ export function statusTone(entity: Entity, status: string): Tone {
 export function plainStatusTone(status: string): Tone {
   return TONE[status] ?? 'info'
 }
+
+/** Level card off the guideline on the Calibration Board (BR-27.1, INC-8): the warning tone of the notice bar, a frame on the
+ *  card and the word "Lệch" with an icon (colour is never the only sign). */
+export const OFF_GUIDELINE = { card: 'border-amber-400 dark:border-amber-700', text: NOTICE_CLASS.warning.icon }

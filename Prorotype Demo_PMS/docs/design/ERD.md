@@ -270,6 +270,11 @@ erDiagram
     VARCHAR updated_by
     DATETIME updated_at
   }
+  guideline_distribution {
+    VARCHAR level_code PK
+    NUMERIC standard_share
+    NUMERIC tolerance
+  }
   hrms_change {
     INTEGER id PK
     VARCHAR changeset
@@ -327,6 +332,29 @@ erDiagram
     DATETIME created_at
     VARCHAR updated_by
     DATETIME updated_at
+  }
+  normalization_level {
+    VARCHAR level_code PK
+    VARCHAR name
+    NUMERIC pct
+    INTEGER sort
+  }
+  normalization_record {
+    INTEGER norm_id PK
+    INTEGER cycle_id FK
+    VARCHAR cycle_code
+    VARCHAR scope_type
+    VARCHAR pool_or_emp
+    VARCHAR level_code FK
+    VARCHAR suggested_level
+    VARCHAR reason
+    INTEGER round_no
+    VARCHAR applied_by FK
+    VARCHAR status
+  }
+  normalization_setting {
+    INTEGER id PK
+    INTEGER min_pool_size
   }
   notification {
     INTEGER id PK
@@ -528,10 +556,14 @@ erDiagram
   campus_snapshot ||--o{ goal_sheet : previous_snapshot_id
   campus_snapshot ||--o{ goal_sheet : source_snapshot_id
   template ||--o{ goal_sheet : template_code
+  rating_scale ||--o{ guideline_distribution : level_code
   kra ||--o{ kpi : kra_code
   goal_sheet ||--o{ kpi_attachment : goal_sheet_id
   kpi ||--o{ kpi_attachment : kpi_code
   employee ||--o{ kpi_attachment : uploaded_by
+  employee ||--o{ normalization_record : applied_by
+  appraisal_cycle ||--o{ normalization_record : cycle_id
+  normalization_level ||--o{ normalization_record : level_code
   employee ||--o{ notification_setting : updated_by
   org_unit ||--o{ org_unit : parent_org_code
   goal_sheet ||--o{ review_summary : goal_sheet_id

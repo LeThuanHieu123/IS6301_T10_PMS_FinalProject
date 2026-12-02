@@ -11,7 +11,7 @@
 | INC-5 | 59 / 59 |
 | INC-6 | 59 / 59 |
 | INC-7 | 93 / 93 |
-| INC-8 | 0 / 62 |
+| INC-8 | 62 / 62 |
 | INC-9 | 0 / 28 |
 | P3 | 15 / 15 |
 | P5 | 0 / 2 |
@@ -49,9 +49,9 @@
 | BR-13.1 | INC-5 | Hệ thống tự giao mục tiêu theo designation cho nhân viên Active có pms_eligible = Y và có tài khoản, | backend/tests/test_inc5_assign.py, backend/tests/test_inc5_cr020_apply_goals.py, backend/tests/test_inc5_g45_fixes.py, backend/tests/test_inc5_joiner.py |
 | BR-13.2 | INC-5 | Sau lần giao đầu, mỗi khi HRMS đưa hồ sơ người mới vào PMS tới hết ngày đóng Mid-Year (31/07), hệ th | backend/tests/test_inc5_cr020_apply_goals.py, backend/tests/test_inc5_cr020_review.py, backend/tests/test_inc5_g45_fixes.py, backend/tests/test_inc5_joiner.py |
 | BR-13.3 | INC-5 | Người được HRMS đưa vào sau 31/07 không có goal sheet của chu kỳ, không được rating, bắt đầu từ chu  | backend/tests/test_inc5_cr020_review.py, backend/tests/test_inc5_cr022_list.py, backend/tests/test_inc5_joiner.py |
-| BR-13.4 | INC-8 | Người vào giữa chu kỳ (tới hết 31/07) được đánh giá Year-End như mọi người và vào calibration pool c | - |
+| BR-13.4 | INC-8 | Người vào giữa chu kỳ (tới hết 31/07) được đánh giá Year-End như mọi người và vào calibration pool c | backend/tests/test_inc8_late_leave.py |
 | BR-13.4@INC-7 | INC-7 | Người vào giữa chu kỳ (tới hết 31/07) được đánh giá Year-End như mọi người và vào calibration pool c | backend/tests/test_inc7_l1_rating.py |
-| BR-13.5 | INC-8 | Người nghỉ việc (HRMS chuyển Inactive) trước khi pool publish: goal sheet giữ status lúc nghỉ, không | - |
+| BR-13.5 | INC-8 | Người nghỉ việc (HRMS chuyển Inactive) trước khi pool publish: goal sheet giữ status lúc nghỉ, không | backend/tests/test_inc8_late_leave.py |
 | BR-13.6 | INC-7 | Target của KPI không chia theo số tháng làm việc: người vào giữa năm dùng target cả năm như mọi ngườ | backend/tests/test_inc7_l1_rating.py |
 | BR-13.6@INC-6 | INC-6 | Target của KPI không chia theo số tháng làm việc: người vào giữa năm dùng target cả năm như mọi ngườ | backend/tests/test_inc6_joiner_lists.py |
 | BR-14.1 | INC-5 | Nhân viên khớp hơn một template (cùng chức danh và cùng campus trong Cơ sở áp dụng, v18; publish khô | backend/tests/test_inc5_assign.py, backend/tests/test_inc5_cr020_apply_goals.py, backend/tests/test_inc5_g45_fixes.py |
@@ -77,23 +77,23 @@
 | BR-18.2 | INC-7 | Auto Rating Off: nhân viên nhập ô của mình; ô của L1 được điền sẵn bằng số của nhân viên và L1 sửa đ | backend/tests/test_inc7_l1_rating.py |
 | BR-18.3 | INC-7 | Ở cả hai chế độ, nhân viên và L1 đều chọn được mức khác mức gợi ý của mình; chọn khác thì bắt buộc g | backend/tests/test_inc7_l1_rating.py |
 | BR-19.1 | INC-7 | Nhân viên phải tự đánh giá đủ mọi KPI có trọng số hiệu lực > 0 mới Submit self rating; L1 cũng phải  | backend/tests/test_inc7_l1_rating.py |
-| BR-19.2 | INC-8 | Chỉ người đã có L1 rating Submit (và self đã Submit hoặc đã bị tính 5B) mới vào chuẩn hóa; YE Manage | - |
+| BR-19.2 | INC-8 | Chỉ người đã có L1 rating Submit (và self đã Submit hoặc đã bị tính 5B) mới vào chuẩn hóa; YE Manage | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_late_leave.py |
 | BR-20.1 | INC-7 | Điểm của mức: 1A = 10, 1B = 9, 2A = 8, 2B = 7, 3A = 6, 3B = 5, 4A = 4, 4B = 3, 5A = 2, 5B = 1. | backend/tests/test_inc7_l1_score.py |
 | BR-20.2 | INC-7 | Điểm KPI Year-End = self% × điểm mức self + L1% × điểm mức L1; điểm KRA = Σ(điểm KPI × trọng số KPI  | backend/tests/test_inc7_l1_rating.py, backend/tests/test_inc7_l1_score.py |
 | BR-21.1 | INC-7 | Làm tròn half-up (dưới .5 xuống, từ .5 lên) sau khi làm tròn 6 chữ số; backend giữ số lẻ; giao diện  | backend/tests/test_inc7_l1_score.py |
-| BR-22.1 | INC-8 | Điểm sau chuẩn hóa = MIN(10, MAX(1, điểm Year-End số lẻ × (1 + mức %))); final rating = làm tròn điể | - |
-| BR-23.1 | INC-8 | Mức chuẩn hóa -15% .. +15%, bước 5%, có No Change (0%); chuẩn hóa lại luôn tính từ điểm trước chuẩn  | - |
-| BR-23.2 | INC-8 | Mức theo người ghi đè mức theo pool. | - |
-| BR-24.1 | INC-8 | Chỉ Corporate HR được chuẩn hóa và công bố. | - |
-| BR-24.2 | INC-8 | Chuẩn hóa bắt buộc ghi lý do; chỉnh riêng từng người phải có lý do riêng. | - |
-| BR-25.1 | INC-8 | Pool = mọi nhân viên được đánh giá của một campus trong chu kỳ; Academic và Non-Academic chung pool; | - |
-| BR-25.2 | INC-8 | Pool có ít người hơn số người tối thiểu của pool (Settings của menu 4, mặc định 5) thì không có mức  | - |
-| BR-26.1 | INC-8 | Mức gợi ý của pool = (điểm TB của bell curve chuẩn ÷ điểm TB pool) - 1, làm tròn tới bước 5% (rơi đú | - |
-| BR-26.2 | INC-8 | Điểm TB pool tính trên mọi người đang ở trong pool, kể cả người bị tính 5B phần self (BR-34). | - |
-| BR-27.1 | INC-8 | Guideline distribution (Corporate HR cấu hình ở Settings của menu 4) chỉ để tham chiếu: cảnh báo khi | - |
+| BR-22.1 | INC-8 | Điểm sau chuẩn hóa = MIN(10, MAX(1, điểm Year-End số lẻ × (1 + mức %))); final rating = làm tròn điể | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py, backend/tests/test_inc8_publish.py |
+| BR-23.1 | INC-8 | Mức chuẩn hóa -15% .. +15%, bước 5%, có No Change (0%); chuẩn hóa lại luôn tính từ điểm trước chuẩn  | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
+| BR-23.2 | INC-8 | Mức theo người ghi đè mức theo pool. | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
+| BR-24.1 | INC-8 | Chỉ Corporate HR được chuẩn hóa và công bố. | backend/tests/test_inc8_board_api.py, backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_publish.py |
+| BR-24.2 | INC-8 | Chuẩn hóa bắt buộc ghi lý do; chỉnh riêng từng người phải có lý do riêng. | backend/tests/test_inc8_board_oracle.py |
+| BR-25.1 | INC-8 | Pool = mọi nhân viên được đánh giá của một campus trong chu kỳ; Academic và Non-Academic chung pool; | backend/tests/test_inc8_board_api.py, backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
+| BR-25.2 | INC-8 | Pool có ít người hơn số người tối thiểu của pool (Settings của menu 4, mặc định 5) thì không có mức  | backend/tests/test_inc8_board_api.py, backend/tests/test_inc8_norm_oracle.py |
+| BR-26.1 | INC-8 | Mức gợi ý của pool = (điểm TB của bell curve chuẩn ÷ điểm TB pool) - 1, làm tròn tới bước 5% (rơi đú | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
+| BR-26.2 | INC-8 | Điểm TB pool tính trên mọi người đang ở trong pool, kể cả người bị tính 5B phần self (BR-34). | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
+| BR-27.1 | INC-8 | Guideline distribution (Corporate HR cấu hình ở Settings của menu 4) chỉ để tham chiếu: cảnh báo khi | backend/tests/test_inc8_board_api.py, backend/tests/test_inc8_norm_oracle.py |
 | BR-27.2 | INC-9 | Ở Overview và trang D7, cảnh báo lệch guideline tính trên cả chu kỳ (mọi pool), ghi kèm số người lệc | - |
-| BR-28.1 | INC-8 | Calibration Board hiện rating đã làm tròn; Corporate HR xem được điểm số lẻ (tooltip / cột phụ) và x | - |
-| BR-28.2 | INC-8 | Nhân viên chỉ thấy rating cuối cùng. | - |
+| BR-28.1 | INC-8 | Calibration Board hiện rating đã làm tròn; Corporate HR xem được điểm số lẻ (tooltip / cột phụ) và x | backend/tests/test_inc8_board_api.py, backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
+| BR-28.2 | INC-8 | Nhân viên chỉ thấy rating cuối cùng. | backend/tests/test_inc8_visibility.py |
 | BR-29.1 | INC-1 | L1 của nhân viên = reports_to hiện tại trong hồ sơ Employee (HRMS), theo org chart; functional manag | backend/tests/test_inc1_org_structure.py |
 | BR-29.2 | INC-5 | Goal sheet luôn theo L1 hiện tại (l1 suy ra từ Reports To, không chép cố định), trừ goal sheet đã Pu | backend/tests/test_inc5_locks.py |
 | BR-29.3 | INC-7 | Year-End: HRMS đổi Reports To thì người mới làm các bước còn lại; rating, nhận xét của L1 và trao đổ | backend/tests/test_inc7_l1_late_backup.py |
@@ -108,7 +108,7 @@
 | BR-32.6 | INC-7 | SP7: Notify to Manager khi nhân viên Submit tự đánh giá Year-End. | backend/tests/test_inc7_self_rating.py |
 | BR-32.7 | INC-7 | SP8: Notify Corp HR to start Normalization là system task. | backend/tests/test_inc7_l1_late_backup.py |
 | BR-32.3 | INC-7 | Calculate Score pre Normalization là system task, chạy khi L1 Submit. | backend/tests/test_inc7_l1_rating.py |
-| BR-32.4 | INC-8 | Re-Calculate Rating Score là system task, chạy khi Corporate HR chọn mức chuẩn hóa. | - |
+| BR-32.4 | INC-8 | Re-Calculate Rating Score là system task, chạy khi Corporate HR chọn mức chuẩn hóa. | backend/tests/test_inc8_board_oracle.py |
 | BR-33.1 | INC-7 | Final rating chỉ lấy từ Year-End; tỷ lệ Self : L1 lấy từ Appraisal Policy đã chốt vào chu kỳ (POL-20 | backend/tests/test_inc7_l1_rating.py, backend/tests/test_inc7_l1_score.py |
 | BR-33.2 | INC-6 | Mid-Year (my_self_level, my_l1_level) chỉ để định hướng: không cộng, không lấy trung bình vào điểm. | backend/tests/test_inc6_close.py, backend/tests/test_inc6_cr025_summary.py |
 | BR-34.1 | INC-7 | Hạn tự đánh giá Year-End 31/10; Campus HR gia hạn cho từng người tối đa self_ext_max_days ngày làm v | backend/tests/test_inc7_self_extend_missing.py |
@@ -126,22 +126,22 @@
 | BR-35.9 | INC-2 | Mỗi lần lưu tạo một version, bắt buộc lý do; tab History so New / Old; bật / tắt không tạo version,  | backend/tests/test_inc2_policy.py |
 | BR-36.1 | INC-7 | Trước publish, Employee không thấy mức L1, điểm L1, điểm Year-End, final rating; self rating của mìn | backend/tests/test_inc7_l1_rating.py |
 | BR-36.2 | INC-7 | Campus HR (campus mình) và L1 (direct report) xem L1 rating đã Submit và điểm Year-End trước chuẩn h | backend/tests/test_inc7_l1_view_talk.py |
-| BR-36.3 | INC-8 | Dữ liệu chuẩn hóa (mức % pool / người, mức gợi ý, Post Norm, phân bố sau chuẩn hóa) chỉ Corporate HR | - |
+| BR-36.3 | INC-8 | Dữ liệu chuẩn hóa (mức % pool / người, mức gợi ý, Post Norm, phân bố sau chuẩn hóa) chỉ Corporate HR | backend/tests/test_inc8_visibility.py |
 | BR-36.4 | INC-7 | Nhận xét của L1 ở Year-End: Campus HR, Corporate HR thấy khi L1 Submit. | backend/tests/test_inc7_l1_view_talk.py |
-| BR-36.5 | INC-8 | Sau publish, Employee thấy final rating, điểm self tổng, điểm L1 tổng, mức self / L1 từng KPI, nhận  | - |
+| BR-36.5 | INC-8 | Sau publish, Employee thấy final rating, điểm self tổng, điểm L1 tổng, mức self / L1 từng KPI, nhận  | backend/tests/test_inc8_visibility.py |
 | BR-36.6 | INC-9 | Các quy tắc xem trên áp cho Dashboard (Overview, D1 - D10) theo bảng 3 docx 5.1.1. | - |
 | BR-36.7 | INC-6 | Ô Achievement (Manager) đi theo L1 rating: màn hình của nhân viên luôn có cả hai ô achievement; ô củ | backend/tests/test_inc6_cr025_summary.py, backend/tests/test_inc6_l1_rating.py, e2e/test_inc6_cr026_drawer.py |
 | BR-36.7@INC-7 | INC-7 | Ô Achievement (Manager) đi theo L1 rating: màn hình của nhân viên luôn có cả hai ô achievement; ô củ | backend/tests/test_inc7_l1_rating.py |
-| BR-36.8 | INC-8 | Sau publish, khi final rating khác mức tính từ điểm self tổng và điểm L1 tổng theo tỷ lệ của policy  | - |
+| BR-36.8 | INC-8 | Sau publish, khi final rating khác mức tính từ điểm self tổng và điểm L1 tổng theo tỷ lệ của policy  | backend/tests/test_inc8_visibility.py |
 | BR-36.9 | INC-5 | Goal sheet của Campus HR: Campus HR mở goal sheet của chính mình thì chỉ có quyền Employee; goal she | backend/tests/test_inc5_scope.py |
 | BR-36.9@INC-6 | INC-6 | Goal sheet của Campus HR: Campus HR mở goal sheet của chính mình thì chỉ có quyền Employee; goal she | backend/tests/test_inc6_comments.py, backend/tests/test_inc6_joiner_lists.py |
 | BR-36.9@INC-7 | INC-7 | Goal sheet của Campus HR: Campus HR mở goal sheet của chính mình thì chỉ có quyền Employee; goal she | backend/tests/test_inc7_l1_view_talk.py |
-| BR-36.9@INC-8 | INC-8 | Goal sheet của Campus HR: Campus HR mở goal sheet của chính mình thì chỉ có quyền Employee; goal she | - |
+| BR-36.9@INC-8 | INC-8 | Goal sheet của Campus HR: Campus HR mở goal sheet của chính mình thì chỉ có quyền Employee; goal she | backend/tests/test_inc8_visibility.py |
 | BR-36.9@INC-9 | INC-9 | Goal sheet của Campus HR: Campus HR mở goal sheet của chính mình thì chỉ có quyền Employee; goal she | - |
 | BR-37.1 | INC-7 | Year-End không có trao đổi giữa Employee và L1; L1 ghi nhận xét trên từng KPI. | backend/tests/test_inc7_l1_view_talk.py, backend/tests/test_inc7_self_rating.py |
 | BR-37.2 | INC-7 | Trao đổi nhiều vòng chỉ giữa L1 và Campus HR / Corporate HR trên goal sheet, trong Year-End tới khi  | backend/tests/test_inc7_l1_view_talk.py |
 | BR-37.3 | INC-7 | L1 Submit thì rating khóa; trao đổi không mở lại rating; HR muốn điều chỉnh thì qua chuẩn hóa. | backend/tests/test_inc7_l1_rating.py, backend/tests/test_inc7_l1_view_talk.py |
-| BR-37.4 | INC-8 | Publish thì đóng trao đổi L1 ↔ HR; Employee thấy nhận xét của L1, không thấy đoạn trao đổi. | - |
+| BR-37.4 | INC-8 | Publish thì đóng trao đổi L1 ↔ HR; Employee thấy nhận xét của L1, không thấy đoạn trao đổi. | backend/tests/test_inc8_publish.py, backend/tests/test_inc8_visibility.py |
 | BR-38.1 | INC-3 | Template bản gốc: Draft / Published / Revoked. Draft: sửa, xóa, Publish. | backend/tests/test_inc3_publish.py, backend/tests/test_inc3_template.py |
 | BR-38.2 | INC-3 | Published: không sửa trực tiếp; muốn sửa thì Revoke trước. | backend/tests/test_inc3_publish.py |
 | BR-38.3 | INC-3 | Revoked: Corporate HR sửa trong lúc vẫn giữ Revoked (không về Draft). | backend/tests/test_inc3_publish.py |
@@ -163,7 +163,7 @@
 | BR-39.6 | INC-4 | Từ ngày khóa: Campus HR không Apply, không gửi duyệt; Corporate HR không duyệt (trừ lần Apply đầu, B | backend/tests/test_inc4_cr020_review.py, backend/tests/test_inc4_lock.py |
 | BR-39.11 | INC-4 | Riêng lần Apply đầu của template ở campus trong chu kỳ (chưa có bản đang dùng) vẫn bấm được tới hết  | backend/tests/test_inc4_cr020_review.py |
 | BR-39.12 | INC-5 | Còn nhân viên chưa được giao vì template chưa Apply thì hệ thống nhắc Campus HR (Nhắc Apply template | backend/tests/test_inc5_cr020_review.py |
-| BR-39.9 | INC-8 | Chặn của BR-39.6 kéo dài tới khi chu kỳ Closed. | - |
+| BR-39.9 | INC-8 | Chặn của BR-39.6 kéo dài tới khi chu kỳ Closed. | backend/tests/test_inc8_publish.py |
 | BR-39.7 | INC-4 | Yêu cầu còn Waiting Approval tới ngày khóa thì hệ thống tự Rejected, lý do tự điền, báo Campus HR. | backend/tests/test_inc4_lock.py, backend/tests/test_inc4_seed.py |
 | BR-39.8 | INC-5 | Quá hạn Submit lại thì hệ thống nhắc nhân viên và Campus HR. | backend/tests/test_inc5_reapply.py |
 | BR-40.1 | INC-4 | Bản campus chỉ lưu phần khác bản gốc (KRA - KPI bỏ / thêm, trọng số KRA, trọng số KPI, rubric); có h | backend/tests/test_inc4_cr020_campus_cycle.py, backend/tests/test_inc4_review.py, backend/tests/test_inc4_seed.py |
@@ -192,9 +192,9 @@
 | BR-44.1 | INC-7 | Hạn L1 đánh giá Year-End 30/11; tới hết hạn đánh giá tối đa của policy (POL-2026: 15/12/2026) L1 vẫn | backend/tests/test_inc7_l1_late_backup.py, backend/tests/test_inc7_l1_rating.py |
 | BR-44.2 | INC-7 | Hệ thống chỉ báo hạn và nhắc (L1, kèm báo Campus HR) theo lịch ở 8.4; không tự đánh giá thay. | backend/tests/test_inc7_l1_late_backup.py |
 | BR-44.3 | INC-7 | Quá hạn tối đa mà L1 chưa Submit: khóa phần đánh giá, goal sheet sang YE Manager-Missing, cờ 'Thiếu  | backend/tests/test_inc7_l1_late_backup.py |
-| BR-44.4 | INC-8 | Người được L1 đánh giá trễ vào pool khi L1 Submit; mức gợi ý của pool tính lại; pool đã có mức chuẩn | - |
-| BR-44.5 | INC-8 | Corporate HR publish một pool khi mọi người trong pool đã có L1 rating hoặc đã qua hạn đánh giá tối  | - |
-| BR-44.6 | INC-8 | Sau publish, nhân viên YE Manager-Missing thấy 'Chưa có kết quả: thiếu L1 rating' ở menu 6. | - |
+| BR-44.4 | INC-8 | Người được L1 đánh giá trễ vào pool khi L1 Submit; mức gợi ý của pool tính lại; pool đã có mức chuẩn | backend/tests/test_inc8_late_leave.py |
+| BR-44.5 | INC-8 | Corporate HR publish một pool khi mọi người trong pool đã có L1 rating hoặc đã qua hạn đánh giá tối  | backend/tests/test_inc8_late_leave.py, backend/tests/test_inc8_publish.py |
+| BR-44.6 | INC-8 | Sau publish, nhân viên YE Manager-Missing thấy 'Chưa có kết quả: thiếu L1 rating' ở menu 6. | backend/tests/test_inc8_visibility.py |
 | BR-45.1 | INC-1 | Mỗi nhân viên có thể có một backup resource, dữ liệu từ HRMS, PMS chỉ đọc, không có chức năng gán; b | backend/tests/test_inc1_hrms.py, backend/tests/test_inc1_org_structure.py |
 | BR-45.2 | INC-6 | L1 Inactive mà chưa có người thay: backup resource của L1 làm thay mọi việc Mid-Year của L1 với các  | backend/tests/test_inc6_backup.py, backend/tests/test_inc6_cr025_summary_rules.py |
 | BR-45.3 | INC-7 | Như BR-45.2 ở Year-End, kể cả bản L1 đang đánh giá dở và trao đổi với HR. | backend/tests/test_inc7_l1_late_backup.py |
@@ -210,7 +210,7 @@
 | BR-46.3@INC-7 | INC-7 | Mỗi bên tối đa 5 file mỗi KPI mỗi đợt, mỗi file tối đa 5 MB; loại file: PDF, Word, Excel, PowerPoint | backend/tests/test_inc7_l1_view_talk.py |
 | BR-46.4 | INC-6 | Ai thấy rating của bên nào thì thấy và tải về được file của bên đó: file của nhân viên theo self rat | backend/tests/test_inc6_cr025_summary.py, backend/tests/test_inc6_files.py |
 | BR-46.4@INC-7 | INC-7 | Ai thấy rating của bên nào thì thấy và tải về được file của bên đó: file của nhân viên theo self rat | backend/tests/test_inc7_l1_view_talk.py |
-| BR-46.4@INC-8 | INC-8 | Ai thấy rating của bên nào thì thấy và tải về được file của bên đó: file của nhân viên theo self rat | - |
+| BR-46.4@INC-8 | INC-8 | Ai thấy rating của bên nào thì thấy và tải về được file của bên đó: file của nhân viên theo self rat | backend/tests/test_inc8_visibility.py |
 | BR-47.1 | INC-6 | Tab Tổng kết, 5 ô: nhân viên điền khi tự đánh giá; L1 hoặc người làm thay điền khi đánh giá. Mỗi bên | backend/tests/test_inc6_cr025_summary.py |
 | BR-47.2 | INC-6 | File: phần Tổng kết của mỗi bên tải file theo BR-46.3: tối đa 5 file mỗi bên mỗi đợt, mỗi file tối đ | backend/tests/test_inc6_cr025_summary.py, backend/tests/test_inc6_cr025_summary_rules.py |
 | BR-47.3 | INC-6 | Lưu, khóa, ai thấy: lưu nháp được tới khi bên đó Submit; Submit hoặc qua ngày đóng Mid-Year thì khóa | backend/tests/test_inc6_cr025_summary.py, backend/tests/test_inc6_cr025_summary_rules.py |
@@ -234,14 +234,14 @@
 | TS-10.2 | INC-7 | L1 EMP-020 mở menu 5: COM-03 đã có 36 giờ, COM-02 điền sẵn 95%; L1 sửa COM-02 thành 90%, đổi 4A → 3B | backend/tests/test_inc7_l1_rating.py, e2e/test_inc7_l1_yearend.py |
 | TS-11.1 | INC-7 | Default rubric: achievement đúng 100%, 100.5%, 130%. → 3A, 2B, 1A. | backend/tests/test_inc7_l1_score.py, backend/tests/test_inc7_self_rating.py |
 | TS-12.1 | INC-7 | Theo Sample_Calculation: đổi mức self chọn và mức L1 chọn để điểm tổng = 7.49 và 7.50. → 7.49 → 2B,  | backend/tests/test_inc7_l1_score.py |
-| TS-13.1 | INC-8 | Calibration_Pool: xem gợi ý C01 -15%, C04 +15%; áp dụng; xem bell curve và cảnh báo lệch guideline c | - |
+| TS-13.1 | INC-8 | Calibration_Pool: xem gợi ý C01 -15%, C04 +15%; áp dụng; xem bell curve và cảnh báo lệch guideline c | backend/tests/test_inc8_board_api.py, backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
 | TS-13.2 | INC-9 | Mở Overview và D7 trước và sau khi áp mức gợi ý cho 5 pool. → Cảnh báo tính trên cả chu kỳ, kèm số n | - |
-| TS-14.1 | INC-8 | Pool C01: vòng 1 -5% → vòng 2 -10%; chỉnh riêng EMP-022 về 0% kèm lý do; thử không ghi lý do. → Vòng | - |
-| TS-15.1 | INC-8 | Pool C02 (gợi ý 0%): chọn No Change rồi publish. → Điểm sau = điểm trước; vẫn ghi Normalization Reco | - |
+| TS-14.1 | INC-8 | Pool C01: vòng 1 -5% → vòng 2 -10%; chỉnh riêng EMP-022 về 0% kèm lý do; thử không ghi lý do. → Vòng | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
+| TS-15.1 | INC-8 | Pool C02 (gợi ý 0%): chọn No Change rồi publish. → Điểm sau = điểm trước; vẫn ghi Normalization Reco | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
 | TS-16.1 | INC-1 | Corporate HR phụ trách C02 mở dữ liệu C04; người không có tài khoản thử đăng nhập. → Corporate HR xe | backend/tests/test_inc1_org_structure.py, backend/tests/test_inc1_seed_login.py, e2e/test_inc1_org.py |
 | TS-17.1 | INC-7 | Theo Sample_Calculation: đổi mức self của ACA-01 từ 1B xuống 2A; đổi tỷ lệ self sang 0%. → Điểm KPI  | backend/tests/test_inc7_l1_rating.py, backend/tests/test_inc7_l1_score.py |
 | TS-18.1 | INC-7 | Campus HR EMP-027 gia hạn EMP-022 tới 04/11 kèm lý do, rồi gia hạn tiếp tới 06/11; thử gia hạn tới 0 | backend/tests/test_inc7_l1_rating.py, e2e/test_inc7_self_yearend.py |
-| TS-18.2 | INC-8 | Chuẩn hóa pool C01 khi EMP-022 bị tính 5B phần self. → Điểm 5.634 của EMP-022 vẫn tính vào điểm trun | - |
+| TS-18.2 | INC-8 | Chuẩn hóa pool C01 khi EMP-022 bị tính 5B phần self. → Điểm 5.634 của EMP-022 vẫn tính vào điểm trun | backend/tests/test_inc8_norm_oracle.py |
 | TS-19.1 | INC-3 | Template mới: thêm KRA-07 không nhập trọng số; thêm OPS-03 vào KRA-07 không nhập trọng số; tạo KPI m | backend/tests/test_inc3_template.py, e2e/test_inc3_library.py |
 | TS-20.1 | INC-9 | Campus HR C02 EMP-041, L1 EMP-020, Employee EMP-022 mở Overview; từ thẻ, biểu đồ và danh sách 'Tất c | - |
 | TS-21.1 | INC-2 | Campus HR C01 EMP-027 clone CYC-2025 thành CYC-2026 và kích hoạt. → Chốt POL-2026 (30 : 70), không d | backend/tests/test_inc2_cycle.py, e2e/test_inc2_config.py |
@@ -249,7 +249,7 @@
 | TS-21.3 | INC-5 | Sau khi chu kỳ đã giao mục tiêu: Corporate HR sửa số ngày khóa; Campus HR sửa ngày mở Mid-Year. → Cả | backend/tests/test_inc5_locks.py |
 | TS-21.4 | INC-2 | Corporate HR EMP-011 sửa tỷ lệ trước 01/10 và sau 01/10 (đồng hồ demo). → Trước 01/10 sửa được, bắt  | backend/tests/test_inc2_policy_locks.py, e2e/test_inc2_config.py |
 | TS-21.5 | INC-2 | Thử tắt POL-2026. → Bị chặn (còn chu kỳ chưa Closed đã chốt). | backend/tests/test_inc2_policy_locks.py, e2e/test_inc2_config.py |
-| TS-22.1 | INC-8 | Corporate HR thử -15% cho pool C01 (chưa publish); Campus HR EMP-027, L1 EMP-020, Employee EMP-022 m | - |
+| TS-22.1 | INC-8 | Corporate HR thử -15% cho pool C01 (chưa publish); Campus HR EMP-027, L1 EMP-020, Employee EMP-022 m | backend/tests/test_inc8_visibility.py |
 | TS-23.1 | INC-2 | Corporate HR EMP-011 clone POL-2026 rồi bật bản clone; bật POL-2027 và POL-2027-C05; sửa POL-2027 th | backend/tests/test_inc2_policy.py, e2e/test_inc2_config.py |
 | TS-24.1 | INC-4 | Dựng trạng thái 25/04/2026, REQ-005 của C03 đang chờ; Corporate HR EMP-011 revoke TPL-TCH; Campus HR | backend/tests/test_inc4_version.py, e2e/test_inc4_campus.py |
 | TS-24.2 | INC-5 | Campus HR C01 thử Apply cho người mới; Corporate HR thử xóa TPL-TCH. → Apply bị chặn; goal sheet đã  | backend/tests/test_inc5_locks.py |
@@ -260,7 +260,7 @@
 | TS-27.2 | INC-4 | C02 gửi yêu cầu giữ rubric OPS-01 cũ ngày 25/04, để chờ tới 02/05/2026. → Hệ thống tự Rejected ngày  | backend/tests/test_inc4_lock.py, backend/tests/test_inc4_seed.py |
 | TS-27.3 | INC-4 | C03 thử Apply và thử gửi duyệt ngày 02/05/2026. → Bị chặn; bản đang dùng giữ v1 tới khi CYC-2026 Clo | backend/tests/test_inc4_lock.py |
 | TS-28.1 | INC-7 | L1 EMP-020 nhận xét COM-02 của EMP-022 rồi Submit; Campus HR EMP-027 hỏi về COM-02; L1 trả lời; L1 t | backend/tests/test_inc7_l1_view_talk.py, e2e/test_inc7_l1_yearend.py |
-| TS-28.2 | INC-8 | Sau publish, Employee EMP-022 mở tab Year-End. → Thấy nhận xét của L1 ở COM-02; không thấy đoạn trao | - |
+| TS-28.2 | INC-8 | Sau publish, Employee EMP-022 mở tab Year-End. → Thấy nhận xét của L1 ở COM-02; không thấy đoạn trao | backend/tests/test_inc8_visibility.py |
 | TS-29.1 | INC-3 | Corporate HR sửa target ACA-01 (trong 4 template Published) từ 80 lên 85; thử Inactive ACA-01; Campu | backend/tests/test_inc3_kpi.py, e2e/test_inc3_library.py |
 | TS-29.2 | INC-3 | Corporate HR tạo KPI mới cách đo Number, chọn Cộng dồn trong năm = Y rồi lưu. → Bị chặn khi lưu: chỉ | backend/tests/test_inc3_kpi.py, e2e/test_inc3_library.py |
 | TS-29.3 | INC-3 | Corporate HR tạo KPI mới cách đo Number, chiều tốt Lower rồi lưu; đổi sang Percentage rồi lưu lại. → | backend/tests/test_inc3_kpi.py, e2e/test_inc3_library.py |
@@ -268,17 +268,17 @@
 | TS-31.1 | INC-6 | C02: EMP-038 không tự đánh giá Mid-Year; EMP-040 tự đánh giá 25/07, L1 EMP-037 đánh giá 30/07; C03:  | backend/tests/test_inc6_close.py, e2e/test_inc6_midyear.py |
 | TS-31.2 | INC-7 | Ngày 01/10/2026 mở Year-End; EMP-038 (có cờ Mid-Year chưa hoàn tất) và EMP-040 tự đánh giá Year-End. | backend/tests/test_inc7_self_rating.py |
 | TS-32.1 | INC-7 | C04: L1 EMP-056 chưa đánh giá tới 30/11; 10/12 Submit EMP-057, EMP-058; để EMP-059 tới hết 15/12/202 | backend/tests/test_inc7_l1_late_backup.py |
-| TS-32.2 | INC-8 | Board pool C04 sau 10/12; Corporate HR thử publish pool C04 ngày 12/12 và 16/12; EMP-059 mở menu 6 s | - |
+| TS-32.2 | INC-8 | Board pool C04 sau 10/12; Corporate HR thử publish pool C04 ngày 12/12 và 16/12; EMP-059 mở menu 6 s | backend/tests/test_inc8_late_leave.py |
 | TS-33.1 | INC-1 | Import HRMS giả lập: EMP-037 (L1 C02) sang Inactive, Reports To của EMP-038/039/040 chưa đổi; bấm và | backend/tests/test_inc1_hrms.py, e2e/test_inc1_org.py |
 | TS-33.2 | INC-7 | Dựng trạng thái 05/11/2026 (L1 đã đánh giá dở 1 người); EMP-037 Inactive; backup EMP-036 mở menu 5,  | backend/tests/test_inc7_l1_late_backup.py |
 | TS-33.3 | INC-7 | Biến thể: HRMS chuyển EMP-002 (backup của 5 Principal) sang Inactive, rồi chuyển Principal C02 EMP-0 | backend/tests/test_inc7_l1_late_backup.py |
 | TS-33.4 | INC-9 | Biến thể trên, mở D1. → 3 goal sheet của EMP-037, EMP-041, EMP-076 hiện 'chưa có người đánh giá'. | - |
 | TS-34.1 | INC-7 | EMP-022 mở menu 6, tab Year-End: tải file PDF 1 MB lên ACA-01; thử tải file 6 MB, file .exe và file  | backend/tests/test_inc7_self_view_files.py, e2e/test_inc7_self_yearend.py |
 | TS-34.2 | INC-7 | L1 EMP-020 mở menu 5: xem và tải về file của nhân viên, tải một file lên ACA-01, Submit, thử xóa fil | backend/tests/test_inc7_l1_view_talk.py |
-| TS-34.3 | INC-8 | EMP-022 mở lại tab Year-End trước và sau publish. → Nhân viên chỉ thấy file của L1 sau publish. | - |
+| TS-34.3 | INC-8 | EMP-022 mở lại tab Year-End trước và sau publish. → Nhân viên chỉ thấy file của L1 sau publish. | backend/tests/test_inc8_visibility.py |
 | TS-35.1 | INC-5 | HRMS đưa hồ sơ A vào PMS ngày 15/06; A mở menu 3, Submit mục tiêu ngày 20/06; HRMS đưa hồ sơ B vào n | backend/tests/test_inc5_joiner.py |
 | TS-35.2 | INC-6 | A tự đánh giá Mid-Year, L1 đánh giá (trước khi hết 31/07). → Mid-Year của A làm như mọi người. | backend/tests/test_inc6_joiner_lists.py, e2e/test_inc6_midyear.py |
-| TS-35.3 | INC-8 | Tới Year-End A tự đánh giá, L1 đánh giá; ngày 10/12 HRMS chuyển EMP-048 (đã có L1 rating Year-End, p | - |
+| TS-35.3 | INC-8 | Tới Year-End A tự đánh giá, L1 đánh giá; ngày 10/12 HRMS chuyển EMP-048 (đã có L1 rating Year-End, p | backend/tests/test_inc8_late_leave.py |
 | TS-36.1 | INC-6 | Mid-Year: LMS đồng bộ 15 giờ cho COM-03 (cộng dồn, target 30) của EMP-022; EMP-022 nhập 80 cho ACA-0 | backend/tests/test_inc6_self_rating.py, e2e/test_inc6_cr025.py, e2e/test_inc6_cr026_drawer.py, e2e/test_inc6_midyear.py |
 | TS-36.2 | INC-6 | L1 EMP-020 mở menu 5, sửa ô Achievement (Manager) của COM-03 thành 12 giờ. → 80%, nhãn 'Chưa đạt mốc | backend/tests/test_inc6_l1_rating.py, e2e/test_inc6_midyear.py |
 | TS-36.3 | INC-7 | Year-End: COM-03 có 36 giờ. → So với target cả năm: 36 giờ = 120%, gợi ý 1B. | backend/tests/test_inc7_self_rating.py |
@@ -310,7 +310,7 @@
 | DR-10 | INC-5 | KPI trọng số 0%: không giao xuống goal sheet; các KPI còn lại của KRA vẫn phải đủ 100%. | backend/tests/test_inc5_assign.py |
 | DR-11 | INC-7 | Self rating Year-End đã Submit thì khóa; L1 không sửa được self rating. | backend/tests/test_inc7_self_rating.py |
 | DR-12 | INC-7 | Hiện cả mức gợi ý và mức L1 chọn, để Corporate HR thấy chỗ L1 đổi. | backend/tests/test_inc7_l1_rating.py |
-| DR-13 | INC-8 | Người bị tính 5B phần self có cờ 'Thiếu self-rating' trên Calibration Board. | - |
+| DR-13 | INC-8 | Người bị tính 5B phần self có cờ 'Thiếu self-rating' trên Calibration Board. | backend/tests/test_inc8_board_api.py |
 | DR-14 | INC-9 | Sau publish, Dashboard của Campus HR và L1 hiện cả điểm trước và sau chuẩn hóa, ghi rõ nhãn. | - |
 | DR-19 | INC-5 | Đổi cờ PMS eligible chỉ ảnh hưởng lần giao mục tiêu sau; goal sheet đã giao giữ nguyên. | backend/tests/test_inc5_seed_roles.py |
 | DR-20 | INC-3 | Danh sách chức danh áp dụng và Cơ sở áp dụng lưu ở template bản gốc (Corporate HR sửa ở 2.2); cùng c | backend/tests/test_inc3_cr018_applicable_campus.py, backend/tests/test_inc3_seed.py |
@@ -319,17 +319,17 @@
 | DR-21@INC-6 | INC-6 | Mốc 'từ ngày' trong bảng mốc chỉ là mốc kế hoạch; hệ thống chỉ chặn / chuyển giai đoạn ở ngày có tro | backend/tests/test_inc6_self_rating.py |
 | DR-21@INC-7 | INC-7 | Mốc 'từ ngày' trong bảng mốc chỉ là mốc kế hoạch; hệ thống chỉ chặn / chuyển giai đoạn ở ngày có tro | backend/tests/test_inc7_self_rating.py |
 | DR-22 | INC-7 | Chọn khác mức hệ thống gợi ý thì bắt buộc nhận xét (L1 và nhân viên); nhận xét của nhân viên lưu cùn | backend/tests/test_inc7_l1_rating.py |
-| DR-23 | INC-8 | Normalization Record sang Confirmed khi Corporate HR publish pool; không có nút riêng. | - |
+| DR-23 | INC-8 | Normalization Record sang Confirmed khi Corporate HR publish pool; không có nút riêng. | backend/tests/test_inc8_publish.py |
 | DR-24 | INC-5 | Goal sheet Exception chỉ giao được tới hết ngày đóng Mid-Year (31/07); sau đó giữ Exception, không đ | backend/tests/test_inc5_assign.py, backend/tests/test_inc5_cr020_review.py |
-| DR-25 | INC-8 | L1 đánh giá trễ khi pool đã có mức: người mới ở Pre-Normalized, không tự nhận mức; Corporate HR áp m | - |
-| DR-26 | INC-8 | Báo Corporate HR bắt đầu chuẩn hóa một lần ngày 01/12; L1 Submit trễ sau ngày đó thì báo có người mớ | - |
+| DR-25 | INC-8 | L1 đánh giá trễ khi pool đã có mức: người mới ở Pre-Normalized, không tự nhận mức; Corporate HR áp m | backend/tests/test_inc8_late_leave.py |
+| DR-26 | INC-8 | Báo Corporate HR bắt đầu chuẩn hóa một lần ngày 01/12; L1 Submit trễ sau ngày đó thì báo có người mớ | backend/tests/test_inc8_late_leave.py |
 | DR-26@INC-2 | INC-2 | Báo Corporate HR bắt đầu chuẩn hóa một lần ngày 01/12; L1 Submit trễ sau ngày đó thì báo có người mớ | backend/tests/test_inc2_cycle_jobs.py |
 | DR-27 | INC-7 | Mức đã tắt Enable Rating thì nhân viên cũng không chọn được khi tự đánh giá. | backend/tests/test_inc7_self_rating.py |
-| DR-28 | INC-8 | Mức gợi ý rơi đúng giữa hai bước 5% thì làm tròn ra xa 0 (-7.5% thành -10%). | - |
+| DR-28 | INC-8 | Mức gợi ý rơi đúng giữa hai bước 5% thì làm tròn ra xa 0 (-7.5% thành -10%). | backend/tests/test_inc8_norm_oracle.py |
 | DR-29 | INC-5 | Campus HR với goal sheet của chính mình chỉ có quyền Employee; goal sheet của Campus HR khác (kể cả  | backend/tests/test_inc5_scope.py |
 | DR-29@INC-7 | INC-7 | Campus HR với goal sheet của chính mình chỉ có quyền Employee; goal sheet của Campus HR khác (kể cả  | backend/tests/test_inc7_l1_view_talk.py, backend/tests/test_inc7_self_extend_missing.py |
 | DR-30 | INC-7 | Gia hạn tự đánh giá chỉ trước khi hạn hiện tại qua; nhiều lần được nếu tổng không quá số ngày tối đa | backend/tests/test_inc7_self_extend_missing.py |
-| DR-31 | INC-8 | Goal sheet đã Published giữ L1 lúc publish; L1 hiện tại vẫn xem D9 (lịch sử) của direct report hiện  | - |
+| DR-31 | INC-8 | Goal sheet đã Published giữ L1 lúc publish; L1 hiện tại vẫn xem D9 (lịch sử) của direct report hiện  | backend/tests/test_inc8_publish.py |
 | DR-31@INC-9 | INC-9 | Goal sheet đã Published giữ L1 lúc publish; L1 hiện tại vẫn xem D9 (lịch sử) của direct report hiện  | - |
 | DR-32 | INC-1 | Tài khoản chưa có role thấy 1.1 (ghi 'chưa có việc') và 7.1. | backend/tests/test_inc1_cr023_designations.py, backend/tests/test_inc1_seed_login.py |
 | DR-33 | INC-2 | Danh mục thông báo 8.4: 21 loại mẫu (v19 thêm Nhắc nộp mục tiêu GOAL_SUBMIT_REMINDER và Yêu cầu được | backend/tests/test_inc2_notification.py, e2e/test_inc2_config.py |
@@ -347,7 +347,7 @@
 | DR-42 | INC-2 | Sửa chu kỳ: Draft sửa tên và các mốc (trong năm của chu kỳ); từ Active chỉ tên và ngày mở Mid-Year,  | backend/tests/test_inc2_cr009_codes_and_cycles.py, backend/tests/test_inc2_cycle.py |
 | DR-42@INC-5 | INC-5 | Sửa chu kỳ: Draft sửa tên và các mốc (trong năm của chu kỳ); từ Active chỉ tên và ngày mở Mid-Year,  | backend/tests/test_inc5_locks.py |
 | DR-43 | INC-2 | Thông báo chưa có policy để kích hoạt chu kỳ và thông báo bắt đầu chuẩn hóa gửi Corporate HR có camp | backend/tests/test_inc2_cr009_codes_and_cycles.py, backend/tests/test_inc2_cycle.py, backend/tests/test_inc2_cycle_jobs.py |
-| DR-43@INC-8 | INC-8 | Thông báo chưa có policy để kích hoạt chu kỳ và thông báo bắt đầu chuẩn hóa gửi Corporate HR có camp | - |
+| DR-43@INC-8 | INC-8 | Thông báo chưa có policy để kích hoạt chu kỳ và thông báo bắt đầu chuẩn hóa gửi Corporate HR có camp | backend/tests/test_inc8_late_leave.py |
 | DR-44 | INC-2 | Mọi mã của bản ghi tạo trong PMS do hệ thống sinh khi lưu thành công lần đầu theo quy ước mục 7.1 (P | backend/tests/test_inc2_cr009_codes_and_cycles.py, e2e/test_inc2_config.py |
 | DR-44@INC-3 | INC-3 | Mọi mã của bản ghi tạo trong PMS do hệ thống sinh khi lưu thành công lần đầu theo quy ước mục 7.1 (P | backend/tests/test_inc3_kpi.py |
 | DR-44@INC-4 | INC-4 | Mọi mã của bản ghi tạo trong PMS do hệ thống sinh khi lưu thành công lần đầu theo quy ước mục 7.1 (P | backend/tests/test_inc4_proposal.py, backend/tests/test_inc4_seed.py |
@@ -385,7 +385,7 @@
 | PM-19@INC-7 | INC-7 | Xem tự đánh giá của nhân viên / SP5, SP7 / CHR: R/all, CAHR: R/campus (trừ goal sheet của Campus HR) | backend/tests/test_inc7_self_view_files.py |
 | PM-20 | INC-6 | Comment Mid-Year (chung và trên từng KPI), trả lời, kèm file, thả cảm xúc / SP5, SP6 / CHR: CR/all,  | backend/tests/test_inc6_comments.py, backend/tests/test_inc6_cr025_reactions.py, backend/tests/test_inc6_cr025_replies.py, backend/tests/test_inc6_cr026_files.py, backend/tests/test_inc6_cr026_replies.py |
 | PM-21 | INC-7 | Nhận xét của L1 trên từng KPI (Year-End) / SP7 / CHR: R/all, CAHR: R/campus (trừ goal sheet của Camp | backend/tests/test_inc7_l1_rating.py |
-| PM-21@INC-8 | INC-8 | Nhận xét của L1 trên từng KPI (Year-End) / SP7 / CHR: R/all, CAHR: R/campus (trừ goal sheet của Camp | - |
+| PM-21@INC-8 | INC-8 | Nhận xét của L1 trên từng KPI (Year-End) / SP7 / CHR: R/all, CAHR: R/campus (trừ goal sheet của Camp | backend/tests/test_inc8_visibility.py |
 | PM-22 | INC-7 | Trao đổi Year-End nội bộ L1 ↔ HR / SP7, SP8 / CHR: CR/all, CAHR: CR/campus (trừ goal sheet của Campu | backend/tests/test_inc7_l1_view_talk.py |
 | PM-23 | INC-7 | Gia hạn tự đánh giá Year-End (tối đa số ngày làm việc của Appraisal Policy) / SP7 / CHR: RX/all (X c | backend/tests/test_inc7_self_extend_missing.py |
 | PM-24 | INC-7 | Khóa tự đánh giá quá hạn, ghi 5B phần self / SP7 / SYS: X | backend/tests/test_inc7_self_extend_missing.py |
@@ -397,36 +397,36 @@
 | PM-28@INC-7 | INC-7 | Nhập / sửa Achievement (Manager), chọn mức điểm KPI; điền phần Tổng kết Mid-Year / SP6, SP7 / L1: CU | backend/tests/test_inc7_l1_rating.py |
 | PM-29 | INC-7 | Đồng bộ achievement vào hai ô, gợi ý mức (Auto Rating = On) / SP5 - SP7 / L1: R/team, EMP: R/self, S | backend/tests/test_inc7_self_rating.py |
 | PM-29@INC-6 | INC-6 | Đồng bộ achievement vào hai ô, gợi ý mức (Auto Rating = On) / SP5 - SP7 / L1: R/team, EMP: R/self, S | backend/tests/test_inc6_self_rating.py |
-| PM-30 | INC-8 | Tính điểm trước / sau chuẩn hóa, gợi ý mức chuẩn hóa / SP8 / CHR: R/all, SYS: X | - |
+| PM-30 | INC-8 | Tính điểm trước / sau chuẩn hóa, gợi ý mức chuẩn hóa / SP8 / CHR: R/all, SYS: X | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py, backend/tests/test_inc8_visibility.py |
 | PM-30@INC-7 | INC-7 | Tính điểm trước / sau chuẩn hóa, gợi ý mức chuẩn hóa / SP8 / CHR: R/all, SYS: X | backend/tests/test_inc7_l1_rating.py, backend/tests/test_inc7_l1_score.py |
 | PM-31 | INC-7 | Xem L1 rating đã Submit và điểm Year-End trước chuẩn hóa / SP7, SP8 / CHR: R/all, CAHR: R/campus (tr | backend/tests/test_inc7_l1_rating.py, backend/tests/test_inc7_l1_view_talk.py |
-| PM-31@INC-8 | INC-8 | Xem L1 rating đã Submit và điểm Year-End trước chuẩn hóa / SP7, SP8 / CHR: R/all, CAHR: R/campus (tr | - |
-| PM-32 | INC-8 | Calibration Board (bell curve, pool, mức gợi ý, Post Norm) trước publish / SP8 / CHR: RU/all | - |
-| PM-33 | INC-8 | Chuẩn hóa (Scale Up / No Change / Scale Down) / SP8 / CHR: X/all | - |
-| PM-34 | INC-8 | Công bố điểm cuối cùng / SP8 / CHR: X/all | - |
-| PM-35 | INC-8 | Xem điểm cuối cùng / SP8 / CHR: R/all, CAHR: R/campus (trừ goal sheet của Campus HR), L1: R/team, EM | - |
+| PM-31@INC-8 | INC-8 | Xem L1 rating đã Submit và điểm Year-End trước chuẩn hóa / SP7, SP8 / CHR: R/all, CAHR: R/campus (tr | backend/tests/test_inc8_visibility.py |
+| PM-32 | INC-8 | Calibration Board (bell curve, pool, mức gợi ý, Post Norm) trước publish / SP8 / CHR: RU/all | backend/tests/test_inc8_board_api.py, backend/tests/test_inc8_board_oracle.py |
+| PM-33 | INC-8 | Chuẩn hóa (Scale Up / No Change / Scale Down) / SP8 / CHR: X/all | backend/tests/test_inc8_board_oracle.py |
+| PM-34 | INC-8 | Công bố điểm cuối cùng / SP8 / CHR: X/all | backend/tests/test_inc8_board_api.py, backend/tests/test_inc8_publish.py |
+| PM-35 | INC-8 | Xem điểm cuối cùng / SP8 / CHR: R/all, CAHR: R/campus (trừ goal sheet của Campus HR), L1: R/team, EM | backend/tests/test_inc8_visibility.py |
 | PM-35@INC-9 | INC-9 | Xem điểm cuối cùng / SP8 / CHR: R/all, CAHR: R/campus (trừ goal sheet của Campus HR), L1: R/team, EM | - |
-| PM-36 | INC-8 | Cấu hình guideline distribution, mức chuẩn hóa / SP8 / CHR: CRU/all | - |
+| PM-36 | INC-8 | Cấu hình guideline distribution, mức chuẩn hóa / SP8 / CHR: CRU/all | backend/tests/test_inc8_board_api.py |
 | PM-37 | INC-9 | Xem Dashboard Overview và trang báo cáo D1 - D10 / Tất cả / CHR: R/all, CAHR: R/campus (trừ goal she | - |
 | PM-38 | INC-2 | Cấu hình thông báo (menu 8.4: loại, mẫu nội dung, lịch nhắc hạn) / Tất cả / CHR: CRU/all, CAHR: R/al | backend/tests/test_inc2_notification.py, e2e/test_inc2_config.py |
 | PM-39 | P3 | Gửi thông báo / Tất cả / SYS: X | backend/tests/test_p3_core.py |
 | PM-40 | INC-1 | Bật / tắt PMS eligible của designation (menu 7.1, tab Designation) / SP3 / CHR: U/all, CAHR: R/all | backend/tests/test_inc1_access.py |
-| PM-41 | INC-8 | Đóng chu kỳ (Published → Closed, menu 8.2) khi mọi pool của chu kỳ đã publish / SP8 / CHR: X/all, CA | - |
+| PM-41 | INC-8 | Đóng chu kỳ (Published → Closed, menu 8.2) khi mọi pool của chu kỳ đã publish / SP8 / CHR: X/all, CA | backend/tests/test_inc8_publish.py |
 | PM-42 | INC-6 | Tải / xóa tài liệu trên KPI hoặc phần Tổng kết khi tự đánh giá (BR-46, BR-47) / SP5, SP7 / EMP: CU/s | backend/tests/test_inc6_cr025_summary.py, backend/tests/test_inc6_cr025_summary_rules.py, backend/tests/test_inc6_files.py |
 | PM-42@INC-7 | INC-7 | Tải / xóa tài liệu trên KPI hoặc phần Tổng kết khi tự đánh giá (BR-46, BR-47) / SP5, SP7 / EMP: CU/s | backend/tests/test_inc7_self_view_files.py |
 | PM-43 | INC-6 | Tải / xóa tài liệu trên KPI hoặc phần Tổng kết khi đánh giá (BR-46, BR-47) / SP6, SP7 / L1: CU/team  | backend/tests/test_inc6_cr025_summary.py, backend/tests/test_inc6_cr025_summary_rules.py, backend/tests/test_inc6_files.py |
 | PM-43@INC-7 | INC-7 | Tải / xóa tài liệu trên KPI hoặc phần Tổng kết khi đánh giá (BR-46, BR-47) / SP6, SP7 / L1: CU/team  | backend/tests/test_inc7_l1_view_talk.py |
 | PM-44 | INC-6 | Xem, tải về tài liệu trên KPI (BR-46) / SP5 - SP8 / CHR: R/all (file của bên nào thì từ lúc bên đó S | backend/tests/test_inc6_files.py |
 | PM-44@INC-7 | INC-7 | Xem, tải về tài liệu trên KPI (BR-46) / SP5 - SP8 / CHR: R/all (file của bên nào thì từ lúc bên đó S | backend/tests/test_inc7_l1_view_talk.py |
-| PM-44@INC-8 | INC-8 | Xem, tải về tài liệu trên KPI (BR-46) / SP5 - SP8 / CHR: R/all (file của bên nào thì từ lúc bên đó S | - |
+| PM-44@INC-8 | INC-8 | Xem, tải về tài liệu trên KPI (BR-46) / SP5 - SP8 / CHR: R/all (file của bên nào thì từ lúc bên đó S | backend/tests/test_inc8_visibility.py |
 | VIS-1 | INC-6 | Comment Mid-Year (chung và trên từng KPI), trả lời và cảm xúc / CHR: Xem, viết tới khi mở Year-End,  | backend/tests/test_inc6_comments.py, backend/tests/test_inc6_cr025_block.py, backend/tests/test_inc6_cr025_reactions.py, backend/tests/test_inc6_cr025_replies.py, backend/tests/test_inc6_cr026_files.py, backend/tests/test_inc6_cr026_replies.py |
 | VIS-2 | INC-7 | Self rating Year-End đã Submit / CHR: Xem, CAHR: Xem, L1: Xem, EMP: Xem (cả bản nháp) | backend/tests/test_inc7_self_view_files.py |
 | VIS-3 | INC-7 | L1 rating đang đánh giá dở (chưa Submit) / CHR: Không, CAHR: Không, L1: Xem, sửa (người đang đánh gi | backend/tests/test_inc7_l1_view_talk.py |
 | VIS-4 | INC-7 | L1 rating đã Submit, điểm L1 tổng, điểm Year-End trước chuẩn hóa (30 : 70) / CHR: Xem, CAHR: Xem, bấ | backend/tests/test_inc7_l1_rating.py, backend/tests/test_inc7_l1_view_talk.py |
 | VIS-5 | INC-7 | Nhận xét của L1 trên từng KPI (Year-End) / CHR: Xem khi L1 Submit, CAHR: Xem khi L1 Submit, L1: Viết | backend/tests/test_inc7_l1_view_talk.py |
 | VIS-6 | INC-7 | Trao đổi Year-End nội bộ L1 ↔ HR / CHR: Xem, viết, CAHR: Xem, viết, L1: Xem, viết, EMP: Không bao gi | backend/tests/test_inc7_l1_view_talk.py |
-| VIS-7 | INC-8 | Đang chuẩn hóa: mức % pool / từng người, mức gợi ý, Post Norm, phân bố sau chuẩn hóa / CHR: Xem, sửa | - |
-| VIS-8 | INC-8 | Sau publish: final rating, mức chuẩn hóa đã áp, phân bố sau chuẩn hóa (D7, D10) / CHR: Xem, CAHR: Xe | - |
+| VIS-7 | INC-8 | Đang chuẩn hóa: mức % pool / từng người, mức gợi ý, Post Norm, phân bố sau chuẩn hóa / CHR: Xem, sửa | backend/tests/test_inc8_visibility.py |
+| VIS-8 | INC-8 | Sau publish: final rating, mức chuẩn hóa đã áp, phân bố sau chuẩn hóa (D7, D10) / CHR: Xem, CAHR: Xe | backend/tests/test_inc8_visibility.py |
 | VIS-9 | INC-6 | Tổng kết Mid-Year của nhân viên (5 ô, file; BR-47) / CHR: Xem từ khi nhân viên Submit, CAHR: Xem từ  | backend/tests/test_inc6_cr025_summary.py |
 | VIS-10 | INC-6 | Tổng kết Mid-Year của L1 (5 ô, file; BR-47) / CHR: Xem từ khi L1 Submit, CAHR: Xem từ khi L1 Submit, | backend/tests/test_inc6_cr025_summary.py |
 | MN-1.1 | P3 | 1.1 Overview (trang mặc định) / CHR: Y, CAHR: Y, L1: Y, EMP: Y | backend/tests/test_p3_auth_menu.py |
@@ -495,8 +495,8 @@
 | TR-appraisal_cycle.date_my_start>mid_year | INC-2 | Appraisal Cycle: Active → Mid-Year (date_my_start, SYS) | backend/tests/test_inc2_cycle_jobs.py |
 | TR-appraisal_cycle.date_ye_start>year_end | INC-2 | Appraisal Cycle: Mid-Year → Year-End (date_ye_start, SYS) | backend/tests/test_inc2_cycle_jobs.py |
 | TR-appraisal_cycle.date_norm_start>normalization | INC-2 | Appraisal Cycle: Year-End → Normalization (date_norm_start, SYS) | backend/tests/test_inc2_cycle_jobs.py |
-| TR-appraisal_cycle.publish_pool>published | INC-8 | Appraisal Cycle: Normalization → Published (publish_pool, CHR) | - |
-| TR-appraisal_cycle.close_cycle>closed | INC-8 | Appraisal Cycle: Published → Closed (close_cycle, CHR) | - |
+| TR-appraisal_cycle.publish_pool>published | INC-8 | Appraisal Cycle: Normalization → Published (publish_pool, CHR) | backend/tests/test_inc8_publish.py |
+| TR-appraisal_cycle.close_cycle>closed | INC-8 | Appraisal Cycle: Published → Closed (close_cycle, CHR) | backend/tests/test_inc8_publish.py |
 | TR-appraisal_policy.create_or_clone_policy>inactive | INC-2 | Appraisal Policy: - → Inactive (create_or_clone_policy, CHR) | backend/tests/test_inc2_cr009_codes_and_cycles.py, backend/tests/test_inc2_policy.py |
 | TR-appraisal_policy.toggle_on>active | INC-2 | Appraisal Policy: Inactive → Active (toggle_on, CHR) | backend/tests/test_inc2_policy.py |
 | TR-appraisal_policy.toggle_off>inactive | INC-2 | Appraisal Policy: Active → Inactive (toggle_off, CHR) | backend/tests/test_inc2_policy.py |
@@ -522,12 +522,12 @@
 | TR-goal_sheet.submit_ye_l1>ye_manager_rated | INC-7 | Goal Sheet: YE Self-Rated/YE Self-Missing → YE Manager-Rated (submit_ye_l1, L1) | backend/tests/test_inc7_l1_rating.py |
 | TR-goal_sheet.calculate_score_pre_normalization>pre_normalized | INC-7 | Goal Sheet: YE Manager-Rated → Pre-Normalized (calculate_score_pre_normalization, SYS) | backend/tests/test_inc7_l1_rating.py |
 | TR-goal_sheet.date_l1_max_passed>ye_manager_missing | INC-7 | Goal Sheet: YE Self-Rated/YE Self-Missing → YE Manager-Missing (date_l1_max_passed, SYS) | backend/tests/test_inc7_l1_late_backup.py |
-| TR-goal_sheet.recalculate_rating_score>normalized | INC-8 | Goal Sheet: Pre-Normalized/Normalized → Normalized (recalculate_rating_score, SYS) | - |
-| TR-goal_sheet.publish_pool>published | INC-8 | Goal Sheet: Normalized → Published (publish_pool, CHR) | - |
-| TR-normalization_record.choose_level>draft | INC-8 | Normalization Record: - → Draft (choose_level, CHR) | - |
-| TR-normalization_record.recalculate_rating_score>applied | INC-8 | Normalization Record: Draft → Applied (recalculate_rating_score, SYS) | - |
-| TR-normalization_record.redo>draft | INC-8 | Normalization Record: Applied → Draft (redo, CHR) | - |
-| TR-normalization_record.publish_pool>confirmed | INC-8 | Normalization Record: Applied → Confirmed (publish_pool, SYS) | - |
+| TR-goal_sheet.recalculate_rating_score>normalized | INC-8 | Goal Sheet: Pre-Normalized/Normalized → Normalized (recalculate_rating_score, SYS) | backend/tests/test_inc8_board_oracle.py |
+| TR-goal_sheet.publish_pool>published | INC-8 | Goal Sheet: Normalized → Published (publish_pool, CHR) | backend/tests/test_inc8_publish.py |
+| TR-normalization_record.choose_level>draft | INC-8 | Normalization Record: - → Draft (choose_level, CHR) | backend/tests/test_inc8_board_oracle.py |
+| TR-normalization_record.recalculate_rating_score>applied | INC-8 | Normalization Record: Draft → Applied (recalculate_rating_score, SYS) | backend/tests/test_inc8_board_oracle.py |
+| TR-normalization_record.redo>draft | INC-8 | Normalization Record: Applied → Draft (redo, CHR) | backend/tests/test_inc8_board_oracle.py |
+| TR-normalization_record.publish_pool>confirmed | INC-8 | Normalization Record: Applied → Confirmed (publish_pool, SYS) | backend/tests/test_inc8_publish.py |
 | TR-user_account.create_account>active | INC-1 | User Account: - → Active (create_account, CHR, CAHR) | backend/tests/test_inc1_access.py, backend/tests/test_inc1_cr010_campus_hr_access.py, backend/tests/test_inc1_hrms.py |
 | TR-user_account.lock_account>locked | INC-1 | User Account: Active → Locked (lock_account, CHR, CAHR) | backend/tests/test_inc1_access.py, backend/tests/test_inc1_cr010_campus_hr_access.py |
 | TR-user_account.employee_inactive>locked | INC-1 | User Account: Active → Locked (employee_inactive, SYS) | backend/tests/test_inc1_hrms.py |

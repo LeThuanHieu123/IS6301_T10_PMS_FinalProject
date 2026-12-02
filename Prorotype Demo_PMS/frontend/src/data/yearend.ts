@@ -11,6 +11,7 @@ export type YearEnd = S['YearEnd']
 export type YearEndInfo = S['YearEndInfo']
 export type YearEndScore = S['YearEndScore']
 export type TalkOut = S['TalkOut']
+export type FinalResult = S['FinalResult']
 export type YeSide = 'Employee' | 'L1'
 export type Phase = 'MY' | 'YE'
 type Line = S['LineIn']
@@ -24,6 +25,9 @@ export const scoreOf = (b: object | undefined | null): YearEndScore | null => (b
 
 /** The talk L1 ↔ HR of a Year-End block: null when the reader may not see it (the employee, VIS-6) or for a Mid-Year block. */
 export const talkOf = (b: object | undefined | null): TalkOut[] | null => (b as { talk?: TalkOut[] | null } | null)?.talk ?? null
+
+/** The result after publish (INC-8, PM-35): null before publish; for the employee no percent and no score (Q-04). */
+export const finalOf = (b: object | undefined | null): FinalResult | null => (b as { final?: FinalResult | null } | null)?.final ?? null
 
 /** The Year-End part of a block (`ye`), or null for a Mid-Year block. */
 export const yeOf = (b: object | undefined | null): YearEndInfo | null => (b as { ye?: YearEndInfo } | null)?.ye ?? null
