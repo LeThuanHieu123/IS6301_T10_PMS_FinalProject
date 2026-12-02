@@ -234,9 +234,9 @@
 | TS-10.2 | INC-7 | L1 EMP-020 mở menu 5: COM-03 đã có 36 giờ, COM-02 điền sẵn 95%; L1 sửa COM-02 thành 90%, đổi 4A → 3B | backend/tests/test_inc7_l1_rating.py, e2e/test_inc7_l1_yearend.py |
 | TS-11.1 | INC-7 | Default rubric: achievement đúng 100%, 100.5%, 130%. → 3A, 2B, 1A. | backend/tests/test_inc7_l1_score.py, backend/tests/test_inc7_self_rating.py |
 | TS-12.1 | INC-7 | Theo Sample_Calculation: đổi mức self chọn và mức L1 chọn để điểm tổng = 7.49 và 7.50. → 7.49 → 2B,  | backend/tests/test_inc7_l1_score.py |
-| TS-13.1 | INC-8 | Calibration_Pool: xem gợi ý C01 -15%, C04 +15%; áp dụng; xem bell curve và cảnh báo lệch guideline c | backend/tests/test_inc8_board_api.py, backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
+| TS-13.1 | INC-8 | Calibration_Pool: xem gợi ý C01 -15%, C04 +15%; áp dụng; xem bell curve và cảnh báo lệch guideline c | backend/tests/test_inc8_board_api.py, backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py, e2e/test_inc8_norm.py |
 | TS-13.2 | INC-9 | Mở Overview và D7 trước và sau khi áp mức gợi ý cho 5 pool. → Cảnh báo tính trên cả chu kỳ, kèm số n | - |
-| TS-14.1 | INC-8 | Pool C01: vòng 1 -5% → vòng 2 -10%; chỉnh riêng EMP-022 về 0% kèm lý do; thử không ghi lý do. → Vòng | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
+| TS-14.1 | INC-8 | Pool C01: vòng 1 -5% → vòng 2 -10%; chỉnh riêng EMP-022 về 0% kèm lý do; thử không ghi lý do. → Vòng | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py, e2e/test_inc8_norm.py |
 | TS-15.1 | INC-8 | Pool C02 (gợi ý 0%): chọn No Change rồi publish. → Điểm sau = điểm trước; vẫn ghi Normalization Reco | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
 | TS-16.1 | INC-1 | Corporate HR phụ trách C02 mở dữ liệu C04; người không có tài khoản thử đăng nhập. → Corporate HR xe | backend/tests/test_inc1_org_structure.py, backend/tests/test_inc1_seed_login.py, e2e/test_inc1_org.py |
 | TS-17.1 | INC-7 | Theo Sample_Calculation: đổi mức self của ACA-01 từ 1B xuống 2A; đổi tỷ lệ self sang 0%. → Điểm KPI  | backend/tests/test_inc7_l1_rating.py, backend/tests/test_inc7_l1_score.py |
@@ -260,7 +260,7 @@
 | TS-27.2 | INC-4 | C02 gửi yêu cầu giữ rubric OPS-01 cũ ngày 25/04, để chờ tới 02/05/2026. → Hệ thống tự Rejected ngày  | backend/tests/test_inc4_lock.py, backend/tests/test_inc4_seed.py |
 | TS-27.3 | INC-4 | C03 thử Apply và thử gửi duyệt ngày 02/05/2026. → Bị chặn; bản đang dùng giữ v1 tới khi CYC-2026 Clo | backend/tests/test_inc4_lock.py |
 | TS-28.1 | INC-7 | L1 EMP-020 nhận xét COM-02 của EMP-022 rồi Submit; Campus HR EMP-027 hỏi về COM-02; L1 trả lời; L1 t | backend/tests/test_inc7_l1_view_talk.py, e2e/test_inc7_l1_yearend.py |
-| TS-28.2 | INC-8 | Sau publish, Employee EMP-022 mở tab Year-End. → Thấy nhận xét của L1 ở COM-02; không thấy đoạn trao | backend/tests/test_inc8_visibility.py |
+| TS-28.2 | INC-8 | Sau publish, Employee EMP-022 mở tab Year-End. → Thấy nhận xét của L1 ở COM-02; không thấy đoạn trao | backend/tests/test_inc8_visibility.py, e2e/test_inc8_norm.py |
 | TS-29.1 | INC-3 | Corporate HR sửa target ACA-01 (trong 4 template Published) từ 80 lên 85; thử Inactive ACA-01; Campu | backend/tests/test_inc3_kpi.py, e2e/test_inc3_library.py |
 | TS-29.2 | INC-3 | Corporate HR tạo KPI mới cách đo Number, chọn Cộng dồn trong năm = Y rồi lưu. → Bị chặn khi lưu: chỉ | backend/tests/test_inc3_kpi.py, e2e/test_inc3_library.py |
 | TS-29.3 | INC-3 | Corporate HR tạo KPI mới cách đo Number, chiều tốt Lower rồi lưu; đổi sang Percentage rồi lưu lại. → | backend/tests/test_inc3_kpi.py, e2e/test_inc3_library.py |
