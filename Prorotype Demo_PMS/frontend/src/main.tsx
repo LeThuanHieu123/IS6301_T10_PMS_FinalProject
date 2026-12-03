@@ -8,6 +8,8 @@ import { MENU_ROUTES } from '@/lib/menu'
 import Shell from '@/components/AppShell'
 import Login from '@/pages/Login'
 import Placeholder from '@/pages/Placeholder'
+import Dashboard from '@/pages/Dashboard'
+import DashboardReport from '@/pages/DashboardReport'
 import DemoTools from '@/pages/DemoTools'
 import Layouts from '@/pages/PageLayouts'
 import NoRole from '@/pages/NoRole'
@@ -39,6 +41,7 @@ import './index.css'
 
 // Menus already built; every other menu shows the placeholder of its increment.
 const SCREENS: Record<string, ReactNode> = {
+  'MN-1.1': <Dashboard />,
   'MN-7.1': <OrgStructure />, 'MN-7.2': <EmployeeDirectory />, 'MN-8.3': <AccessManagement />,
   'MN-8.1': <PolicyList />, 'MN-8.2': <CycleList />, 'MN-8.4': <NotificationSettings />,
   'MN-2.1': <KpiLibrary />, 'MN-2.2': <TemplateList />, 'MN-3': <GoalSheetList />,
@@ -46,6 +49,7 @@ const SCREENS: Record<string, ReactNode> = {
 }
 // Pages under a menu (detail, create): only routed when the user has that menu.
 const SUB_SCREENS: Record<string, [string, ReactNode][]> = {
+  'MN-1.1': [['/dashboard/reports/:reportId', <DashboardReport />]],
   'MN-8.1': [['/config/policy/:code', <PolicyDetail />]],
   'MN-8.2': [['/config/cycle/:id', <CycleDetail />]],
   'MN-2.1': [['/library/kpi/:code', <KpiDetail />], ['/library/kra/:code', <KraDetail />]],
@@ -65,7 +69,7 @@ function App() {
   return (
     <Routes>
       <Route element={<Shell />}>
-        {me.menu.map((m) => MENU_ROUTES[m.id] && <Route key={m.id} path={MENU_ROUTES[m.id].path} element={SCREENS[m.id] ?? <Placeholder />} />)}
+        {me.menu.map((m) => MENU_ROUTES[m.id] && <Route key={m.id} path={MENU_ROUTES[m.id].path} element={m.id === 'MN-1.1' && !me.roles.length ? <Placeholder /> : (SCREENS[m.id] ?? <Placeholder />)} />)}
         {me.menu.flatMap((m) => (SUB_SCREENS[m.id] ?? []).map(([path, el]) => <Route key={path} path={path} element={el} />))}
         {me.demo_mode && <Route path="/demo" element={<DemoTools />} />}
         {me.demo_mode && <Route path="/demo/layouts" element={<Layouts />} />}

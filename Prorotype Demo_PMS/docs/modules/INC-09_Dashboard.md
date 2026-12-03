@@ -2,7 +2,7 @@
 
 - **Nguồn:** docx 5.1.1 (Dashboard theo actor, Bảng 3); xlsx Menu_Structure (Overview, D1 - D10); BR-36 (vế Dashboard), BR-45 (vế D1).
 - **Phụ thuộc:** dữ liệu của INC-1 - INC-8.
-- **Trạng thái brief:** khung. Chi tiết hóa trước khi bắt đầu INC-9.
+- **Trạng thái brief:** chi tiết cho triển khai và kiểm thử.
 
 ## Màn hình
 - **Overview theo actor:** người có nhiều role thì Overview có 2 tab; thẻ số liệu; việc cần làm; bấm thẻ để mở trang D tương ứng.
@@ -11,6 +11,24 @@
 
 ## Không làm
 - Báo cáo ngoài D1 - D10.
+
+## Acceptance criteria
+
+- **AC-d1 (PM-37, DR-36, OV-CHR/CAHR/L1/EMP):** chỉ Overview xuất hiện trong menu Dashboard. Overview có nhóm công việc, tiến độ và báo cáo theo vai trò, có tab cá nhân khi người dùng có cả quyền đánh giá người khác và quyền Employee. Báo cáo kiểm tra quyền ở API trước khi chạy bộ lọc hoặc xuất tệp.
+- **AC-d2 (D1, D2, BR-45.5):** hiển thị tám bước tiến độ, tỷ lệ theo campus, phòng ban và L1, việc trễ hạn, cờ đánh giá và ngoại lệ giao mục tiêu. Dùng tên người đánh giá hiện tại hoặc “Chưa có người đánh giá” khi không có backup dùng được. Phân biệt thiếu template, trùng template và phải nộp lại.
+- **AC-d3 (D3, D4):** hiển thị trạng thái template, yêu cầu và thời gian chờ. D4 lấy hạn riêng, lý do gia hạn, tình trạng đã nộp hoặc bị tính 5B từ goal sheet.
+- **AC-d4 (D5, D6, D8, BR-36.6):** chênh lệch mức, xu hướng L1 và phân tích KPI/KRA chỉ dùng kết quả được phép xem, loại nháp. D5 tính 5B phần tự đánh giá khi đã khóa theo BR-34. D6 và D8 đối chiếu mức L1 với mức gợi ý từ engine có sẵn.
+- **AC-d5 (D7, BR-27.2, DR-14, DR-34):** phân bố trước và sau chuẩn hóa có nhãn rõ, hỗ trợ lọc và so sánh 2025/2026. Cảnh báo dùng cả chu kỳ trong phạm vi người xem được phép, trước bộ lọc báo cáo (decision 0029). Corporate HR xem được trong lúc chuẩn hóa, Campus HR và L1 thấy phần sau công bố theo phạm vi có quyền.
+- **AC-d6 (D9, PM-35, DR-31, DR-34):** lịch sử hiển thị chu kỳ 2025 Closed và 2026. L1 hiện tại mở lịch sử của direct report hiện tại; tên L1 đã chốt tại publish giữ nguyên. Điểm, mức và nhận xét trả về theo BR-36.
+- **AC-d7 (D10, BR-36.9):** Corporate HR xem mức áp pool/người và lịch sử, Campus HR chỉ thấy sau publish và loại dữ liệu đánh giá của Campus HR. Employee chỉ mở D9.
+- **AC-d8 (D1 - D10):** lọc theo chu kỳ và các chiều phù hợp với báo cáo. Xuất Excel dùng cùng kết quả đã lọc, cùng quyền với màn hình. Kiểm API, đường dẫn trực tiếp, dữ liệu rỗng, giao diện và cả hai giai đoạn trước/sau publish.
+- **Dữ liệu kiểm:** seed 2025; năm 2026 dùng S-YELATE2026 và S-PUB2026, TS-33 cho backup, TS-37 cho loại goal sheet của Campus HR. Mẫu toàn chu kỳ của TS-13.2 được đối chiếu riêng với tập 43 mức của Calibration_Pool.
+
+## API
+
+- `GET /api/dashboard/overview`: năm, tab theo vai trò, thẻ số, việc cần làm và liên kết báo cáo được mở.
+- `GET /api/dashboard/reports/{report_id}`: bộ lọc và các bảng báo cáo. `GET /api/dashboard/reports/{report_id}/export` tải dữ liệu tương ứng dạng XLSX.
+- Dashboard dùng lại quyền và bảng hiện có. D7/D9 đọc dữ liệu nền 2025 đã nạp ở INC-8.
 
 <!-- AUTO:START (tools/gen_briefs.py, không sửa tay) -->
 
