@@ -15,6 +15,8 @@ const TONE: Record<string, Tone> = {
  *  text changes. "Mid-Year Completed" keeps Mid-Year so it is never read as the whole year being done. */
 export const STATUS_LABEL: Record<string, string> = {
   'MY Self-Rated': 'Self Rated', 'MY Manager-Rated': 'Manager Rated', 'MY Completed': 'Mid-Year Completed',
+  'YE Self-Rated': 'Year-End Self Rated', 'YE Self-Missing': 'Year-End Self Missing',
+  'YE Manager-Rated': 'Year-End Manager Rated', 'YE Manager-Missing': 'Year-End Manager Missing',   // INC-7a: no "YE" either
 }
 export const statusLabel = (status: string) => STATUS_LABEL[status] ?? status
 
@@ -62,3 +64,7 @@ export function statusTone(entity: Entity, status: string): Tone {
 export function plainStatusTone(status: string): Tone {
   return TONE[status] ?? 'info'
 }
+
+/** Level card off the guideline on the Calibration Board (BR-27.1, INC-8): the warning tone of the notice bar, a frame on the
+ *  card and the word "Lệch" with an icon (colour is never the only sign). */
+export const OFF_GUIDELINE = { card: 'border-amber-400 dark:border-amber-700', text: NOTICE_CLASS.warning.icon }

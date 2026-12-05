@@ -11,7 +11,7 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { TONE_CLASS } from '@/lib/status'
 
 type Props = {
-  rows: GoalRow[]; resetKey: unknown; onReassign: (r: GoalRow) => void
+  rows: GoalRow[]; resetKey: unknown; onReassign: (r: GoalRow) => void; onExtend?: (r: GoalRow) => void
   picking: boolean; selected: Set<string>; onSelect: (ids: string[], on: boolean) => void
 }
 
@@ -49,7 +49,7 @@ function Mine() {
  *  the reader's own row) | Goal sheet ("—" while not given) | Campus | Template (bản lúc giao under it) | L1 | Kết quả giao |
  *  Nộp mục tiêu | Tạo | Cập nhật | Status | Thao tác ⋮ (Xem chi tiết, Giao lại template). The name column is just wide
  *  enough (14rem, may wrap); the frame scrolls sideways with ☐ / # + Nhân viên and Thao tác locked (decision 0024 B5). */
-export default function GoalTable({ rows, resetKey, onReassign, picking, selected, onSelect }: Props) {
+export default function GoalTable({ rows, resetKey, onReassign, onExtend, picking, selected, onSelect }: Props) {
   const navigate = useNavigate()
   const pickable = rows.filter(canPick).map((r) => r.goal_sheet_id!)
   const all = pickable.length > 0 && pickable.every((id) => selected.has(id))
@@ -90,8 +90,11 @@ export default function GoalTable({ rows, resetKey, onReassign, picking, selecte
     { key: 'status', header: 'Status', width: '8.5rem', cell: (r) => r.status
       ? <StatusBadge entity="Goal Sheet" status={r.status} /> : <span className="text-muted-foreground">—</span> },
   ]
-  const actions = (r: GoalRow): RowAction[] => (r.allowed_actions.includes('reassign')
-    ? [{ key: 'reassign', label: 'Giao lại template', onClick: () => onReassign(r) }] : [])
+  const actions = (r: GoalRow): RowAction[] => [
+    ...(r.allowed_actions.includes('reassign') ? [{ key: 'reassign', label: 'Giao lại template', onClick: () => onReassign(r) }] : []),
+    ...(onExtend && r.allowed_actions.includes('extend_ye_self')       // PM-23, INC-7a
+      ? [{ key: 'extend', label: 'Gia hạn tự đánh giá', onClick: () => onExtend(r) }] : []),
+  ]
   return (
     <DataTable label="Danh sách nhân viên và goal sheet" rows={rows} columns={columns} rowKey={keyOf} resetKey={resetKey} lock={picking ? 2 : 1}
       onOpen={(r) => r.goal_sheet_id && navigate(goalLink(r.goal_sheet_id))}

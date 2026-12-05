@@ -1,5 +1,6 @@
 import { memo, useState } from 'react'
 import type { MidYear, MyKra, Side } from '@/data/midyear'
+import { phaseOf } from '@/data/yearend'
 import { doneOf } from '@/lib/review'
 import CountBadge from '@/components/ds/CountBadge'
 import DataTable, { type Column } from '@/components/ds/DataTable'
@@ -22,7 +23,7 @@ function KraTable({ b, editing, errors, onOpen }: Props) {
     else next.add(k.kra_code)
     return next
   })
-  const columns: Column<MyKra>[] = [
+  const all: Column<MyKra>[] = [
     { key: 'kra', header: 'KRA', wrap: true, cell: (k) => (
       <>
         <span className="font-medium">{k.kra_name}</span>
@@ -40,6 +41,7 @@ function KraTable({ b, editing, errors, onOpen }: Props) {
       return n > 0 ? <CountBadge n={n} /> : <span className="text-muted-foreground">—</span>
     } },
   ]
+  const columns = all.filter((c) => c.key !== 'talk' || phaseOf(b) === 'MY')       // Year-End has no comments (BR-37.1)
   return (
     <ListPanel>
       <DataTable<MyKra> label="KRA của goal sheet" rows={b.kras} columns={columns} rowKey={(k) => k.kra_code} paged={false} lock={2}

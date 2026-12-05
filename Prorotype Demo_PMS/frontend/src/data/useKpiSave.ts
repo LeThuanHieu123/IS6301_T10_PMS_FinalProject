@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { toast } from 'sonner'
 import { type ApiError, errorText } from '@/data/api'
 import { saveSide, type MidYear, type Side } from '@/data/midyear'
+import { phaseOf } from '@/data/yearend'
 import type { useSideDraft } from '@/data/useSideDraft'
 
 type Draft = ReturnType<typeof useSideDraft>
@@ -16,7 +17,7 @@ export function useKpiSave(b: MidYear | undefined, editing: Side | null, draft: 
   const save = async (kpi: string): Promise<boolean> => {
     if (!b || !editing) return true
     setBusy(true)
-    const { data, error } = await saveSide(b.goal_sheet_id, editing, b.revision, [draft.lineOf(kpi)])
+    const { data, error } = await saveSide(b.goal_sheet_id, editing, b.revision, [draft.lineOf(kpi)], phaseOf(b))
     setBusy(false)
     if (error) {
       setErrors((old) => ({ ...old, ...((error as ApiError).fields ?? {}) }))

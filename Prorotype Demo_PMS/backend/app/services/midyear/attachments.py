@@ -5,7 +5,8 @@
   (PM-43): while his rating is a draft (BR-46.1, BR-46.2). A file belongs to its side, so only that side removes it.
 - At most 5 files per KPI per side per phase, at most 5 MB each, only PDF, Word, Excel, PowerPoint, JPG, PNG; a wrong
   file is refused with the reason (BR-46.3).
-- Whoever sees the rating of a side sees and downloads its files (BR-46.4, core/visibility.py)."""
+- Whoever sees the rating of a side sees and downloads its files (BR-46.4, core/visibility.py).
+- Year-End (INC-7) keeps its own set (phase YE) under the same rules, with the Year-End sides (services/yearend/sides.py)."""
 import base64
 import binascii
 
@@ -27,16 +28,30 @@ MAX_FILES, MAX_BYTES = 5, 5 * 1024 * 1024
 PHASE = 'MY'
 
 
-def of_sheet(db: Session, gs: GoalSheet) -> list[KpiAttachment]:
-    q = (select(KpiAttachment).where(KpiAttachment.goal_sheet_id == gs.goal_sheet_id, KpiAttachment.phase == PHASE)
+def side_of(name: str, phase: str = PHASE):
+    """The Side of a file: Mid-Year here, Year-End from services/yearend (imported late: yearend builds on this package).
+    A side that does not exist is refused with a reason, never a crash."""
+    if phase == 'YE':
+        from app.services.yearend.sides import BY_NAME as YE_SIDES
+        s = YE_SIDES.get(name)
+        if s is None:
+            raise RuleError('VALIDATION', 'Bên tải file là Employee hoặc L1')
+        return s
+    s = BY_NAME.get(name)
+    if s is None:
+        raise RuleError('VALIDATION', 'Bên tải file là Employee hoặc L1')
+    return s
+
+
+def of_sheet(db: Session, gs: GoalSheet, phase: str = PHASE) -> list[KpiAttachment]:
+    q = (select(KpiAttachment).where(KpiAttachment.goal_sheet_id == gs.goal_sheet_id, KpiAttachment.phase == phase)
          .order_by(KpiAttachment.uploaded_at, KpiAttachment.attachment_id))
     return list(db.scalars(q))
 
 
-def upload(db: Session, actor: Actor, gs: GoalSheet, kpi_code: str | None, side: str, file_name: str, content_b64: str) -> KpiAttachment:
-    s = BY_NAME.get(side)
-    if s is None:
-        raise RuleError('VALIDATION', 'Bên tải file là Employee hoặc L1')
+def upload(db: Session, actor: Actor, gs: GoalSheet, kpi_code: str | None, side: str, file_name: str, content_b64: str,
+           phase: str = PHASE) -> KpiAttachment:
+    s = side_of(side, phase)
     actions.ensure(db, actor, s.file, gs, my_actions.relations(db, actor, gs))
     kpi_code = kpi_code or None
     if kpi_code is not None and kpi_code not in {x.kpi_code for x in build.lines(db, gs)}:
@@ -56,10 +71,10 @@ def upload(db: Session, actor: Actor, gs: GoalSheet, kpi_code: str | None, side:
         raise RuleError('BR-46.3', f'{name}: file rỗng', {key: 'File rỗng'})
     count = db.scalar(select(func.count()).select_from(KpiAttachment).where(
         KpiAttachment.goal_sheet_id == gs.goal_sheet_id, KpiAttachment.kpi_code.is_(None) if kpi_code is None else KpiAttachment.kpi_code == kpi_code,
-        KpiAttachment.phase == PHASE, KpiAttachment.side == side))
+        KpiAttachment.phase == phase, KpiAttachment.side == side))
     if count >= MAX_FILES:
         raise RuleError('BR-46.3', f'{where} đã có {MAX_FILES} file của bên {side}: xóa bớt rồi tải tiếp', {key: 'Đã đủ 5 file'})
-    row = KpiAttachment(goal_sheet_id=gs.goal_sheet_id, kpi_code=kpi_code, phase=PHASE, side=side, file_name=name,
+    row = KpiAttachment(goal_sheet_id=gs.goal_sheet_id, kpi_code=kpi_code, phase=phase, side=side, file_name=name,
                         file_type=TYPES[ext], file_size=len(data), uploaded_by=actor.emp_code, uploaded_at=clock.now(db),
                         content=data)
     db.add(row)
@@ -68,7 +83,7 @@ def upload(db: Session, actor: Actor, gs: GoalSheet, kpi_code: str | None, side:
 
 
 def remove(db: Session, actor: Actor, gs: GoalSheet, row: KpiAttachment) -> None:
-    actions.ensure(db, actor, BY_NAME[row.side].file, gs, my_actions.relations(db, actor, gs))
+    actions.ensure(db, actor, side_of(row.side, row.phase).file, gs, my_actions.relations(db, actor, gs))
     db.delete(row)
     db.flush()
 

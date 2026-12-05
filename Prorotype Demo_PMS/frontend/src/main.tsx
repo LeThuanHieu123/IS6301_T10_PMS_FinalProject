@@ -35,6 +35,7 @@ const RequestDetail = lazy(() => import('@/pages/RequestDetail'))
 const GoalSheetList = lazy(() => import('@/pages/GoalSheetList'))
 const GoalSheetDetail = lazy(() => import('@/pages/GoalSheetDetail'))
 const MyReview = lazy(() => import('@/pages/MyReview'))
+const Normalization = lazy(() => import('@/pages/Normalization'))
 const TeamReview = lazy(() => import('@/pages/TeamReview'))
 const TeamReviewDetail = lazy(() => import('@/pages/TeamReviewDetail'))
 const DemoAchievements = lazy(() => import('@/pages/DemoAchievements'))
@@ -44,7 +45,7 @@ const SCREENS: Record<string, ReactNode> = {
   'MN-7.1': <OrgStructure />, 'MN-7.2': <EmployeeDirectory />, 'MN-8.3': <AccessManagement />,
   'MN-8.1': <PolicyList />, 'MN-8.2': <CycleList />, 'MN-8.4': <NotificationSettings />,
   'MN-2.1': <KpiLibrary />, 'MN-2.2': <TemplateList />, 'MN-3': <GoalSheetList />,
-  'MN-5': <TeamReview />, 'MN-6': <MyReview />,
+  'MN-4': <Normalization />, 'MN-5': <TeamReview />, 'MN-6': <MyReview />,
 }
 // Pages under a menu (detail, create): only routed when the user has that menu.
 const SUB_SCREENS: Record<string, [string, ReactNode][]> = {

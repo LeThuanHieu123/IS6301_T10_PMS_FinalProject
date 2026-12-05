@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { type ApiError, errorText } from '@/data/api'
 import { saveSummary, SUMMARY_BOXES, type MidYear, type Side, type SummaryBoxes } from '@/data/midyear'
+import { phaseOf } from '@/data/yearend'
 
 const EMPTY: SummaryBoxes = { achievements: '', strengths: '', challenges: '', improvements: '', action_plan: '' }
 
@@ -23,7 +24,7 @@ export function useSummaryDraft(b: MidYear | undefined, side: Side | null) {
   const save = async (revision: number): Promise<MidYear | null> => {
     if (!b || !side) return null
     setBusy(true)
-    const { data, error } = await saveSummary(b.goal_sheet_id, side, revision, v)
+    const { data, error } = await saveSummary(b.goal_sheet_id, side, revision, v, phaseOf(b))
     setBusy(false)
     if (error) {
       setErrors((error as ApiError).fields ?? {})

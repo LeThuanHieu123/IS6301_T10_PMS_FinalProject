@@ -12,8 +12,10 @@ from app.data.seed.goal_seed import EXPECTED_L3, seed_l3
 from app.data.seed.library_seed import EXPECTED_L2, seed_l2
 from app.data.seed.loader import EXPECTED_L0, seed_l0
 from app.data.seed.midyear_seed import EXPECTED_L4, seed_l4
+from app.data.seed.norm_seed import EXPECTED_L6, seed_l6
+from app.data.seed.yearend_seed import EXPECTED_L5, seed_l5
 
-LAYERS = ['L0', 'L1', 'L2', 'L3', 'L4']    # increments append their layers (L1 in INC-2, L2 in INC-3, L3 in INC-5, L4 in INC-6, …)
+LAYERS = ['L0', 'L1', 'L2', 'L3', 'L4', 'L5', 'L6']    # L1 INC-2, L2 INC-3, L3 INC-5, L4 INC-6, L5 INC-7, L6 INC-8
 
 
 def rebuild_schema() -> None:
@@ -41,7 +43,13 @@ def seed_all(db) -> dict:
     l4 = seed_l4(db)
     if l4 != EXPECTED_L4:
         raise RuntimeError(f'Seed L4 counts {l4} != expected {EXPECTED_L4}')
-    counts = {**counts, **l1, **l2, **l3, **l4}
+    l5 = seed_l5(db)
+    if l5 != EXPECTED_L5:
+        raise RuntimeError(f'Seed L5 counts {l5} != expected {EXPECTED_L5}')
+    l6 = seed_l6(db)
+    if l6 != EXPECTED_L6:
+        raise RuntimeError(f'Seed L6 counts {l6} != expected {EXPECTED_L6}')
+    counts = {**counts, **l1, **l2, **l3, **l4, **l5, **l6}
     clock.set_today(db, settings.start_date)
     return counts
 

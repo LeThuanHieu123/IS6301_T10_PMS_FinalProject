@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Check, ChevronLeft, ChevronRight } from 'lucide-react'
 import type { useSideDraft } from '@/data/useSideDraft'
 import type { MidYear, MyKpi, Side } from '@/data/midyear'
+import { phaseOf } from '@/data/yearend'
 import { flatKpis } from '@/lib/review'
 import ConfirmBox from '@/components/ds/ConfirmBox'
 import CountBadge from '@/components/ds/CountBadge'
@@ -56,15 +57,15 @@ export default function KpiDrawer({ b, code, tab, editing, draft, errors, busy, 
               <SheetTitle className="flex flex-wrap items-center gap-2 text-lg font-semibold">
                 {item.kpi.kpi_name}<span className="rounded-md bg-muted px-2 py-0.5 font-mono text-xs font-medium text-muted-foreground">{item.kpi.kpi_code}</span>
               </SheetTitle>
-              <SheetDescription className="sr-only">Đánh giá và comment của KPI {item.kpi.kpi_code}</SheetDescription>
+              <SheetDescription className="sr-only">{phaseOf(b) === 'MY' ? 'Đánh giá và comment' : 'Đánh giá Year-End'} của KPI {item.kpi.kpi_code}</SheetDescription>
               <Tabs value={tab} onValueChange={(v) => onTab(v as DrawerTab)}>
                 <TabsList variant="line" className="h-10 w-full justify-start gap-4 p-0">
                   <TabsTrigger value="review" className="flex-none gap-1.5 rounded-none px-1">
                     {complete && <Check aria-hidden className="size-4 text-green-600" strokeWidth={3} />}Đánh giá{complete && <span className="sr-only"> (đã đủ)</span>}
                   </TabsTrigger>
-                  <TabsTrigger value="comment" className="flex-none gap-1.5 rounded-none px-1">
+                  {phaseOf(b) === 'MY' && <TabsTrigger value="comment" className="flex-none gap-1.5 rounded-none px-1">
                     Comment{item.kpi.comment_count > 0 && <CountBadge n={item.kpi.comment_count} />}
-                  </TabsTrigger>
+                  </TabsTrigger>}
                 </TabsList>
               </Tabs>
             </SheetHeader>

@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from '@/data/auth'
 import type { MidYear } from '@/data/midyear'
+import { phaseOf } from '@/data/yearend'
 
 const read = (key: string) => {
   try { return localStorage.getItem(key) === '1' } catch { return false }
@@ -11,7 +12,7 @@ const read = (key: string) => {
 
 export function useDeadlineNotice(b: MidYear) {
   const who = useAuth().me?.emp_code ?? ''
-  const key = `pms.my-deadline-closed.${who}.${b.goal_sheet_id}.${b.cycle_code}`
+  const key = `pms.${phaseOf(b) === 'YE' ? 'ye' : 'my'}-deadline-closed.${who}.${b.goal_sheet_id}.${b.cycle_code}`
   const [closed, setClosed] = useState(() => read(key))
   useEffect(() => { setClosed(read(key)) }, [key])             // another person, goal sheet or cycle: read its own memory
   const set = (v: boolean) => {

@@ -7,17 +7,19 @@ type Props = {
   place: 'self' | 'rater'                  // menu 6 rates the employee side, menu 5 the L1 side
   actions: HTMLElement | null              // the spot in the page title row where Comment and Submit go (decision 0031 F3)
   yearEnd: ReactNode                       // what the tab Year-End shows (INC-7)
+  value?: string                           // the open phase when the page picks it (PR #3: Year-End first from Year-End on)
+  onValueChange?: (v: string) => void
 }
 
 /** The switch Mid-Year / Year-End of menu 5 and 6 (segmented, one size for the app: lib/segmented.ts, decision 0031 F2) and
  *  the block of the chosen phase. Right after the switch is an empty spot that the Mid-Year block fills with its icon
  *  button "Xem hạn Mid-Year" (decision 0031 F4); on Year-End the Mid-Year block is not mounted, so the button and the
  *  Comment / Submit of the title row go away with it. */
-export default function ReviewPhases({ gsId, place, actions, yearEnd }: Props) {
+export default function ReviewPhases({ gsId, place, actions, yearEnd, value, onValueChange }: Props) {
   const [nextToSwitch, setNextToSwitch] = useState<HTMLElement | null>(null)
   const slots = useMemo(() => ({ actions, nextToSwitch }), [actions, nextToSwitch])   // stable for the memo'd header
   return (
-    <Tabs defaultValue="mid-year">
+    <Tabs defaultValue="mid-year" value={value} onValueChange={onValueChange}>
       <div className="flex flex-wrap items-center gap-2">
         <TabsList aria-label="Giai đoạn đánh giá">
           <TabsTrigger value="mid-year">Mid-Year</TabsTrigger>

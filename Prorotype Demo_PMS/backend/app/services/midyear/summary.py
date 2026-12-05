@@ -6,8 +6,8 @@ rating of the KPIs.
   save_l1), so there is no new button to guard.
 - Boxes: Thành tích nổi bật, Điểm mạnh, Khó khăn gặp phải, Cần cải thiện, Kế hoạch nửa cuối năm; plain text, up to 1.000
   letters each. A draft may be saved with empty boxes; the Submit of a side needs all five (BR-47.1 from docx / xlsx bản 24;
-  BA lead 03/12/2026, decision 0031 B2, E1; CR-028), see `gaps`. Year-End (INC-7) reuses the rows with phase YE and the same
-  rule (BR-47.5, after the merge of PR #3).
+  BA lead 03/12/2026, decision 0031 B2, E1; CR-028), see `gaps`. Year-End (INC-7) reuses the rows with phase YE (`side.phase`);
+  the same Submit rule there (BR-47.5) is not built yet.
 - A save is checked against the revision of the goal sheet and adds one (DR-05); a refused save changes nothing.
 - Who sees a side = who sees the rating of that side (core/visibility.py, BR-47.3); the files of the tab are the files of the
   side with no KPI (attachments.py, BR-47.2)."""
@@ -32,9 +32,9 @@ LABELS = {'achievements': 'Thành tích nổi bật', 'strengths': 'Điểm mạ
 MAX_LEN = 1000
 
 
-def row_of(db: Session, gs: GoalSheet, side: str) -> ReviewSummary | None:
+def row_of(db: Session, gs: GoalSheet, side: str, phase: str = PHASE) -> ReviewSummary | None:
     return db.scalar(select(ReviewSummary).where(ReviewSummary.goal_sheet_id == gs.goal_sheet_id,
-                                                 ReviewSummary.phase == PHASE, ReviewSummary.side == side))
+                                                 ReviewSummary.phase == phase, ReviewSummary.side == side))
 
 
 def save(db: Session, actor: Actor, gs: GoalSheet, side: Side, rev: int | None, boxes: dict[str, str | None]) -> None:
@@ -45,10 +45,10 @@ def save(db: Session, actor: Actor, gs: GoalSheet, side: Side, rev: int | None, 
     if errors:
         raise RuleError('VALIDATION', 'Có ô quá 1.000 chữ: rút gọn các ô báo đỏ', errors)
     acting = rater.acting_for(db, gs, actor.emp_code) if side.name == 'L1' else None
-    row = row_of(db, gs, side.name)
+    row = row_of(db, gs, side.name, side.phase)
     now = clock.now(db)                                   # before a new row exists (clock reads the DB)
     if row is None:
-        row = ReviewSummary(goal_sheet_id=gs.goal_sheet_id, phase=PHASE, side=side.name, saved_by=actor.emp_code)
+        row = ReviewSummary(goal_sheet_id=gs.goal_sheet_id, phase=side.phase, side=side.name, saved_by=actor.emp_code)
         db.add(row)
     for k, v in text.items():
         setattr(row, k, v)
@@ -57,16 +57,16 @@ def save(db: Session, actor: Actor, gs: GoalSheet, side: Side, rev: int | None, 
     db.flush()
 
 
-def gaps(db: Session, gs: GoalSheet, side: str) -> dict[str, str]:
+def gaps(db: Session, gs: GoalSheet, side: str, phase: str = PHASE) -> dict[str, str]:
     """The boxes of this side still empty, as {'summary.<box>': message}: the Submit of the side is refused while any is
     (decision 0031 B2). Text made of spaces only counts as empty."""
-    row = row_of(db, gs, side)
+    row = row_of(db, gs, side, phase)
     return {f'summary.{k}': f'Nhập "{LABELS[k]}" trước khi Submit' for k in BOXES if not (row and (getattr(row, k) or '').strip())}
 
 
-def side_view(db: Session, gs: GoalSheet, side: str, files: list[dict]) -> dict:
+def side_view(db: Session, gs: GoalSheet, side: str, files: list[dict], phase: str = PHASE) -> dict:
     """One side as the page shows it: the five boxes (empty text when nothing was saved), who saved them and the files."""
-    row = row_of(db, gs, side)
+    row = row_of(db, gs, side, phase)
     return {**{k: getattr(row, k) if row else '' for k in BOXES}, 'files': files,
             'saved_by': display_name(db, row.saved_by) if row else None,
             'on_behalf_of': display_name(db, row.on_behalf_of) if row and row.on_behalf_of else None,

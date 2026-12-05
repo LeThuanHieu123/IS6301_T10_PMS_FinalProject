@@ -15,7 +15,7 @@ from app.services.midyear import sync
 from app.services.midyear.view_parts import at
 from app.services.org.people import display_name
 
-PHASES = {'MY': 'Mid-Year'}
+PHASES = {'MY': 'Mid-Year', 'YE': 'Year-End'}     # Year-End: INC-7a
 
 
 def rows(db: Session) -> list[dict]:
@@ -45,7 +45,7 @@ def targets(db: Session) -> list[dict]:
 
 def record(db: Session, gs_id: str, kpi_code: str, phase: str, raw) -> None:
     if phase not in PHASES:
-        raise RuleError('VALIDATION', 'Đợt Year-End làm ở INC-7', {'phase': 'Chỉ Mid-Year'})
+        raise RuleError('VALIDATION', 'Đợt là Mid-Year hoặc Year-End', {'phase': 'Chọn Mid-Year hoặc Year-End'})
     gs = db.get(GoalSheet, gs_id)
     if gs is None:
         raise NotFound(f'Không có goal sheet {gs_id}')

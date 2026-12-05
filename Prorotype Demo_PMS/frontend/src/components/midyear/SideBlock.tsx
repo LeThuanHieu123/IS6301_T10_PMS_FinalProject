@@ -1,6 +1,7 @@
 import { type ReactNode, useId } from 'react'
 import type { Draft } from '@/data/useSideDraft'
 import type { MidYear, MyKpi, Side, SideOut } from '@/data/midyear'
+import { phaseOf } from '@/data/yearend'
 import { levelLabel } from '@/lib/progress'
 import { hiddenText, sideState } from '@/lib/review'
 import CountedTextarea from '@/components/ds/CountedTextarea'
@@ -57,7 +58,7 @@ export function SideReadOnly({ b, k, side, data }: ReadProps) {
           <>
             <LevelValue k={k} code={data.level} />
             <Labeled label={NOTE[side]}><p className="text-sm whitespace-pre-wrap">{data.note ?? <span className="text-muted-foreground">—</span>}</p></Labeled>
-            <Labeled label="Tài liệu"><FileChips gsId={b.goal_sheet_id} kpi={k.kpi_code} side={side} files={data.files} canAdd={false} onDone={() => undefined} /></Labeled>
+            <Labeled label="Tài liệu"><FileChips gsId={b.goal_sheet_id} kpi={k.kpi_code} side={side} files={data.files} canAdd={false} onDone={() => undefined} phase={phaseOf(b)} /></Labeled>
           </>
         )}
     </SideFrame>
@@ -93,7 +94,7 @@ export function SideEditor({ b, k, side, edit, error, canFile, onLevel, onNote, 
           aria-invalid={differs && !edit.note.trim()} aria-describedby={`${id}-n-msg`} />
       </FormField>
       <Labeled label="Tài liệu">
-        <FileChips gsId={b.goal_sheet_id} kpi={k.kpi_code} side={side} files={(side === 'Employee' ? k.self : k.l1)?.files ?? []} canAdd={canFile} onDone={onDone} />
+        <FileChips gsId={b.goal_sheet_id} kpi={k.kpi_code} side={side} files={(side === 'Employee' ? k.self : k.l1)?.files ?? []} canAdd={canFile} onDone={onDone} phase={phaseOf(b)} />
       </Labeled>
     </SideFrame>
   )

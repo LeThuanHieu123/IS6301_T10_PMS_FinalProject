@@ -321,6 +321,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/cycles/{cycle_id}/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Close Cycle
+         * @description Đóng chu kỳ (PM-41, Q-06): Corporate HR, a Published cycle → Closed.
+         */
+        post: operations["close_cycle_api_cycles__cycle_id__close_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/cycles/{cycle_id}/history": {
         parameters: {
             query?: never;
@@ -541,6 +561,23 @@ export interface paths {
         put?: never;
         /** Switch User */
         post: operations["switch_user_api_demo_switch_user_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/demo/year-end/generate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Generate */
+        post: operations["generate_api_demo_year_end_generate_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -826,6 +863,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/goal-sheets/{gs_id}/norm-level": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Level Person */
+        post: operations["level_person_api_goal_sheets__gs_id__norm_level_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/goal-sheets/{gs_id}/reassign": {
         parameters: {
             query?: never;
@@ -871,6 +925,142 @@ export interface paths {
         put?: never;
         /** Submit Goals */
         post: operations["submit_goals_api_goal_sheets__gs_id__submit_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/goal-sheets/{gs_id}/year-end": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Year End */
+        get: operations["get_year_end_api_goal_sheets__gs_id__year_end_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/goal-sheets/{gs_id}/year-end/attachments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upload */
+        post: operations["upload_api_goal_sheets__gs_id__year_end_attachments_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/goal-sheets/{gs_id}/year-end/extend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Extend Due */
+        post: operations["extend_due_api_goal_sheets__gs_id__year_end_extend_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/goal-sheets/{gs_id}/year-end/suggest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Suggest */
+        post: operations["suggest_api_goal_sheets__gs_id__year_end_suggest_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/goal-sheets/{gs_id}/year-end/talk": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Talk */
+        post: operations["add_talk_api_goal_sheets__gs_id__year_end_talk_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/goal-sheets/{gs_id}/year-end/{side}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save */
+        put: operations["save_api_goal_sheets__gs_id__year_end__side__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/goal-sheets/{gs_id}/year-end/{side}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Submit */
+        post: operations["submit_api_goal_sheets__gs_id__year_end__side__submit_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/goal-sheets/{gs_id}/year-end/{side}/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save Summary */
+        put: operations["save_summary_api_goal_sheets__gs_id__year_end__side__summary_put"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1067,6 +1257,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/normalization/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Settings */
+        get: operations["get_settings_api_normalization_settings_get"];
+        /** Save Settings */
+        put: operations["save_settings_api_normalization_settings_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/notification-settings": {
         parameters: {
             query?: never;
@@ -1237,6 +1445,108 @@ export interface paths {
         put?: never;
         /** Toggle Policy */
         post: operations["toggle_policy_api_policies__code__toggle_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/pools": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Pools */
+        get: operations["list_pools_api_pools_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/pools/{cycle_id}/board": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Board */
+        get: operations["get_board_api_pools__cycle_id__board_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/pools/{cycle_id}/level": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Level Pool */
+        post: operations["level_pool_api_pools__cycle_id__level_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/pools/{cycle_id}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Preview */
+        post: operations["preview_api_pools__cycle_id__preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/pools/{cycle_id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Publish Pool */
+        post: operations["publish_pool_api_pools__cycle_id__publish_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/pools/{cycle_id}/records": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Records */
+        get: operations["records_api_pools__cycle_id__records_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1510,6 +1820,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/year-end/attachments/{aid}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove */
+        delete: operations["remove_api_year_end_attachments__aid__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1578,9 +1905,9 @@ export interface components {
             /** Goal Due */
             goal_due: string | null;
             /** Multiple */
-            multiple: components["schemas"]["Person"][];
+            multiple: components["schemas"]["app__api__goal_models__Person"][];
             /** No Template */
-            no_template: components["schemas"]["Person"][];
+            no_template: components["schemas"]["app__api__goal_models__Person"][];
             /** Not Applied */
             not_applied: number;
             /** Org Code */
@@ -1606,6 +1933,53 @@ export interface components {
             progress: number | null;
             /** Source */
             source: string;
+        };
+        /** Board */
+        Board: {
+            /** Allowed Actions */
+            allowed_actions: string[];
+            /** Cycle Code */
+            cycle_code: string;
+            /** Cycle Id */
+            cycle_id: number;
+            /** Cycle Status */
+            cycle_status: string;
+            /** Distribution */
+            distribution: components["schemas"]["LevelRow"][];
+            /** Gap */
+            gap: string | null;
+            /** Ideal Mean */
+            ideal_mean: string;
+            /** Members */
+            members: components["schemas"]["Member"][];
+            /** Min Pool Size */
+            min_pool_size: number;
+            /** Missing */
+            missing: components["schemas"]["app__api__normalization_models__Person"][];
+            /** Normalized For */
+            normalized_for: number;
+            /** Org Code */
+            org_code: string;
+            /** Org Name */
+            org_name: string;
+            /** People */
+            people: number;
+            pool_level: components["schemas"]["PoolLevel"] | null;
+            /** Pool Mean */
+            pool_mean: string | null;
+            publish_block: components["schemas"]["PublishBlock"] | null;
+            /** Recommended */
+            recommended: number;
+            /** Revision */
+            revision: number;
+            /** Suggested Code */
+            suggested_code: string | null;
+            /** Suggested Pct */
+            suggested_pct: string | null;
+            /** Waiting */
+            waiting: components["schemas"]["app__api__normalization_models__Person"][];
+            /** Year */
+            year: number;
         };
         /** Body_add_comment_api_goal_sheets__gs_id__comments_post */
         Body_add_comment_api_goal_sheets__gs_id__comments_post: {
@@ -2197,6 +2571,15 @@ export interface components {
             /** Status */
             status?: ("Active" | "Inactive") | null;
         };
+        /** ExtendIn */
+        ExtendIn: {
+            /** Due Date */
+            due_date?: string | null;
+            /** Reason */
+            reason?: string | null;
+            /** Revision */
+            revision?: number | null;
+        };
         /** FeedIn */
         FeedIn: {
             /** Goal Sheet Id */
@@ -2289,6 +2672,32 @@ export interface components {
             /** Type */
             type: string;
         };
+        /**
+         * FinalResult
+         * @description Result after publish (PM-35, BR-36.5, BR-36.8, BR-44.6; INC-8): pct / score only for the L1 and HR.
+         */
+        FinalResult: {
+            /** Adjusted */
+            adjusted: boolean;
+            /** L1 Total */
+            l1_total: number | null;
+            /** Level */
+            level: string | null;
+            /** Message */
+            message: string | null;
+            /** Missing */
+            missing: boolean;
+            /** Note */
+            note: string | null;
+            /** Pct */
+            pct: number | null;
+            /** Published Date */
+            published_date: string | null;
+            /** Score */
+            score: number | null;
+            /** Self Total */
+            self_total: number | null;
+        };
         /** FixedPolicy */
         FixedPolicy: {
             /** Fixed At */
@@ -2309,6 +2718,15 @@ export interface components {
             self_ext_max_days: number;
             /** Self Weight */
             self_weight: number;
+        };
+        /** Generated */
+        Generated: {
+            /** L1 */
+            l1: number;
+            /** Self */
+            self: number;
+            /** Skipped */
+            skipped: number;
         };
         /** GoalDetail */
         GoalDetail: {
@@ -2518,6 +2936,26 @@ export interface components {
             template_code: string | null;
             updated?: components["schemas"]["Stamp"] | null;
         };
+        /** GuidelineIn */
+        GuidelineIn: {
+            /** Level Code */
+            level_code: string;
+            /** Standard Share */
+            standard_share: number;
+            /** Tolerance */
+            tolerance: number;
+        };
+        /** GuidelineRow */
+        GuidelineRow: {
+            /** Level Code */
+            level_code: string;
+            /** Points */
+            points: number;
+            /** Standard Share */
+            standard_share: string;
+            /** Tolerance */
+            tolerance: string;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -2722,6 +3160,15 @@ export interface components {
             unit: string | null;
             updated?: components["schemas"]["Stamp"] | null;
         };
+        /** KpiScore */
+        KpiScore: {
+            /** Kpi Code */
+            kpi_code: string;
+            /** Level */
+            level: string;
+            /** Score */
+            score: number;
+        };
         /** KpiTemplateRef */
         KpiTemplateRef: {
             /** Status */
@@ -2828,6 +3275,23 @@ export interface components {
             status: string;
             updated?: components["schemas"]["Stamp"] | null;
         };
+        /** KraScore */
+        KraScore: {
+            /** Kra Code */
+            kra_code: string;
+            /** Kra Name */
+            kra_name: string;
+            /** Kra Weight */
+            kra_weight: number;
+            /** L1 */
+            l1: number;
+            /** Level */
+            level: string;
+            /** Score */
+            score: number;
+            /** Self */
+            self: number;
+        };
         /** Level */
         Level: {
             /** Absorbs */
@@ -2875,6 +3339,15 @@ export interface components {
             /** Range From */
             range_from?: number | string | null;
         };
+        /** LevelItem */
+        LevelItem: {
+            /** Level Code */
+            level_code: string;
+            /** Name */
+            name: string;
+            /** Pct */
+            pct: string;
+        };
         /** LevelResult */
         LevelResult: {
             /** Kras */
@@ -2891,6 +3364,35 @@ export interface components {
             self_level: string | null;
             /** Self Weight */
             self_weight: number | null;
+        };
+        /** LevelRow */
+        LevelRow: {
+            /** Count */
+            count: number;
+            /** Deviation */
+            deviation: string;
+            /** Expected */
+            expected: string;
+            /** Level Code */
+            level_code: string;
+            /** Points */
+            points: number;
+            /** Post Count */
+            post_count: number;
+            /** Post Deviation */
+            post_deviation: string;
+            /** Post Share */
+            post_share: string;
+            /** Post Warn */
+            post_warn: boolean;
+            /** Share */
+            share: string;
+            /** Standard Share */
+            standard_share: string;
+            /** Tolerance */
+            tolerance: string;
+            /** Warn */
+            warn: boolean;
         };
         /** Line */
         Line: {
@@ -2999,6 +3501,39 @@ export interface components {
             today: string;
             /** Username */
             username: string;
+        };
+        /** Member */
+        Member: {
+            /** Category */
+            category: string | null;
+            /** Changed */
+            changed: boolean;
+            /** Designation */
+            designation: string;
+            /** Emp Code */
+            emp_code: string;
+            /** Full Name */
+            full_name: string;
+            /** Goal Sheet Id */
+            goal_sheet_id: string;
+            /** Late Entry */
+            late_entry: boolean;
+            /** Own Pct */
+            own_pct: string | null;
+            /** Pct */
+            pct: string | null;
+            /** Post Level */
+            post_level: string | null;
+            /** Post Score */
+            post_score: string | null;
+            /** Pre Norm Level */
+            pre_norm_level: string | null;
+            /** Pre Norm Score */
+            pre_norm_score: string | null;
+            /** Self Missing */
+            self_missing: boolean;
+            /** Status */
+            status: string;
         };
         /** MenuItem */
         MenuItem: {
@@ -3154,6 +3689,15 @@ export interface components {
             /** Kra Weight */
             kra_weight: number;
         };
+        /** NormLevelIn */
+        NormLevelIn: {
+            /** Level Code */
+            level_code?: string | null;
+            /** Reason */
+            reason?: string | null;
+            /** Revision */
+            revision?: number | null;
+        };
         /** NotificationOut */
         NotificationOut: {
             /** Biz Date */
@@ -3252,15 +3796,6 @@ export interface components {
             key: string;
             /** System */
             system: boolean;
-        };
-        /** Person */
-        Person: {
-            /** Emp Code */
-            emp_code: string;
-            /** Name */
-            name: string;
-            /** Note */
-            note: string;
         };
         /** PersonRef */
         PersonRef: {
@@ -3395,6 +3930,62 @@ export interface components {
             /** Version */
             version: number;
         };
+        /** PoolLevel */
+        PoolLevel: {
+            /** Level Code */
+            level_code: string;
+            /** Pct */
+            pct: string;
+            /** Reason */
+            reason: string;
+            /** Round No */
+            round_no: number;
+            /** Status */
+            status: string;
+        };
+        /** PoolRow */
+        PoolRow: {
+            /** Cycle Code */
+            cycle_code: string;
+            /** Cycle Id */
+            cycle_id: number;
+            /** Cycle Status */
+            cycle_status: string;
+            /** Missing */
+            missing: number;
+            /** Org Code */
+            org_code: string;
+            /** Org Name */
+            org_name: string;
+            /** People */
+            people: number;
+            /** Pool Pct */
+            pool_pct: string | null;
+            /** Published */
+            published: boolean;
+            /** Suggested Pct */
+            suggested_pct: string | null;
+            /** Waiting */
+            waiting: number;
+        };
+        /** Preview */
+        Preview: {
+            /** Changed Count */
+            changed_count: number;
+            /** Distribution */
+            distribution: components["schemas"]["LevelRow"][];
+            /** Members */
+            members: components["schemas"]["Member"][];
+        };
+        /** PreviewIn */
+        PreviewIn: {
+            /** Level Code */
+            level_code?: string | null;
+            /** People */
+            people?: {
+                [key: string]: string;
+            } | null;
+        };
         /** ProposalIn */
         ProposalIn: {
             /**
@@ -3415,6 +4006,20 @@ export interface components {
             rubrics: {
                 [key: string]: components["schemas"]["LevelIn"][];
             };
+        };
+        /** PublishBlock */
+        PublishBlock: {
+            /** Code */
+            code: string;
+            /** Emp Codes */
+            emp_codes: string[];
+            /** Message */
+            message: string;
+        };
+        /** PublishIn */
+        PublishIn: {
+            /** Revision */
+            revision?: number | null;
         };
         /** Rater */
         Rater: {
@@ -3508,6 +4113,29 @@ export interface components {
             source_version: string | null;
             /** Template Code */
             template_code: string;
+        };
+        /** RecordRow */
+        RecordRow: {
+            /** At */
+            at: string;
+            /** By */
+            by: string;
+            /** Event */
+            event: string;
+            /** Level Code */
+            level_code: string | null;
+            /** Note */
+            note: string | null;
+            /** Round No */
+            round_no: number | null;
+            /** Scope Type */
+            scope_type: string;
+            /** Status */
+            status: string | null;
+            /** Target */
+            target: string;
+            /** Target Name */
+            target_name: string;
         };
         /** RejectIn */
         RejectIn: {
@@ -3862,6 +4490,28 @@ export interface components {
             /** When */
             when: string;
         };
+        /** SettingsIn */
+        SettingsIn: {
+            /** Guideline */
+            guideline: components["schemas"]["GuidelineIn"][];
+            /** Min Pool Size */
+            min_pool_size?: number | null;
+        };
+        /** SettingsOut */
+        SettingsOut: {
+            /** Guideline */
+            guideline: components["schemas"]["GuidelineRow"][];
+            /** Ideal Mean */
+            ideal_mean: string;
+            /** Levels */
+            levels: components["schemas"]["LevelItem"][];
+            /** Min Pool Size */
+            min_pool_size: number;
+            /** Updated At */
+            updated_at: string | null;
+            /** Updated By */
+            updated_by: string | null;
+        };
         /** SheetRevision */
         SheetRevision: {
             /** Goal Sheet Id */
@@ -3992,12 +4642,45 @@ export interface components {
             /** Self */
             self: number;
         };
+        /** TalkIn */
+        TalkIn: {
+            /** Content */
+            content?: string | null;
+            /** Kpi Code */
+            kpi_code?: string | null;
+        };
+        /** TalkOut */
+        TalkOut: {
+            /** Acting For */
+            acting_for: string | null;
+            /** At */
+            at: string | null;
+            /** Author */
+            author: string;
+            /** Content */
+            content: string;
+            /** Emp Code */
+            emp_code: string;
+            /** Id */
+            id: number;
+            /** Kpi Code */
+            kpi_code: string | null;
+            /** Mine */
+            mine: boolean;
+            /** Role */
+            role: string;
+        };
         /** TeamList */
         TeamList: {
             /** Cycle */
             cycle: string | null;
             /** Cycles */
             cycles: components["schemas"]["Option"][];
+            /**
+             * Round
+             * @default MY
+             */
+            round: string;
             /** Rows */
             rows: components["schemas"]["TeamRow"][];
         };
@@ -4324,6 +5007,120 @@ export interface components {
             /** Reason */
             reason?: string | null;
         };
+        /** YearEnd */
+        YearEnd: {
+            /** Allowed Actions */
+            allowed_actions: string[];
+            /** Banner */
+            banner: string | null;
+            /** Banner Kind */
+            banner_kind: string | null;
+            /** Blocked */
+            blocked: {
+                [key: string]: string;
+            };
+            /** Comments */
+            comments: components["schemas"]["CommentOut"][];
+            counts: components["schemas"]["MyCounts"];
+            /** Cycle Code */
+            cycle_code: string;
+            /** Cycle Name */
+            cycle_name: string;
+            /** Cycle Status */
+            cycle_status: string;
+            dates: components["schemas"]["MyDates"];
+            /** Designation */
+            designation: string;
+            /** Emp Code */
+            emp_code: string;
+            final?: components["schemas"]["FinalResult"] | null;
+            /** Full Name */
+            full_name: string;
+            /** Goal Sheet Id */
+            goal_sheet_id: string;
+            /** Kras */
+            kras: components["schemas"]["MyKra"][];
+            /** L1 */
+            l1: string | null;
+            l1_side: components["schemas"]["SideState"];
+            /** My Incomplete */
+            my_incomplete: boolean;
+            /** Org Code */
+            org_code: string;
+            /** Phase */
+            phase: string;
+            rater: components["schemas"]["Rater"] | null;
+            result: components["schemas"]["LevelResult"];
+            /** Revision */
+            revision: number;
+            score: components["schemas"]["YearEndScore"] | null;
+            self_side: components["schemas"]["SideState"];
+            /** Status */
+            status: string;
+            summary: components["schemas"]["Summary"];
+            /** Talk */
+            talk: components["schemas"]["TalkOut"][] | null;
+            /** Viewer */
+            viewer: string;
+            ye: components["schemas"]["YearEndInfo"];
+        };
+        /** YearEndInfo */
+        YearEndInfo: {
+            /** Base Due */
+            base_due: string;
+            /** Ext By */
+            ext_by: string | null;
+            /** Ext Days Max */
+            ext_days_max: number;
+            /** Ext Days Used */
+            ext_days_used: number;
+            /** Ext Reason */
+            ext_reason: string | null;
+            /** Extended */
+            extended: boolean;
+            /** L1 Due */
+            l1_due: string;
+            /** L1 Last */
+            l1_last: string;
+            /** L1 Missing */
+            l1_missing: boolean;
+            /** L1 Weight */
+            l1_weight: number | null;
+            /** Last Due */
+            last_due: string;
+            /** Self Due */
+            self_due: string;
+            /** Self Missing */
+            self_missing: boolean;
+            /** Self Weight */
+            self_weight: number | null;
+        };
+        /**
+         * YearEndScore
+         * @description Score before normalization (BR-20, BR-21, PM-31): Campus HR, Corporate HR and the person rating once the L1 submitted.
+         */
+        YearEndScore: {
+            /** Kpis */
+            kpis: components["schemas"]["KpiScore"][];
+            /** Kras */
+            kras: components["schemas"]["KraScore"][];
+            /** L1 Level */
+            l1_level: string;
+            /** L1 Total */
+            l1_total: number;
+            /** L1 Weight */
+            l1_weight: number;
+            /** Level */
+            level: string;
+            /** Self Level */
+            self_level: string;
+            /** Self Total */
+            self_total: number;
+            /** Self Weight */
+            self_weight: number;
+            /** Total */
+            total: number;
+        };
         /** ResetIn */
         app__api__campus_models__ResetIn: {
             /** Kpi Code */
@@ -4346,6 +5143,26 @@ export interface components {
             new_value: string | null;
             /** Old Value */
             old_value: string | null;
+        };
+        /** Person */
+        app__api__goal_models__Person: {
+            /** Emp Code */
+            emp_code: string;
+            /** Name */
+            name: string;
+            /** Note */
+            note: string;
+        };
+        /** Person */
+        app__api__normalization_models__Person: {
+            /** Emp Code */
+            emp_code: string;
+            /** Full Name */
+            full_name: string;
+            /** Goal Sheet Id */
+            goal_sheet_id: string;
+            /** Status */
+            status: string;
         };
         /** Change */
         app__api__policies__Change: {
@@ -5133,6 +5950,39 @@ export interface operations {
             };
         };
     };
+    close_cycle_api_cycles__cycle_id__close_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                cycle_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CycleDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_history_api_cycles__cycle_id__history_get: {
         parameters: {
             query?: never;
@@ -5578,6 +6428,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TokenOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    generate_api_demo_year_end_generate_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Generated"];
                 };
             };
             /** @description Validation Error */
@@ -6153,6 +7034,43 @@ export interface operations {
             };
         };
     };
+    level_person_api_goal_sheets__gs_id__norm_level_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                gs_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NormLevelIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Board"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     reassign_goals_api_goal_sheets__gs_id__reassign_post: {
         parameters: {
             query?: never;
@@ -6251,6 +7169,301 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["GoalDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_year_end_api_goal_sheets__gs_id__year_end_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                gs_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["YearEnd"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upload_api_goal_sheets__gs_id__year_end_attachments_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                gs_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FileIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["YearEnd"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    extend_due_api_goal_sheets__gs_id__year_end_extend_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                gs_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExtendIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["YearEnd"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    suggest_api_goal_sheets__gs_id__year_end_suggest_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                gs_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SuggestIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Suggestion"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_talk_api_goal_sheets__gs_id__year_end_talk_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                gs_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TalkIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["YearEnd"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_api_goal_sheets__gs_id__year_end__side__put: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                gs_id: string;
+                side: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RatingIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["YearEnd"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    submit_api_goal_sheets__gs_id__year_end__side__submit_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                gs_id: string;
+                side: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RatingIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["YearEnd"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_summary_api_goal_sheets__gs_id__year_end__side__summary_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                gs_id: string;
+                side: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SummaryIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["YearEnd"];
                 };
             };
             /** @description Validation Error */
@@ -6723,6 +7936,72 @@ export interface operations {
             };
         };
     };
+    get_settings_api_normalization_settings_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettingsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_settings_api_normalization_settings_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SettingsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettingsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_settings_api_notification_settings_get: {
         parameters: {
             query?: never;
@@ -7146,6 +8425,216 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PolicyDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_pools_api_pools_get: {
+        parameters: {
+            query: {
+                year: number;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PoolRow"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_board_api_pools__cycle_id__board_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                cycle_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Board"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    level_pool_api_pools__cycle_id__level_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                cycle_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NormLevelIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Board"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_api_pools__cycle_id__preview_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                cycle_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreviewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Preview"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    publish_pool_api_pools__cycle_id__publish_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                cycle_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PublishIn"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Board"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    records_api_pools__cycle_id__records_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                cycle_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecordRow"][];
                 };
             };
             /** @description Validation Error */
@@ -7794,6 +9283,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TemplateDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_api_year_end_attachments__aid__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                aid: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["YearEnd"];
                 };
             };
             /** @description Validation Error */

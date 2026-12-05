@@ -21,6 +21,7 @@ import SearchBox from '@/components/ds/SearchBox'
 import StatusTabs from '@/components/ds/StatusTabs'
 import BulkReassignDrawer from '@/components/goal/BulkReassignDrawer'
 import GoalTable, { canPick } from '@/components/goal/GoalTable'
+import ExtendDrawer from '@/components/yearend/ExtendDrawer'
 import ReassignDrawer from '@/components/goal/ReassignDrawer'
 import PageHeader from '@/components/PageHeader'
 import { Button } from '@/components/ui/button'
@@ -64,6 +65,7 @@ export default function GoalSheetList() {
   const [tpl, setTpl] = useState('')
   const [rel, setRel] = useState('')
   const [reassign, setReassign] = useState<string | null>(null)
+  const [extend, setExtend] = useState<string | null>(null)
   const [selected, setSelected] = useState<Set<string>>(new Set())
   const [bulk, setBulk] = useState(false)
   const d = list.data
@@ -141,10 +143,11 @@ export default function GoalSheetList() {
         {list.isSuccess && (rows.length === 0
           ? <EmptyState bare icon={SearchX} title={all.length ? 'Không có dòng nào khớp' : 'Chưa có goal sheet nào trong chu kỳ này'}
               text={all.length ? 'Thử bỏ chọn thẻ, đổi tab, bỏ bớt bộ lọc hoặc đổi từ khóa tìm.' : 'Goal sheet được giao khi Campus HR bấm Apply template ở menu 2.2.'} />
-          : <GoalTable rows={rows} onReassign={(r) => setReassign(r.goal_sheet_id)} picking={picking} selected={selected} onSelect={select}
+          : <GoalTable rows={rows} onReassign={(r) => setReassign(r.goal_sheet_id)} onExtend={(r) => setExtend(r.goal_sheet_id)} picking={picking} selected={selected} onSelect={select}
               resetKey={`${shownCycle}|${campus}|${card}|${cat}|${q}|${status}|${result}|${org}|${tpl}|${rel}|${stamp.key}`} />)}
       </ListPanel>
       <ReassignDrawer id={reassign} onClose={() => setReassign(null)} />
+      <ExtendDrawer id={extend} onClose={() => setExtend(null)} />
       <BulkReassignDrawer rows={picked} open={bulk} onClose={() => setBulk(false)} onDone={() => { setBulk(false); setSelected(new Set()) }} />
     </div>
   )

@@ -10,6 +10,9 @@ from app.services.midyear.reactions import KINDS
 from app.services.midyear.sides import Side
 from app.services.org.people import display_name
 from app.services.rating import progress
+from app.services.template import rubric as trubric
+from app.services.template import view as tview
+from app.services.template.weights import effective
 
 
 def num(v):
@@ -20,6 +23,17 @@ def at(v) -> str | None:
     return None if v is None else v.astimezone(clock.TZ).isoformat(timespec='minutes')
 
 
+def kpi_head(db: Session, x: GoalLine, about: dict[str, str]) -> dict:
+    """What a KPI of the rating block shows whatever the side: weights, target, attributes, the rubric of its goal line
+    (levels still on, Default / Customized) and its description from the library (Mid-Year and Year-End blocks)."""
+    return {'kpi_code': x.kpi_code, 'kpi_name': x.kpi_name, 'weight_in_kra': num(x.weight_in_kra),
+            'effective_weight': float(effective(x.kra_weight, x.weight_in_kra)), 'target': num(x.target), 'unit': x.unit,
+            'description': about.get(x.kpi_code, ''), 'progress_type': x.progress_type, 'direction': x.direction,
+            'cumulative': x.cumulative, 'auto_rating': x.auto_rating,
+            'levels': progress.enabled_levels(x.rubric), 'rubric': tview.rubric_levels(db, x.rubric),
+            'rubric_status': trubric.status_of_levels(x.rubric)}
+
+
 def file_view(db: Session, f: KpiAttachment, can_remove: bool) -> dict:
     return {'id': f.attachment_id, 'name': f.file_name, 'type': f.file_type, 'size': f.file_size,
             'by': display_name(db, f.uploaded_by), 'at': at(f.uploaded_at), 'can_remove': can_remove}
@@ -27,7 +41,7 @@ def file_view(db: Session, f: KpiAttachment, can_remove: bool) -> dict:
 
 def side_view(db: Session, line: GoalLine, side: Side, note: Feedback | None, files: list[dict]) -> dict:
     ach = getattr(line, side.ach)
-    ev = progress.evaluate(line, 'MY', ach)
+    ev = progress.evaluate(line, side.phase, ach)
     return {'achievement': num(ach), 'progress': ev['progress'], 'suggested': ev['suggested'], 'milestone': ev['milestone'],
             'fill': ev['fill'], 'level': getattr(line, side.level), 'note': note.content if note else None,
             'edited': getattr(line, side.edited) == 'Y', 'files': files}

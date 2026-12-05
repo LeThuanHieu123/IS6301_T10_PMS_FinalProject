@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import { Save } from 'lucide-react'
 import { SUMMARY_BOXES, type MidYear, type Side, type SummarySide } from '@/data/midyear'
+import { phaseOf } from '@/data/yearend'
 import type { useSummaryDraft } from '@/data/useSummaryDraft'
 import { initials } from '@/lib/format'
 import { sideState } from '@/lib/review'
@@ -25,6 +26,7 @@ type Props = {
 export default function SummarySideCard({ b, side, title, person, data, hidden, draft, canFile, onSave, onDone }: Props) {
   const id = useId()
   const values = draft ? draft.v : data
+  const ye = phaseOf(b) === 'YE'                           // Year-End (PR #3): boxes not required yet (BR-47.5)
   const filled = values ? SUMMARY_BOXES.filter((k) => values[k].trim() !== '').length : 0
   return (
     <section aria-label={title} className="overflow-hidden rounded-xl border bg-card">
@@ -38,7 +40,7 @@ export default function SummarySideCard({ b, side, title, person, data, hidden, 
         {data && (
           <div className="text-right text-sm">
             <p className="font-medium">{sideState(b, side)}</p>
-            <p className={filled < SUMMARY_BOXES.length && draft ? 'text-destructive' : 'text-muted-foreground'}>Đã điền {filled} / {SUMMARY_BOXES.length} ô</p>
+            <p className={filled < SUMMARY_BOXES.length && draft && !ye ? 'text-destructive' : 'text-muted-foreground'}>Đã điền {filled} / {SUMMARY_BOXES.length} ô</p>
           </div>
         )}
       </header>
@@ -49,11 +51,11 @@ export default function SummarySideCard({ b, side, title, person, data, hidden, 
             <>
               {SUMMARY_BOXES.map((k) => (
                 <SummaryField key={k} id={`${id}-${k}`} box={k} value={values![k]} error={draft?.errors[k]}
-                  onChange={draft ? (text) => draft.set(k, text) : undefined} />
+                  onChange={draft ? (text) => draft.set(k, text) : undefined} yearEnd={ye} />
               ))}
               <div className="pl-[3.25rem]">
                 <div className="mb-1.5 text-sm text-muted-foreground">Tài liệu</div>
-                <FileChips gsId={b.goal_sheet_id} kpi={null} side={side} files={data.files} canAdd={canFile} onDone={onDone} />
+                <FileChips gsId={b.goal_sheet_id} kpi={null} side={side} files={data.files} canAdd={canFile} onDone={onDone} phase={phaseOf(b)} />
               </div>
               <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4">
                 <p className="text-sm text-muted-foreground">

@@ -6,7 +6,7 @@
 - Submit: every KPI has an achievement and a level (BR-19.1 made like Year-End); a level other than the side's own
   suggestion needs a nhận xét (DR-18, DR-22); the five boxes of the side's Tổng kết are filled (decision 0031 B2). All gaps
   are told at once: the KPI codes and 'summary.<box>' keys. Then the status moves (submit_my_self / submit_my_l1) and
-  the side locks.
+  the side locks. The box rule sits in `submit` only (Mid-Year): Year-End reuses `missing` and has its own Submit.
 - Employee Submit: the L1 box of a Manual KPI is filled with the employee's number unless the L1 already typed his own
   (BR-18.2); the person rating is told (MY_SELF_SUBMITTED). L1 Submit: who really submitted is kept
   (my_l1_submitted_by: L1, backup or new L1, BR-45.2) and the employee is told (MY_L1_SUBMITTED, BR-32.5).
@@ -45,7 +45,8 @@ def _number(raw, line: GoalLine) -> tuple[Decimal | None, str | None]:
     return v, None
 
 
-def _apply(db: Session, actor: Actor, gs: GoalSheet, side: Side, rows: list[dict]) -> None:
+def apply_rows(db: Session, actor: Actor, gs: GoalSheet, side: Side, rows: list[dict]) -> None:
+    """Write the lines of one side (Lưu nháp; also the first step of Submit). Shared with Year-End (services/yearend)."""
     by_kpi = {x.kpi_code: x for x in build.lines(db, gs)}
     errors: dict[str, str] = {}
     acting = rater.acting_for(db, gs, actor.emp_code) if side.name == 'L1' else None
@@ -68,7 +69,7 @@ def _apply(db: Session, actor: Actor, gs: GoalSheet, side: Side, rows: list[dict
             setattr(line, side.ach, value)
             setattr(line, side.edited, 'Y')
         setattr(line, side.level, level)
-        notes.put(db, actor, gs, side.name, line.kpi_code, r.get('note'), acting)
+        notes.put(db, actor, gs, side.name, line.kpi_code, r.get('note'), acting, side.phase)
     if errors:
         raise RuleError('VALIDATION', 'Có KPI chưa hợp lệ: sửa các ô báo đỏ', errors)
 
@@ -76,7 +77,7 @@ def _apply(db: Session, actor: Actor, gs: GoalSheet, side: Side, rows: list[dict
 def save(db: Session, actor: Actor, gs: GoalSheet, side: Side, rev: int | None, rows: list[dict]) -> None:
     check_revision(gs, rev)
     actions.ensure(db, actor, side.save, gs, my_actions.relations(db, actor, gs))
-    _apply(db, actor, gs, side, rows)
+    apply_rows(db, actor, gs, side, rows)
     gs.revision += 1
     db.flush()
 
@@ -84,13 +85,13 @@ def save(db: Session, actor: Actor, gs: GoalSheet, side: Side, rev: int | None, 
 def missing(db: Session, gs: GoalSheet, side: Side) -> tuple[str | None, dict[str, str]]:
     """What still blocks a Submit of this side: (BR / DR code, {kpi_code: message})."""
     gaps, no_note = {}, {}
-    written = notes.of_sheet(db, gs, side.name)
+    written = notes.of_sheet(db, gs, side.name, side.phase)
     for line in build.lines(db, gs):
         ach, level = getattr(line, side.ach), getattr(line, side.level)
         if ach is None or level is None:
             gaps[line.kpi_code] = 'Nhập achievement và chọn mức trước khi Submit (BR-19.1)'
             continue
-        hint = progress.evaluate(line, 'MY', ach)['suggested']
+        hint = progress.evaluate(line, side.phase, ach)['suggested']
         if level != hint and line.kpi_code not in written:
             no_note[line.kpi_code] = f'Chọn {level} khác mức gợi ý {hint}: ghi nhận xét (DR-18)'
     if gaps:
@@ -101,7 +102,7 @@ def missing(db: Session, gs: GoalSheet, side: Side) -> tuple[str | None, dict[st
 def submit(db: Session, actor: Actor, gs: GoalSheet, side: Side, rev: int | None, rows: list[dict]) -> None:
     check_revision(gs, rev)
     actions.ensure(db, actor, side.submit, gs, my_actions.relations(db, actor, gs))
-    _apply(db, actor, gs, side, rows)
+    apply_rows(db, actor, gs, side, rows)
     code, fields = missing(db, gs, side)
     empty = summary.gaps(db, gs, side.name)
     if code or empty:
@@ -138,4 +139,4 @@ def suggest(db: Session, actor: Actor, gs: GoalSheet, side: Side, kpi_code: str,
     value, err = _number(raw, line)
     if err:
         raise RuleError('VALIDATION', err, {kpi_code: err})
-    return progress.evaluate(line, 'MY', value)
+    return progress.evaluate(line, side.phase, value)

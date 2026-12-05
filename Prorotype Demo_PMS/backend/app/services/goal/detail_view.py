@@ -18,7 +18,8 @@ EVENT_LABEL = {'auto_assign_goal': 'Giao mục tiêu tự động', 'hrms_new_em
                'submit_goal': 'Submit mục tiêu', 'reapply_template': 'Áp lại theo bản mới',
                'note_new_version': 'Ghi bản mới (mục tiêu không đổi)', 'delete_template': 'Template bị xóa',
                'submit_my_self': 'Submit tự đánh giá Mid-Year', 'submit_my_l1': 'Submit rating Mid-Year (L1)',
-               'date_my_close': 'Đóng Mid-Year'}
+               'date_my_close': 'Đóng Mid-Year', 'submit_ye_self': 'Submit tự đánh giá Year-End',
+               'extend_ye_self': 'Gia hạn tự đánh giá Year-End', 'date_self_due_passed': 'Hết hạn tự đánh giá Year-End (tính 5B)'}
 SYS_SUBMIT = 'Hệ thống nộp thay'                  # goal_submitted_by = SYS at the Mid-Year close (BR-43.6)
 
 

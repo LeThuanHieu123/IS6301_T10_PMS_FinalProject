@@ -1,7 +1,8 @@
 import { memo } from 'react'
 import { createPortal } from 'react-dom'
-import { CalendarClock, MessageSquare, Send, TriangleAlert } from 'lucide-react'
+import { CalendarClock, MessageSquare, MessagesSquare, Send, TriangleAlert } from 'lucide-react'
 import { SUMMARY_BOXES, type MidYear, type Side } from '@/data/midyear'
+import { phaseOf, talkOf, yeOf } from '@/data/yearend'
 import { useDeadlineNotice } from '@/data/useDeadlineNotice'
 import { deadlineLines, isDeadlineBanner } from '@/lib/review'
 import CountBadge from '@/components/ds/CountBadge'
@@ -24,6 +25,7 @@ type Props = {
   busy: boolean
   slots?: HeaderSlots
   onComment: () => void
+  onTalk?: () => void                      // Year-End: the talk L1 ↔ HR (shown only to who may see it, INC-7b)
   onSubmit: () => void
 }
 
@@ -34,8 +36,9 @@ type Props = {
  *  card "Tiến độ đánh giá" of the side being rated across the whole block (B1, F3; a reader who only looks has none).
  *  Same order on menu 6, menu 5 and the tab Mid-Year of menu 3 (all go through MidYearPanel). Comment (with the number of
  *  comments) and the Submit of that side go to the page title row (F3): Submit is off, with the backend's reason, when it
- *  may not be pressed yet, and gone once submitted. */
-function ReviewHeader({ b, wanted, editing, submitText, busy, slots, onComment, onSubmit }: Props) {
+ *  may not be pressed yet, and gone once submitted. The Year-End block (PR #3, no `slots` yet) adds the flags "Thiếu
+ *  self-rating" / "Thiếu L1 rating", the line of the Self : L1 weights and "Trao đổi với HR" in place of Comment. */
+function ReviewHeader({ b, wanted, editing, submitText, busy, slots, onComment, onTalk, onSubmit }: Props) {
   const done = editing === 'Employee' ? b.counts.self : editing === 'L1' ? b.counts.l1 : null
   const mine = editing ? b.summary[editing === 'Employee' ? 'self' : 'l1'] : null
   const boxes = mine ? SUMMARY_BOXES.filter((k) => mine[k].trim() !== '').length : 0
@@ -44,12 +47,15 @@ function ReviewHeader({ b, wanted, editing, submitText, busy, slots, onComment, 
   const total = b.counts.kpis
   const note = useDeadlineNotice(b)
   const deadline = isDeadlineBanner(b)                       // the line of the deadlines: the notice bar takes its place
+  const ye = yeOf(b)                                         // Year-End (INC-7a): no comments (BR-37.1), the 5B flag, the weights
+  const talk = talkOf(b)                                     // Year-End (INC-7b): the talk L1 ↔ HR, null for the employee
   const reopen = deadline && note.closed && (
-    <IconHintButton label="Xem hạn Mid-Year" onClick={note.reopen}><CalendarClock aria-hidden /></IconHintButton>
+    <IconHintButton label={ye ? 'Xem hạn Year-End' : 'Xem hạn Mid-Year'} onClick={note.reopen}><CalendarClock aria-hidden /></IconHintButton>
   )
   const actions = (
     <>
-      <Button type="button" variant="outline" onClick={onComment}><MessageSquare className="size-4" />Comment<CountBadge n={b.counts.comments} /></Button>
+      {phaseOf(b) === 'MY' && <Button type="button" variant="outline" onClick={onComment}><MessageSquare className="size-4" />Comment<CountBadge n={b.counts.comments} /></Button>}
+      {talk && onTalk && <Button type="button" variant="outline" onClick={onTalk}><MessagesSquare className="size-4" />Trao đổi với HR<CountBadge n={talk.length} /></Button>}
       {wanted && (editing || reason) && (
         <Button type="button" disabled={!editing || busy} title={editing ? undefined : reason} onClick={onSubmit}><Send className="size-4" />{submitText}</Button>
       )}
@@ -61,17 +67,23 @@ function ReviewHeader({ b, wanted, editing, submitText, busy, slots, onComment, 
       {slots?.actions && createPortal(actions, slots.actions)}
       {slots?.nextToSwitch && reopen && createPortal(reopen, slots.nextToSwitch)}
       {deadline && !note.closed && (
-        <NoticeBanner tone="info" title="Hạn đánh giá Mid-Year" onClose={note.close}>
+        <NoticeBanner tone="info" title={ye ? (b.viewer === 'L1' ? 'Hạn đánh giá Year-End' : 'Hạn tự đánh giá Year-End') : 'Hạn đánh giá Mid-Year'} onClose={note.close}>
           {deadlineLines(b).map((line) => <p key={line}>{line}</p>)}
         </NoticeBanner>
       )}
       <ReviewStepper b={b} />
-      {((b.banner && !deadline) || reopenHere || b.my_incomplete) && <div className="flex flex-wrap items-center gap-3">
+      {((b.banner && !deadline) || reopenHere || b.my_incomplete || ye?.self_missing || ye?.l1_missing) && <div className="flex flex-wrap items-center gap-3">
         {b.banner && !deadline && <p role="status" className="min-w-0 flex-1 rounded-lg border bg-muted/40 px-4 py-3 text-sm">{b.banner}</p>}
         {reopenHere && reopen}
         {b.my_incomplete && <span className="inline-flex h-7 items-center gap-1 rounded-full bg-destructive/10 px-3 text-sm font-medium text-destructive">
           <TriangleAlert aria-hidden className="size-4" />Mid-Year chưa hoàn tất</span>}
+        {ye?.self_missing && <span className="inline-flex h-7 items-center gap-1 rounded-full bg-destructive/10 px-3 text-sm font-medium text-destructive">
+          <TriangleAlert aria-hidden className="size-4" />Thiếu self-rating</span>}
+        {ye?.l1_missing && <span className="inline-flex h-7 items-center gap-1 rounded-full bg-destructive/10 px-3 text-sm font-medium text-destructive">
+          <TriangleAlert aria-hidden className="size-4" />Thiếu L1 rating</span>}
       </div>}
+      {ye && ye.self_weight !== null && <p className="text-sm text-muted-foreground">
+        Tỷ lệ tính điểm Year-End: Tự đánh giá {ye.self_weight}% · L1 {ye.l1_weight}% (Appraisal Policy của chu kỳ)</p>}
       {editing && done !== null && total > 0 && (
         <RatingProgressCard done={done} total={total} boxes={boxes} boxTotal={SUMMARY_BOXES.length} />
       )}

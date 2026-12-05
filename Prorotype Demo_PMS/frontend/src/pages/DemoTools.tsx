@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 import { toast } from 'sonner'
 import { api, errorText } from '@/data/api'
 import { useAuth } from '@/data/auth'
+import { generateYearEnd } from '@/data/yearend'
 import { fmt } from '@/lib/format'
 import PageHeader from '@/components/PageHeader'
 import Combobox from '@/components/ds/Combobox'
@@ -13,7 +14,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 
-/** Demo tools (approved zone, only in demo mode): system clock, scenarios, reset, switch user. */
+/** Demo tools (approved zone, only in demo mode): system clock, scenarios, reset, switch user, the Year-End generator (CR-001). */
 export default function DemoTools() {
   const { me, signIn } = useAuth()
   const qc = useQueryClient()
@@ -87,6 +88,14 @@ export default function DemoTools() {
             <div><Link className="inline-flex min-h-6 items-center text-sm font-medium text-primary hover:underline" to="/demo/design-system">Design system (màu, chữ, nút, bộ lọc, bảng, trạng thái)</Link></div>
             <div><Link className="inline-flex min-h-6 items-center text-sm font-medium text-primary hover:underline" to="/demo/hrms">HRMS giả lập (nghỉ việc, đổi Reports To, TS-33)</Link></div>
             <div><Link className="inline-flex min-h-6 items-center text-sm font-medium text-primary hover:underline" to="/demo/achievements">Achievement giả lập (số của KPI Automation, nút Đồng bộ)</Link></div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader><CardTitle>Sinh đánh giá Year-End cho người còn lại</CardTitle><CardDescription>Sau khi tự đánh giá mẫu một người và
+            đổi ngày demo: mọi goal sheet 2026 còn mở được tự đánh giá (khi còn hạn) và L1 đánh giá qua đúng luồng, điểm trước chuẩn hóa
+            bằng điểm của sheet Calibration_Pool (CR-001). Người không ai đánh giá thì bỏ qua.</CardDescription></CardHeader>
+          <CardContent>
+            <Button disabled={busy} onClick={() => run('Đã sinh đánh giá Year-End cho người còn lại', () => generateYearEnd())}>Sinh đánh giá Year-End</Button>
           </CardContent>
         </Card>
       </div>

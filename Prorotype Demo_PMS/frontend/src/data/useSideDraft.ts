@@ -4,6 +4,7 @@
 // of a KPI saves one KPI at a time (`lineOf`) and asks `isDirty` before it moves on or closes (decision 0027 B6).
 import { useEffect, useRef, useState } from 'react'
 import { suggest, type LineIn, type MidYear, type Side, type Suggestion } from '@/data/midyear'
+import { phaseOf } from '@/data/yearend'
 
 export type Draft = { achievement: string; level: string; note: string; hint: Suggestion | null }
 
@@ -39,7 +40,7 @@ export function useSideDraft(b: MidYear | undefined, side: Side | null) {
     clearTimeout(timers.current[kpi])
     if (!b || !side) return
     timers.current[kpi] = setTimeout(async () => {
-      const { data } = await suggest(b.goal_sheet_id, side, kpi, value)
+      const { data } = await suggest(b.goal_sheet_id, side, kpi, value, phaseOf(b))
       setDraft((d) => ({ ...d, [kpi]: { ...d[kpi], hint: value.trim() === '' ? null : data ?? d[kpi].hint } }))
     }, 350)
   }

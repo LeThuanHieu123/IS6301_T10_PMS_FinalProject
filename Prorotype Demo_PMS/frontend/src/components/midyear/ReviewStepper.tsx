@@ -1,5 +1,6 @@
 import { Check, Minus } from 'lucide-react'
 import type { MidYear } from '@/data/midyear'
+import { yeOf } from '@/data/yearend'
 import { fmt } from '@/lib/format'
 import { fmtAt } from '@/lib/stamps'
 import { TONE_CLASS } from '@/lib/status'
@@ -9,6 +10,18 @@ type Step = { key: string; title: string; done: boolean; note: string }
 
 function steps(b: MidYear): Step[] {
   const day = (iso: string) => fmtAt(iso).slice(0, 10)
+  const ye = yeOf(b)
+  if (ye) {                                        // Year-End (INC-7a): the due date of the person, the 5B flag, then publish
+    const sent = b.self_side.submitted_at
+    return [
+      { key: 'self', title: 'Tự đánh giá', done: !!sent || ye.self_missing,
+        note: sent ? `Đã Submit ${day(sent)}` : ye.self_missing ? 'Thiếu self-rating: tính 5B' : `Hạn ${fmt(ye.self_due).slice(0, 5)}` },
+      { key: 'l1', title: 'L1 đánh giá', done: !!b.l1_side.submitted_at || ye.l1_missing,
+        note: b.l1_side.submitted_at ? `Đã Submit ${day(b.l1_side.submitted_at)}` : ye.l1_missing ? 'Thiếu L1 rating'
+          : `Hạn nhắc ${fmt(ye.l1_due).slice(0, 5)}` },
+      { key: 'done', title: 'Công bố', done: b.status === 'Published', note: b.status === 'Published' ? 'Đã công bố' : 'Sau chuẩn hóa' },
+    ]
+  }
   return [
     { key: 'self', title: 'Tự đánh giá', done: !!b.self_side.submitted_at,
       note: b.self_side.submitted_at ? `Đã Submit ${day(b.self_side.submitted_at)}` : `Hạn nhắc ${fmt(b.dates.self_due).slice(0, 5)}` },
@@ -62,10 +75,11 @@ function Line({ filled }: { filled: boolean }) {
  *  reminder day or closing day). The lines between the marks fill as the steps are done. */
 export default function ReviewStepper({ b }: { b: MidYear }) {
   const list = steps(b)
-  const state = states(list, b.status === 'MY Completed')
+  const round = yeOf(b) ? 'Year-End' : 'Mid-Year'
+  const state = states(list, round === 'Mid-Year' && b.status === 'MY Completed')   // Year-End: no "missed" step (PR #3)
   return (
-    <section aria-label="Tiến trình Mid-Year" className="rounded-xl border bg-card px-6 py-5">
-      <ol aria-label="Các bước Mid-Year" className="grid grid-cols-[1fr_1fr_auto]">
+    <section aria-label={`Tiến trình ${round}`} className="rounded-xl border bg-card px-6 py-5">
+      <ol aria-label={`Các bước ${round}`} className="grid grid-cols-[1fr_1fr_auto]">
         {list.map((s, i) => {
           const st = state[i]
           const last = i === list.length - 1

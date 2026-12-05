@@ -185,14 +185,14 @@
      },
      "multiple": {
       "items": {
-       "$ref": "#/components/schemas/Person"
+       "$ref": "#/components/schemas/app__api__goal_models__Person"
       },
       "title": "Multiple",
       "type": "array"
      },
      "no_template": {
       "items": {
-       "$ref": "#/components/schemas/Person"
+       "$ref": "#/components/schemas/app__api__goal_models__Person"
       },
       "title": "No Template",
       "type": "array"
@@ -294,6 +294,184 @@
      "milestone"
     ],
     "title": "Bar",
+    "type": "object"
+   },
+   "Board": {
+    "properties": {
+     "allowed_actions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Allowed Actions",
+      "type": "array"
+     },
+     "cycle_code": {
+      "title": "Cycle Code",
+      "type": "string"
+     },
+     "cycle_id": {
+      "title": "Cycle Id",
+      "type": "integer"
+     },
+     "cycle_status": {
+      "title": "Cycle Status",
+      "type": "string"
+     },
+     "distribution": {
+      "items": {
+       "$ref": "#/components/schemas/LevelRow"
+      },
+      "title": "Distribution",
+      "type": "array"
+     },
+     "gap": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gap"
+     },
+     "ideal_mean": {
+      "title": "Ideal Mean",
+      "type": "string"
+     },
+     "members": {
+      "items": {
+       "$ref": "#/components/schemas/Member"
+      },
+      "title": "Members",
+      "type": "array"
+     },
+     "min_pool_size": {
+      "title": "Min Pool Size",
+      "type": "integer"
+     },
+     "missing": {
+      "items": {
+       "$ref": "#/components/schemas/app__api__normalization_models__Person"
+      },
+      "title": "Missing",
+      "type": "array"
+     },
+     "normalized_for": {
+      "title": "Normalized For",
+      "type": "integer"
+     },
+     "org_code": {
+      "title": "Org Code",
+      "type": "string"
+     },
+     "org_name": {
+      "title": "Org Name",
+      "type": "string"
+     },
+     "people": {
+      "title": "People",
+      "type": "integer"
+     },
+     "pool_level": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/PoolLevel"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "pool_mean": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pool Mean"
+     },
+     "publish_block": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/PublishBlock"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "recommended": {
+      "title": "Recommended",
+      "type": "integer"
+     },
+     "revision": {
+      "title": "Revision",
+      "type": "integer"
+     },
+     "suggested_code": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Suggested Code"
+     },
+     "suggested_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Suggested Pct"
+     },
+     "waiting": {
+      "items": {
+       "$ref": "#/components/schemas/app__api__normalization_models__Person"
+      },
+      "title": "Waiting",
+      "type": "array"
+     },
+     "year": {
+      "title": "Year",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "cycle_id",
+     "revision",
+     "cycle_code",
+     "org_code",
+     "org_name",
+     "year",
+     "cycle_status",
+     "people",
+     "ideal_mean",
+     "pool_mean",
+     "gap",
+     "suggested_pct",
+     "suggested_code",
+     "min_pool_size",
+     "pool_level",
+     "recommended",
+     "normalized_for",
+     "distribution",
+     "members",
+     "waiting",
+     "missing",
+     "allowed_actions",
+     "publish_block"
+    ],
+    "title": "Board",
     "type": "object"
    },
    "Body_add_comment_api_goal_sheets__gs_id__comments_post": {
@@ -2381,6 +2559,46 @@
     "title": "EmployeeChangeIn",
     "type": "object"
    },
+   "ExtendIn": {
+    "additionalProperties": false,
+    "properties": {
+     "due_date": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Due Date"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "revision": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Revision"
+     }
+    },
+    "title": "ExtendIn",
+    "type": "object"
+   },
    "FeedIn": {
     "additionalProperties": false,
     "properties": {
@@ -2673,6 +2891,121 @@
     "title": "FileOut",
     "type": "object"
    },
+   "FinalResult": {
+    "description": "Result after publish (PM-35, BR-36.5, BR-36.8, BR-44.6; INC-8): pct / score only for the L1 and HR.",
+    "properties": {
+     "adjusted": {
+      "title": "Adjusted",
+      "type": "boolean"
+     },
+     "l1_total": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "L1 Total"
+     },
+     "level": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Level"
+     },
+     "message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Message"
+     },
+     "missing": {
+      "title": "Missing",
+      "type": "boolean"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "pct": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pct"
+     },
+     "published_date": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Published Date"
+     },
+     "score": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Score"
+     },
+     "self_total": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Self Total"
+     }
+    },
+    "required": [
+     "missing",
+     "message",
+     "level",
+     "self_total",
+     "l1_total",
+     "adjusted",
+     "note",
+     "pct",
+     "score",
+     "published_date"
+    ],
+    "title": "FinalResult",
+    "type": "object"
+   },
    "FixedPolicy": {
     "properties": {
      "fixed_at": {
@@ -2724,6 +3057,29 @@
      "goal_resubmit_days"
     ],
     "title": "FixedPolicy",
+    "type": "object"
+   },
+   "Generated": {
+    "properties": {
+     "l1": {
+      "title": "L1",
+      "type": "integer"
+     },
+     "self": {
+      "title": "Self",
+      "type": "integer"
+     },
+     "skipped": {
+      "title": "Skipped",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "self",
+     "l1",
+     "skipped"
+    ],
+    "title": "Generated",
     "type": "object"
    },
    "GoalDetail": {
@@ -3516,6 +3872,58 @@
     "title": "GoalRow",
     "type": "object"
    },
+   "GuidelineIn": {
+    "additionalProperties": false,
+    "properties": {
+     "level_code": {
+      "title": "Level Code",
+      "type": "string"
+     },
+     "standard_share": {
+      "title": "Standard Share",
+      "type": "number"
+     },
+     "tolerance": {
+      "title": "Tolerance",
+      "type": "number"
+     }
+    },
+    "required": [
+     "level_code",
+     "standard_share",
+     "tolerance"
+    ],
+    "title": "GuidelineIn",
+    "type": "object"
+   },
+   "GuidelineRow": {
+    "properties": {
+     "level_code": {
+      "title": "Level Code",
+      "type": "string"
+     },
+     "points": {
+      "title": "Points",
+      "type": "integer"
+     },
+     "standard_share": {
+      "title": "Standard Share",
+      "type": "string"
+     },
+     "tolerance": {
+      "title": "Tolerance",
+      "type": "string"
+     }
+    },
+    "required": [
+     "level_code",
+     "points",
+     "standard_share",
+     "tolerance"
+    ],
+    "title": "GuidelineRow",
+    "type": "object"
+   },
    "HTTPValidationError": {
     "properties": {
      "detail": {
@@ -4228,6 +4636,29 @@
     "title": "KpiRow",
     "type": "object"
    },
+   "KpiScore": {
+    "properties": {
+     "kpi_code": {
+      "title": "Kpi Code",
+      "type": "string"
+     },
+     "level": {
+      "title": "Level",
+      "type": "string"
+     },
+     "score": {
+      "title": "Score",
+      "type": "number"
+     }
+    },
+    "required": [
+     "kpi_code",
+     "score",
+     "level"
+    ],
+    "title": "KpiScore",
+    "type": "object"
+   },
    "KpiTemplateRef": {
     "properties": {
      "status": {
@@ -4563,6 +4994,49 @@
     "title": "KraRow",
     "type": "object"
    },
+   "KraScore": {
+    "properties": {
+     "kra_code": {
+      "title": "Kra Code",
+      "type": "string"
+     },
+     "kra_name": {
+      "title": "Kra Name",
+      "type": "string"
+     },
+     "kra_weight": {
+      "title": "Kra Weight",
+      "type": "number"
+     },
+     "l1": {
+      "title": "L1",
+      "type": "number"
+     },
+     "level": {
+      "title": "Level",
+      "type": "string"
+     },
+     "score": {
+      "title": "Score",
+      "type": "number"
+     },
+     "self": {
+      "title": "Self",
+      "type": "number"
+     }
+    },
+    "required": [
+     "kra_code",
+     "kra_name",
+     "kra_weight",
+     "self",
+     "l1",
+     "score",
+     "level"
+    ],
+    "title": "KraScore",
+    "type": "object"
+   },
    "Level": {
     "properties": {
      "absorbs": {
@@ -4727,6 +5201,29 @@
     "title": "LevelIn",
     "type": "object"
    },
+   "LevelItem": {
+    "properties": {
+     "level_code": {
+      "title": "Level Code",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "pct": {
+      "title": "Pct",
+      "type": "string"
+     }
+    },
+    "required": [
+     "level_code",
+     "name",
+     "pct"
+    ],
+    "title": "LevelItem",
+    "type": "object"
+   },
    "LevelResult": {
     "properties": {
      "kras": {
@@ -4813,6 +5310,79 @@
      "label"
     ],
     "title": "LevelResult",
+    "type": "object"
+   },
+   "LevelRow": {
+    "properties": {
+     "count": {
+      "title": "Count",
+      "type": "integer"
+     },
+     "deviation": {
+      "title": "Deviation",
+      "type": "string"
+     },
+     "expected": {
+      "title": "Expected",
+      "type": "string"
+     },
+     "level_code": {
+      "title": "Level Code",
+      "type": "string"
+     },
+     "points": {
+      "title": "Points",
+      "type": "integer"
+     },
+     "post_count": {
+      "title": "Post Count",
+      "type": "integer"
+     },
+     "post_deviation": {
+      "title": "Post Deviation",
+      "type": "string"
+     },
+     "post_share": {
+      "title": "Post Share",
+      "type": "string"
+     },
+     "post_warn": {
+      "title": "Post Warn",
+      "type": "boolean"
+     },
+     "share": {
+      "title": "Share",
+      "type": "string"
+     },
+     "standard_share": {
+      "title": "Standard Share",
+      "type": "string"
+     },
+     "tolerance": {
+      "title": "Tolerance",
+      "type": "string"
+     },
+     "warn": {
+      "title": "Warn",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "level_code",
+     "points",
+     "standard_share",
+     "tolerance",
+     "expected",
+     "count",
+     "share",
+     "deviation",
+     "warn",
+     "post_count",
+     "post_share",
+     "post_deviation",
+     "post_warn"
+    ],
+    "title": "LevelRow",
     "type": "object"
    },
    "Line": {
@@ -5203,6 +5773,138 @@
      "demo_mode"
     ],
     "title": "MeOut",
+    "type": "object"
+   },
+   "Member": {
+    "properties": {
+     "category": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Category"
+     },
+     "changed": {
+      "title": "Changed",
+      "type": "boolean"
+     },
+     "designation": {
+      "title": "Designation",
+      "type": "string"
+     },
+     "emp_code": {
+      "title": "Emp Code",
+      "type": "string"
+     },
+     "full_name": {
+      "title": "Full Name",
+      "type": "string"
+     },
+     "goal_sheet_id": {
+      "title": "Goal Sheet Id",
+      "type": "string"
+     },
+     "late_entry": {
+      "title": "Late Entry",
+      "type": "boolean"
+     },
+     "own_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Own Pct"
+     },
+     "pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pct"
+     },
+     "post_level": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Post Level"
+     },
+     "post_score": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Post Score"
+     },
+     "pre_norm_level": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pre Norm Level"
+     },
+     "pre_norm_score": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pre Norm Score"
+     },
+     "self_missing": {
+      "title": "Self Missing",
+      "type": "boolean"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "goal_sheet_id",
+     "emp_code",
+     "full_name",
+     "designation",
+     "category",
+     "status",
+     "self_missing",
+     "late_entry",
+     "pre_norm_score",
+     "pre_norm_level",
+     "own_pct",
+     "pct",
+     "post_score",
+     "post_level",
+     "changed"
+    ],
+    "title": "Member",
     "type": "object"
    },
    "MenuItem": {
@@ -5722,6 +6424,46 @@
     "title": "MyKra",
     "type": "object"
    },
+   "NormLevelIn": {
+    "additionalProperties": false,
+    "properties": {
+     "level_code": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Level Code"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "revision": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Revision"
+     }
+    },
+    "title": "NormLevelIn",
+    "type": "object"
+   },
    "NotificationOut": {
     "properties": {
      "biz_date": {
@@ -6031,29 +6773,6 @@
      "system"
     ],
     "title": "PermissionInfo",
-    "type": "object"
-   },
-   "Person": {
-    "properties": {
-     "emp_code": {
-      "title": "Emp Code",
-      "type": "string"
-     },
-     "name": {
-      "title": "Name",
-      "type": "string"
-     },
-     "note": {
-      "title": "Note",
-      "type": "string"
-     }
-    },
-    "required": [
-     "emp_code",
-     "name",
-     "note"
-    ],
-    "title": "Person",
     "type": "object"
    },
    "PersonRef": {
@@ -6501,6 +7220,177 @@
     "title": "PolicyRow",
     "type": "object"
    },
+   "PoolLevel": {
+    "properties": {
+     "level_code": {
+      "title": "Level Code",
+      "type": "string"
+     },
+     "pct": {
+      "title": "Pct",
+      "type": "string"
+     },
+     "reason": {
+      "title": "Reason",
+      "type": "string"
+     },
+     "round_no": {
+      "title": "Round No",
+      "type": "integer"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "level_code",
+     "pct",
+     "reason",
+     "round_no",
+     "status"
+    ],
+    "title": "PoolLevel",
+    "type": "object"
+   },
+   "PoolRow": {
+    "properties": {
+     "cycle_code": {
+      "title": "Cycle Code",
+      "type": "string"
+     },
+     "cycle_id": {
+      "title": "Cycle Id",
+      "type": "integer"
+     },
+     "cycle_status": {
+      "title": "Cycle Status",
+      "type": "string"
+     },
+     "missing": {
+      "title": "Missing",
+      "type": "integer"
+     },
+     "org_code": {
+      "title": "Org Code",
+      "type": "string"
+     },
+     "org_name": {
+      "title": "Org Name",
+      "type": "string"
+     },
+     "people": {
+      "title": "People",
+      "type": "integer"
+     },
+     "pool_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pool Pct"
+     },
+     "published": {
+      "title": "Published",
+      "type": "boolean"
+     },
+     "suggested_pct": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Suggested Pct"
+     },
+     "waiting": {
+      "title": "Waiting",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "cycle_id",
+     "cycle_code",
+     "org_code",
+     "org_name",
+     "cycle_status",
+     "people",
+     "waiting",
+     "missing",
+     "suggested_pct",
+     "pool_pct",
+     "published"
+    ],
+    "title": "PoolRow",
+    "type": "object"
+   },
+   "Preview": {
+    "properties": {
+     "changed_count": {
+      "title": "Changed Count",
+      "type": "integer"
+     },
+     "distribution": {
+      "items": {
+       "$ref": "#/components/schemas/LevelRow"
+      },
+      "title": "Distribution",
+      "type": "array"
+     },
+     "members": {
+      "items": {
+       "$ref": "#/components/schemas/Member"
+      },
+      "title": "Members",
+      "type": "array"
+     }
+    },
+    "required": [
+     "distribution",
+     "members",
+     "changed_count"
+    ],
+    "title": "Preview",
+    "type": "object"
+   },
+   "PreviewIn": {
+    "additionalProperties": false,
+    "properties": {
+     "level_code": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Level Code"
+     },
+     "people": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "string"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "People"
+     }
+    },
+    "title": "PreviewIn",
+    "type": "object"
+   },
    "ProposalIn": {
     "additionalProperties": false,
     "properties": {
@@ -6554,6 +7444,50 @@
      "kras"
     ],
     "title": "ProposalIn",
+    "type": "object"
+   },
+   "PublishBlock": {
+    "properties": {
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "emp_codes": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Emp Codes",
+      "type": "array"
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "message",
+     "emp_codes"
+    ],
+    "title": "PublishBlock",
+    "type": "object"
+   },
+   "PublishIn": {
+    "additionalProperties": false,
+    "properties": {
+     "revision": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Revision"
+     }
+    },
+    "title": "PublishIn",
     "type": "object"
    },
    "Rater": {
@@ -6820,6 +7754,92 @@
      "goal_sheet_id"
     ],
     "title": "ReassignOut",
+    "type": "object"
+   },
+   "RecordRow": {
+    "properties": {
+     "at": {
+      "title": "At",
+      "type": "string"
+     },
+     "by": {
+      "title": "By",
+      "type": "string"
+     },
+     "event": {
+      "title": "Event",
+      "type": "string"
+     },
+     "level_code": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Level Code"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "round_no": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Round No"
+     },
+     "scope_type": {
+      "title": "Scope Type",
+      "type": "string"
+     },
+     "status": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Status"
+     },
+     "target": {
+      "title": "Target",
+      "type": "string"
+     },
+     "target_name": {
+      "title": "Target Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "round_no",
+     "level_code",
+     "scope_type",
+     "target",
+     "target_name",
+     "event",
+     "note",
+     "by",
+     "at",
+     "status"
+    ],
+    "title": "RecordRow",
     "type": "object"
    },
    "RejectIn": {
@@ -7972,6 +8992,92 @@
     "title": "SettingOut",
     "type": "object"
    },
+   "SettingsIn": {
+    "additionalProperties": false,
+    "properties": {
+     "guideline": {
+      "items": {
+       "$ref": "#/components/schemas/GuidelineIn"
+      },
+      "title": "Guideline",
+      "type": "array"
+     },
+     "min_pool_size": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Min Pool Size"
+     }
+    },
+    "required": [
+     "guideline"
+    ],
+    "title": "SettingsIn",
+    "type": "object"
+   },
+   "SettingsOut": {
+    "properties": {
+     "guideline": {
+      "items": {
+       "$ref": "#/components/schemas/GuidelineRow"
+      },
+      "title": "Guideline",
+      "type": "array"
+     },
+     "ideal_mean": {
+      "title": "Ideal Mean",
+      "type": "string"
+     },
+     "levels": {
+      "items": {
+       "$ref": "#/components/schemas/LevelItem"
+      },
+      "title": "Levels",
+      "type": "array"
+     },
+     "min_pool_size": {
+      "title": "Min Pool Size",
+      "type": "integer"
+     },
+     "updated_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Updated At"
+     },
+     "updated_by": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Updated By"
+     }
+    },
+    "required": [
+     "guideline",
+     "ideal_mean",
+     "min_pool_size",
+     "levels",
+     "updated_by",
+     "updated_at"
+    ],
+    "title": "SettingsOut",
+    "type": "object"
+   },
    "SheetRevision": {
     "additionalProperties": false,
     "properties": {
@@ -8489,6 +9595,109 @@
     "title": "SyncOut",
     "type": "object"
    },
+   "TalkIn": {
+    "additionalProperties": false,
+    "properties": {
+     "content": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Content"
+     },
+     "kpi_code": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Kpi Code"
+     }
+    },
+    "title": "TalkIn",
+    "type": "object"
+   },
+   "TalkOut": {
+    "properties": {
+     "acting_for": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Acting For"
+     },
+     "at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "At"
+     },
+     "author": {
+      "title": "Author",
+      "type": "string"
+     },
+     "content": {
+      "title": "Content",
+      "type": "string"
+     },
+     "emp_code": {
+      "title": "Emp Code",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "kpi_code": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Kpi Code"
+     },
+     "mine": {
+      "title": "Mine",
+      "type": "boolean"
+     },
+     "role": {
+      "title": "Role",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "kpi_code",
+     "author",
+     "emp_code",
+     "role",
+     "acting_for",
+     "at",
+     "content",
+     "mine"
+    ],
+    "title": "TalkOut",
+    "type": "object"
+   },
    "TeamList": {
     "properties": {
      "cycle": {
@@ -8508,6 +9717,11 @@
       },
       "title": "Cycles",
       "type": "array"
+     },
+     "round": {
+      "default": "MY",
+      "title": "Round",
+      "type": "string"
      },
      "rows": {
       "items": {
@@ -9640,6 +10854,393 @@
     "title": "WithdrawIn",
     "type": "object"
    },
+   "YearEnd": {
+    "properties": {
+     "allowed_actions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Allowed Actions",
+      "type": "array"
+     },
+     "banner": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Banner"
+     },
+     "banner_kind": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Banner Kind"
+     },
+     "blocked": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "title": "Blocked",
+      "type": "object"
+     },
+     "comments": {
+      "items": {
+       "$ref": "#/components/schemas/CommentOut"
+      },
+      "title": "Comments",
+      "type": "array"
+     },
+     "counts": {
+      "$ref": "#/components/schemas/MyCounts"
+     },
+     "cycle_code": {
+      "title": "Cycle Code",
+      "type": "string"
+     },
+     "cycle_name": {
+      "title": "Cycle Name",
+      "type": "string"
+     },
+     "cycle_status": {
+      "title": "Cycle Status",
+      "type": "string"
+     },
+     "dates": {
+      "$ref": "#/components/schemas/MyDates"
+     },
+     "designation": {
+      "title": "Designation",
+      "type": "string"
+     },
+     "emp_code": {
+      "title": "Emp Code",
+      "type": "string"
+     },
+     "final": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/FinalResult"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "full_name": {
+      "title": "Full Name",
+      "type": "string"
+     },
+     "goal_sheet_id": {
+      "title": "Goal Sheet Id",
+      "type": "string"
+     },
+     "kras": {
+      "items": {
+       "$ref": "#/components/schemas/MyKra"
+      },
+      "title": "Kras",
+      "type": "array"
+     },
+     "l1": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "L1"
+     },
+     "l1_side": {
+      "$ref": "#/components/schemas/SideState"
+     },
+     "my_incomplete": {
+      "title": "My Incomplete",
+      "type": "boolean"
+     },
+     "org_code": {
+      "title": "Org Code",
+      "type": "string"
+     },
+     "phase": {
+      "title": "Phase",
+      "type": "string"
+     },
+     "rater": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Rater"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "result": {
+      "$ref": "#/components/schemas/LevelResult"
+     },
+     "revision": {
+      "title": "Revision",
+      "type": "integer"
+     },
+     "score": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/YearEndScore"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "self_side": {
+      "$ref": "#/components/schemas/SideState"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "summary": {
+      "$ref": "#/components/schemas/Summary"
+     },
+     "talk": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/components/schemas/TalkOut"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Talk"
+     },
+     "viewer": {
+      "title": "Viewer",
+      "type": "string"
+     },
+     "ye": {
+      "$ref": "#/components/schemas/YearEndInfo"
+     }
+    },
+    "required": [
+     "goal_sheet_id",
+     "emp_code",
+     "full_name",
+     "designation",
+     "org_code",
+     "cycle_code",
+     "cycle_name",
+     "cycle_status",
+     "status",
+     "my_incomplete",
+     "l1",
+     "rater",
+     "viewer",
+     "dates",
+     "banner",
+     "banner_kind",
+     "self_side",
+     "l1_side",
+     "kras",
+     "comments",
+     "summary",
+     "result",
+     "counts",
+     "revision",
+     "allowed_actions",
+     "blocked",
+     "phase",
+     "ye",
+     "score",
+     "talk"
+    ],
+    "title": "YearEnd",
+    "type": "object"
+   },
+   "YearEndInfo": {
+    "properties": {
+     "base_due": {
+      "title": "Base Due",
+      "type": "string"
+     },
+     "ext_by": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ext By"
+     },
+     "ext_days_max": {
+      "title": "Ext Days Max",
+      "type": "integer"
+     },
+     "ext_days_used": {
+      "title": "Ext Days Used",
+      "type": "integer"
+     },
+     "ext_reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ext Reason"
+     },
+     "extended": {
+      "title": "Extended",
+      "type": "boolean"
+     },
+     "l1_due": {
+      "title": "L1 Due",
+      "type": "string"
+     },
+     "l1_last": {
+      "title": "L1 Last",
+      "type": "string"
+     },
+     "l1_missing": {
+      "title": "L1 Missing",
+      "type": "boolean"
+     },
+     "l1_weight": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "L1 Weight"
+     },
+     "last_due": {
+      "title": "Last Due",
+      "type": "string"
+     },
+     "self_due": {
+      "title": "Self Due",
+      "type": "string"
+     },
+     "self_missing": {
+      "title": "Self Missing",
+      "type": "boolean"
+     },
+     "self_weight": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Self Weight"
+     }
+    },
+    "required": [
+     "self_due",
+     "base_due",
+     "last_due",
+     "extended",
+     "ext_reason",
+     "ext_by",
+     "ext_days_used",
+     "ext_days_max",
+     "self_weight",
+     "l1_weight",
+     "self_missing",
+     "l1_due",
+     "l1_last",
+     "l1_missing"
+    ],
+    "title": "YearEndInfo",
+    "type": "object"
+   },
+   "YearEndScore": {
+    "description": "Score before normalization (BR-20, BR-21, PM-31): Campus HR, Corporate HR and the person rating once the L1 submitted.",
+    "properties": {
+     "kpis": {
+      "items": {
+       "$ref": "#/components/schemas/KpiScore"
+      },
+      "title": "Kpis",
+      "type": "array"
+     },
+     "kras": {
+      "items": {
+       "$ref": "#/components/schemas/KraScore"
+      },
+      "title": "Kras",
+      "type": "array"
+     },
+     "l1_level": {
+      "title": "L1 Level",
+      "type": "string"
+     },
+     "l1_total": {
+      "title": "L1 Total",
+      "type": "number"
+     },
+     "l1_weight": {
+      "title": "L1 Weight",
+      "type": "number"
+     },
+     "level": {
+      "title": "Level",
+      "type": "string"
+     },
+     "self_level": {
+      "title": "Self Level",
+      "type": "string"
+     },
+     "self_total": {
+      "title": "Self Total",
+      "type": "number"
+     },
+     "self_weight": {
+      "title": "Self Weight",
+      "type": "number"
+     },
+     "total": {
+      "title": "Total",
+      "type": "number"
+     }
+    },
+    "required": [
+     "self_weight",
+     "l1_weight",
+     "self_total",
+     "l1_total",
+     "total",
+     "level",
+     "self_level",
+     "l1_level",
+     "kpis",
+     "kras"
+    ],
+    "title": "YearEndScore",
+    "type": "object"
+   },
    "app__api__campus_models__ResetIn": {
     "additionalProperties": false,
     "properties": {
@@ -9707,6 +11308,57 @@
      "new_value"
     ],
     "title": "Change",
+    "type": "object"
+   },
+   "app__api__goal_models__Person": {
+    "properties": {
+     "emp_code": {
+      "title": "Emp Code",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "note": {
+      "title": "Note",
+      "type": "string"
+     }
+    },
+    "required": [
+     "emp_code",
+     "name",
+     "note"
+    ],
+    "title": "Person",
+    "type": "object"
+   },
+   "app__api__normalization_models__Person": {
+    "properties": {
+     "emp_code": {
+      "title": "Emp Code",
+      "type": "string"
+     },
+     "full_name": {
+      "title": "Full Name",
+      "type": "string"
+     },
+     "goal_sheet_id": {
+      "title": "Goal Sheet Id",
+      "type": "string"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "goal_sheet_id",
+     "emp_code",
+     "full_name",
+     "status"
+    ],
+    "title": "Person",
     "type": "object"
    },
    "app__api__policies__Change": {
@@ -11038,6 +12690,62 @@
     "summary": "Clone Preview"
    }
   },
+  "/api/cycles/{cycle_id}/close": {
+   "post": {
+    "description": "Đóng chu kỳ (PM-41, Q-06): Corporate HR, a Published cycle → Closed.",
+    "operationId": "close_cycle_api_cycles__cycle_id__close_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "cycle_id",
+      "required": true,
+      "schema": {
+       "title": "Cycle Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CycleDetail"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Close Cycle"
+   }
+  },
   "/api/cycles/{cycle_id}/history": {
    "get": {
     "operationId": "get_history_api_cycles__cycle_id__history_get",
@@ -11736,6 +13444,52 @@
      }
     },
     "summary": "Switch User"
+   }
+  },
+  "/api/demo/year-end/generate": {
+   "post": {
+    "operationId": "generate_api_demo_year_end_generate_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Generated"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Generate"
    }
   },
   "/api/departments": {
@@ -12808,6 +14562,71 @@
     "summary": "Save Summary"
    }
   },
+  "/api/goal-sheets/{gs_id}/norm-level": {
+   "post": {
+    "operationId": "level_person_api_goal_sheets__gs_id__norm_level_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "gs_id",
+      "required": true,
+      "schema": {
+       "title": "Gs Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NormLevelIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Board"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Level Person"
+   }
+  },
   "/api/goal-sheets/{gs_id}/reassign": {
    "post": {
     "operationId": "reassign_goals_api_goal_sheets__gs_id__reassign_post",
@@ -13001,6 +14820,543 @@
      }
     },
     "summary": "Submit Goals"
+   }
+  },
+  "/api/goal-sheets/{gs_id}/year-end": {
+   "get": {
+    "operationId": "get_year_end_api_goal_sheets__gs_id__year_end_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "gs_id",
+      "required": true,
+      "schema": {
+       "title": "Gs Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/YearEnd"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Year End"
+   }
+  },
+  "/api/goal-sheets/{gs_id}/year-end/attachments": {
+   "post": {
+    "operationId": "upload_api_goal_sheets__gs_id__year_end_attachments_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "gs_id",
+      "required": true,
+      "schema": {
+       "title": "Gs Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/FileIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/YearEnd"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Upload"
+   }
+  },
+  "/api/goal-sheets/{gs_id}/year-end/extend": {
+   "post": {
+    "operationId": "extend_due_api_goal_sheets__gs_id__year_end_extend_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "gs_id",
+      "required": true,
+      "schema": {
+       "title": "Gs Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExtendIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/YearEnd"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Extend Due"
+   }
+  },
+  "/api/goal-sheets/{gs_id}/year-end/suggest": {
+   "post": {
+    "operationId": "suggest_api_goal_sheets__gs_id__year_end_suggest_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "gs_id",
+      "required": true,
+      "schema": {
+       "title": "Gs Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SuggestIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Suggestion"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Suggest"
+   }
+  },
+  "/api/goal-sheets/{gs_id}/year-end/talk": {
+   "post": {
+    "operationId": "add_talk_api_goal_sheets__gs_id__year_end_talk_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "gs_id",
+      "required": true,
+      "schema": {
+       "title": "Gs Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TalkIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/YearEnd"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Add Talk"
+   }
+  },
+  "/api/goal-sheets/{gs_id}/year-end/{side}": {
+   "put": {
+    "operationId": "save_api_goal_sheets__gs_id__year_end__side__put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "gs_id",
+      "required": true,
+      "schema": {
+       "title": "Gs Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "side",
+      "required": true,
+      "schema": {
+       "title": "Side",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RatingIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/YearEnd"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Save"
+   }
+  },
+  "/api/goal-sheets/{gs_id}/year-end/{side}/submit": {
+   "post": {
+    "operationId": "submit_api_goal_sheets__gs_id__year_end__side__submit_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "gs_id",
+      "required": true,
+      "schema": {
+       "title": "Gs Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "side",
+      "required": true,
+      "schema": {
+       "title": "Side",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RatingIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/YearEnd"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Submit"
+   }
+  },
+  "/api/goal-sheets/{gs_id}/year-end/{side}/summary": {
+   "put": {
+    "operationId": "save_summary_api_goal_sheets__gs_id__year_end__side__summary_put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "gs_id",
+      "required": true,
+      "schema": {
+       "title": "Gs Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "side",
+      "required": true,
+      "schema": {
+       "title": "Side",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SummaryIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/YearEnd"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Save Summary"
    }
   },
   "/api/health": {
@@ -13740,6 +16096,106 @@
     "summary": "My Appraisal"
    }
   },
+  "/api/normalization/settings": {
+   "get": {
+    "operationId": "get_settings_api_normalization_settings_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SettingsOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Settings"
+   },
+   "put": {
+    "operationId": "save_settings_api_normalization_settings_put",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SettingsIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SettingsOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Save Settings"
+   }
+  },
   "/api/notification-settings": {
    "get": {
     "operationId": "list_settings_api_notification_settings_get",
@@ -14463,6 +16919,381 @@
      }
     },
     "summary": "Toggle Policy"
+   }
+  },
+  "/api/pools": {
+   "get": {
+    "operationId": "list_pools_api_pools_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "year",
+      "required": true,
+      "schema": {
+       "title": "Year",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/PoolRow"
+         },
+         "title": "Response List Pools Api Pools Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Pools"
+   }
+  },
+  "/api/pools/{cycle_id}/board": {
+   "get": {
+    "operationId": "get_board_api_pools__cycle_id__board_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "cycle_id",
+      "required": true,
+      "schema": {
+       "title": "Cycle Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Board"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Board"
+   }
+  },
+  "/api/pools/{cycle_id}/level": {
+   "post": {
+    "operationId": "level_pool_api_pools__cycle_id__level_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "cycle_id",
+      "required": true,
+      "schema": {
+       "title": "Cycle Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NormLevelIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Board"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Level Pool"
+   }
+  },
+  "/api/pools/{cycle_id}/preview": {
+   "post": {
+    "operationId": "preview_api_pools__cycle_id__preview_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "cycle_id",
+      "required": true,
+      "schema": {
+       "title": "Cycle Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PreviewIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Preview"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Preview"
+   }
+  },
+  "/api/pools/{cycle_id}/publish": {
+   "post": {
+    "operationId": "publish_pool_api_pools__cycle_id__publish_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "cycle_id",
+      "required": true,
+      "schema": {
+       "title": "Cycle Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/PublishIn"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Data"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Board"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Publish Pool"
+   }
+  },
+  "/api/pools/{cycle_id}/records": {
+   "get": {
+    "operationId": "records_api_pools__cycle_id__records_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "cycle_id",
+      "required": true,
+      "schema": {
+       "title": "Cycle Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/RecordRow"
+         },
+         "title": "Response Records Api Pools  Cycle Id  Records Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Records"
    }
   },
   "/api/roles/scopes": {
@@ -15658,6 +18489,61 @@
      }
     },
     "summary": "Reset Rubric"
+   }
+  },
+  "/api/year-end/attachments/{aid}": {
+   "delete": {
+    "operationId": "remove_api_year_end_attachments__aid__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "aid",
+      "required": true,
+      "schema": {
+       "title": "Aid",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/YearEnd"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Remove"
    }
   }
  }
