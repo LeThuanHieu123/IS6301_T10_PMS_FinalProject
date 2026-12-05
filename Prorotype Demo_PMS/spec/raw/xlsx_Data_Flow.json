@@ -439,9 +439,9 @@
    "SP5, SP6",
    "Employee, L1 Manager",
    "Review Summary",
-   "Điền 5 ô Tổng kết Mid-Year kèm file (không bắt buộc); lưu nháp tới khi bên đó Submit, bên kia thấy từ khi bên đó Submit; bảng Kết quả Mid-Year không có điểm (BR-47)",
+   "Điền 5 ô Tổng kết Mid-Year kèm file (5 ô bắt buộc khi Submit, file không bắt buộc); lưu nháp tới khi bên đó Submit, bên kia thấy từ khi bên đó Submit; bảng Kết quả Mid-Year có mức KRA và mức tổng, chỉ để tham khảo (BR-47)",
    "Ngoài BPMN (BR-47)"
   ],
-  "hash": "69f439c21c1f1631"
+  "hash": "28adc31f20f3d98a"
  }
 ]

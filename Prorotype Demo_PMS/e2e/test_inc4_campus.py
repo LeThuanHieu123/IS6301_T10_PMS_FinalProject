@@ -81,6 +81,7 @@ def test_ts07_1_rejected_then_sent_again_and_approved(page: Page, login):
     badge(page, 'Rejected')
     propose(page, 'TPL-AST', 'C04', {'Trọng số COM-02 trong KRA-03': '60', 'Trọng số COM-01 trong KRA-03': '40'})
     page.get_by_role('dialog', name=re.compile('^Gửi duyệt bản campus')).get_by_role('button', name='Gửi duyệt').click()
+    badge(page, 'Waiting Approval')                                          # REQ-002 saved before the user changes (G4.6 F2)
     login(CHR_012, '/library/requests/REQ-002')
     page.get_by_role('button', name='Duyệt').click()
     page.get_by_role('dialog', name='Duyệt REQ-002?').get_by_role('button', name='Duyệt').click()

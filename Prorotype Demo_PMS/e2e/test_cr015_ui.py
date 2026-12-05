@@ -76,5 +76,5 @@ def test_add_popup_only_on_an_editable_template_and_a_blank_weight_shows_under_i
     weights = page.get_by_role('dialog', name='Trọng số của KRA, KPI')
     weights.get_by_label('Trọng số FIN-02 trong KRA-08 (%)').fill('100')                 # KRA weight left blank
     weights.get_by_role('button', name='Xác nhận thêm').click()
-    expect(weights.locator('#ak-kra-KRA-08-msg')).to_have_text('Bắt buộc nhập trọng số (được nhập 0%) (BR-02.1)')
+    expect(weights.locator('#ak-kra-KRA-08-msg')).to_have_text('Bắt buộc nhập trọng số KRA, lớn hơn 0% (BR-02.1)')
     expect(page.get_by_text('3 (80%)')).to_be_visible()                                  # nothing saved

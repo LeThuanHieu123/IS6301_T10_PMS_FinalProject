@@ -2,6 +2,7 @@
 from pydantic import BaseModel, ConfigDict
 
 from app.api.option_models import Option
+from app.api.result_models import LevelResult
 from app.api.stamp_models import Stamps
 from app.api.template_models import Level
 
@@ -235,6 +236,7 @@ class MidYear(BaseModel):
     kras: list[MyKra]
     comments: list[CommentOut]
     summary: Summary
+    result: LevelResult                         # Kết quả Mid-Year, reference only (CR-029, BR-47.4; BR-33.2)
     counts: MyCounts
     revision: int
     allowed_actions: list[str]

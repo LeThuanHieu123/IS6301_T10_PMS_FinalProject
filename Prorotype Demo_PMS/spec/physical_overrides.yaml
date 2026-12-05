@@ -8,6 +8,7 @@ types:
   - {columns: [appraisal_policy.updated_at], dd: "Text", physical: "timestamptz", reason: "ADR-10: thời điểm nghiệp vụ = ngày hệ thống + giờ thật"}
   - {columns: [campus_request.requested_at, template.revoked_at, appraisal_cycle.policy_fixed_at, feedback.created_at, goal_sheet.my_self_submitted_at, goal_sheet.my_l1_submitted_at, review_summary.saved_at, comment_reaction.reacted_at, comment_attachment.uploaded_at], dd: "Datetime", physical: "timestamptz (ngày hệ thống + giờ thật)", reason: "ADR-10"}
   - {columns: [kpi.description, appraisal_policy.description], dd: "Text(500)", physical: "Text", reason: "Mô tả giữ định dạng (đậm, nghiêng, gạch chân, danh sách): giới hạn 500 tính theo chữ người đọc thấy, không tính phần định dạng (app.core.rich_text). BA lead yêu cầu 20/11/2026 (decision 0015 B4, CR-015 mục 4)"}
+  - {columns: [kra.description], dd: "Text(1000)", physical: "Text", reason: "Mô tả KRA giữ định dạng (decision 0015 B4, CR-015 mục 4): giới hạn 1.000 tính theo chữ người đọc thấy, không tính phần định dạng (app.core.rich_text). Data_Dictionary có field này từ bản 24 (decision 0031 E3)"}
 
 nullable:
   - {column: goal_sheet.template_code, dd_required: "Y", reason: "Goal sheet Exception chưa có template (BR-14); kèm exception_reason"}
@@ -35,7 +36,6 @@ extra_columns:
   - {table: goal_line, columns: [kra_name, kpi_name, kra_order, kpi_order], reason: "Tên và thứ tự KRA / KPI chép từ bản đang dùng lúc giao (BR-39.1: goal sheet không đọc lại library)"}
   - {table: goal_line, columns: [rubric_viewed_at], reason: "Lúc chính nhân viên mở rubric của KPI: nút Submit chỉ bật khi mọi KPI đã có (BR-15.1); áp lại thì xóa ở KPI có thay đổi (decision 0020 B4)"}
   - {table: template, columns: [description], reason: "Mô tả của template, tối đa 1.500 chữ, có định dạng, không bắt buộc: BA lead yêu cầu 19/11/2026 (decision 0014 B4, CR-014 mục 3, form như UI mẫu; định dạng: decision 0015 B4); Data_Dictionary chưa có field này"}
-  - {table: kra, columns: [description], reason: "Mô tả của KRA, tối đa 1.000 chữ, có định dạng, không bắt buộc: BA lead yêu cầu 20/11/2026 (decision 0015 B4, CR-015 mục 4); Data_Dictionary chưa có field này"}
   - {table: appraisal_cycle, columns: [description], reason: "Mô tả của chu kỳ, tối đa 1.000 chữ, có định dạng, không bắt buộc (decision 0015 B4, CR-015 mục 4); Data_Dictionary chưa có field này"}
   - {table: user_account, columns: [note], reason: "Ghi chú của tài khoản, tối đa 500 chữ, có định dạng, không bắt buộc (decision 0015 B4, CR-015 mục 4); Data_Dictionary chưa có field này"}
   - {table: kra, columns: [created_by, created_at, updated_by, updated_at], reason: "Người / thời gian tạo, cập nhật do hệ thống ghi khi lưu thành công, như ô mã; hiện ở bảng, bộ lọc, form, trang chi tiết (decision 0015 B3, CR-015 mục 3, app.core.stamps). Mã nhân viên, SYS = Hệ thống"}

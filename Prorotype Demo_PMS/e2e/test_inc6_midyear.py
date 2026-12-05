@@ -30,8 +30,25 @@ def call(method: str, path: str, tok: str, body: dict | None = None) -> dict:
         return json.loads(r.read())
 
 
-def draft(gs: str, emp: str, side: str, skip: tuple[str, ...] = (), submit: bool = False) -> None:
-    """Fill every KPI of one side but `skip` with the suggested level of its number (or the target), through the API."""
+BOXES = {'achievements': 'Thành tích mẫu', 'strengths': 'Điểm mạnh mẫu', 'challenges': 'Khó khăn mẫu',
+         'improvements': 'Cần cải thiện mẫu', 'action_plan': 'Kế hoạch mẫu'}
+
+
+def fill_summary(gs: str, emp: str, side: str) -> None:
+    """CR-028 (decision 0031 B2): the five Tổng kết boxes of a side are required for its Submit; fill the empty ones through
+    the API (a box already written keeps its text)."""
+    tok = token(emp)
+    b = call('GET', f'/api/goal-sheets/{gs}/mid-year', tok)
+    had = b['summary']['self' if side == 'Employee' else 'l1'] or {}
+    boxes = {k: had.get(k) or v for k, v in BOXES.items()}
+    call('PUT', f'/api/goal-sheets/{gs}/mid-year/{"self" if side == "Employee" else "l1"}/summary', tok, {'revision': b['revision'], **boxes})
+
+
+def draft(gs: str, emp: str, side: str, skip: tuple[str, ...] = (), submit: bool = False, summary: bool = False) -> None:
+    """Fill every KPI of one side but `skip` with the suggested level of its number (or the target), through the API; the
+    five Tổng kết boxes too when it submits or `summary` (the page then Submits itself)."""
+    if submit or summary:
+        fill_summary(gs, emp, side)
     tok = token(emp)
     b = call('GET', f'/api/goal-sheets/{gs}/mid-year', tok)
     key = 'self' if side == 'Employee' else 'l1'
@@ -75,18 +92,20 @@ def submit(page: Page, button: str) -> None:
 @pytest.mark.ts('TS-36.1', 'TS-36.2')
 def test_ts36_employee_self_rates_then_l1_moves_com03(page: Page, login):
     scenario('S-MY2026')                                        # 01/07/2026: COM-03 of EMP-022 = 15 giờ from the LMS
-    draft('GS-2026-022', 'EMP-022', 'Employee', skip=('ACA-01',))
+    draft('GS-2026-022', 'EMP-022', 'Employee', skip=('ACA-01',), summary=True)
     login('EMP-022', '/my-review')
     d = open_kpi(page, 'COM-03')
-    expect(d).to_contain_text('Tiến độ giữa năm: 100%')                                             # one idea per line (CR-026)
-    expect(d).to_contain_text('Mốc giữa năm: Đạt')
-    expect(d).to_contain_text('Cả năm: 15 / 30 giờ (50%)')
+    block = d.get_by_role('region', name='Tiến độ giữa năm', exact=True)                            # one shape, label above value (CR-028)
+    expect(block).to_contain_text('100%')
+    expect(block).to_contain_text('Đạt mốc giữa năm')
+    expect(block).to_contain_text('So với target cả năm')
+    expect(block).to_contain_text('15 / 30 giờ (50%)')
     expect(d).to_contain_text('Mức gợi ý: 3A')
     expect(d.get_by_role('region', name='L1 đánh giá')).to_contain_text('L1 chưa đánh giá')                  # BR-36.7, CR-026
     d.get_by_role('button', name='Hủy').click()
     d = open_kpi(page, 'ACA-01')
     d.get_by_label('Achievement (Emp.)').fill('80')
-    expect(d).to_contain_text('Progress 100%')
+    expect(d.get_by_role('region', name='Tiến độ', exact=True)).to_contain_text('100%')
     pick_level(page, d, '3A')
     d.get_by_role('button', name='Lưu', exact=True).click()
     expect(page.get_by_text('Đã lưu nháp ACA-01')).to_be_visible()
@@ -97,9 +116,10 @@ def test_ts36_employee_self_rates_then_l1_moves_com03(page: Page, login):
     page.get_by_role('link', name='Cao Minh Quân').click()
     d = open_kpi(page, 'COM-03')
     d.get_by_label('Achievement (Manager)').fill('12')
-    expect(d).to_contain_text('Tiến độ giữa năm: 80%')
-    expect(d).to_contain_text('Mốc giữa năm: Chưa đạt')
-    expect(d).to_contain_text('Cả năm: 12 / 30 giờ (40%)')
+    block = d.get_by_role('region', name='Tiến độ giữa năm', exact=True)
+    expect(block).to_contain_text('80%')
+    expect(block).to_contain_text('Chưa đạt mốc giữa năm')
+    expect(block).to_contain_text('12 / 30 giờ (40%)')
     expect(d).to_contain_text('Mức gợi ý: 4B')
 
 
@@ -181,7 +201,7 @@ def test_ts35_2_teacher_who_joined_in_june(page: Page, login):
     call('POST', '/api/goal-sheets/GS-2026-080/submit', a, {'revision': call('GET', '/api/goal-sheets/GS-2026-080', a)['revision']})
     draft('GS-2026-080', 'EMP-080', 'Employee', submit=True)
     clock('2026-07-20')
-    draft('GS-2026-080', 'EMP-046', 'L1', skip=('ACA-01',))
+    draft('GS-2026-080', 'EMP-046', 'L1', skip=('ACA-01',), summary=True)
     login('EMP-046', '/team-review')
     page.get_by_role('link', name='Vũ Thảo Nguyên').click()
     d = open_kpi(page, 'ACA-01')

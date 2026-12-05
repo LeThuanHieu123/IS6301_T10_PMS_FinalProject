@@ -45,12 +45,15 @@ def test_ts06_c04_kpi_total_110_is_blocked_no_request_no_draft(client, db):
 
 @pytest.mark.br('BR-02.3', 'BR-10.1', 'BR-10.3')
 @pytest.mark.req('TR-campus_template.send_for_approval>waiting_approval', 'DR-44@INC-4')
-def test_kra_at_zero_is_not_checked_inside_and_send_makes_req_001(client, db):
+def test_every_kra_is_checked_inside_and_send_makes_req_001(client, db):
     publish_2026(db)
     h = login(client, CAHR_C04)
     d = detail(client, h, 'TPL-AST')
-    form = form_of(content_of(d), {'KRA-04': '0', 'KRA-01': '60', 'COM-03': '30'})   # KRA-04 0%: its 30% KPI is not checked
-    r = propose(client, h, 'TPL-AST', 'C04', form, d['campus']['revision'], note='<p>Thử <strong>KRA 0%</strong></p>')
+    form = form_of(content_of(d), {'KRA-04': '5', 'KRA-01': '55', 'COM-03': '30'})   # a small KRA is checked inside too (v26)
+    r = propose(client, h, 'TPL-AST', 'C04', form, d['campus']['revision'])
+    assert r.status_code == 409 and 'KRA-04 Professional Development: tổng trọng số KPI 30%, cần 100%' in r.json()['fields']['kras']
+    form = form_of(content_of(d), {'KRA-04': '5', 'KRA-01': '55'})
+    r = propose(client, h, 'TPL-AST', 'C04', form, d['campus']['revision'], note='<p>Thử <strong>KRA 5%</strong></p>')
     assert r.status_code == 200, r.text
     assert (r.json()['req_code'], r.json()['status_after']) == ('REQ-001', 'Waiting Approval')
     c = campus(client, h, 'TPL-AST')

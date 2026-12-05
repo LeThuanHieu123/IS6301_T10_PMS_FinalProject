@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.core import stamps
 from app.data.goal_tables import GoalSheet
+from app.data.seed import summary_text
 from app.scenarios.inc4_campus import actor_of
 from app.services.goal import build
 from app.services.midyear import comment_files, comments, rater, rating, reactions, summary, sync
@@ -36,7 +37,8 @@ def feed_all(db: Session, fixed: dict[tuple[str, str], Decimal] | None = None) -
 
 def rate_self(db: Session, gs: GoalSheet, typed: dict[str, Decimal] | None = None, boxes: dict[str, str] | None = None) -> None:
     """The employee keeps the synced numbers, types the others (sample or `typed`), picks the suggested level, fills the
-    boxes of Tổng kết when `boxes` is given, Submits."""
+    five boxes of Tổng kết (`boxes`, the sample text for the rest: they are required for the Submit, decision 0031 B2),
+    Submits."""
     typed = typed or {}
     rows = []
     for x in build.lines(db, gs):
@@ -49,15 +51,15 @@ def rate_self(db: Session, gs: GoalSheet, typed: dict[str, Decimal] | None = Non
         rows.append({'kpi_code': x.kpi_code, 'achievement': a, 'level': progress.evaluate(x, 'MY', a)['suggested']})
     me = actor_of(db, gs.emp_code)
     with stamps.acting(db, me):
-        if boxes:
-            summary.save(db, me, gs, SELF, gs.revision, boxes)
+        summary.save(db, me, gs, SELF, gs.revision, summary_text.boxes(gs.emp_code, 'Employee', boxes))
         rating.submit(db, me, gs, SELF, gs.revision, rows)
 
 
 def rate_l1(db: Session, gs: GoalSheet, typed: dict[str, Decimal] | None = None,
             picks: dict[str, tuple[str, str]] | None = None, boxes: dict[str, str] | None = None) -> None:
     """The person rating now keeps or moves the prefilled number (sample), picks the suggestion, except `picks`
-    {kpi: (level, nhận xét)} where he picks another level with a note (DR-18); `boxes` = the Tổng kết boxes he fills first."""
+    {kpi: (level, nhận xét)} where he picks another level with a note (DR-18); `boxes` = the Tổng kết boxes he writes
+    himself, the sample text for the rest (all five are required for the Submit, decision 0031 B2)."""
     typed, picks = typed or {}, picks or {}
     rows = []
     for x in build.lines(db, gs):
@@ -72,8 +74,7 @@ def rate_l1(db: Session, gs: GoalSheet, typed: dict[str, Decimal] | None = None,
     who, _ = rater.rater_of(db, gs)
     act = actor_of(db, who)
     with stamps.acting(db, act):
-        if boxes:
-            summary.save(db, act, gs, L1, gs.revision, boxes)
+        summary.save(db, act, gs, L1, gs.revision, summary_text.boxes(gs.emp_code, 'L1', boxes))
         rating.submit(db, act, gs, L1, gs.revision, rows)
 
 

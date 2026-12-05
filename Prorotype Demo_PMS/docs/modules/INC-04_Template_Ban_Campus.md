@@ -53,7 +53,7 @@
 ## Acceptance criteria
 - **AC-1 Dữ liệu mẫu:** sau `S-REQ2026` + đẩy ngày 02/05/2026: TPL-TCH C01 Applied, C02 Approved (rubric COM-01 riêng), C03 Rejected (REQ-005 hệ thống từ chối), C04, C05 Applied; TPL-AST C04 Approved (KRA-03: COM-02 60%, COM-01 40%); TPL-NAS C05 Applied; mọi cặp khác Applied; REQ-001 - REQ-005 đúng người gửi, ngày, kết quả, người duyệt, lý do của bảng B.
 - **AC-2 Quyền (PM-11, PM-12, BR-10.1):** Campus HR chỉ xem và thao tác bản campus của campus mình (campus khác 403); Corporate HR xem mọi campus, duyệt / từ chối, không đề xuất; L1, Employee 403.
-- **AC-3 Đề xuất (BR-10, BR-02.3, BR-06.2, BR-07.2, BR-08.2, BR-41.2, TS-06.2):** gửi được khi 2 tầng 100% (KRA 0% không kiểm KPI) và rubric đúng quy tắc range; sai thì chặn, không tạo yêu cầu, không lưu gì; đề xuất trùng bản gốc hoặc không có gì cần duyệt thì báo, không tạo yêu cầu.
+- **AC-3 Đề xuất (BR-10, BR-02.3, BR-06.2, BR-07.2, BR-08.2, BR-41.2, TS-06.2):** gửi được khi mọi KRA và KPI lớn hơn 0% (BR-02.1, DR-10, tài liệu v26), 2 tầng 100% (mọi KRA kiểm KPI) và rubric đúng quy tắc range; sai thì chặn, không tạo yêu cầu, không lưu gì; đề xuất trùng bản gốc hoặc không có gì cần duyệt thì báo, không tạo yêu cầu.
 - **AC-4 Duyệt / từ chối / Withdraw (BR-11, BR-41.3, DR-06, BR-10.3, TS-07.1):** duyệt cả yêu cầu, bản campus có hiệu lực ngay (bản đang dùng mới, Approved, rubric riêng Customized); từ chối bắt buộc lý do, ghi được từng dòng; Withdraw về status trước khi gửi; Corporate HR thứ hai thấy "đã được xử lý bởi …".
 - **AC-5 Apply (BR-39.2, BR-40.4, BR-40.6, DR-07):** Apply ở New theo hết bản gốc mới (Applied, hoặc Approved nếu còn phần riêng version mới không đụng); Apply nguyên bản gốc bỏ phần riêng (Applied), lịch sử giữ.
 - **AC-6 Version mới (BR-40.3 - 40.5, BR-41.5, TS-24.3, TS-26.1):** publish lại thì mọi campus New, bản đang dùng giữ; chỉ item đổi có icon; Theo hết thì áp ngay; Giữ thì gửi duyệt, bản đang dùng vẫn hiệu lực tới khi duyệt.
@@ -95,7 +95,7 @@ Tổng: 66 mục. Gate G4 của INC-4 cần mọi mục dưới đây có test x
 
 **Vế BR**
 
-- `BR-02.3` Campus HR gửi duyệt bản campus mà 2 tầng chưa đúng 100% (KRA 0% thì không kiểm KPI bên trong) thì bị chặn: không tạo yêu cầu, không lưu nháp, báo tổng nào chưa đủ.
+- `BR-02.3` Campus HR gửi duyệt bản campus mà 2 tầng chưa đúng 100% thì bị chặn: không tạo yêu cầu, không lưu nháp, báo tổng nào chưa đủ.
 - `BR-06.2` Campus HR chỉ đề xuất sửa rubric qua bản campus.
 - `BR-07.2` Reset To Default dùng được khi Campus HR soạn đề xuất rubric của bản campus.
 - `BR-08.2` Cùng quy tắc range khi Campus HR soạn đề xuất rubric.

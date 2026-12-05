@@ -1,6 +1,6 @@
 {
  "docx_section::(đầu tài liệu)": {
-  "src": "671190c68ecd44df",
+  "src": "fae8508c1904379a",
   "yaml": null
  },
  "docx_section::1. Bối cảnh và phạm vi": {
@@ -96,7 +96,7 @@
   "yaml": null
  },
  "docx_section::4.3. SP1. Thiết lập master data (Corporate HR)": {
-  "src": "63a3fee35bf3f075",
+  "src": "f1e7be732297862f",
   "yaml": null
  },
  "docx_section::4.4. SP2. Mở chu kỳ và cấu hình cấp đơn vị cho template (Campus HR và Corporate HR)": {
@@ -112,7 +112,7 @@
   "yaml": null
  },
  "docx_section::4.7. SP5. Mid-Year: tự đánh giá và trao đổi phản hồi (Employee và L1)": {
-  "src": "51d247cf06fb7b46",
+  "src": "b6c54cb49c736b1a",
   "yaml": null
  },
  "docx_section::4.8. SP6. Mid-Year: L1 chấm điểm và trao đổi phản hồi (L1 và Employee)": {
@@ -120,7 +120,7 @@
   "yaml": null
  },
  "docx_section::4.8. SP6. Mid-Year: L1 đánh giá và trao đổi phản hồi (L1 và Employee)": {
-  "src": "a7fdd5b1355a8c7a",
+  "src": "952ebcc6ae7d8a69",
   "yaml": null
  },
  "docx_section::4.9. SP7. Year-End: tự đánh giá và L1 chấm điểm (Employee và L1)": {
@@ -148,7 +148,7 @@
   "yaml": null
  },
  "docx_section::5.2. Template Library dùng chung: cấu hình cấp trung ương và cấu hình cấp đơn vị": {
-  "src": "fe113487febb1aba",
+  "src": "34d3fec40a32e48c",
   "yaml": null
  },
  "docx_section::6. Rubric, cách tính điểm và chuẩn hóa": {
@@ -172,7 +172,7 @@
   "yaml": null
  },
  "docx_section::6.4. Trọng số": {
-  "src": "c9b72c572e5fa6ce",
+  "src": "687b327853164556",
   "yaml": null
  },
  "docx_section::6.5. Các bước tính điểm": {
@@ -220,7 +220,7 @@
   "yaml": null
  },
  "docx_table::01": {
-  "src": "7e3bcfbc6a3c8488",
+  "src": "bf1d38504c1a2f63",
   "yaml": null
  },
  "docx_table::02": {
@@ -248,11 +248,11 @@
   "yaml": null
  },
  "docx_table::08": {
-  "src": "5345ddcaf4061058",
+  "src": "6549048c32c835be",
   "yaml": null
  },
  "docx_table::09": {
-  "src": "e823f1be065c8546",
+  "src": "fab1f601c290bc8a",
   "yaml": null
  },
  "docx_table::10": {
@@ -284,7 +284,7 @@
   "yaml": null
  },
  "docx_table::17": {
-  "src": "553449f514d1ddea",
+  "src": "e036e854cc2f0301",
   "yaml": null
  },
  "docx_table::18": {
@@ -392,7 +392,7 @@
   "yaml": null
  },
  "docx_table::44": {
-  "src": "fff986e89ec38691",
+  "src": "3d04a64082b7cffb",
   "yaml": null
  },
  "docx_table::45": {
@@ -408,8 +408,8 @@
   "yaml": "8a7a08ddc2789fd3"
  },
  "row::Business_Rules::BR-02#BR-02": {
-  "src": "de96e52524f1c72c",
-  "yaml": "854fc50a41649552"
+  "src": "2eb1312662fae593",
+  "yaml": "e2ee628750689bf9"
  },
  "row::Business_Rules::BR-03#BR-03": {
   "src": "a00f6509c0f7186e",
@@ -588,8 +588,8 @@
   "yaml": "bafbaaaacf90ee7a"
  },
  "row::Business_Rules::BR-47#BR-47": {
-  "src": "4419d613bd248154",
-  "yaml": "6250c6d2db299d21"
+  "src": "2fae01761da33d72",
+  "yaml": "edb563d5c5a856bd"
  },
  "row::Role_Permission::Apply template (bản đang dùng của campus) cho nhân viên | SP2#PM-13": {
   "src": "aa3f63dfca047caa",
@@ -1072,8 +1072,8 @@
   "yaml": "4ef3924868280987"
  },
  "row::Test_Scenarios::TS-19#TS-19": {
-  "src": "d85fcbb50c3862c7",
-  "yaml": "b1b0a18dc1b0b90d"
+  "src": "5e0548d6eaa609d9",
+  "yaml": "100ae8574d1dbe13"
  },
  "row::Test_Scenarios::TS-20#TS-20": {
   "src": "17f485f477b52af7",
@@ -1164,8 +1164,8 @@
   "yaml": "9efd8dd01d05be2e"
  },
  "row::Test_Scenarios::TS-42#TS-42": {
-  "src": "cd14e0e554b7fb7b",
-  "yaml": "f5e632d3c248d410"
+  "src": "952f19c8eabdffa9",
+  "yaml": "b4f0dd58d251f674"
  },
  "sheet::Appraisal_Cycle": {
   "src": "6301a7dac9332f56",
@@ -1176,11 +1176,11 @@
   "yaml": null
  },
  "sheet::Data_Dictionary": {
-  "src": "9dc505eaa83def31",
+  "src": "5b0dcade0b479528",
   "yaml": null
  },
  "sheet::Data_Flow": {
-  "src": "bcd27987c468d2f3",
+  "src": "5491b389219841fd",
   "yaml": null
  },
  "sheet::Department": {
@@ -1196,7 +1196,7 @@
   "yaml": null
  },
  "sheet::Entity_Overview": {
-  "src": "f57dbbd21541ec9d",
+  "src": "c12673f1e09907e6",
   "yaml": null
  },
  "sheet::Functional_Role": {
@@ -1208,7 +1208,7 @@
   "yaml": null
  },
  "sheet::KRA": {
-  "src": "7ed4a900bd1796bf",
+  "src": "0b098d480cd9356f",
   "yaml": null
  },
  "sheet::Local_Config_CR": {
@@ -1216,7 +1216,7 @@
   "yaml": null
  },
  "sheet::Menu_Structure": {
-  "src": "8f9a1f4cde8b9357",
+  "src": "8cd40029f13b673d",
   "yaml": null
  },
  "sheet::Normalization": {
@@ -1228,7 +1228,7 @@
   "yaml": null
  },
  "sheet::README": {
-  "src": "52c26416e311d60d",
+  "src": "057f7d2d595f9a75",
   "yaml": null
  },
  "sheet::Rating_Scale": {
@@ -1297,7 +1297,7 @@
  },
  "yaml::docx_rules.yaml::DR-10": {
   "src": null,
-  "yaml": "79d262c148f95d0c"
+  "yaml": "ac38b566dd7cef5e"
  },
  "yaml::docx_rules.yaml::DR-11": {
   "src": null,
@@ -1464,7 +1464,7 @@
   "yaml": "c767fe0842784ca3"
  },
  "yaml::menu_access.yaml": {
-  "src": "8f9a1f4cde8b9357",
+  "src": "8cd40029f13b673d",
   "yaml": "0b052dc657baafe2"
  },
  "yaml::permissions.yaml::visibility": {
@@ -1472,7 +1472,7 @@
   "yaml": "0a78c52e7ea2197a"
  },
  "yaml::physical_overrides.yaml": {
-  "src": "9dc505eaa83def31",
-  "yaml": "3467aeb7b22eb31b"
+  "src": "5b0dcade0b479528",
+  "yaml": "2235fcae08546954"
  }
 }

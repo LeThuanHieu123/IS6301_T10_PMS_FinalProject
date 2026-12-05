@@ -45,8 +45,8 @@ def test_added_kpi_gets_rubric_chung_and_may_have_its_own(client, db):
     for got, pct in zip(start, chung, strict=True):
         want = None if pct['range_from'] is None else float(Decimal(pct['range_from']) * Decimal('0.5') / 100)
         assert got['range_from'] == want                                                      # % of the rubric chung × target
-    form = form_of(content_of(d), {'KRA-01': '40', 'KRA-04': '0'}, add={})
-    form['kras'].append({'kra_code': 'KRA-02', 'kra_weight': '20', 'kpis': [{'kpi_code': 'ACA-03', 'weight_in_kra': '100'}]})
+    form = form_of(content_of(d), {'KRA-01': '40', 'KRA-04': '5'}, add={})          # 40 + 30 + 5 + 10 + 15 = 100% (no KRA at 0%, v26)
+    form['kras'].append({'kra_code': 'KRA-02', 'kra_weight': '15', 'kpis': [{'kpi_code': 'ACA-03', 'weight_in_kra': '100'}]})
     own = [{**x, 'description': x['description'] + ' (C04)'} for x in start]
     form['rubrics'] = {'ACA-03': own}
     out = propose(client, h, 'TPL-AST', 'C04', form, d['campus']['revision'])

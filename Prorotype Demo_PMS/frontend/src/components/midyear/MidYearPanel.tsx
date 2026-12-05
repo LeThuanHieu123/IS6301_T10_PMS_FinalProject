@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { SearchX } from 'lucide-react'
 import { toast } from 'sonner'
@@ -8,21 +8,20 @@ import { useKpiSave } from '@/data/useKpiSave'
 import { useSideDraft } from '@/data/useSideDraft'
 import { useSummaryDraft } from '@/data/useSummaryDraft'
 import ConfirmBox from '@/components/ds/ConfirmBox'
-import CountBadge from '@/components/ds/CountBadge'
 import EmptyState from '@/components/ds/EmptyState'
+import StatusTabs from '@/components/ds/StatusTabs'
 import CommentDrawer from '@/components/midyear/CommentDrawer'
 import KpiDrawer, { type DrawerTab } from '@/components/midyear/KpiDrawer'
 import KraTable from '@/components/midyear/KraTable'
-import ReviewHeader from '@/components/midyear/ReviewHeader'
+import ReviewHeader, { type HeaderSlots } from '@/components/midyear/ReviewHeader'
 import SummaryTab from '@/components/midyear/SummaryTab'
 import RubricGrid from '@/components/template/RubricGrid'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Skeleton } from '@/components/ui/skeleton'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 /** Where the block is shown: menu 6 rates the employee side, menu 5 the L1 side, menu 3 only reads ratings (comments
  *  are written in all three, PM-20). Which side may really be edited still comes from allowed_actions. */
-type Props = { gsId: string; place: 'self' | 'rater' | 'view' }
+type Props = { gsId: string; place: 'self' | 'rater' | 'view'; slots?: HeaderSlots }
 
 const SIDE: Record<'self' | 'rater', Side> = { self: 'Employee', rater: 'L1' }
 const SAVE: Record<Side, string> = { Employee: 'save_self', L1: 'save_l1' }
@@ -31,11 +30,13 @@ const SUBMIT_TEXT: Record<Side, [string, string]> = {
   L1: ['Submit đánh giá Mid-Year', 'Sau khi Submit, đánh giá Mid-Year (các KPI và tab Tổng kết) khóa; nhân viên thấy mức, ô Achievement (Manager), nhận xét và file của bạn. Mid-Year chỉ để định hướng, không tính điểm.'],
 }
 
-/** The Mid-Year block of a goal sheet (brief INC-06 screen 4; docx 4.7, 4.8; decision 0027, CR-025): the top (dates, steps,
- *  the bar "Đã đánh giá x / y KPI", Comment, Submit), then the tabs "KPI" (KRA table → KPI table, a KPI opens its drawer) and
- *  "Tổng kết" (five boxes of each side, the table Kết quả Mid-Year). The drawers of a KPI and of all comments open over it.
+/** The Mid-Year block of a goal sheet (brief INC-06 screen 4; docx 4.7, 4.8; decision 0027, CR-025): the top (steps, dates,
+ *  the card "Tiến độ đánh giá"; Comment and Submit in the page title row when the page gives `slots`, decision 0031 F3),
+ *  then the secondary tab row "KPI" / "Tổng kết" (the row of menu 3, `StatusTabs`, decision 0031 F1): KRA table → KPI
+ *  table (a KPI opens its drawer), and five boxes of each side + the table Kết quả Mid-Year. The drawers of a KPI and of
+ *  all comments open over it.
  *  Everything shown and every check comes from the backend; this component only holds what is open and what is typed. */
-export default function MidYearPanel({ gsId, place }: Props) {
+export default function MidYearPanel({ gsId, place, slots }: Props) {
   const q = useMidYear(gsId)
   const qc = useQueryClient()
   const b = q.data
@@ -50,12 +51,17 @@ export default function MidYearPanel({ gsId, place }: Props) {
   const [rubric, setRubric] = useState<MyKpi | null>(null)
   const [drawer, setDrawer] = useState<{ code: string | null; tab: DrawerTab }>({ code: null, tab: 'review' })
   const [comments, setComments] = useState(false)
-  const done = (x: MidYear) => refresh(qc, x)
+  // stable for memo'd parts (CR-028 mục 6): a key typed in the KPI drawer no longer re-renders the tables behind it
+  const done = useCallback((x: MidYear) => refresh(qc, x), [qc])
+  const openKpi = useCallback((code: string, t: DrawerTab) => { setComments(false); setDrawer({ code, tab: t }) }, [])
+  const openComments = useCallback(() => setComments(true), [])
+  const closeComments = useCallback(() => setComments(false), [])
+  const openKpiComments = useCallback((code: string) => openKpi(code, 'comment'), [openKpi])
+  const askSubmit = useCallback(() => setConfirm(true), [])
   const kpi = useKpiSave(b, editing, d, done, setErrors)
   if (q.isLoading) return <Skeleton className="h-96 w-full" />
   if (q.isError || !b) return <p className="text-sm text-destructive">Không mở được Mid-Year của {gsId}: {errorText(q.error)}</p>
   if (b.status === 'Exception') return <EmptyState icon={SearchX} title="Goal sheet chưa có mục tiêu" text={b.banner ?? 'Goal sheet Exception không có Mid-Year.'} />
-  const openKpi = (code: string, t: DrawerTab) => { setComments(false); setDrawer({ code, tab: t }) }
   const saveSummary = async () => {
     const saved = await summary.save(b.revision)
     if (saved) { done(saved); toast.success('Đã lưu Tổng kết') }
@@ -73,32 +79,39 @@ export default function MidYearPanel({ gsId, place }: Props) {
     const { data, error } = await submitSide(b.goal_sheet_id, editing, revision, [])
     setBusy(false)
     setConfirm(false)
-    if (error) {
-      setErrors((error as ApiError).fields ?? {})
-      setTab('kpi')
+    if (error) {                                             // KPI gaps go to the KPI rows, empty boxes under the boxes (decision 0031 B2)
+      const fields = (error as ApiError).fields ?? {}
+      setErrors(fields)
+      summary.showErrors(fields)
+      setTab(Object.keys(fields).every((f) => f.startsWith('summary.')) ? 'summary' : 'kpi')
       toast.error(errorText(error))
       return
     }
     setErrors({})
+    summary.showErrors({})
     done(data!)
     toast.success(`Đã ${SUBMIT_TEXT[editing][0]}`)
   }
   return (
     <div className="space-y-5">
       <ReviewHeader b={b} wanted={wanted} editing={editing} busy={busy} submitText={wanted ? SUBMIT_TEXT[wanted][0] : ''}
-        onComment={() => setComments(true)} onSubmit={() => setConfirm(true)} />
-      <Tabs value={tab} onValueChange={setTab}>
-        <TabsList>
-          <TabsTrigger value="kpi" className="gap-2">KPI<CountBadge n={b.counts.kpis} /></TabsTrigger>
-          <TabsTrigger value="summary">Tổng kết</TabsTrigger>
-        </TabsList>
-        <TabsContent value="kpi" className="pt-3"><KraTable b={b} editing={editing} errors={errors} onOpen={openKpi} /></TabsContent>
-        <TabsContent value="summary" className="pt-3"><SummaryTab b={b} editing={editing} draft={summary} onSave={saveSummary} onDone={done} /></TabsContent>
-      </Tabs>
+        slots={slots} onComment={openComments} onSubmit={askSubmit} />
+      <div className="space-y-4">
+        <StatusTabs label="Nội dung Mid-Year" value={tab} onChange={setTab} className="px-0" items={[
+          { value: 'kpi', label: 'KPI', count: b.counts.kpis },
+          { value: 'summary', label: 'Tổng kết', mark: Object.keys(summary.errors).length > 0 && (
+            <span className="size-2 rounded-full bg-destructive"><span className="sr-only">: còn ô bắt buộc chưa điền</span></span>) },
+        ]} />
+        <div role="tabpanel" aria-label={tab === 'kpi' ? 'KPI' : 'Tổng kết'}>
+          {tab === 'kpi'
+            ? <KraTable b={b} editing={editing} errors={errors} onOpen={openKpi} />
+            : <SummaryTab b={b} editing={editing} draft={summary} onSave={saveSummary} onDone={done} />}
+        </div>
+      </div>
       <KpiDrawer b={b} code={drawer.code} tab={drawer.tab} editing={editing} draft={d} errors={errors} busy={kpi.busy}
         onTab={(t) => setDrawer({ ...drawer, tab: t })} onGo={(code) => setDrawer({ ...drawer, code })} onClose={() => setDrawer({ ...drawer, code: null })}
         onDone={done} onSave={kpi.save} onRubric={setRubric} />
-      <CommentDrawer b={b} open={comments} onClose={() => setComments(false)} onDone={done} onOpenKpi={(code) => openKpi(code, 'comment')} />
+      <CommentDrawer b={b} open={comments} onClose={closeComments} onDone={done} onOpenKpi={openKpiComments} />
       {editing && <ConfirmBox open={confirm} onClose={() => setConfirm(false)} onConfirm={submit} confirm="Submit"
         title={`${SUBMIT_TEXT[editing][0]} ${b.cycle_code}?`} text={SUBMIT_TEXT[editing][1]} />}
       <Dialog open={!!rubric} onOpenChange={(o) => !o && setRubric(null)}>

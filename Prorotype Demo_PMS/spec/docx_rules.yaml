@@ -94,7 +94,7 @@ rules:
   - {id: DR-07, owner: INC-4, rule: "Apply nguyên bản gốc: phần riêng cũ của campus (nếu có) thôi hiệu lực, lịch sử vẫn giữ.", source: {docx_section: "5.2.", contains: "thôi hiệu lực, lịch sử vẫn giữ"}}
   - {id: DR-08, owner: INC-5, rule: "Áp lại xong, hệ thống báo nhân viên và L1.", source: {docx_section: "5.2.", contains: "Áp lại xong, hệ thống báo nhân viên và L1"}}
   - {id: DR-09, owner: INC-5, rule: "Người được giao sau khi bản đang dùng đổi (nhân viên mới vào) nhận luôn bản mới; từ ngày khóa, version mới không đổi bản đang dùng, kể cả cho nhân viên mới vào.", source: {docx_section: "5.2.", contains: "nhân viên mới vào"}}
-  - {id: DR-10, owner: INC-5, rule: "KPI trọng số 0%: không giao xuống goal sheet; các KPI còn lại của KRA vẫn phải đủ 100%.", source: {docx_section: "6.4.", contains: "KPI 0%: không giao"}}
+  - {id: DR-10, owner: INC-3, rule: "KRA và KPI không được trọng số 0%: nhập 0% bị chặn khi lưu (vd C01 sửa VB-02 trong TPL-TCH về 0%, hoặc KRA Teaching Quality về 0%, thì báo lỗi), nên mọi KRA - KPI của template đều được giao.", note: "v26 (decision 0032 F1); trước v26: KRA / KPI 0% không giao.", source: {docx_section: "6.4.", contains: "Nhập 0% cho KRA hoặc KPI thì bị chặn"}}
   - {id: DR-11, owner: INC-7, rule: "Self rating Year-End đã Submit thì khóa; L1 không sửa được self rating.", source: {docx_section: "4.9.", contains: "L1 không sửa được self rating"}}
   - {id: DR-12, owner: INC-7, rule: "Hiện cả mức gợi ý và mức L1 chọn, để Corporate HR thấy chỗ L1 đổi.", source: {docx_section: "4.9.", contains: "Hiện cả mức gợi ý và mức L1 chọn"}}
   - {id: DR-13, owner: INC-8, rule: "Người bị tính 5B phần self có cờ 'Thiếu self-rating' trên Calibration Board.", source: {docx_section: "4.10.", contains: "trên board"}}

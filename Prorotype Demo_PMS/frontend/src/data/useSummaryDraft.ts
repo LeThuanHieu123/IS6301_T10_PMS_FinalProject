@@ -33,5 +33,13 @@ export function useSummaryDraft(b: MidYear | undefined, side: Side | null) {
     setErrors({})
     return data ?? null
   }
-  return { v, set: (k: keyof SummaryBoxes, text: string) => setV((old) => ({ ...old, [k]: text })), dirty, busy, errors, save }
+  /** Typing in a box takes its red reason away; `showErrors` puts the reasons of a refused Submit under the boxes
+   *  (keys 'summary.<box>' from the backend, decision 0031 B2). */
+  const set = (k: keyof SummaryBoxes, text: string) => {
+    setV((old) => ({ ...old, [k]: text }))
+    setErrors((old) => { if (!old[k]) return old; const rest = { ...old }; delete rest[k]; return rest })
+  }
+  const showErrors = (fields: Record<string, string>) =>
+    setErrors(Object.fromEntries(Object.entries(fields).filter(([f]) => f.startsWith('summary.')).map(([f, why]) => [f.slice(8), why])))
+  return { v, set, dirty, busy, errors, save, showErrors }
 }

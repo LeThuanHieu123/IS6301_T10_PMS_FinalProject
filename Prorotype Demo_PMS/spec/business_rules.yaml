@@ -11,11 +11,11 @@ BR-01:
 BR-02:
   source: {sheet: Business_Rules, key: BR-02}
   parts:
-    - {id: BR-02.1, owner: INC-3, rule: "Mỗi trọng số KRA / KPI trong template từ 0 tới 100%, không min - max, bắt buộc nhập khi thêm KRA - KPI vào template."}
+    - {id: BR-02.1, owner: INC-3, rule: "Mỗi trọng số KRA và KPI trong template lớn hơn 0 tới 100% (không KRA / KPI nào 0%, nhập 0% bị chặn khi lưu, cả template của Corporate HR và bản campus của Campus HR); bắt buộc nhập khi thêm KRA - KPI vào template.", note: "v26 (decision 0032 F1)."}
     - {id: BR-02.2, owner: INC-3, rule: "Template Draft hoặc Revoked lưu được khi tổng chưa đủ; Publish chỉ được khi tổng KRA = 100% và tổng KPI trong từng KRA = 100%."}
-    - {id: BR-02.3, owner: INC-4, rule: "Campus HR gửi duyệt bản campus mà 2 tầng chưa đúng 100% (KRA 0% thì không kiểm KPI bên trong) thì bị chặn: không tạo yêu cầu, không lưu nháp, báo tổng nào chưa đủ."}
-    - {id: BR-02.4, owner: INC-3, rule: "KRA trọng số 0% thì không kiểm tổng KPI bên trong."}
-    - {id: BR-02.5, owner: INC-5, rule: "KRA trọng số 0% không được giao vào goal sheet."}
+    - {id: BR-02.3, owner: INC-4, rule: "Campus HR gửi duyệt bản campus mà 2 tầng chưa đúng 100% thì bị chặn: không tạo yêu cầu, không lưu nháp, báo tổng nào chưa đủ."}
+    - {id: BR-02.4, owner: INC-3, rule: "Mọi KRA của template đều kiểm tổng KPI bên trong = 100% (không còn KRA 0% được miễn).", note: "v26 (decision 0032 F1); trước v26: KRA 0% thì không kiểm."}
+    - {id: BR-02.5, owner: INC-5, rule: "Mọi KRA - KPI của template đều được giao xuống goal sheet; goal sheet không có dòng trọng số 0%.", note: "v26 (decision 0032 F1); trước v26: KRA 0% không giao."}
 BR-03:
   source: {sheet: Business_Rules, key: BR-03}
   parts:
@@ -320,7 +320,8 @@ BR-46:
 BR-47:
   source: {sheet: Business_Rules, key: BR-47}
   parts:
-    - {id: BR-47.1, owner: INC-6, rule: "Tab Tổng kết, 5 ô: nhân viên điền khi tự đánh giá; L1 hoặc người làm thay điền khi đánh giá. Mỗi bên 5 ô: Thành tích nổi bật, Điểm mạnh, Khó khăn gặp phải, Cần cải thiện, Kế hoạch nửa cuối năm; chữ thường, mỗi ô 0 - 1.000 chữ, không bắt buộc; Submit không kiểm các ô này.", note: "CR-025 (decision 0027 B7). Year-End dùng lại tab này ở INC-7; ô thứ 5 khi đó tên là Kế hoạch năm tới."}
+    - {id: BR-47.1, owner: INC-6, rule: "Tab Tổng kết, 5 ô: nhân viên điền khi tự đánh giá; L1 hoặc người làm thay điền khi đánh giá. Mỗi bên 5 ô: Thành tích nổi bật, Điểm mạnh, Khó khăn gặp phải, Cần cải thiện, Kế hoạch nửa cuối năm; chữ thường, mỗi ô tối đa 1.000 chữ; cả 5 ô bắt buộc khi Submit Mid-Year (ô chỉ có dấu cách tính là trống): còn ô trống thì Submit bị chặn và báo tên từng ô; còn cả KPI chưa đánh giá thì báo chung một lần (vd Chưa Submit được: 2 KPI và 3 ô Tổng kết cần bổ sung); Lưu nháp vẫn được khi còn ô trống.", note: "CR-025 (decision 0027 B7); bắt buộc từ CR-028 (decision 0031 B2, E1; docx / xlsx bản 24)."}
+    - {id: BR-47.5, owner: INC-7, rule: "Year-End dùng lại tab Tổng kết, ô thứ 5 tên là Kế hoạch năm tới; Submit Year-End (tự đánh giá và L1 đánh giá) cũng bắt đủ 5 ô như BR-47.1.", note: "Decision 0031 E4: làm sau khi merge PR #3 (code Year-End)."}
     - {id: BR-47.2, owner: INC-6, rule: "File: phần Tổng kết của mỗi bên tải file theo BR-46.3: tối đa 5 file mỗi bên mỗi đợt, mỗi file tối đa 5 MB, cùng loại file; không bắt buộc."}
     - {id: BR-47.3, owner: INC-6, rule: "Lưu, khóa, ai thấy: lưu nháp được tới khi bên đó Submit; Submit hoặc qua ngày đóng Mid-Year thì khóa, bản nháp chưa Submit giữ nguyên. Phần của nhân viên: người khác thấy từ khi nhân viên Submit. Phần của L1: người đánh giá luôn thấy; nhân viên, Campus HR, Corporate HR thấy từ khi L1 Submit (BR-36.7, BR-46.4). Người làm thay lưu thì ghi làm thay cho L1 cũ (BR-45). Lưu có kiểm revision: người lưu sau được báo và phải tải lại.", note: "Kiểm revision = DR-05."}
-    - {id: BR-47.4, owner: INC-6, rule: "Bảng kết quả: tab Tổng kết có bảng Kết quả Mid-Year, mỗi dòng một KRA, gồm trọng số KRA và mức từng KPI của nhân viên và của L1 (ai thấy mức thì theo BR-36.7). Mid-Year không có điểm (BR-33.2); dưới bảng ghi Điểm tổng tính ở Year-End. Year-End (INC-7) thêm điểm vào bảng này."}
+    - {id: BR-47.4, owner: INC-6, rule: "Bảng kết quả: tab Tổng kết có bảng Kết quả Mid-Year, mỗi dòng một KRA, gồm trọng số KRA, mức KRA của nhân viên, của L1 và mức kết quả; dưới bảng là mức tổng Mid-Year (mức Tự đánh giá, mức L1, mức kết quả kèm nhãn của thang mức), tính như Year-End (BR-20.2, BR-21.1; tỷ lệ Self : L1 của policy chốt vào chu kỳ, POL-2026 30 : 70) nhưng chỉ để tham khảo, không vào điểm Year-End hay final rating (BR-33.2); chỉ hiện mức, không hiện điểm số lẻ. Ai thấy phần của bên nào theo BR-36.7; mức kết quả chỉ có khi người xem thấy được cả hai bên, thiếu một bên thì ghi 'Có kết quả khi cả hai bên đã Submit'. Ví dụ một KPI tự đánh giá 3A, L1 4B: 0,3 × 6 + 0,7 × 3 = 3,9 → 4A. Year-End (INC-7) dùng cùng cách hiện cho final rating.", note: "v25 (CR-029, decision 0032)."}

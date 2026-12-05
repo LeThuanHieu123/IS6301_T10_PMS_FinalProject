@@ -6,9 +6,9 @@
    "ĐỒ ÁN CUỐI KỲ PTTK HTTT NÂNG CAO: TÀI LIỆU ĐỊNH HƯỚNG NGHIỆP VỤ PMS",
    "Môn: Phân tích thiết kế hệ thống thông tin nâng cao (IS6301). Giảng viên: Cô Nhạn. Nhóm 3.",
    "Thành viên: Lê Thuận Hiếu (BA lead), Hưng Nguyễn (BA, QC), Hưng Tăng (BA), Huy (Developer lead).",
-   "Phiên bản 23, ngày 29/11/2026: comment Mid-Year trả lời được tối đa 3 tầng và kèm được file (BR-16); nhân viên chưa thấy phần của L1 ở Mid-Year thì ô ghi \"L1 chưa đánh giá\" (BR-36); mục 4.7, 4.8, 5.1, 7.1; mục 8, dòng 18 và 74. Tập đoàn giả lập: VietGrowth Group. Quy trình dùng file PMS_Đồ án cuối kỳ_Final_Ver.bpmn (bản rút gọn, không có group KPI và L2 Manager). Tài liệu chỉ giữ những gì nhóm đã chốt; các phương án không chọn đã được bỏ."
+   "Phiên bản 26, ngày 05/12/2026: trọng số KRA và trọng số KPI đều phải lớn hơn 0%, không có KRA / KPI 0% (BR-02); mục 4.3, 6.4. Tập đoàn giả lập: VietGrowth Group. Quy trình dùng file PMS_Đồ án cuối kỳ_Final_Ver.bpmn (bản rút gọn, không có group KPI và L2 Manager). Tài liệu chỉ giữ những gì nhóm đã chốt; các phương án không chọn đã được bỏ."
   ],
-  "hash": "671190c68ecd44df"
+  "hash": "fae8508c1904379a"
  },
  {
   "heading": "1. Bối cảnh và phạm vi",
@@ -256,7 +256,7 @@
    "Chuẩn bị bộ \"luật chơi\" chung cho cả tập đoàn: đánh giá KPI nào, nặng nhẹ ra sao, đánh giá theo tiêu chí gì.",
    "Diễn giải các bước",
    "Create KPI parameter library (KRA - KPI): Corporate HR tạo KRA và KPI với đủ thuộc tính: đơn vị, cách đo (Percentage hoặc Number), chiều tốt (Higher: càng cao càng tốt; Lower: càng thấp càng tốt, chỉ KPI Percentage), cộng dồn trong năm (Y / N, chỉ KPI Percentage: achievement cộng dồn qua các tháng, ví dụ số giờ đào tạo), target, nguồn achievement (Auto Rating). KPI mới ở status Draft, chuyển Active khi dùng được. KRA - KPI trong library không có trọng số.",
-   "Create Designation Based Template Library: thêm KRA - KPI Active từ library (hoặc tạo KPI mới ngay trong template, KPI đó cũng được lưu vào library), bắt buộc nhập trọng số KRA và trọng số KPI trong KRA (0 - 100%). Target và Auto Rating lấy từ library, không sửa ở template. Được lưu khi tổng chưa đủ 100%. Khi lưu, hệ thống tự sinh rubric chung của template (thang 10 mức) và default rubric 10 mức cho từng KPI lấy từ rubric chung (KRA không có rubric).",
+   "Create Designation Based Template Library: thêm KRA - KPI Active từ library (hoặc tạo KPI mới ngay trong template, KPI đó cũng được lưu vào library), bắt buộc nhập trọng số KRA và trọng số KPI trong KRA (lớn hơn 0 tới 100%, không được 0%). Target và Auto Rating lấy từ library, không sửa ở template. Được lưu khi tổng chưa đủ 100%. Khi lưu, hệ thống tự sinh rubric chung của template (thang 10 mức) và default rubric 10 mức cho từng KPI lấy từ rubric chung (KRA không có rubric).",
    "Check Template Rubric: với từng KPI, giữ default rubric hay sửa.",
    "View Default Global Rubric (nhánh giữ mặc định) hoặc Customize Rubric Score Range or Description rồi View Customized Rubric: sửa achievement range và / hoặc description, bật / tắt từng mức; sửa rubric chung của template (mọi KPI còn Default đổi theo) hoặc sửa riêng từng KPI (mục 6.3).",
    "Publish Library for Campus Level: hệ thống kiểm tra đủ điều kiện (2 tầng trọng số đúng 100%, rubric đúng quy tắc range, mọi KPI đang Active) rồi mới cho publish; mọi campus trong Cơ sở áp dụng nhận status New; chuyển sang SP2.",
@@ -273,7 +273,7 @@
    "Một màn hình sửa rubric chung cho range và description; Reset To Default chọn được phần cần reset (BR-07).",
    "Danh sách chọn KPI chỉ hiện KPI Active (BR-01). Rubric sinh theo template (rubric chung và rubric từng KPI), không sinh lúc tạo KRA / KPI (BR-04)."
   ],
-  "hash": "63a3fee35bf3f075"
+  "hash": "f1e7be732297862f"
  },
  {
   "heading": "4.4. SP2. Mở chu kỳ và cấu hình cấp đơn vị cho template (Campus HR và Corporate HR)",
@@ -356,7 +356,7 @@
    "Diễn giải các bước",
    "Conduct Self-rating (Mid-Year) → Submit Self-Rating → Notify to Manager. Nhân viên nhập Achievement (Emp.), hệ thống gợi ý mức, nhân viên chọn mức; KPI cộng dồn trong năm (ví dụ COM-03 số giờ đào tạo) so với mốc giữa năm = 50% target, màn hình ghi \"Tiến độ giữa năm\" kèm số so với cả năm và nhãn \"Đạt mốc giữa năm\" hoặc \"Chưa đạt mốc giữa năm\" (BR-17); tải được tài liệu lên từng KPI (không bắt buộc). Cách làm giống Year-End (SP7), chỉ để tham khảo.",
    "Màn hình tự đánh giá Mid-Year (menu 6): bảng KRA, mở một KRA ra bảng KPI; bấm một KPI (hoặc bấm đúp dòng) thì mở drawer bên phải để nhập Achievement (Emp.), chọn mức, ghi nhận xét, tải tài liệu; nút Trước / Sau đi sang KPI khác mà không đóng drawer; thanh bước Tự đánh giá → L1 đánh giá → Hoàn tất và thanh tiến độ \"Đã đánh giá x / y KPI\" (BR-17, BR-18, BR-46).",
-   "Tab Tổng kết: nhân viên điền 5 ô chữ thường (Thành tích nổi bật, Điểm mạnh, Khó khăn gặp phải, Cần cải thiện, Kế hoạch nửa cuối năm), kèm file; không bắt buộc, Submit không kiểm các ô này (BR-47).",
+   "Tab Tổng kết: nhân viên điền 5 ô chữ thường (Thành tích nổi bật, Điểm mạnh, Khó khăn gặp phải, Cần cải thiện, Kế hoạch nửa cuối năm), kèm file; cả 5 ô bắt buộc khi Submit (ô chỉ có dấu cách tính là trống; Lưu nháp vẫn được khi còn ô trống); còn ô trống thì Submit bị chặn và báo tên từng ô; file không bắt buộc (BR-47).",
    "View Employee's Self Rating: L1 xem bản tự đánh giá.",
    "Comment on each Employee's Self Rating KRA / KPI → Notify to Employee: L1 comment chung cho cả goal sheet hoặc trên từng KPI.",
    "Review Manager's Feedback / Respond → Respond Manager's Feedback → Notify to Manager: nhân viên trả lời bằng comment.",
@@ -379,7 +379,7 @@
    "Hạn tự đánh giá 20/06 là hạn để hệ thống nhắc; nhân viên vẫn Submit trễ được tới hết 31/07, sau đó hệ thống tự đóng Mid-Year (BR-43).",
    "Cả hai task \"Notify to Manager\" của SP5 (sau khi nộp tự đánh giá và sau khi nhân viên trả lời) đều là system task."
   ],
-  "hash": "51d247cf06fb7b46"
+  "hash": "b6c54cb49c736b1a"
  },
  {
   "heading": "4.8. SP6. Mid-Year: L1 đánh giá và trao đổi phản hồi (L1 và Employee)",
@@ -390,7 +390,7 @@
    "L1 đánh giá giữa năm để nhân viên biết mình đang ở đâu, còn nửa năm để cải thiện.",
    "Diễn giải các bước",
    "Rate Employee Goal (Mid-Year) → Submit Manager Rating → Notify to Employee. L1 đánh giá khi nhân viên đã Submit tự đánh giá Mid-Year; L1 có ô Achievement (Manager) và tải được tài liệu như ở Year-End; KPI cộng dồn trong năm so với mốc giữa năm như ở SP5. L1 đánh giá ở drawer của từng KPI (Trước / Sau) và điền tab Tổng kết (5 ô, kèm file) về nhân viên (BR-47).",
-   "View Manager Rating: nhân viên xem mức L1 và phần Tổng kết của L1 từ khi L1 Submit; bảng Kết quả Mid-Year ở tab Tổng kết có mức từng KPI của hai bên, không có điểm vì Mid-Year không tính điểm (BR-33, BR-47).",
+   "View Manager Rating: nhân viên xem mức L1 và phần Tổng kết của L1 từ khi L1 Submit; bảng Kết quả Mid-Year ở tab Tổng kết có mức KRA và mức tổng Mid-Year của hai bên, tính như Year-End nhưng chỉ để tham khảo, không vào final rating (BR-33, BR-47).",
    "Comment on each Manager's Rating KRA / KPI → Notify Respond to Manager: nhân viên comment chung hoặc trên từng KPI.",
    "Review Employee's Feedback / Respond → Respond Employee's Feedback → Notify to Employee: L1 trả lời bằng comment (nút Trả lời, tối đa 3 tầng, kèm file được). Campus HR / Corporate HR comment, trả lời, kèm file và thả cảm xúc được như ở SP5.",
    "Rẽ nhánh và lặp",
@@ -405,7 +405,7 @@
    "Hạn L1 đánh giá Mid-Year 15/07 là hạn để hệ thống nhắc; L1 đánh giá trễ được tới hết 31/07.",
    "Phần Tổng kết của L1: người đánh giá luôn thấy; nhân viên, Campus HR, Corporate HR thấy từ khi L1 Submit (BR-36, BR-47)."
   ],
-  "hash": "a7fdd5b1355a8c7a"
+  "hash": "952ebcc6ae7d8a69"
  },
  {
   "heading": "4.9. SP7. Year-End: tự đánh giá và L1 đánh giá (Employee và L1)",
@@ -592,7 +592,7 @@
    "Trong lúc Revoked: campus không sửa, không gửi duyệt, không Apply được cho nhân viên mới (chức danh đó vào bộ lọc \"chưa có template\" ở menu 3). Goal sheet đã giao giữ nguyên.",
    "Mọi campus áp dụng thành Revoked, kể cả campus đang chờ duyệt: yêu cầu đang chờ bị rút tự động (yêu cầu thành Withdrawn), lý do hệ thống tự điền \"Corporate HR đã revoke template\"; hệ thống báo Campus HR.",
    "Publish lại: hệ thống kiểm tra đủ điều kiện rồi mới cho publish:",
-   "2 tầng trọng số đúng 100% (KRA 0% thì không kiểm tra KPI bên trong).",
+   "2 tầng trọng số đúng 100%, không KRA / KPI nào 0%.",
    "Mọi KPI trong template đang Active.",
    "Rubric của mọi KPI đúng quy tắc range (BR-08, BR-09).",
    "Cơ sở áp dụng có ít nhất một campus.",
@@ -660,7 +660,7 @@
    "Khớp với BPMN, không phải sửa luồng chính: View Published Designation Based Template Library → Configure Template Library or its Rubric → Send for Approval (Waiting Approval) → Approve Change Request (Approved, rồi Campus HR bấm Apply Template Library to Employee) hoặc Reject Change Request (Rejected, quay lại xem library). Revoke, Withdrawn, version mới và cửa sổ điều chỉnh là luồng ngoại lệ, xử lý bằng business rule (BR-38 đến BR-42).",
    "Màn hình chi tiết (danh sách, các tab Information, KRA & KPI, Rubric, Campus, History, cách hiện icon thay đổi) sẽ dựng trong prototype để BA lead góp ý tiếp."
   ],
-  "hash": "fe113487febb1aba"
+  "hash": "34d3fec40a32e48c"
  },
  {
   "heading": "6. Rubric, cách tính điểm và chuẩn hóa",
@@ -747,18 +747,18 @@
    "Trọng số có 2 tầng, đều nhập trong template:",
    "Tầng 1, trọng số KRA: mỗi KRA trong template có trọng số riêng. Tổng trọng số các KRA của template = 100%.",
    "Tầng 2, trọng số KPI trong KRA: mỗi KPI nằm trong một KRA có trọng số riêng. Tổng trọng số các KPI của từng KRA = 100%.",
-   "Khi thêm KRA - KPI từ library vào template, hoặc tạo KPI mới ngay trong template, HR bắt buộc nhập trọng số (được nhập 0%).",
+   "Khi thêm KRA - KPI từ library vào template, hoặc tạo KPI mới ngay trong template, HR bắt buộc nhập trọng số, lớn hơn 0 tới 100% (không được nhập 0%).",
    "Trọng số hiệu lực của KPI = trọng số KRA × trọng số KPI trong KRA. Hệ thống tự tính, chỉ để xem, không nhập.",
    "Vì nhân 2 tầng nên phần của một KPI trên cả template khá nhỏ. Ví dụ VB-02 trong TPL-TCH: 10% × 20% = 2%.",
    "Tổng trọng số hiệu lực của mọi KPI trong template luôn = 100% nếu cả 2 tầng đúng 100%.",
-   "Validation (BR-02): mỗi trọng số từ 0 đến 100%, không min - max.",
+   "Validation (BR-02): mỗi trọng số KRA và KPI lớn hơn 0 đến 100%, không KRA / KPI nào 0%.",
    "Corporate HR soạn template Draft (hoặc sửa template đang Revoked) thì cho lưu dù tổng chưa đủ 100% ở tầng nào. Màn hình hiện tổng KRA của template và tổng KPI của từng KRA, tô đỏ chỗ chưa đủ.",
    "Muốn Publish (Corporate HR) hoặc gửi duyệt bản campus (Campus HR) thì cả 2 tầng phải đúng 100%. Ví dụ TPL-DRAFT tổng KRA 80% chưa publish được; C04 gửi TPL-AST với tổng KPI trong KRA-03 = 110% thì bị chặn, không tạo yêu cầu.",
-   "KRA có trọng số 0%: không giao xuống goal sheet và không kiểm tra tổng KPI bên trong. KPI 0%: không giao, các KPI còn lại của KRA vẫn phải đủ 100%.",
+   "Nhập 0% cho KRA hoặc KPI thì bị chặn ngay khi lưu, nên mọi KRA - KPI của template đều được giao xuống goal sheet và mọi KRA đều kiểm tổng KPI bên trong. Ví dụ Campus HR C01 sửa VB-02 trong TPL-TCH (đang 20%) về 0%, hoặc Corporate HR đặt KRA Teaching Quality về 0%, thì hệ thống báo lỗi, không lưu.",
    "Campus HR đề xuất bỏ / thêm KRA - KPI và chỉnh trọng số KRA, KPI qua bản campus, Corporate HR duyệt (SP2, mục 5.2). Mọi con số trong file Excel là dữ liệu giả định để demo.",
    "Bảng trên: template TPL-TCH (Teacher). Đủ 7 template Published và TPL-DRAFT ở sheet Template_Library (trọng số KRA) và Template_KPI (trọng số KPI) của file Excel."
   ],
-  "hash": "c9b72c572e5fa6ce"
+  "hash": "687b327853164556"
  },
  {
   "heading": "6.5. Các bước tính điểm",

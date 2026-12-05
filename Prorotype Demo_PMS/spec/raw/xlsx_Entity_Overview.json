@@ -442,13 +442,13 @@
    "E28",
    "Review Summary (Tổng kết)",
    "Transaction",
-   "Phần Tổng kết của một bên ở một đợt: 5 ô chữ thường (Thành tích nổi bật, Điểm mạnh, Khó khăn gặp phải, Cần cải thiện, Kế hoạch nửa cuối năm; Year-End: Kế hoạch năm tới), không bắt buộc; kèm file (KPI Attachment không gắn KPI). Mid-Year không có điểm",
+   "Phần Tổng kết của một bên ở một đợt: 5 ô chữ thường (Thành tích nổi bật, Điểm mạnh, Khó khăn gặp phải, Cần cải thiện, Kế hoạch nửa cuối năm; Year-End: Kế hoạch năm tới), cả 5 ô bắt buộc khi Submit; kèm file (KPI Attachment không gắn KPI). Mức tổng Mid-Year chỉ để tham khảo, không vào final rating",
    "Employee (bên nhân viên); L1 hoặc người làm thay (bên L1)",
    "SP5, SP6, SP7",
    "-",
    "Thuộc Goal Sheet; mỗi goal sheet có tối đa 4 bản ghi (đợt MY / YE, bên Employee / L1) (BR-47)"
   ],
-  "hash": "ad91c0f68d90be21"
+  "hash": "54a2b881620b7504"
  },
  {
   "row": 33,

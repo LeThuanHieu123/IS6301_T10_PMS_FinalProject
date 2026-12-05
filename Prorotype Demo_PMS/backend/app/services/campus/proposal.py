@@ -1,6 +1,6 @@
 """The proposal of a campus (drawer "Đề xuất thay đổi", BR-10.1, BR-10.2) built into a full content on the last bản gốc
-version, and checked like the bản gốc: two tiers at 100% (BR-02.3, a KRA at 0% is not checked inside), rubric range rule
-(BR-08.2). Nothing is saved here (BR-41.2: no draft).
+version, and checked like the bản gốc: every KRA and KPI more than 0% (BR-02.1, DR-10 of docs v26), two tiers at 100%
+(BR-02.3; every KRA checked inside, BR-02.4), rubric range rule (BR-08.2). Nothing is saved here (BR-41.2: no draft).
 
 Form: {kras: [{kra_code, kra_weight, kpis: [{kpi_code, weight_in_kra}]}], rubrics: {kpi_code: [10 levels]}}.
 A KPI absent from `rubrics` keeps the rubric of the bản gốc (Reset To Default of the campus, BR-07.2, brief INC-04);
@@ -83,7 +83,7 @@ def build(db: Session, ct: CampusTemplate, form: dict) -> dict:
         entry = _kra_entry(db, k['kra_code'], base, errors)
         if entry is None or k['kra_code'] in {x['kra_code'] for x in out['kras']}:
             continue
-        if (e := weights.weight_error(k.get('kra_weight'))):
+        if (e := weights.weight_error(k.get('kra_weight'), 'KRA')):           # DR-10: never 0%
             errors[f'kra.{k["kra_code"]}.kra_weight'] = e
         entry = {**entry, 'kra_weight': _s(k.get('kra_weight')), 'kpis': []}
         for p in k.get('kpis') or []:
@@ -95,7 +95,7 @@ def build(db: Session, ct: CampusTemplate, form: dict) -> dict:
             line = _kpi_entry(db, k['kra_code'], code, base, cur, errors)
             if line is None:
                 continue
-            if (e := weights.weight_error(p.get('weight_in_kra'))):
+            if (e := weights.weight_error(p.get('weight_in_kra'), 'KPI')):        # DR-10: never 0%
                 errors[f'kpi.{code}.weight_in_kra'] = e
             entry['kpis'].append({**line, 'weight_in_kra': _s(p.get('weight_in_kra'))})
         out['kras'].append(entry)
@@ -108,7 +108,7 @@ def build(db: Session, ct: CampusTemplate, form: dict) -> dict:
     if errors:
         raise RuleError(_first_rule(errors), 'Chưa gửi được: ' + '; '.join(dict.fromkeys(errors.values())), errors)
     items.refresh(out)
-    problems = weights.weight_problems(out)                              # BR-02.3: what is short, KRA 0% not checked inside
+    problems = weights.weight_problems(out)                              # BR-02.3: what is short (every KRA, BR-02.4)
     if problems:
         raise RuleError('BR-02.3', 'Chưa gửi được: ' + '; '.join(problems), {'kras': '; '.join(problems)})
     return out

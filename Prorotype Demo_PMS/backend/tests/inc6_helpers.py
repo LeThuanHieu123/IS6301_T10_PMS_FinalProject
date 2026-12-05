@@ -78,8 +78,43 @@ def put_side(client, h, gs_id: str, side: str, rows: list[dict], revision: int, 
     return client.post(url, json=body, headers=h) if submit else client.put(url, json=body, headers=h)
 
 
+BOXES = {'achievements': 'Thành tích mẫu', 'strengths': 'Điểm mạnh mẫu', 'challenges': 'Khó khăn mẫu',
+         'improvements': 'Cần cải thiện mẫu', 'action_plan': 'Kế hoạch mẫu'}
+
+
+def fill_summary(client, h, gs_id: str, side: str, boxes: dict | None = None) -> dict:
+    """CR-028, decision 0031 B2: the five Tổng kết boxes of one side are required for its Submit. Boxes already written
+    keep their text; the empty ones get the sample text (or `boxes`). Returns the block after."""
+    b = block(client, h, gs_id)
+    had = b['summary']['self' if side == 'Employee' else 'l1'] or {}
+    text = {k: had.get(k) or v for k, v in {**BOXES, **(boxes or {})}.items()}
+    path = 'self' if side == 'Employee' else 'l1'
+    r = client.put(f'/api/goal-sheets/{gs_id}/mid-year/{path}/summary', json={'revision': b['revision'], **text}, headers=h)
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def assert_no_empty_box_after_submit(db) -> None:
+    """CR-028, decision 0031 B2: in the sample data every side that submitted its Mid-Year has its five Tổng kết boxes."""
+    from sqlalchemy import select
+
+    from app.data.feedback_tables import ReviewSummary
+    from app.data.goal_tables import GoalSheet
+    rows = {(r.goal_sheet_id, r.side): r for r in db.scalars(select(ReviewSummary).where(ReviewSummary.phase == 'MY'))}
+    sides = 0
+    for gs in db.scalars(select(GoalSheet)):
+        for side, done in (('Employee', gs.my_self_submitted_at), ('L1', gs.my_l1_submitted_at)):
+            if done:
+                sides += 1
+                r = rows.get((gs.goal_sheet_id, side))
+                empty = [k for k in BOXES if not (r and (getattr(r, k) or '').strip())]
+                assert not empty, f'{gs.goal_sheet_id} {side}: {empty}'
+    assert sides > 0
+
+
 def rate(client, h, gs_id: str, side: str, typed: dict | None = None, picks: dict | None = None) -> dict:
-    """Fill every KPI of one side with the suggestion and Submit; returns the block after."""
+    """Fill every KPI of one side with the suggestion, fill the five Tổng kết boxes and Submit; returns the block after."""
+    fill_summary(client, h, gs_id, side)
     b = block(client, h, gs_id)
     r = put_side(client, h, gs_id, side, rows_from(client, h, b, side, typed, picks), b['revision'], submit=True)
     assert r.status_code == 200, r.text

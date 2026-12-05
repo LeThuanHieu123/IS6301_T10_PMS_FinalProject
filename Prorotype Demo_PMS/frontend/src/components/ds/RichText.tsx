@@ -1,4 +1,4 @@
-import { type ReactNode, createElement } from 'react'
+import { type ReactNode, createElement, useMemo } from 'react'
 import { RICH_PROSE } from '@/lib/field'
 import { plainText } from '@/lib/richText'
 
@@ -21,10 +21,11 @@ function toReact(node: Node, key: number): ReactNode {
  *  cell or card: the letters only, cut after that many lines. Nothing written = "—", like every empty value (decision
  *  0018 B6: no cue text such as "Chưa có mô tả"). */
 export default function RichText({ value, lines, className = '' }: { value: string | null | undefined; lines?: 2 | 3; className?: string }) {
-  const text = plainText(value)
+  const text = useMemo(() => plainText(value), [value])
+  // parsed once per text, not on every render of the page around it (CR-028 mục 6: a key typed in a drawer re-rendered it)
+  const nodes = useMemo(() => (value && value.includes('<') ? [...new DOMParser().parseFromString(value, 'text/html').body.childNodes].map(toReact) : null), [value])
   if (!text) return <span className="text-muted-foreground">—</span>
   if (lines) return <p className={`${lines === 2 ? 'line-clamp-2' : 'line-clamp-3'} ${className}`} title={text}>{text}</p>
-  if (!value!.includes('<')) return <p className={`whitespace-pre-line ${className}`}>{value}</p>
-  const body = new DOMParser().parseFromString(value!, 'text/html').body
-  return <div className={`${RICH_PROSE} ${className}`}>{[...body.childNodes].map(toReact)}</div>
+  if (!nodes) return <p className={`whitespace-pre-line ${className}`}>{value}</p>
+  return <div className={`${RICH_PROSE} ${className}`}>{nodes}</div>
 }

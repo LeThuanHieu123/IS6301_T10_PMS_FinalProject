@@ -24,7 +24,7 @@ type Row = KraLine & { shown: KpiLine[] }
 /** Tab "KRA & KPI" of a template (CR-015 mục 6, like the sample UI and like 2.1): two number cards (Số KRA; Số KPI and
  *  the KRA total, red while it is not 100%, DR-03), a search, the KRA table (code, name, number of KPI, KRA weight as a
  *  pill); opening a KRA shows its KPI as cards with "Xem" rubric, and the KPI total of that KRA (red when not 100%,
- *  except a KRA at 0%, BR-02.4). "Thêm KRA & KPI" (Corporate HR, Draft / Revoked: same right as Sửa) opens the big
+ *  every KRA, BR-02.4 of docs v26). "Thêm KRA & KPI" (Corporate HR, Draft / Revoked: same right as Sửa) opens the big
  *  popup that adds KPI of the library straight away (CR-015 mục 7). */
 export default function TemplateLines({ t }: { t: Template }) {
   const navigate = useNavigate()
@@ -65,10 +65,10 @@ export default function TemplateLines({ t }: { t: Template }) {
     { key: 'weight', header: 'Trọng số KRA', width: '8.5rem', align: 'center', cell: (r) => <WeightPill value={r.kra_weight} /> },
   ]
   const kpiTotal = (r: Row) => {
-    const bad = r.kra_weight > 0 && r.kpi_total !== 100
+    const bad = r.kpi_total !== 100
     return (
       <p className={`mb-3 text-sm ${bad ? 'font-semibold text-destructive' : 'text-muted-foreground'}`}>
-        {r.kra_weight === 0 ? 'KRA 0%: không kiểm tổng KPI, không giao xuống goal sheet (BR-02.4)' : `Tổng trọng số KPI trong KRA: ${pct(r.kpi_total)}${bad ? ' (cần 100%)' : ''}`}
+        {`Tổng trọng số KPI trong KRA: ${pct(r.kpi_total)}${bad ? ' (cần 100%)' : ''}`}
       </p>
     )
   }

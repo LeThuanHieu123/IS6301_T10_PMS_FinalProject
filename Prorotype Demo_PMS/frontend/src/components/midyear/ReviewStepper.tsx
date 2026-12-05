@@ -1,8 +1,10 @@
-import { Check } from 'lucide-react'
+import { Check, Minus } from 'lucide-react'
 import type { MidYear } from '@/data/midyear'
 import { fmt } from '@/lib/format'
 import { fmtAt } from '@/lib/stamps'
+import { TONE_CLASS } from '@/lib/status'
 
+type State = 'done' | 'current' | 'upcoming' | 'missed'
 type Step = { key: string; title: string; done: boolean; note: string }
 
 function steps(b: MidYear): Step[] {
@@ -16,30 +18,76 @@ function steps(b: MidYear): Step[] {
   ]
 }
 
-/** The steps of Mid-Year as a bar: "Tự đánh giá → L1 đánh giá → Hoàn tất" (decision 0027 B2, C4). A finished step has a ✓ and
- *  its date; the step waiting now is ringed and shows its reminder date (hạn để nhắc, not a lock); the last shows the closing
- *  day. Colour is never the only sign: every step has its word and its mark. */
+/** Where each step stands, read only from the Submit dates and the status the backend sent: the first step not done waits
+ *  now; once Mid-Year is closed nothing waits, and a step closed without its Submit is "missed" (TS-31.1). */
+function states(list: Step[], closed: boolean): State[] {
+  const current = closed ? -1 : list.findIndex((s) => !s.done)
+  return list.map((s, i) => (s.done ? 'done' : i === current ? 'current' : closed ? 'missed' : 'upcoming'))
+}
+
+const WORD: Record<State, string> = { done: 'Xong', current: 'Đang chờ', upcoming: 'Chưa tới', missed: 'Chưa Submit' }
+// The mark of a step: green ✓ = done (status colour "xong"); Rose with a halo = the step waiting now (Rose = what is selected);
+// a hollow number = not reached; a dashed grey "–" = closed without its Submit. Each also has its word (colour never alone).
+const NODE: Record<State, string> = {
+  done: 'bg-green-600 text-white',
+  current: 'bg-primary text-primary-foreground ring-4 ring-primary/15',
+  upcoming: 'border-2 border-input bg-card text-muted-foreground',
+  missed: 'border-2 border-dashed border-input bg-muted text-muted-foreground',
+}
+// Only the step waiting now and a missed step carry a chip: the eye goes to where the review stands.
+const CHIP: Partial<Record<State, string>> = { current: 'bg-primary/10 text-primary', missed: TONE_CLASS.neutral }
+
+function Node({ state, n }: { state: State; n: number }) {
+  return (
+    <span data-testid="step-node" aria-hidden className={`grid size-9 shrink-0 place-items-center rounded-full text-sm font-semibold tabular-nums transition-colors duration-300 motion-reduce:transition-none ${NODE[state]}`}>
+      {state === 'done' ? <Check className="size-5" strokeWidth={3} /> : state === 'missed' ? <Minus className="size-4" strokeWidth={3} /> : n}
+    </span>
+  )
+}
+
+/** The line to the next step: filled green once this step is done. The fill grows with `transform` when a Submit lands
+ *  (an answer to the user's action, CR-028 mục 6: no layout work per frame); no movement under "giảm chuyển động". */
+function Line({ filled }: { filled: boolean }) {
+  return (
+    <span data-testid="step-line" data-filled={filled} aria-hidden className="relative mx-3 h-1 min-w-6 flex-1 overflow-hidden rounded-full bg-border">
+      <span className="absolute inset-0 origin-left rounded-full bg-green-600 transition-transform duration-500 ease-out motion-reduce:transition-none"
+        style={{ transform: `scaleX(${filled ? 1 : 0})` }} />
+    </span>
+  )
+}
+
+/** The steps of Mid-Year, "Tự đánh giá → L1 đánh giá → Hoàn tất" (decision 0027 B2; decision 0031 E6): the first frame of the
+ *  Mid-Year block, full width, so it is seen first and says at a glance where the review stands. Each step: a 36 px mark,
+ *  then its name, a chip on the step waiting now ("Đang chờ") or a step closed without Submit, and its date (Submit day,
+ *  reminder day or closing day). The lines between the marks fill as the steps are done. */
 export default function ReviewStepper({ b }: { b: MidYear }) {
   const list = steps(b)
-  const current = list.findIndex((s) => !s.done)
+  const state = states(list, b.status === 'MY Completed')
   return (
-    <ol aria-label="Các bước Mid-Year" className="flex flex-wrap items-start gap-x-2 gap-y-3">
-      {list.map((s, i) => {
-        const now = i === current
-        return (
-          <li key={s.key} aria-current={now ? 'step' : undefined} className="flex items-start gap-2">
-            <span aria-hidden className={`mt-0.5 grid size-6 shrink-0 place-items-center rounded-full text-xs font-semibold ${
-              s.done ? 'bg-green-600 text-white' : now ? 'border-2 border-primary text-primary' : 'border-2 border-border text-muted-foreground'}`}>
-              {s.done ? <Check className="size-3.5" strokeWidth={3} /> : i + 1}
-            </span>
-            <div className="leading-tight">
-              <div className={`text-sm font-semibold ${s.done || now ? 'text-foreground' : 'text-muted-foreground'}`}>{s.title}<span className="sr-only">{s.done ? ' (xong)' : now ? ' (đang chờ)' : ''}</span></div>
-              <div className="mt-0.5 text-xs text-muted-foreground tabular-nums">{s.note}</div>
-            </div>
-            {i < list.length - 1 && <span aria-hidden className={`mt-3 hidden h-0.5 w-10 sm:block ${s.done ? 'bg-green-600' : 'bg-border'}`} />}
-          </li>
-        )
-      })}
-    </ol>
+    <section aria-label="Tiến trình Mid-Year" className="rounded-xl border bg-card px-6 py-5">
+      <ol aria-label="Các bước Mid-Year" className="grid grid-cols-[1fr_1fr_auto]">
+        {list.map((s, i) => {
+          const st = state[i]
+          const last = i === list.length - 1
+          return (
+            <li key={s.key} data-state={st} aria-current={st === 'current' ? 'step' : undefined} className="min-w-0">
+              <div className="flex items-center">
+                <Node state={st} n={i + 1} />
+                {!last && <Line filled={st === 'done'} />}
+              </div>
+              <div className={`mt-3 space-y-1 ${last ? '' : 'pr-4'}`}>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span className={`text-value font-semibold ${st === 'upcoming' || st === 'missed' ? 'text-muted-foreground' : 'text-foreground'}`}>{s.title}</span>
+                  {CHIP[st]
+                    ? <span className={`inline-flex h-6 items-center rounded-full px-2.5 text-xs font-semibold whitespace-nowrap ${CHIP[st]}`}>{WORD[st]}</span>
+                    : <span className="sr-only">: {WORD[st]}</span>}
+                </div>
+                <p className={`text-sm tabular-nums ${st === 'current' ? 'font-medium text-foreground' : 'text-muted-foreground'}`}>{s.note}</p>
+              </div>
+            </li>
+          )
+        })}
+      </ol>
+    </section>
   )
 }

@@ -4,7 +4,7 @@ normalization columns stay empty until INC-6 .. INC-8); extra columns are listed
 import datetime as dt
 from decimal import Decimal
 
-from sqlalchemy import Date, DateTime, ForeignKey, Integer, Numeric, String, Text, UniqueConstraint
+from sqlalchemy import CheckConstraint, Date, DateTime, ForeignKey, Integer, Numeric, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.data.db import Base
@@ -60,8 +60,10 @@ class GoalSheet(Stamped, Base):
 class GoalLine(Base):
     """One KPI of a goal sheet, a copy of the bản đang dùng at assignment: weights, target, KPI attributes and the
     10-level rubric [{level_code, enabled, range_from, range_to, description}] (BR-39.1; never read back from the library).
-    rubric_viewed_at = when the employee himself opened the rubric (BR-15.1)."""
+    rubric_viewed_at = when the employee himself opened the rubric (BR-15.1). A line with KRA or KPI weight 0% is never
+    given (BR-02.5, DR-10): the database refuses it, whatever the path (decision 0032 F1)."""
     __tablename__ = 'goal_line'
+    __table_args__ = (CheckConstraint('kra_weight > 0 AND weight_in_kra > 0', name='ck_goal_line_weight_above_zero'),)
     goal_sheet_id: Mapped[str] = mapped_column(String(20), ForeignKey('goal_sheet.goal_sheet_id', ondelete='CASCADE'), primary_key=True)
     kpi_code: Mapped[str] = mapped_column(String(10), ForeignKey('kpi.kpi_code'), primary_key=True)
     kra_code: Mapped[str] = mapped_column(String(10), ForeignKey('kra.kra_code'), nullable=False)

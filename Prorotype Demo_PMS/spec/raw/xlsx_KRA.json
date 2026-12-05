@@ -21,9 +21,10 @@
   "cells": [
    "KRA code",
    "KRA",
-   "Thường dùng cho"
+   "Thường dùng cho",
+   "Mô tả"
   ],
-  "hash": "e6db752eb48460bf"
+  "hash": "0c73a960e0822711"
  },
  {
   "row": 5,
@@ -31,9 +32,10 @@
   "cells": [
    "KRA-01",
    "Teaching Quality",
-   "Academic"
+   "Academic",
+   "Chất lượng giảng dạy trên lớp: dự giờ, giáo án và bài kiểm tra đúng chuẩn, sáng kiến học thuật."
   ],
-  "hash": "2b48b698240cb09f"
+  "hash": "b4ca3738e57b6bcc"
  },
  {
   "row": 6,
@@ -41,9 +43,10 @@
   "cells": [
    "KRA-02",
    "Student Outcomes",
-   "Academic"
+   "Academic",
+   "Kết quả học tập của học sinh: mức tăng điểm trung bình môn và tỷ lệ học sinh đạt loại Giỏi."
   ],
-  "hash": "0fd37462fc405056"
+  "hash": "91aca69e72cbf4fe"
  },
  {
   "row": 7,
@@ -51,9 +54,10 @@
   "cells": [
    "KRA-03",
    "Parent & Student Engagement",
-   "Chung"
+   "Chung",
+   "Mức hài lòng và gắn kết của phụ huynh, học sinh: khảo sát hài lòng, xử lý khiếu nại, sự kiện cộng đồng."
   ],
-  "hash": "e06141abc6ec25ef"
+  "hash": "24f2e9fb56b48d6d"
  },
  {
   "row": 8,
@@ -61,9 +65,10 @@
   "cells": [
    "KRA-04",
    "Professional Development",
-   "Chung"
+   "Chung",
+   "Phát triển chuyên môn của bản thân: số giờ đào tạo chuyên môn hoàn thành trong năm."
   ],
-  "hash": "769d5bdb142b3c2a"
+  "hash": "01b4876104d9a5a4"
  },
  {
   "row": 9,
@@ -71,9 +76,10 @@
   "cells": [
    "KRA-05",
    "Team Leadership",
-   "Quản lý"
+   "Quản lý",
+   "Dẫn dắt đội ngũ: nhân viên trực tiếp nộp mục tiêu, tự đánh giá đúng hạn và gắn bó với đơn vị."
   ],
-  "hash": "14ad04dd42a06522"
+  "hash": "75b5e47f224ac15d"
  },
  {
   "row": 10,
@@ -81,9 +87,10 @@
   "cells": [
    "KRA-06",
    "Admissions & Growth",
-   "Tuyển sinh, quản lý"
+   "Tuyển sinh, quản lý",
+   "Tuyển sinh và tăng trưởng: số học sinh đang học, đăng ký mới và tỷ lệ chuyển đổi so với chỉ tiêu."
   ],
-  "hash": "bd7eb30ef802b684"
+  "hash": "f47cb58b61fa7490"
  },
  {
   "row": 11,
@@ -91,9 +98,10 @@
   "cells": [
    "KRA-07",
    "Operational Excellence",
-   "Non-Academic"
+   "Non-Academic",
+   "Vận hành hiệu quả: xử lý yêu cầu đúng hạn, ít lỗi phải làm lại, bộ phận được phục vụ hài lòng."
   ],
-  "hash": "e09e8309f500e293"
+  "hash": "d312f139f4a69d2b"
  },
  {
   "row": 12,
@@ -101,9 +109,10 @@
   "cells": [
    "KRA-08",
    "Financial Discipline",
-   "Tài chính, quản lý"
+   "Tài chính, quản lý",
+   "Kỷ luật tài chính: chi phí trong ngân sách được duyệt, học phí thu đúng hạn."
   ],
-  "hash": "339d0e54bd6f82c5"
+  "hash": "04e745c5c1617a5d"
  },
  {
   "row": 13,
@@ -111,8 +120,9 @@
   "cells": [
    "KRA-09",
    "Values & Behaviour (V&B)",
-   "Chung"
+   "Chung",
+   "Giá trị và hành vi: trách nhiệm, giao tiếp và phối hợp, tôn trọng và trung thực, đúng giờ."
   ],
-  "hash": "4e66456de9370ebe"
+  "hash": "03e5f833c8edb49f"
  }
 ]

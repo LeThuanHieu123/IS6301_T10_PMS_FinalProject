@@ -1,5 +1,5 @@
 """Seed layer L2 (INC-3, CR-001 row 1), read from spec/raw (the xlsx), never typed by hand:
-  - 9 KRA, 24 KPI (KPI_Library), the 10 levels of Rating_Scale;
+  - 9 KRA with their Mô tả (sheet KRA, bản 24), 24 KPI (KPI_Library), the 10 levels of Rating_Scale;
   - 9 templates (Template_Library) with their KRA lines (Template_KRA) and KPI lines (Template_KPI), all **Draft**:
     Template_Library publishes them on 05/01/2026, after the demo start (01/01/2026); scenario S-TPL2026 publishes the 8
     through the service, as Corporate HR EMP-004 did;
@@ -48,8 +48,8 @@ def _target(c: list[str]) -> Decimal:
 
 
 def _library(db: Session) -> None:
-    for c in rows('KRA', r'KRA-\d\d'):
-        db.add(Kra(kra_code=c[0], kra_name=c[1], status='Active', **seed_values()))
+    for c in rows('KRA', r'KRA-\d\d'):                    # KRA code, KRA, Thường dùng cho, Mô tả (bản 24, decision 0031 E3)
+        db.add(Kra(kra_code=c[0], kra_name=c[1], description=c[3] or None, status='Active', **seed_values()))
     db.flush()
     for c in rows('KPI_Library', r'[A-Z]+-\d\d'):
         db.add(Kpi(kpi_code=c[0], kra_code=c[1], kpi_name=c[2], description=c[3], unit=c[4] or None, target=_target(c),

@@ -2,7 +2,9 @@
 content of the bản gốc). The only place that writes goal lines (design 02 §3): copied once, never read back from the
 library or the template afterwards (BR-39.1).
 
-- A KRA with weight 0% and a KPI with weight 0% do not become lines (BR-02.5, DR-10).
+- Every KRA - KPI of the content becomes a line (BR-02.5, docs v26): no KRA or KPI is 0% since then (DR-10: refused when
+  the template or the campus version is saved). A 0% KRA or KPI is still skipped here as a safety net, and the database
+  refuses a goal line at 0% (CHECK ck_goal_line_weight_above_zero, CR-029 vòng 3).
 - Rubric levels keep level_code, enabled, range_from, range_to, description and the two "still default" flags (numbers
   as text, not rounded), so the goal sheet shows the rubric with the same table as menu 2.2.
 - `keep_viewed` = {kpi_code: when the employee opened its rubric} kept through a re-apply for the KPIs that did not
@@ -31,10 +33,10 @@ def lines_of(content: dict) -> list[dict]:
     out = []
     for kra_order, k in enumerate(content['kras'], start=1):
         if dec(k['kra_weight']) == 0:
-            continue                                                    # BR-02.5
+            continue                                                    # DR-10 (v26: refused on save; safety net)
         for kpi_order, p in enumerate(k['kpis'], start=1):
             if dec(p['weight_in_kra']) == 0:
-                continue                                                # DR-10
+                continue                                                # DR-10 (v26: refused on save; safety net)
             out.append({'kpi_code': p['kpi_code'], 'kra_code': k['kra_code'], 'kra_name': k['kra_name'], 'kpi_name': p['kpi_name'],
                         'kra_order': kra_order, 'kpi_order': kpi_order, 'kra_weight': dec(k['kra_weight']),
                         'weight_in_kra': dec(p['weight_in_kra']), 'target': dec(p['target']), 'unit': p.get('unit'),

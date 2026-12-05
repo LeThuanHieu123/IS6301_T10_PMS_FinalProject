@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { memo, useState } from 'react'
 import type { MidYear, MyKra, Side } from '@/data/midyear'
 import { doneOf } from '@/lib/review'
 import CountBadge from '@/components/ds/CountBadge'
@@ -14,7 +14,7 @@ const ratio = (done: number | null, total: number) => (done === null ? <span cla
 /** Tab KPI of the Mid-Year review (decision 0027 B5, like the library list): one row per KRA (KRA with its code under it,
  *  weight, number of KPI, how many KPI each side rated, comments), a row opens its KPI table. Up to 3 KRA start open.
  *  The sides' counts are "—" for a side the reader may not see yet (BR-36.7). */
-export default function KraTable({ b, editing, errors, onOpen }: Props) {
+function KraTable({ b, editing, errors, onOpen }: Props) {
   const [opened, setOpened] = useState<Set<string>>(() => new Set(b.kras.length <= 3 ? b.kras.map((k) => k.kra_code) : []))
   const toggle = (k: MyKra) => setOpened((old) => {
     const next = new Set(old)
@@ -49,3 +49,6 @@ export default function KraTable({ b, editing, errors, onOpen }: Props) {
     </ListPanel>
   )
 }
+
+// memo: typing in a KPI drawer re-renders the page, not this part (CR-028 mục 6)
+export default memo(KraTable)

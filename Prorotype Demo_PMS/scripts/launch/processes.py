@@ -114,10 +114,21 @@ def start_backend() -> subprocess.Popen:
 
 
 def start_frontend() -> subprocess.Popen:
+    """The demo serves the production build (CR-028 mục 6): React without its development checks, code minified and split
+    by screen, so typing and drawers stay smooth (measured: 34 keys in the KPI drawer 6.3 s in dev vs 0.7 s built, CPU x4).
+    The build takes a few seconds at each start; if it fails, or PMS_LAUNCHER_DEV=1 is set, the dev server runs instead."""
     env = dict(os.environ, PATH=f'{NODE.parent};' + os.environ.get('PATH', ''))
     vite = ROOT / 'frontend' / 'node_modules' / 'vite' / 'bin' / 'vite.js'
-    return _start([str(NODE), str(vite), '--port', str(FRONTEND_PORT), '--strictPort', '--mode', 'launcher'],
-                  ROOT / 'frontend', env, 'frontend', '[FE]')
+    port = ['--port', str(FRONTEND_PORT), '--strictPort', '--mode', 'launcher']
+    if os.environ.get('PMS_LAUNCHER_DEV') != '1':
+        print(time.strftime('%H:%M:%S'), '[FE] build bản chạy demo…', flush=True)
+        built = subprocess.run([str(NODE), str(vite), 'build', '--mode', 'launcher', '--logLevel', 'error'], cwd=ROOT / 'frontend',
+                               env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8', errors='replace',
+                               check=False)
+        if built.returncode == 0:
+            return _start([str(NODE), str(vite), 'preview', *port], ROOT / 'frontend', env, 'frontend', '[FE]')
+        print(time.strftime('%H:%M:%S'), '[FE] build lỗi, chạy bản dev:', built.stdout[-500:], flush=True)
+    return _start([str(NODE), str(vite), *port], ROOT / 'frontend', env, 'frontend', '[FE]')
 
 
 def wait_http(url: str, seconds: int) -> bool:

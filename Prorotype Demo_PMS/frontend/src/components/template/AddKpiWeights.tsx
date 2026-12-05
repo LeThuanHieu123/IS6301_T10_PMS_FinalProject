@@ -36,7 +36,7 @@ export default function AddKpiWeights({ groups, weights, errors, onWeight, onUnp
   }
   return (
     <div className="space-y-5">
-      <p className="text-sm text-muted-foreground">Nhập trọng số KRA và trọng số KPI trong KRA (0 - 100%). Template Draft lưu được khi tổng chưa đủ 100%; Publish thì phải đủ (BR-02).
+      <p className="text-sm text-muted-foreground">Nhập trọng số KRA và trọng số KPI trong KRA (lớn hơn 0 tới 100%). Template Draft lưu được khi tổng chưa đủ 100%; Publish thì phải đủ (BR-02).
         Target là thuộc tính của KPI, mọi template dùng chung: sửa ở 2.1.</p>
       {groups.map((g) => {
         const lines: Line[] = [

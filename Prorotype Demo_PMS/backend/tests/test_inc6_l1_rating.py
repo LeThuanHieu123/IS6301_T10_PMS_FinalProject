@@ -7,6 +7,7 @@ from inc6_helpers import (
     EMP_022,
     L1_020,
     block,
+    fill_summary,
     kpis,
     login,
     open_mid_year,
@@ -80,6 +81,7 @@ def test_l1_other_level_needs_a_note(client, db):
     me = _ready(client, db)
     rate(client, me, GS, 'Employee')
     l1 = login(client, L1_020)
+    fill_summary(client, l1, GS, 'L1')                          # the Tổng kết boxes are filled: only DR-18 speaks here
     rows = rows_from(client, l1, block(client, l1, GS), 'L1', typed={'COM-02': 90}, picks={'COM-02': ('3B', None)})
     r = put_side(client, l1, GS, 'L1', rows, block(client, l1, GS)['revision'], submit=True)
     assert r.status_code == 409 and r.json()['code'] == 'DR-18' and list(r.json()['fields']) == ['COM-02']

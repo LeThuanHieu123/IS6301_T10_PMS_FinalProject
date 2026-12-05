@@ -60,7 +60,7 @@
 - **AC-4 Tạo và sửa template (BR-01 - BR-04, DR-03, DR-20, TS-03.1, TS-19.1, TS-06.1):**
   - tạo template: mã TPL-01 (TPL-<số tiếp theo, 2 chữ số>), status Draft, version 1; mỗi dòng KPI có rubric 10 mức Default, KRA không có rubric;
   - danh sách "Thêm KPI" chỉ có KPI Active của KRA đó; lưu dòng KPI Draft / Inactive mới thêm thì bị chặn (BR-01.1);
-  - trọng số bắt buộc nhập, 0 - 100%, tối đa 2 chữ số lẻ, cho phép 0% (BR-02.1); tổng chưa đủ vẫn lưu được (DR-03), màn hình tô đỏ tổng chưa đủ; KRA 0% không kiểm tổng KPI bên trong (BR-02.4);
+  - trọng số bắt buộc nhập, lớn hơn 0 tới 100%, tối đa 2 chữ số lẻ, nhập 0% cho KRA hay KPI bị chặn khi lưu, cả lưu Draft (BR-02.1, DR-10, tài liệu v26); tổng chưa đủ vẫn lưu được (DR-03), màn hình tô đỏ tổng chưa đủ; mọi KRA kiểm tổng KPI bên trong (BR-02.4);
   - KPI tạo ngay trong template vào library ở status Draft, không có trọng số trong library (BR-03.3), có rubric Default trong template; trọng số hiệu lực hệ thống tự tính (BR-03.2);
   - chức danh áp dụng lưu ở template, Corporate HR sửa (DR-20).
 - **AC-5 Rubric (BR-04 - BR-09, TS-04.1, TS-05.1):**
@@ -71,7 +71,7 @@
   - quy tắc range: chỉ nhập from, to tự lấy theo from của mức kế trên; from phải giảm dần từ 1A xuống 5A, bằng nhau chỉ ở một mức "đúng giá trị" (from = to); 5B không có from (BR-08.1); sai thì bị chặn khi lưu, báo dưới ô;
   - tắt Enable Rating một mức thì range gộp vào mức bật kế dưới (TS-05.1: TPL-AST tắt 1A, từ 110% trở lên là 1B; BR-09.1).
 - **AC-6 Publish, Revoke, Xóa, version (BR-38, TS-25.1, TS-06.1):**
-  - Publish chỉ khi 2 tầng trọng số đúng 100% (KRA 0% không kiểm KPI bên trong), mọi KPI Active, rubric đúng quy tắc range; không đủ thì nút Publish tắt kèm lý do, API trả 409 nêu đúng chỗ chưa đủ (TPL-DRAFT: "Tổng trọng số KRA 80%, cần 100%");
+  - Publish chỉ khi 2 tầng trọng số đúng 100% (mọi KRA kiểm KPI bên trong, BR-02.4 v26), mọi KPI Active, rubric đúng quy tắc range; không đủ thì nút Publish tắt kèm lý do, API trả 409 nêu đúng chỗ chưa đủ (TPL-DRAFT: "Tổng trọng số KRA 80%, cần 100%");
   - publish lần đầu: version 1 (Draft chưa publish thì chưa có version, hiện "—"; decision 0019 B3), ghi người và ngày publish, chụp version, tạo 5 dòng campus status New (Global Version áp dụng = 1); template Published không sửa được (BR-38.2);
   - Revoke (bắt buộc lý do): Published → Revoked, ghi người / lúc / lý do; campus đang New / Applied / Approved / Rejected thành Revoked; sửa trong lúc vẫn Revoked (BR-38.3); publish lại thì version + 1 và mọi campus về New, Global Version áp dụng giữ nguyên (BR-38.6, BR-40.3);
   - Xóa: Draft xóa được; Revoked xóa được khi chưa có nhân viên nào Submit goal giao từ template (INC-3 chưa có goal sheet nên luôn xóa được); mã đã xóa không cấp lại (TS-25.1).
@@ -113,14 +113,14 @@
 
 ### Spec mà INC-3 sở hữu (sinh từ `spec/`; test phải gắn đúng ID)
 
-Tổng: 63 mục. Gate G4 của INC-3 cần mọi mục dưới đây có test xanh (`python tools/rtm.py --gate INC-3`).
+Tổng: 64 mục. Gate G4 của INC-3 cần mọi mục dưới đây có test xanh (`python tools/rtm.py --gate INC-3`).
 
 **Vế BR**
 
 - `BR-01.1` Chỉ KPI status Active hiện trong danh sách chọn khi thêm KPI vào template (KPI Draft, Inactive không chọn được).
-- `BR-02.1` Mỗi trọng số KRA / KPI trong template từ 0 tới 100%, không min - max, bắt buộc nhập khi thêm KRA - KPI vào template.
+- `BR-02.1` Mỗi trọng số KRA và KPI trong template lớn hơn 0 tới 100% (không KRA / KPI nào 0%, nhập 0% bị chặn khi lưu, cả template của Corporate HR và bản campus của Campus HR); bắt buộc nhập khi thêm KRA - KPI vào template. _(v26 (decision 0032 F1).)_
 - `BR-02.2` Template Draft hoặc Revoked lưu được khi tổng chưa đủ; Publish chỉ được khi tổng KRA = 100% và tổng KPI trong từng KRA = 100%.
-- `BR-02.4` KRA trọng số 0% thì không kiểm tổng KPI bên trong.
+- `BR-02.4` Mọi KRA của template đều kiểm tổng KPI bên trong = 100% (không còn KRA 0% được miễn). _(v26 (decision 0032 F1); trước v26: KRA 0% thì không kiểm.)_
 - `BR-03.1` KRA và KPI trong library không có trọng số; KRA không có rubric.
 - `BR-03.2` Trọng số hiệu lực của KPI = trọng số KRA × trọng số KPI trong KRA, hệ thống tự tính, chỉ để xem (ACA-03 trong TPL-TCH = 21%).
 - `BR-03.3` KPI tạo mới ngay trong template được lưu vào library, không kèm trọng số.
@@ -146,6 +146,7 @@ Tổng: 63 mục. Gate G4 của INC-3 cần mọi mục dưới đây có test x
 - `DR-03` Cho lưu khi tổng trọng số khác 100%, nhưng khóa nút Publish; hiện tổng KRA của template và tổng KPI của từng KRA, tô đỏ chỗ chưa đủ.
 - `DR-04` Campus không thấy template Draft.
 - `DR-05` Hai người cùng sửa một bản: mỗi lần lưu tăng số version của bản ghi; người lưu sau được báo và phải tải lại.
+- `DR-10` KRA và KPI không được trọng số 0%: nhập 0% bị chặn khi lưu (vd C01 sửa VB-02 trong TPL-TCH về 0%, hoặc KRA Teaching Quality về 0%, thì báo lỗi), nên mọi KRA - KPI của template đều được giao. _(v26 (decision 0032 F1); trước v26: KRA / KPI 0% không giao.)_
 - `DR-20` Danh sách chức danh áp dụng và Cơ sở áp dụng lưu ở template bản gốc (Corporate HR sửa ở 2.2); cùng chức danh và cùng campus ở hai template Published là ngoại lệ trùng template: publish không chặn, Campus HR chọn một template ở menu 3 (BR-14). _(v18 (decision 0018 B1.4).)_
 - `DR-44@INC-3` Mọi mã của bản ghi tạo trong PMS do hệ thống sinh khi lưu thành công lần đầu theo quy ước mục 7.1 (POL-<năm>, CYC-<năm> theo campus, KRA-<số>, KPI <tiền tố>-<số>, TPL-<số>, REQ-<số>, GS-<năm>-<số nhân viên>; số tiếp theo = số lớn nhất + 1); không ai nhập hay sửa; mã đã cấp không đổi; năm của policy và chu kỳ đặt một lần lúc tạo. _(INC-2: policy, chu kỳ; INC-3: KRA, KPI, template; INC-4: yêu cầu duyệt; INC-5: goal sheet.)_
 - `DR-47` Template có rubric chung do hệ thống sinh lúc tạo template (thang 10 mức); rubric từng KPI lấy từ rubric chung (KPI Number: % × target). Corporate HR sửa rubric chung (template Draft / Revoked) thì mọi KPI còn Default đổi theo; KPI đã sửa riêng, dù chỉ một phần, giữ nguyên. Reset rubric của KPI về rubric chung; reset rubric chung về thang 10 mức. _(CR-011 (v15), thay bulk chọn KPI của v14. Ví dụ TPL-AST: ACA-02, COM-02, COM-03, VB-04 theo rubric chung; ACA-01 giữ. INC-4: campus vẫn đề xuất rubric từng KPI.)_
@@ -157,7 +158,7 @@ Tổng: 63 mục. Gate G4 của INC-3 cần mọi mục dưới đây có test x
 - `TS-04.1` TPL-TCH, ACA-01: sửa description, lưu; Reset chỉ range; Reset cả hai. → Customized; reset range giữ description đã sửa; reset cả hai về Default. _(Điều kiện đầu: Scenario trước ngày publish v1 (05/01/2026): TPL-TCH còn Draft.)_
 - `TS-05.1` TPL-AST: sửa rubric chung (nới range, tắt 1A), lưu. → ACA-02, COM-02, COM-03, VB-04 (còn Default) đổi theo, vẫn Default; ACA-01, COM-01, VB-01, VB-02, VB-03 (đã sửa riêng) giữ nguyên; 1A tắt, range gộp xuống 1B. _(Điều kiện đầu: Scenario trước ngày publish v1 (05/01/2026): TPL-AST còn Draft.)_
 - `TS-06.1` Corporate HR lưu TPL-DRAFT (tổng KRA 80%) rồi bấm Publish. → Lưu Draft được; Publish bị chặn, báo tổng KRA chưa đủ.
-- `TS-19.1` Template mới: thêm KRA-07 không nhập trọng số; thêm OPS-03 vào KRA-07 không nhập trọng số; tạo KPI mới ngay trong template. → Bắt buộc nhập trọng số (cho phép 0%); trọng số hiệu lực tự tính; KPI mới có trong library, không kèm trọng số.
+- `TS-19.1` Template mới: thêm KRA-07 không nhập trọng số; thêm OPS-03 vào KRA-07 không nhập trọng số; tạo KPI mới ngay trong template. → Bắt buộc nhập trọng số lớn hơn 0% (nhập 0% cho KRA hay KPI bị chặn); trọng số hiệu lực tự tính; KPI mới có trong library, không kèm trọng số.
 - `TS-25.1` TPL-DRAFT sửa trọng số KRA đủ 100%; Publish; Revoke ngay khi chưa giao cho ai; Xóa. → Publish được; xóa được.
 - `TS-29.1` Corporate HR sửa target ACA-01 (trong 4 template Published) từ 80 lên 85; thử Inactive ACA-01; Campus HR mở ACA-01. → Sửa target và Inactive bị chặn, liệt kê template đang dùng; Campus HR chỉ xem.
 - `TS-29.2` Corporate HR tạo KPI mới cách đo Number, chọn Cộng dồn trong năm = Y rồi lưu. → Bị chặn khi lưu: chỉ KPI Percentage được cộng dồn (BR-42.3).

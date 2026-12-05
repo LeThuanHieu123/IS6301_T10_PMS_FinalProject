@@ -1,5 +1,5 @@
 """INC-5 goals given when the campus presses Apply at 2.2 (Apply Template Library to Employee, v19 decision 0022 B1) and
-the exception list (brief INC-05 AC-2, AC-3): TS-08.1, TS-08.2, BR-13.1, BR-14.1, BR-14.2, BR-32.2, BR-02.5, DR-10,
+the exception list (brief INC-05 AC-2, AC-3): TS-08.1, TS-08.2, BR-13.1, BR-14.1, BR-14.2, BR-32.2, BR-02.5,
 DR-20@INC-5, DR-24, PM-13, PM-15, PM-16."""
 import datetime as dt
 
@@ -129,12 +129,16 @@ def test_only_campus_hr_applies_and_only_for_his_campus(client, db):
 
 
 @pytest.mark.br('BR-02.5')
-@pytest.mark.req('DR-10')
-def test_zero_weight_kra_and_kpi_are_not_given():
+def test_every_kra_kpi_of_the_content_is_given():
+    """BR-02.5 (docs v26): every KRA - KPI of the template becomes a goal line, in order. No KRA or KPI is 0% since v26
+    (BR-02.1, DR-10 refuse it on save); a 0% line of an older content is still skipped (safety net of build.lines_of)."""
     rubric = [{'level_code': '1A', 'enabled': 'Y', 'range_from': '100', 'range_to': None, 'description': 'x'}]
     kpi = {'kpi_name': 'K', 'target': '1', 'unit': '%', 'progress_type': 'Percentage', 'direction': 'Higher', 'cumulative': 'N',
            'auto_rating': 'N', 'rubric': rubric}
-    content = {'kras': [{'kra_code': 'KRA-01', 'kra_name': 'A', 'kra_weight': '100',
-                         'kpis': [{**kpi, 'kpi_code': 'ACA-01', 'weight_in_kra': '100'}, {**kpi, 'kpi_code': 'ACA-02', 'weight_in_kra': '0'}]},
-                        {'kra_code': 'KRA-02', 'kra_name': 'B', 'kra_weight': '0', 'kpis': [{**kpi, 'kpi_code': 'COM-01', 'weight_in_kra': '100'}]}]}
+    content = {'kras': [{'kra_code': 'KRA-01', 'kra_name': 'A', 'kra_weight': '90',
+                         'kpis': [{**kpi, 'kpi_code': 'ACA-01', 'weight_in_kra': '99.99'}, {**kpi, 'kpi_code': 'ACA-02', 'weight_in_kra': '0.01'}]},
+                        {'kra_code': 'KRA-02', 'kra_name': 'B', 'kra_weight': '10', 'kpis': [{**kpi, 'kpi_code': 'COM-01', 'weight_in_kra': '100'}]}]}
+    assert [(x['kra_code'], x['kpi_code'], x['kra_order'], x['kpi_order']) for x in build.lines_of(content)] == [
+        ('KRA-01', 'ACA-01', 1, 1), ('KRA-01', 'ACA-02', 1, 2), ('KRA-02', 'COM-01', 2, 1)]
+    content['kras'][0]['kpis'][1]['weight_in_kra'], content['kras'][1]['kra_weight'] = '0', '0'                 # older content
     assert [x['kpi_code'] for x in build.lines_of(content)] == ['ACA-01']

@@ -11,6 +11,7 @@ import LevelChip from '@/components/midyear/LevelChip'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 
 const TITLE: Record<Side, string> = { Employee: 'Tự đánh giá', L1: 'L1 đánh giá' }
+const NOTE: Record<Side, string> = { Employee: 'Tự nhận xét', L1: 'Nhận xét' }      // decision 0031 B9
 
 /** A level as a value: its chip and its name at 16 px, the description of that level in the rubric of the KPI under them. */
 function LevelValue({ k, code }: { k: MyKpi; code: string | null | undefined }) {
@@ -55,7 +56,7 @@ export function SideReadOnly({ b, k, side, data }: ReadProps) {
         : (
           <>
             <LevelValue k={k} code={data.level} />
-            <Labeled label="Nhận xét"><p className="text-sm whitespace-pre-wrap">{data.note ?? <span className="text-muted-foreground">—</span>}</p></Labeled>
+            <Labeled label={NOTE[side]}><p className="text-sm whitespace-pre-wrap">{data.note ?? <span className="text-muted-foreground">—</span>}</p></Labeled>
             <Labeled label="Tài liệu"><FileChips gsId={b.goal_sheet_id} kpi={k.kpi_code} side={side} files={data.files} canAdd={false} onDone={() => undefined} /></Labeled>
           </>
         )}
@@ -86,7 +87,7 @@ export function SideEditor({ b, k, side, edit, error, canFile, onLevel, onNote, 
         </FormField>
         {suggested && <p className="text-sm text-muted-foreground">Mức gợi ý: <span className="font-semibold text-foreground">{levelLabel(k, suggested)}</span></p>}
       </div>
-      <FormField id={`${id}-n`} label="Nhận xét" required={differs} error={error && differs && !edit.note.trim() ? error : undefined}
+      <FormField id={`${id}-n`} label={NOTE[side]} required={differs} error={error && differs && !edit.note.trim() ? error : undefined}
         note={differs ? `Khác mức gợi ý ${suggested}: ghi lý do (DR-18)` : undefined}>
         <CountedTextarea id={`${id}-n`} max={1000} rows={3} value={edit.note} onChange={(e) => onNote(e.target.value)}
           aria-invalid={differs && !edit.note.trim()} aria-describedby={`${id}-n-msg`} />

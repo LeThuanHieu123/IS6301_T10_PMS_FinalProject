@@ -271,9 +271,9 @@
    "SP1",
    "Template mới; KPI OPS-03",
    "Thêm KRA-07 không nhập trọng số; thêm OPS-03 vào KRA-07 không nhập trọng số; tạo KPI mới ngay trong template",
-   "Bắt buộc nhập trọng số (cho phép 0%); trọng số hiệu lực tự tính; KPI mới xuất hiện trong library không kèm trọng số"
+   "Bắt buộc nhập trọng số lớn hơn 0% (nhập 0% cho KRA hay KPI bị chặn); trọng số hiệu lực tự tính; KPI mới xuất hiện trong library không kèm trọng số"
   ],
-  "hash": "d85fcbb50c3862c7"
+  "hash": "5e0548d6eaa609d9"
  },
  {
   "row": 24,
@@ -569,9 +569,9 @@
    "Tab Tổng kết Mid-Year",
    "SP5, SP6",
    "C01: EMP-022 (Cao Minh Quân), L1 EMP-020 (Lâm Thị Thu), Campus HR C01 EMP-027 (Quách Thị Phương); file PDF 1 MB",
-   "(1) Nhân viên mở menu 6, tab Mid-Year, tab Tổng kết: điền Thành tích nổi bật và Kế hoạch nửa cuối năm, tải 1 file PDF, Lưu, rồi Submit tự đánh giá; L1 mở menu 5 trước và sau khi nhân viên Submit. (2) L1 điền Điểm mạnh và Cần cải thiện cho nhân viên rồi Submit đánh giá Mid-Year; nhân viên và Campus HR C01 mở tab Tổng kết của goal sheet trước và sau khi L1 Submit",
-   "(1) Trước khi nhân viên Submit, L1 không thấy phần Tổng kết của nhân viên; sau Submit thì thấy 2 ô và file; nhân viên không sửa được nữa. (2) Nhân viên và Campus HR C01 chỉ thấy phần Tổng kết của L1 từ lúc L1 Submit; bảng Kết quả Mid-Year có mức từng KPI của hai bên, không có điểm (Mid-Year không tính điểm)"
+   "(1) Nhân viên mở menu 6, tab Mid-Year, tab Tổng kết: điền Thành tích nổi bật và Kế hoạch nửa cuối năm, Lưu, bấm Submit tự đánh giá; điền nốt 3 ô còn lại, tải 1 file PDF, rồi Submit lại; L1 mở menu 5 trước và sau khi nhân viên Submit. (2) L1 điền đủ 5 ô cho nhân viên rồi Submit đánh giá Mid-Year; nhân viên và Campus HR C01 mở tab Tổng kết của goal sheet trước và sau khi L1 Submit",
+   "(1) Lưu nháp được khi còn ô trống; lần Submit đầu bị chặn và báo tên 3 ô còn trống (BR-47); trước khi nhân viên Submit được, L1 không thấy phần Tổng kết của nhân viên; sau Submit thì thấy 5 ô và file; nhân viên không sửa được nữa. (2) Nhân viên và Campus HR C01 chỉ thấy phần Tổng kết của L1 từ lúc L1 Submit; bảng Kết quả Mid-Year có mức KRA của hai bên; trước khi L1 Submit, nhân viên chỉ thấy mức của mình và dòng \"Có kết quả khi cả hai bên đã Submit\"; sau đó thấy mức kết quả và mức tổng Mid-Year (chỉ để tham khảo, không vào final rating)"
   ],
-  "hash": "cd14e0e554b7fb7b"
+  "hash": "952f19c8eabdffa9"
  }
 ]

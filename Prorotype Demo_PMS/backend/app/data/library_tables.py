@@ -11,7 +11,8 @@ from app.data.stamp_columns import Stamped
 
 class Kra(Stamped, Base):
     """No weight and no rubric (BR-03.1). Active / Inactive through statuses.yaml (Corporate HR bật / tắt, decision 0014 B2).
-    description: Mô tả có định dạng, không bắt buộc (prototype field, CR-015 mục 4); người / thời gian tạo, cập nhật (CR-015 mục 3)."""
+    description: Mô tả có định dạng, không bắt buộc (Data_Dictionary KRA | description Text(1000) N từ bản 24; CR-015 mục 4);
+    người / thời gian tạo, cập nhật (CR-015 mục 3)."""
     __tablename__ = 'kra'
     kra_code: Mapped[str] = mapped_column(String(10), primary_key=True)
     kra_name: Mapped[str] = mapped_column(String(100), nullable=False)

@@ -363,9 +363,62 @@
   - Lint E2E sửa sau lần chạy `check_all` cuối (ruff sạch, 2 file E2E chạy lại xanh).
   - INC-7 chờ BA lead cho phép.
 
+## Ngày 03/12/2026: CR-028 góp ý INC-6 của BA lead (decision 0031, `docs/change_requests/CR-028.md`)
+- **Cách làm:** session của BA lead (quy trình gốc: không git, snapshot `before-CR-028` / `after-CR-028`, không stamp). Làm trước khi session chính merge PR #3 (decision 0030 B5); file đã đổi ở dòng CR-028 của CHANGELOG để merge.
+- **Đã làm (9 ý):**
+  - B1: khung "Tiến độ đánh giá" cạnh Comment / Submit (KPI đã đánh giá, Tổng kết đã điền).
+  - B2: 5 ô Tổng kết bắt buộc khi Submit (backend chặn, báo từng ô; giao diện \*, lỗi dưới ô, chấm đỏ ở tab); seed L4 2025 và scenario 2026 luôn đủ 5 ô.
+  - B3, B4: tab Tổng kết mỗi ô một dòng, khung có thanh màu, avatar, tình trạng, "Đã điền n / 5 ô", icon.
+  - B5: khung viết comment bao nút Ảnh / Tệp, Gửi ở ngoài màu Rose.
+  - B6: hiệu năng (số đo ở CR-028 mục 6): launcher chạy bản build, màn hình `lazy()`, tách thư viện, bỏ `backdrop-blur`, `memo`. Gõ 34 phím trong drawer (CPU x4): 6,3 s → 0,69 s; mở drawer 625 → 268 ms.
+  - B7: khung KRA luôn có "Mô tả KRA". B8: một khối "Tiến độ" cho mọi KPI; "4.2%" là lỗi giao diện (KPI Number phải ghi "4,2 điểm / 5"). B9: "Tự nhận xét".
+- **Kiểm:** `check_all --gate INC-6` OK (backend xanh, E2E 71 xanh gồm 3 mới, RTM INC-6 59 / 59, drift OK 353 ref); kiểm giao diện bằng JS ở 1280 và 1440 px (không cuộn ngang, tương phản ≥ 4,5 : 1). Snapshot `after-CR-028`.
+- **Chờ BA lead (CR-028 mục 10):** Q1 sửa docx / xlsx cho B2 (BR-47.1, Data_Dictionary Review Summary, TS-42.1 / 42.2); Q2 "Cả năm" của KPI càng thấp càng tốt (OPS-02: 66,67% hay 150%); Q3 thêm cột mô tả vào sheet KRA.
+- **Dữ liệu demo `pms_proto`:** chưa nạp lại (đang có tiến trình khác dùng cổng 8000 / 5173). Muốn thấy dữ liệu mẫu mới (Tổng kết đủ 5 ô ở 2025 và 2026) thì nạp lại dữ liệu ở Demo tools.
+
+## Ngày 04/12/2026: CR-028 vòng 2 (decision 0031 E5, E6; `docs/change_requests/CR-028.md` mục 11)
+- **Cách làm:** session con của BA lead, không git, snapshot `before-CR-028b` / `after-CR-028b`; không sửa docx / xlsx / spec, không stamp.
+- **E5 tag loại KPI:** "Cộng dồn trong năm", "Automation" / "Manual" lên dòng tiêu đề khung KPI trong drawer, bên phải sát nút thu gọn, thấy cả khi khung đóng; nền / chữ Indigo có icon (không còn chip xám); bỏ hàng chip cũ ở thân khung.
+- **E6 thanh bước:** khung "Tiến trình Mid-Year" là khung đầu tiên của khối Mid-Year, rộng hết khối; dấu 36 px; bước xong ✓ xanh lá, bước đang chờ Rose có quầng + chip "Đang chờ", bước chưa tới rỗng xám, bước đã đóng mà chưa Submit xám viền đứt + chip "Chưa Submit"; đường nối 4 px tô xanh khi bước trước xong. Khung "Tiến độ đánh giá" (x / y KPI) giữ nguyên.
+- **Kiểm:** `check_all --gate INC-6` OK sau khi sinh lại RTM (E2E 74 / 74 gồm 3 mới ở `e2e/test_inc6_cr028b_ui.py`, RTM INC-6 59 / 59); kiểm bằng JS trên server riêng (DB test, 8001 / 5174): không cuộn ngang ở 1440 / 1280 / 375 px, tag 8,34 : 1, chip "Đang chờ" 5,08 : 1, không lỗi JS. Ảnh: `../../_build_scripts/ref_ui/cr028b_ket_qua_0412/`.
+- **Môi trường:** 09:05 Postgres bị tắt ("fast shutdown", cùng lúc server demo 8000 / 5173 tắt); đã bật lại bằng `scripts/db-start.ps1` (tách tiến trình).
+- **E3 seed mô tả KRA (sau khi session chính cài docx / xlsx bản 24, spec, DRIFT OK 353 ref):** seed nạp cột "Mô tả" của sheet KRA (9 KRA), khung KRA trong drawer hiện mô tả thật; test theo BR-47.1 / TS-42.1 / 42.2 bản 24 (E2E TS-42.1 giờ làm Submit bị chặn trên giao diện, báo 3 ô, rồi Submit lại). `spec_check` OK; `check_all --gate INC-6` OK (E2E 74 / 74, RTM INC-6 59 / 59; drift chỉ còn WARN "stamp without ref" ở vài dòng Role_Permission, không chặn). Snapshot `before-CR-028b-kra` / `after-CR-028b-kra`. `pms_proto` chưa nạp lại: muốn thấy mô tả KRA ở bản demo thì nạp lại dữ liệu ở Demo tools. RTM INC-7 0 / 94 (có BR-47.5, làm sau khi merge PR #3).
+
+## Ngày 04/12/2026: CR-028 vòng 3, cuối cho INC-6 (decision 0031 F1 - F4; `docs/change_requests/CR-028.md` mục 12)
+- **Cách làm:** session con của BA lead, không git, snapshot `before-CR-028c` / `after-CR-028c`; không sửa docx / xlsx / spec, không stamp. Không đổi nghiệp vụ, API.
+- **F1:** tab KPI / Tổng kết của khối Mid-Year dùng lại `StatusTabs` của menu 3 (chữ, badge số KPI, gạch chân Rose, kẻ dưới cả hàng); Tổng kết giữ chấm đỏ khi còn ô trống.
+- **F2:** nút chọn Mid-Year / Year-End to hơn (44 px, chữ 16 px, phần đang chọn đậm + viền Rose); cùng cỡ cho mọi nút chọn dạng segmented: tab của mọi trang chi tiết (`components/ui/tabs.tsx`) và hai nhóm nút xem 7.1 (`lib/segmented.ts`). Màn 375 px: chữ nhóm nút xuống dòng, hàng tab cuộn trong khung, trang không cuộn ngang.
+- **F3:** Comment và Submit ở hàng tiêu đề trang (menu 6 sau ô chọn chu kỳ; màn L1 bên phải "Đánh giá: <tên>"), khung "Tiến độ đánh giá" rộng hết khối; menu 3 (chỉ xem) giữ nút Comment trong khối.
+- **F4:** "Xem hạn" thành nút chỉ có icon lịch 44 px ngay bên phải nút chọn giai đoạn, chữ "Xem hạn Mid-Year" hiện khi rê chuột / focus (tooltip, `aria-label`); chỉ hiện khi thanh hạn đã đóng, như cũ.
+- **Kiểm:** E2E mới `e2e/test_inc6_cr028c_ui.py` (5); kiểm JS trên server riêng (DB test, 8001 / 5174) ở 1440 / 1280 / 375 px: không cuộn ngang, nút lệch tâm với tiêu đề 0 - 4 px, tương phản thấp nhất 4,7 : 1, không lỗi JS. Ảnh: `../../_build_scripts/ref_ui/cr028c_ket_qua_0412/`. `check_all --gate INC-6` OK (backend, lint, E2E 79 / 79, typecheck, số dòng, drift, RTM INC-6 59 / 59 sau khi chạy `tools/rtm.py`, changelog); một lần chạy giữa chừng `e2e/test_inc4_campus.py::test_ts07_1_rejected_then_sent_again_and_approved` hỏng rồi chạy riêng qua, lần chạy đủ trước và sau đều qua (test chập chờn, không đổi). Server kiểm đã tắt, Postgres 5432 giữ.
+- **Tiếp theo:** reviewer INC-6 (session Opus mới) chạy sau vòng này.
+
+## Ngày 04/12/2026: CR-029 Kết quả Mid-Year có mức KRA và mức tổng (decision 0032; `docs/change_requests/CR-029.md` mục 4)
+- **Cách làm:** session con của BA lead, không git (chỉ `gh api` đọc nhánh `quochung`), snapshot `before-CR-029` / `after-CR-029`; không sửa spec / docx / xlsx, không stamp (session chính cài v25 song song: BR-47.4, TS-42.2).
+- **Backend:** `services/rating/score.py` chép nguyên văn PR #3 (cùng blob sha); `services/midyear/result.py` tính mức KRA, mức tổng từng bên và mức kết quả với tỷ lệ của policy chốt vào chu kỳ (POL-2026 30 : 70); payload Mid-Year thêm `result` (chỉ mức + tên tiếng Việt của thang mức), lọc theo người xem; không lưu gì (BR-33.2).
+- **Giao diện:** tab Tổng kết (menu 6, 5, 3): bảng `#` · KRA · Trọng số · Tự đánh giá · L1 đánh giá · Kết quả, mỗi ô một chip mức KRA; khối "Mức tổng Mid-Year" (mức to Indigo + tên tiếng Việt, dòng hai bên + tỷ lệ, "Chỉ để tham khảo, không tính vào final rating"; chưa đủ: "Có kết quả khi cả hai bên đã Submit"). Component dùng chung ở `components/rating/` cho Year-End sau merge PR #3 (ghi chú merge ở `CR-028_handover.md` của session chính).
+- **Ví dụ:** EMP-022 sau S-MYCLOSE2026: KRA-04 (COM-03) 3A / 4B → 4A; mức tổng 3A / 3A → **3A "Đạt kỳ vọng"**. Sau S-MY2026 EMP-022 chưa tự đánh giá nên khối ở trạng thái chờ.
+- **Kiểm:** backend mới `test_inc6_cr029_result.py` (3), E2E mới `e2e/test_inc6_cr029_result.py` (2); `check_all --gate INC-6`: doctor, drift, briefs, backend, lint, E2E 81 / 81, typecheck, api client, ERD, số dòng, changelog OK; RTM lúc đầu báo cũ (gắn thêm TS-42.2 sau khi chạy `tools/rtm.py`) và marker BR-20.2 / BR-21.1 của INC-7 đặt nhầm, đã sửa rồi chạy lại `tools/rtm.py --check --gate INC-6`: OK, INC-6 59 / 59. Kiểm JS ở 1440 / 1280 / 375 px: trang không cuộn ngang, chữ ≥ 4,8 : 1.
+- **Hỏi BA lead:** (1) L1 đang đánh giá đã thấy mức kết quả khi hai bên đủ mức (trước khi L1 Submit), giữ hay chờ Submit? (2) Year-End: mức to là mức trước chuẩn hóa hay final rating sau chuẩn hóa? → BA lead giữ C5, C6 (decision 0032 mục E).
+
+## Ngày 05/12/2026: CR-029 vòng 2, chỉ giao diện (decision 0032 mục E; `docs/change_requests/CR-029.md` mục 5)
+- **Cách làm:** session của BA lead, không git, snapshot `before-CR-029b` / `after-CR-029b`; không sửa spec / docx / xlsx, không stamp.
+- **E1:** khối "Mức tổng Mid-Year" (`components/rating/LevelResultCard.tsx`) từ khung Indigo nhạt thành khối Indigo đặc viền 2 px: mức 36 px chữ trắng, chip tên mức nền trắng chữ Indigo, dòng hai bên + ghi chú chữ trắng 90 %. Sửa ở component nên Year-End dùng lại cũng đậm. Chỉ màu sẵn có.
+- **E2:** đầu khối Mid-Year (`components/midyear/ReviewHeader.tsx`): thanh "Hạn đánh giá Mid-Year" (khi đang mở) → khung bước → dòng báo khác + cờ → thẻ "Tiến độ đánh giá". X đóng, "Xem hạn Mid-Year" mở lại như cũ; menu 6, 5, 3 cùng thứ tự.
+- **Kiểm:** E2E mới `e2e/test_inc6_cr029b_ui.py` (6), sửa một dòng `e2e/test_inc6_cr028b_ui.py`; `check_all --gate INC-6` OK (doctor, drift 353 ref, briefs, backend, lint, E2E 87 / 87, typecheck, api client, ERD, số dòng, RTM INC-6 59 / 59, changelog). Kiểm JS trên server riêng (DB test, 8001 / 5174), 1440 / 375 px: thứ tự DOM đúng ở cả 3 menu (cả sau khi đóng rồi mở lại), không cuộn ngang, chữ trắng 9,93 : 1, chữ trắng 90 % và icon 8,34 : 1, chip tên mức 9,93 : 1 (cả lúc khối chờ), không lỗi JS. Server kiểm đã tắt, Postgres 5432 giữ.
+- **Tiếp theo:** BA lead xem demo vòng 2.
+
+## Ngày 05/12/2026: CR-029 vòng 3, sửa theo review G4.6 và luật v26 (decision 0032 mục F; `docs/change_requests/CR-029.md` mục 6)
+- **Cách làm:** session con của BA lead, không git, snapshot `before-CR-029c` / `after-CR-029c`; không sửa spec / docx / xlsx, không stamp.
+- **Luật v26 (KRA và KPI phải lớn hơn 0%) + F1:** lưu template (cả Draft) và bản campus có KRA hoặc KPI 0% bị chặn ("Trọng số KRA / KPI phải lớn hơn 0%"); mọi KRA kiểm tổng KPI = 100% (không còn miễn KRA 0%); ô trọng số `min 0.01`. CHECK `ck_goal_line_weight_above_zero` trên `goal_line` (migration `k0290a1b2c3d`). Ví dụ: Campus HR C01 sửa VB-02 của TPL-TCH, hoặc KRA-01 Teaching Quality, về 0% → bị chặn, không tạo yêu cầu. Dữ liệu mẫu (seed, S-MYCLOSE2026, S-REAPPLY2026) không có KRA / KPI 0%. Sau S-MYCLOSE2026 Cao Minh Quân đủ 11 KPI, mức tổng Mid-Year 3A.
+- **F2:** test INC-4 chờ "Waiting Approval" sau lần gửi REQ-002. **F3:** test thuần công thức với số thật (GS-2026-022 6,222 → 3A; KRA-09 của GS-2026-019 4,32 → 4A), gỡ thử 4 chỗ đều đỏ.
+- **E1 sửa lại:** khối "Mức tổng Mid-Year" về nền sáng kiểu bản 22 nhưng đậm hơn (viền 2 px Indigo đặc, nền tint 10 %, tiêu đề và mức 36 px Indigo, chip viền Indigo); tương phản đo được 7,71 : 1 (chữ Indigo), 9,93 : 1 (chip), 13,20 : 1 (dòng hai bên); không cuộn ngang ở 1440 / 375 px.
+- **Kiểm:** RTM INC-3 64 / 64 (DR-10 có test ở file INC-3), INC-4 66 / 66, INC-5 58 / 58, INC-6 59 / 59; `check_all --gate INC-6` OK (doctor, drift 353 ref, briefs, backend 377 test, lint, E2E 87 / 87, typecheck, api client, ERD, số dòng, RTM, changelog); `--gate` chỉ đổi bước RTM nên INC-3 / INC-4 / INC-5 chạy riêng `rtm.py --check --gate`: đều OK; `e2e/test_inc4_campus.py` chạy riêng 3 lần: 4 / 4 cả 3 lần.
+- **Tiếp theo:** BA lead xem demo vòng 3.
+
 ## Dọn giao diện cuối (sau increment cuối; decision 0028 B8, CR-026)
 Làm một lần sau INC-9, không làm giữa chừng. Hai việc:
-1. **Thống nhất "Progress" / "Tiến độ":** hiện còn lẫn hai chữ ở nhiều màn (bảng, thẻ, drawer, dashboard). Chọn một cách gọi cho cả hệ thống, sửa hết một lượt, ghi vào `06_UI_Standard.md`. Không đổi số hay cách tính.
+1. **Thống nhất "Progress" / "Tiến độ":** hiện còn lẫn hai chữ ở nhiều màn (bảng, thẻ, dashboard). Drawer đánh giá Mid-Year đã xong ở CR-028 (chỉ còn "Tiến độ", decision 0031 B8). Chọn một cách gọi cho cả hệ thống, sửa hết một lượt, ghi vào `06_UI_Standard.md`. Không đổi số hay cách tính.
 2. **Đổi mọi dải ghi chú sang `NoticeBanner`, màu theo nghĩa** (xanh dương = thông tin, hổ phách = cảnh báo, đỏ = lỗi / bị chặn; `06_UI_Standard.md` mục 7). CR-026 mới đổi thanh hạn Mid-Year khi `banner_kind = deadlines`; còn lại: các dòng báo khác của màn Mid-Year (`not_open`, `goal_first`, `closed`, `exception`), cờ "Mid-Year chưa hoàn tất", và các dải `bg-muted/40` ở menu 2 - 5, 7, 8 (tìm bằng `grep -rn "role=\"status\"" frontend/src`).
 
 ## Ngày 30/11/2026: chạy demo Ubuntu và tự cập nhật

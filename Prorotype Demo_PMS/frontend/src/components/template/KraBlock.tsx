@@ -27,12 +27,11 @@ const REMOVE = 'border-destructive/40 text-destructive hover:bg-destructive/10 h
 /** One KRA of the template being edited, as one row of the KRA - KPI box (sample UI, CR-014 mục 3): KRA | Trọng số KRA
  *  (%) | remove, the same grid for every KRA; under it the KPI lines in one table (same columns for every KRA) with
  *  their weight in the KRA and the effective weight worked out live (BR-03.2); "+ Thêm KPI" (KPI the backend marks
- *  addable: Active, BR-01.1), "Tạo KPI mới" and the KPI total, red when it is not 100% (DR-03; a KRA at 0% is not
- *  checked, BR-02.4). Every weight is required (BR-02.1). */
+ *  addable: Active, BR-01.1), "Tạo KPI mới" and the KPI total, red when it is not 100% (DR-03; every KRA is checked,
+ *  BR-02.4 of docs v26). Every weight is required and more than 0 up to 100% (BR-02.1, DR-10: the backend refuses 0%). */
 export default function KraBlock({ kra, errors, library, kraOptions, onPick, onChange, onRemove, onNewKpi }: Props) {
   const total = sum(kra.kpis.map((p) => p.weight))
-  const skip = kra.weight !== '' && Number(kra.weight) === 0
-  const short = !skip && total !== 100
+  const short = total !== 100
   const inTemplate = new Set(kra.kpis.map((p) => p.kpi_code))
   const options = library.filter((k) => k.kra_code === kra.kra_code && k.addable && !inTemplate.has(k.kpi_code))
     .map((k) => ({ value: k.kpi_code, label: `${k.kpi_code} · ${k.kpi_name}`, sub: `${k.progress_type} · target ${k.target} ${k.unit ?? ''}` }))
@@ -64,7 +63,7 @@ export default function KraBlock({ kra, errors, library, kraOptions, onPick, onC
           </Select>
         </FormField>
         <FormField id={`te-kra-${kra.kra_code}`} label="Trọng số KRA (%)" required error={kraErr}>
-          <Input id={`te-kra-${kra.kra_code}`} type="number" step="any" value={kra.weight} aria-invalid={!!kraErr}
+          <Input id={`te-kra-${kra.kra_code}`} type="number" step="any" min="0.01" max="100" value={kra.weight} aria-invalid={!!kraErr}
             aria-describedby={kraErr ? `te-kra-${kra.kra_code}-msg` : undefined} onChange={(e) => onChange({ ...kra, weight: e.target.value })} />
         </FormField>
         <Button variant="outline" size="icon-lg" className={`mt-5 ${REMOVE}`} aria-label={`Bỏ ${kra.kra_code}`} title="Bỏ KRA" onClick={onRemove}>
@@ -100,7 +99,7 @@ export default function KraBlock({ kra, errors, library, kraOptions, onPick, onC
                     {p.target}{p.unit && <span className="text-muted-foreground"> {p.unit}</span>}
                   </TableCell>
                   <TableCell>
-                    <Input type="number" step="any" aria-label={`Trọng số ${p.kpi_code ?? p.name} trong ${kra.kra_code}`} value={p.weight}
+                    <Input type="number" step="any" min="0.01" max="100" aria-label={`Trọng số ${p.kpi_code ?? p.name} trong ${kra.kra_code}`} value={p.weight}
                       aria-invalid={!!errors[wkey]} onChange={(e) => setKpi(i, { weight: e.target.value })} />
                     {errors[wkey] && <p className="mt-1 text-xs whitespace-normal text-destructive">{errors[wkey]}</p>}
                   </TableCell>
@@ -122,7 +121,7 @@ export default function KraBlock({ kra, errors, library, kraOptions, onPick, onC
           empty="Không còn KPI Active nào của KRA này" button={<><Plus className="size-4" />Thêm KPI</>} />
         {onNewKpi && <Button variant="outline" onClick={onNewKpi}><Plus className="size-4" />Tạo KPI mới</Button>}
         <span aria-live="polite" className={`ml-auto text-sm ${short ? 'text-destructive' : 'text-muted-foreground'}`}>
-          {skip ? 'KRA 0%: không kiểm tổng KPI' : `Tổng KPI trong KRA: ${pct(total)}${short ? ' (cần 100%)' : ''}`}
+          {`Tổng KPI trong KRA: ${pct(total)}${short ? ' (cần 100%)' : ''}`}
         </span>
       </div>
     </section>

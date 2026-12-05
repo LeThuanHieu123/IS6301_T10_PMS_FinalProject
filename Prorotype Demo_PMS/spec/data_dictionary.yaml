@@ -356,6 +356,16 @@ KRA:
     sheet: Data_Dictionary
     key: KRA | kra_name
     hash: 785893db62e5d916
+- field: description
+  type: Text(1000)
+  key: ''
+  required: N
+  example: 'Chất lượng giảng dạy trên lớp: dự giờ, giáo án…'
+  note: Mô tả KRA, có định dạng (đậm, nghiêng, danh sách); hiện ở form KRA và khung KRA khi đánh giá
+  source:
+    sheet: Data_Dictionary
+    key: KRA | description
+    hash: 89fafb5c6beafe67
 - field: status
   type: Enum
   key: ''
@@ -677,11 +687,11 @@ Template KRA line:
   key: ''
   required: Y
   example: 30%
-  note: Bắt buộc nhập, 0 - 100%; tổng các KRA của template = 100% mới publish / apply được (BR-02)
+  note: Bắt buộc nhập, lớn hơn 0 tới 100% (không được 0%); tổng các KRA của template = 100% mới publish / apply được (BR-02)
   source:
     sheet: Data_Dictionary
     key: Template KRA line | kra_weight
-    hash: 84a06755e86e17a9
+    hash: ee55b8f22af9fc3a
 - field: sort_order
   type: Int
   key: ''
@@ -728,11 +738,11 @@ Template KPI line:
   key: ''
   required: Y
   example: 60%
-  note: Bắt buộc nhập, 0 - 100%; tổng các KPI của từng KRA = 100% (BR-02)
+  note: Bắt buộc nhập, lớn hơn 0 tới 100% (không được 0%); tổng các KPI của từng KRA = 100% (BR-02)
   source:
     sheet: Data_Dictionary
     key: Template KPI line | weight_in_kra
-    hash: f1823ac3a2d91e2d
+    hash: 337bb6db9907e236
 - field: effective_weight
   type: Decimal(7,4)
   key: ''
@@ -2045,13 +2055,13 @@ Review Summary:
 - field: achievements / strengths / challenges / improvements / action_plan
   type: Text(1000)
   key: ''
-  required: N
+  required: Y
   example: ''
-  note: 'Thành tích nổi bật / Điểm mạnh / Khó khăn gặp phải / Cần cải thiện / Kế hoạch nửa cuối năm (Year-End: Kế hoạch năm tới); chữ thường, không bắt buộc (BR-47)'
+  note: 'Thành tích nổi bật / Điểm mạnh / Khó khăn gặp phải / Cần cải thiện / Kế hoạch nửa cuối năm (Year-End: Kế hoạch năm tới); chữ thường; bắt buộc khi Submit, Lưu nháp được khi còn trống (BR-47)'
   source:
     sheet: Data_Dictionary
     key: Review Summary | achievements / strengths / challenges / improvements / action_plan
-    hash: 42cdd30d32b4fc22
+    hash: 0a8ebed96e8c0221
 - field: saved_by / on_behalf_of
   type: Text(10)
   key: FK Employee

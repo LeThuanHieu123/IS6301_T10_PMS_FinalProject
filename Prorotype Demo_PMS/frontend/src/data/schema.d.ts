@@ -2740,6 +2740,21 @@ export interface components {
             /** Kra Name */
             kra_name?: string | null;
         };
+        /** KraLevels */
+        KraLevels: {
+            /** Kra Code */
+            kra_code: string;
+            /** Kra Name */
+            kra_name: string;
+            /** Kra Weight */
+            kra_weight: number;
+            /** L1 */
+            l1: string | null;
+            /** Level */
+            level: string | null;
+            /** Self */
+            self: string | null;
+        };
         /** KraLine */
         KraLine: {
             /**
@@ -2859,6 +2874,23 @@ export interface components {
             level_code: string;
             /** Range From */
             range_from?: number | string | null;
+        };
+        /** LevelResult */
+        LevelResult: {
+            /** Kras */
+            kras: components["schemas"]["KraLevels"][];
+            /** L1 Level */
+            l1_level: string | null;
+            /** L1 Weight */
+            l1_weight: number | null;
+            /** Label */
+            label: string | null;
+            /** Level */
+            level: string | null;
+            /** Self Level */
+            self_level: string | null;
+            /** Self Weight */
+            self_weight: number | null;
         };
         /** Line */
         Line: {
@@ -3017,6 +3049,7 @@ export interface components {
             /** Org Code */
             org_code: string;
             rater: components["schemas"]["Rater"] | null;
+            result: components["schemas"]["LevelResult"];
             /** Revision */
             revision: number;
             self_side: components["schemas"]["SideState"];

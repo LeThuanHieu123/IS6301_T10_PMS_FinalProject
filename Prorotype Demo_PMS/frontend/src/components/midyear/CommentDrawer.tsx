@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { memo, useMemo, useState } from 'react'
 import type { CommentOut, MidYear } from '@/data/midyear'
 import { flatKpis } from '@/lib/review'
 import CountBadge from '@/components/ds/CountBadge'
@@ -15,7 +15,7 @@ const GENERAL = 'general'
  *  or only the comments chung, or those of one KPI (chosen in the filter, with their numbers). Each root comment of a
  *  KPI carries its KPI chip: pressing it closes this drawer and opens the drawer of that KPI on its tab Comment. The box
  *  writes into the KPI being filtered; with "Tất cả" or "Comment chung" it writes a comment chung, and says so. */
-export default function CommentDrawer({ b, open, onClose, onDone, onOpenKpi }: Props) {
+function CommentDrawer({ b, open, onClose, onDone, onOpenKpi }: Props) {
   const [filter, setFilter] = useState(ALL)
   const flat = flatKpis(b)
   const items = useMemo(() => {
@@ -49,3 +49,6 @@ export default function CommentDrawer({ b, open, onClose, onDone, onOpenKpi }: P
     </Sheet>
   )
 }
+
+// memo: typing in a KPI drawer re-renders the page, not this part (CR-028 mục 6)
+export default memo(CommentDrawer)

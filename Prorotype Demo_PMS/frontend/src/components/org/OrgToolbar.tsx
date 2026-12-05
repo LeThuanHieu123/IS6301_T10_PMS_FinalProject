@@ -4,6 +4,7 @@ import type { DirectoryRow } from '@/data/org'
 import { FOCUS_RING } from '@/lib/focus'
 import { fold } from '@/lib/format'
 import type { Layout } from '@/lib/orgLayout'
+import { SEGMENT_TRACK, segmentItem } from '@/lib/segmented'
 import type { Opt } from '@/components/Pick'
 import FilterBar, { type FilterField } from '@/components/ds/FilterBar'
 import SearchBox from '@/components/ds/SearchBox'
@@ -24,9 +25,6 @@ type Props = {
   onFind: (r: DirectoryRow) => void
 }
 
-const SEGMENT = 'inline-flex h-9 items-center gap-0.5 rounded-lg border bg-card p-0.5 shadow-xs'
-const seg = (on: boolean) => `inline-flex h-full items-center gap-1.5 rounded-md px-2.5 text-sm font-medium transition-colors ${FOCUS_RING} ${on
-  ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-accent hover:text-foreground'}`
 
 /** Toolbar of 7.1 (CR-002; CR-008 round 5 = the FilterBar pattern): person search, "Bộ lọc" (Department, Category),
  *  then the two view switches on the right (view mode, horizontal / vertical layout), which are not filters.
@@ -43,11 +41,11 @@ export default function OrgToolbar(p: Props) {
   return (
     <FilterBar fields={fields} search={p.people ? <PersonSearch people={p.people} onFind={p.onFind} /> : undefined}
       aside={<>
-        <div role="group" aria-label="Chế độ xem" className={SEGMENT}>
+        <div role="group" aria-label="Chế độ xem" className={SEGMENT_TRACK}>
           <Segment on={p.view === 'org'} onClick={() => p.onView('org')}>Theo tổ chức</Segment>
           <Segment on={p.view === 'report'} onClick={() => p.onView('report')}>Theo quan hệ báo cáo</Segment>
         </div>
-        <div role="group" aria-label="Hướng sơ đồ" className={SEGMENT}>
+        <div role="group" aria-label="Hướng sơ đồ" className={SEGMENT_TRACK}>
           <Segment on={p.layout === 'horizontal'} onClick={() => p.onLayout('horizontal')} label="Xếp ngang"><ListTree className="size-4" /></Segment>
           <Segment on={p.layout === 'vertical'} onClick={() => p.onLayout('vertical')} label="Xếp dọc"><Network className="size-4" /></Segment>
         </div>
@@ -56,7 +54,7 @@ export default function OrgToolbar(p: Props) {
 }
 
 function Segment({ on, onClick, label, children }: { on: boolean; onClick: () => void; label?: string; children: ReactNode }) {
-  return <button type="button" aria-pressed={on} aria-label={label} title={label} onClick={onClick} className={seg(on)}>{children}</button>
+  return <button type="button" aria-pressed={on} aria-label={label} title={label} onClick={onClick} className={segmentItem(on)}>{children}</button>
 }
 
 function PersonSearch({ people, onFind }: { people: DirectoryRow[]; onFind: (r: DirectoryRow) => void }) {

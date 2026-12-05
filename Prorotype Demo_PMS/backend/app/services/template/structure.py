@@ -2,7 +2,8 @@
 
 Form d = {template_name, designation_codes, applicable_campus_codes, kras: [{kra_code, kra_weight, kpis: [{kpi_code, weight_in_kra} |
 {new_kpi: {...KPI form}, weight_in_kra}]}]}. Checks (each reason under its input):
-  - weights required, 0 - 100% (BR-02.1); totals may be short on save (BR-02.2, DR-03);
+  - weights required, every KRA and KPI more than 0 up to 100% (BR-02.1, DR-10 of docs v26: 0% refused even on a Draft
+    save); totals may be short on save (BR-02.2, DR-03);
   - a KPI added to the template must be Active (BR-01.1) and belong to that KRA (Data_Dictionary Template KPI line);
   - a KPI created inside the template goes into the library as Draft, without weight (BR-03.3).
 Effective weight is worked out on save (BR-03.2); a new KPI line gets its default rubric (BR-04.1)."""
@@ -26,7 +27,7 @@ from app.services.template.rubric import generate_default
 def _kpi_errors(db: Session, kra_code: str, rows: list[dict], have: set[str], seen: set[str]) -> dict[str, str]:
     e = {}
     for i, r in enumerate(rows):
-        w = weights.weight_error(r.get('weight_in_kra'))
+        w = weights.weight_error(r.get('weight_in_kra'), 'KPI')                  # DR-10: never 0%
         if r.get('new_kpi') is not None:
             key = f'new.{kra_code}.{i}'
             if w:
@@ -74,7 +75,7 @@ def errors(db: Session, d: dict, have: set[str], have_kras: set[str] = frozenset
         if code not in have_kras and db.get(Kra, code).status != 'Active':
             e[f'kra.{code}.kra_code'] = f'{code} đang Inactive: chỉ KRA Active được thêm vào template (CR-014)'
         seen_kra.add(code)
-        if w := weights.weight_error(k.get('kra_weight')):
+        if w := weights.weight_error(k.get('kra_weight'), 'KRA'):              # DR-10: never 0%
             e[f'kra.{code}.kra_weight'] = w
         e.update(_kpi_errors(db, code, k.get('kpis') or [], have, seen_kpi))
     return e
@@ -84,7 +85,7 @@ def refuse(e: dict[str, str]) -> None:
     if not e:
         return
     code = ('BR-01.1' if any('BR-01.1' in m for m in e.values()) else 'BR-42.3' if any(k.endswith('.cumulative') for k in e)
-            else 'BR-02.1' if any(k.endswith('weight') for k in e) else 'PM-05')
+            else 'BR-02.1' if any(k.endswith(('weight', 'weight_in_kra')) for k in e) else 'PM-05')
     raise RuleError(code, 'Chưa lưu được template: ' + '; '.join(e.values()), e)
 
 

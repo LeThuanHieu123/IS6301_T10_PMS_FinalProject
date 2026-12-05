@@ -86,7 +86,7 @@ TS-18:
 TS-19:
   source: {sheet: Test_Scenarios, key: TS-19}
   steps:
-    - {id: TS-19.1, owner: INC-3, do: "Template mới: thêm KRA-07 không nhập trọng số; thêm OPS-03 vào KRA-07 không nhập trọng số; tạo KPI mới ngay trong template.", expect: "Bắt buộc nhập trọng số (cho phép 0%); trọng số hiệu lực tự tính; KPI mới có trong library, không kèm trọng số."}
+    - {id: TS-19.1, owner: INC-3, do: "Template mới: thêm KRA-07 không nhập trọng số; thêm OPS-03 vào KRA-07 không nhập trọng số; tạo KPI mới ngay trong template.", expect: "Bắt buộc nhập trọng số lớn hơn 0% (nhập 0% cho KRA hay KPI bị chặn); trọng số hiệu lực tự tính; KPI mới có trong library, không kèm trọng số."}
 TS-20:
   source: {sheet: Test_Scenarios, key: TS-20}
   steps:
@@ -204,5 +204,5 @@ TS-41:
 TS-42:
   source: {sheet: Test_Scenarios, key: TS-42}
   steps:
-    - {id: TS-42.1, owner: INC-6, do: "C01: EMP-022 mở menu 6, tab Mid-Year, tab Tổng kết: điền Thành tích nổi bật và Kế hoạch nửa cuối năm, tải 1 file PDF, Lưu, rồi Submit tự đánh giá; L1 EMP-020 mở menu 5 trước và sau khi nhân viên Submit.", expect: "Trước Submit, L1 EMP-020 không thấy phần Tổng kết của nhân viên; sau Submit thì thấy 2 ô và file; nhân viên không sửa được nữa."}
-    - {id: TS-42.2, owner: INC-6, do: "L1 EMP-020 điền Điểm mạnh và Cần cải thiện cho EMP-022 rồi Submit đánh giá Mid-Year; EMP-022 và Campus HR C01 EMP-027 mở tab Tổng kết của goal sheet trước và sau khi L1 Submit.", expect: "EMP-022 và Campus HR C01 chỉ thấy phần Tổng kết của L1 từ lúc L1 Submit; bảng Kết quả Mid-Year có mức từng KPI của hai bên, không có điểm."}
+    - {id: TS-42.1, owner: INC-6, do: "C01: EMP-022 mở menu 6, tab Mid-Year, tab Tổng kết: điền Thành tích nổi bật và Kế hoạch nửa cuối năm, Lưu, bấm Submit tự đánh giá; điền nốt 3 ô còn lại, tải 1 file PDF, rồi Submit lại; L1 EMP-020 mở menu 5 trước và sau khi nhân viên Submit.", expect: "Lưu nháp được khi còn ô trống; lần Submit đầu bị chặn và báo tên 3 ô còn trống (BR-47.1); trước khi nhân viên Submit được, L1 EMP-020 không thấy phần Tổng kết của nhân viên; sau Submit thì thấy 5 ô và file; nhân viên không sửa được nữa."}
+    - {id: TS-42.2, owner: INC-6, do: "L1 EMP-020 điền đủ 5 ô cho EMP-022 rồi Submit đánh giá Mid-Year; EMP-022 và Campus HR C01 EMP-027 mở tab Tổng kết của goal sheet trước và sau khi L1 Submit.", expect: "EMP-022 và Campus HR C01 chỉ thấy phần Tổng kết của L1 từ lúc L1 Submit; bảng Kết quả Mid-Year có mức KRA của hai bên; trước khi L1 Submit, EMP-022 chỉ thấy mức của mình và dòng 'Có kết quả khi cả hai bên đã Submit'; sau đó thấy mức kết quả và mức tổng Mid-Year (chỉ để tham khảo, không vào final rating)."}

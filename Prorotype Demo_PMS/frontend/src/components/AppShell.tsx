@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { CalendarDays, FlaskConical, LogOut } from 'lucide-react'
 import { Outlet, useNavigate } from 'react-router'
 import { useAuth } from '@/data/auth'
@@ -8,6 +9,7 @@ import { MENU_ROUTES } from '@/lib/menu'
 import { useMedia } from '@/lib/useMedia'
 import Bellbox from '@/components/Bellbox'
 import NavMenu, { type NavItem } from '@/components/NavMenu'
+import { Skeleton } from '@/components/ui/skeleton'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 
@@ -49,7 +51,10 @@ export default function Shell() {
             <Button variant="ghost" size="icon" aria-label="Đăng xuất" title="Đăng xuất" onClick={signOut}><LogOut className="size-4" /></Button>
           </div>
         </header>
-        <main className="min-w-0 flex-1 px-6 py-6 xl:px-8"><Outlet /></main>
+        <main className="min-w-0 flex-1 px-6 py-6 xl:px-8">
+          {/* a screen opened for the first time loads its own file (CR-028 mục 6); the frame stays while it comes */}
+          <Suspense fallback={<Skeleton aria-label="Đang tải màn hình" className="h-96 w-full" />}><Outlet /></Suspense>
+        </main>
       </div>
     </div>
   )

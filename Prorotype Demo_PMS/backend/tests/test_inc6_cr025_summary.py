@@ -11,7 +11,9 @@ from inc6_helpers import (
     kpis,
     login,
     open_mid_year,
+    put_side,
     rate,
+    rows_from,
     save_summary,
     submit_goals,
     upload,
@@ -64,8 +66,14 @@ def test_ts42_1_the_employee_fills_the_summary_and_submits(client, db):
     for h in (l1, hr):                                                             # before Submit: only the employee
         assert block(client, h, GS)['summary']['self'] is None
         assert client.get(f'/api/attachments/{f["id"]}', headers=h).status_code == 403
-    out = rate(client, me, GS, 'Employee')                                         # Submit does not check the five boxes
+    b = block(client, me, GS)                                                      # TS-42.1 bản 24: the first Submit stops, the 3 empty boxes named
+    refused = put_side(client, me, GS, 'Employee', rows_from(client, me, b, 'Employee'), b['revision'], submit=True)
+    assert (refused.status_code, refused.json()['code']) == (409, 'BR-47.1')
+    assert sorted(refused.json()['fields']) == ['summary.challenges', 'summary.improvements', 'summary.strengths']
+    out = rate(client, me, GS, 'Employee')                                         # fills the 3 left (rate() keeps the two written), Submits again
     assert out['status'] == 'MY Self-Rated'
+    mine = out['summary']['self']
+    assert len(_filled(mine)) == 5 and mine['achievements'] == 'Hoàn thành 12 / 12 buổi dự giờ.'
     for h in (l1, hr, login(client, CHR_004)):
         seen = block(client, h, GS)['summary']['self']
         assert _filled(seen) == _filled(mine) and [x['name'] for x in seen['files']] == ['tong_ket_6_thang.pdf']
@@ -92,12 +100,12 @@ def test_ts42_2_the_l1_summary_and_the_results_table(client, db):
     assert (mine['saved_by'], mine['on_behalf_of']) == ('Lâm Thị Thu', None) and len(mine['files']) == 1
     for h in (me, hr):                                                             # before the L1 Submit: only the rater
         assert block(client, h, GS)['summary']['l1'] is None
-    out = rate(client, l1, GS, 'L1')
+    out = rate(client, l1, GS, 'L1')                                               # TS-42.2 bản 24: the L1 fills all 5 boxes, then Submits
     assert out['status'] == 'MY Manager-Rated'
     for h in (me, hr, login(client, CHR_004)):
         seen = block(client, h, GS)
-        assert _filled(seen['summary']['l1']) == _filled(mine) and seen['summary']['l1']['files'][0]['name'] == 'nhan_xet_l1.pdf'
-        assert _filled(seen['summary']['self']) == {}                              # the employee left his boxes empty
+        assert _filled(mine).items() <= _filled(seen['summary']['l1']).items() and seen['summary']['l1']['files'][0]['name'] == 'nhan_xet_l1.pdf'
+        assert len(_filled(seen['summary']['l1'])) == len(_filled(seen['summary']['self'])) == 5   # CR-028: all five before Submit
         for k in seen['kras']:                                                     # BR-47.4: levels of both sides per KRA
             assert k['kra_weight'] > 0 and all(p['self']['level'] and p['l1']['level'] for p in k['kpis'])
         assert not [k for k in _keys(seen) if 'score' in k]                        # BR-33.2: no score at Mid-Year
@@ -114,7 +122,7 @@ def test_the_five_boxes_and_who_may_write_them(client, db):
     over = save_summary(client, me, GS, 'Employee', rev + 1, achievements='ok', strengths='x' * 1001)
     assert over.status_code == 409 and over.json()['fields']['strengths'].startswith('Tối đa 1.000')
     assert block(client, me, GS)['summary']['self']['achievements'] == 'x' * 1000          # nothing of the refused save stays
-    cleared = save_summary(client, me, GS, 'Employee', rev + 1)                            # boxes left out = empty, none required
+    cleared = save_summary(client, me, GS, 'Employee', rev + 1)                            # a draft may be empty; the Submit checks (CR-028)
     assert cleared.status_code == 200 and _filled(cleared.json()['summary']['self']) == {}
     assert save_summary(client, l1, GS, 'Employee', rev + 2, achievements='L1 viết hộ').status_code == 403   # PM-18: the employee
     assert save_summary(client, me, GS, 'L1', rev + 2, achievements='Tự viết phần L1').status_code == 403   # PM-28: the L1

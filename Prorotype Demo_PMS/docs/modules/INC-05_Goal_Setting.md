@@ -135,11 +135,11 @@
 
 ### Spec mà INC-5 sở hữu (sinh từ `spec/`; test phải gắn đúng ID)
 
-Tổng: 59 mục. Gate G4 của INC-5 cần mọi mục dưới đây có test xanh (`python tools/rtm.py --gate INC-5`).
+Tổng: 58 mục. Gate G4 của INC-5 cần mọi mục dưới đây có test xanh (`python tools/rtm.py --gate INC-5`).
 
 **Vế BR**
 
-- `BR-02.5` KRA trọng số 0% không được giao vào goal sheet.
+- `BR-02.5` Mọi KRA - KPI của template đều được giao xuống goal sheet; goal sheet không có dòng trọng số 0%. _(v26 (decision 0032 F1); trước v26: KRA 0% không giao.)_
 - `BR-13.1` Hệ thống tự giao mục tiêu theo designation cho nhân viên Active có pms_eligible = Y và có tài khoản, lần đầu khi chu kỳ giao mục tiêu (SP3).
 - `BR-13.2` Sau lần giao đầu, mỗi khi HRMS đưa hồ sơ người mới vào PMS tới hết ngày đóng Mid-Year (31/07), hệ thống tự giao goal sheet theo bản đang dùng của campus lúc giao (BR-39); người mới xem và Submit mục tiêu được tới hết 31/07; hạn để hệ thống nhắc = max(hạn nộp mục tiêu, ngày giao + goal_resubmit_days), không quá 31/07. _(v19 (decision 0022 B5, CR-021): hệ thống nhắc bằng thông báo GOAL_SUBMIT_REMINDER (8.4). BA lead chốt 17/11/2026 (decision 0009 I2, K1). Người mới chưa Submit mục tiêu tới hết 31/07: BR-43.6; target của người vào giữa năm: BR-13.6 (0009 L1, L2). Hồ sơ HRMS vào trước, tài khoản tạo sau: giao vào ngày đủ cả ba điều kiện lần đầu, tới hết 31/07 (tự diễn giải, CR004_2 finding 1; statuses.yaml event create_account).)_
 - `BR-13.3` Người được HRMS đưa vào sau 31/07 không có goal sheet của chu kỳ, không được rating, bắt đầu từ chu kỳ sau; nếu là L1 thì vẫn đánh giá cho direct report (BR-29).
@@ -165,7 +165,6 @@ Tổng: 59 mục. Gate G4 của INC-5 cần mọi mục dưới đây có test x
 
 - `DR-08` Áp lại xong, hệ thống báo nhân viên và L1.
 - `DR-09` Người được giao sau khi bản đang dùng đổi (nhân viên mới vào) nhận luôn bản mới; từ ngày khóa, version mới không đổi bản đang dùng, kể cả cho nhân viên mới vào.
-- `DR-10` KPI trọng số 0%: không giao xuống goal sheet; các KPI còn lại của KRA vẫn phải đủ 100%.
 - `DR-19` Đổi cờ PMS eligible chỉ ảnh hưởng lần giao mục tiêu sau; goal sheet đã giao giữ nguyên.
 - `DR-20@INC-5` Danh sách chức danh áp dụng và Cơ sở áp dụng lưu ở template bản gốc (Corporate HR sửa ở 2.2); cùng chức danh và cùng campus ở hai template Published là ngoại lệ trùng template: publish không chặn, Campus HR chọn một template ở menu 3 (BR-14). _(v18 (decision 0018 B1.4).)_
 - `DR-24` Goal sheet Exception chỉ giao được tới hết ngày đóng Mid-Year (31/07); sau đó giữ Exception, không được đánh giá trong chu kỳ.

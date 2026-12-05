@@ -9,6 +9,7 @@ from inc6_helpers import (
     EMP_022,
     L1_020,
     block,
+    fill_summary,
     go,
     kpis,
     lines,
@@ -101,6 +102,7 @@ def test_submit_needs_every_kpi_and_a_note_for_another_level(client, db):
     open_mid_year(db)
     submit_goals(db, 'EMP-022')
     me = login(client, EMP_022)
+    fill_summary(client, me, GS, 'Employee')                    # the Tổng kết boxes are filled: only the KPI rules speak here
     b = block(client, me, GS)
     part = put_side(client, me, GS, 'Employee', [{'kpi_code': 'ACA-01', 'achievement': 80, 'level': '3A'}], b['revision'], submit=True)
     assert part.status_code == 409 and part.json()['code'] == 'BR-19.1' and len(part.json()['fields']) == 10

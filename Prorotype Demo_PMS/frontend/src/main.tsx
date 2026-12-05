@@ -1,4 +1,4 @@
-import { StrictMode, type ReactNode } from 'react'
+import { lazy, StrictMode, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Navigate, Route, BrowserRouter, Routes } from 'react-router'
@@ -7,34 +7,37 @@ import { AuthProvider, useAuth } from '@/data/auth'
 import { MENU_ROUTES } from '@/lib/menu'
 import Shell from '@/components/AppShell'
 import Login from '@/pages/Login'
-import Placeholder from '@/pages/Placeholder'
-import DemoTools from '@/pages/DemoTools'
-import Layouts from '@/pages/PageLayouts'
-import NoRole from '@/pages/NoRole'
-import OrgStructure from '@/pages/OrgStructure'
-import EmployeeDirectory from '@/pages/EmployeeDirectory'
-import AccessManagement from '@/pages/AccessManagement'
-import DemoHrms from '@/pages/DemoHrms'
-import DesignSystem from '@/pages/DesignSystem'
-import PolicyList from '@/pages/PolicyList'
-import PolicyDetail from '@/pages/PolicyDetail'
-import CycleList from '@/pages/CycleList'
-import CycleDetail from '@/pages/CycleDetail'
-import NotificationSettings from '@/pages/NotificationSettings'
-import KpiLibrary from '@/pages/KpiLibrary'
-import KpiDetail from '@/pages/KpiDetail'
-import KraDetail from '@/pages/KraDetail'
-import TemplateList from '@/pages/TemplateList'
-import TemplateDetail from '@/pages/TemplateDetail'
-import RequestDetail from '@/pages/RequestDetail'
-import GoalSheetList from '@/pages/GoalSheetList'
-import GoalSheetDetail from '@/pages/GoalSheetDetail'
-import MyReview from '@/pages/MyReview'
-import TeamReview from '@/pages/TeamReview'
-import TeamReviewDetail from '@/pages/TeamReviewDetail'
-import DemoAchievements from '@/pages/DemoAchievements'
 import { startPresence } from '@/data/presence'
 import './index.css'
+
+// Every screen is its own file in the build, loaded the first time it is opened (CR-028 mục 6: the first page no longer
+// downloads all 25 screens; AppShell shows a light placeholder while one loads).
+const Placeholder = lazy(() => import('@/pages/Placeholder'))
+const DemoTools = lazy(() => import('@/pages/DemoTools'))
+const Layouts = lazy(() => import('@/pages/PageLayouts'))
+const NoRole = lazy(() => import('@/pages/NoRole'))
+const OrgStructure = lazy(() => import('@/pages/OrgStructure'))
+const EmployeeDirectory = lazy(() => import('@/pages/EmployeeDirectory'))
+const AccessManagement = lazy(() => import('@/pages/AccessManagement'))
+const DemoHrms = lazy(() => import('@/pages/DemoHrms'))
+const DesignSystem = lazy(() => import('@/pages/DesignSystem'))
+const PolicyList = lazy(() => import('@/pages/PolicyList'))
+const PolicyDetail = lazy(() => import('@/pages/PolicyDetail'))
+const CycleList = lazy(() => import('@/pages/CycleList'))
+const CycleDetail = lazy(() => import('@/pages/CycleDetail'))
+const NotificationSettings = lazy(() => import('@/pages/NotificationSettings'))
+const KpiLibrary = lazy(() => import('@/pages/KpiLibrary'))
+const KpiDetail = lazy(() => import('@/pages/KpiDetail'))
+const KraDetail = lazy(() => import('@/pages/KraDetail'))
+const TemplateList = lazy(() => import('@/pages/TemplateList'))
+const TemplateDetail = lazy(() => import('@/pages/TemplateDetail'))
+const RequestDetail = lazy(() => import('@/pages/RequestDetail'))
+const GoalSheetList = lazy(() => import('@/pages/GoalSheetList'))
+const GoalSheetDetail = lazy(() => import('@/pages/GoalSheetDetail'))
+const MyReview = lazy(() => import('@/pages/MyReview'))
+const TeamReview = lazy(() => import('@/pages/TeamReview'))
+const TeamReviewDetail = lazy(() => import('@/pages/TeamReviewDetail'))
+const DemoAchievements = lazy(() => import('@/pages/DemoAchievements'))
 
 // Menus already built; every other menu shows the placeholder of its increment.
 const SCREENS: Record<string, ReactNode> = {

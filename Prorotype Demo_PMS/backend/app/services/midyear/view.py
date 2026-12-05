@@ -12,7 +12,7 @@ from app.data.goal_tables import GoalSheet
 from app.data.library_tables import Kpi, Kra
 from app.data.org_tables import Designation, Employee
 from app.services.goal import build
-from app.services.midyear import attachments, comment_files, comments, my_actions, notes, rater, reactions, summary, window
+from app.services.midyear import attachments, comment_files, comments, my_actions, notes, rater, reactions, result, summary, window
 from app.services.midyear.sides import L1, SELF
 from app.services.midyear.view_parts import at, bar, comment_tree, file_view, num, side_view
 from app.services.org.people import display_name
@@ -81,6 +81,7 @@ def block(db: Session, actor: Actor, gs: GoalSheet, kind: str) -> dict:
         'kras': kras, 'comments': [t for t in talk if t['kpi_code'] is None],
         'summary': {'self': summary.side_view(db, gs, 'Employee', files.get((None, 'Employee'), [])) if see_self else None,
                     'l1': summary.side_view(db, gs, 'L1', files.get((None, 'L1'), [])) if see_l1 else None},
+        'result': result.view(db, gs, lines, see_self, see_l1),
         'counts': {'kpis': total, 'self': done['self'] if see_self else None, 'l1': done['l1'] if see_l1 else None,
                    'comments': len(rows), 'general': sum(1 for f in rows if f.kpi_code is None)},
         'revision': gs.revision, 'allowed_actions': allowed, 'blocked': blocked}

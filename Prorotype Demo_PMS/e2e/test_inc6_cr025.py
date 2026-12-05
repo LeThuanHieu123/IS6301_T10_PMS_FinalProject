@@ -8,7 +8,7 @@ import pytest
 from conftest import token
 from inc6_comments import say
 from playwright.sync_api import Page, expect
-from test_inc6_midyear import call, clock, draft, drawer, open_kpi, pick_level, scenario
+from test_inc6_midyear import call, clock, draft, drawer, open_kpi, pick_level, scenario, submit
 
 PDF = {'name': 'tong_ket_6_thang.pdf', 'mimeType': 'application/pdf', 'buffer': b'%PDF-1.4 tong ket'}
 
@@ -52,21 +52,31 @@ def test_ts42_1_summary_tab_then_submit(page: Page, login):
     page.get_by_role('tab', name='Tổng kết').click()
     page.get_by_label('Thành tích nổi bật').fill('Hoàn thành 20 giờ bồi dưỡng chuyên môn.')
     page.get_by_label('Kế hoạch nửa cuối năm').fill('Học thêm khóa phương pháp dạy tích cực.')
-    page.locator('input[type=file]').set_input_files(PDF)
-    expect(page.get_by_text('Đã tải tong_ket_6_thang.pdf')).to_be_visible()
-    page.get_by_role('button', name='Lưu', exact=True).click()
+    page.get_by_role('button', name='Lưu', exact=True).click()                                    # a draft with empty boxes saves
     expect(page.get_by_text('Đã lưu Tổng kết')).to_be_visible()
+    submit(page, 'Submit tự đánh giá')                                            # bản 24: the first Submit stops on the 3 empty boxes
+    expect(page.get_by_text('Chưa Submit được: 3 ô Tổng kết cần bổ sung')).to_be_visible()
+    for box in ('Điểm mạnh', 'Khó khăn gặp phải', 'Cần cải thiện'):                     # each one named (BR-47.1)
+        expect(page.get_by_text(f'Nhập "{box}" trước khi Submit')).to_be_visible()
     login('EMP-020', '/team-review/GS-2026-022')                                                  # before Submit: hidden from the L1
     page.get_by_role('tab', name='Tổng kết').click()
     expect(page.locator('main')).to_contain_text('Nhân viên chưa Submit tự đánh giá Mid-Year')
     expect(page.get_by_text('Hoàn thành 20 giờ bồi dưỡng chuyên môn.')).to_have_count(0)
-    draft('GS-2026-022', 'EMP-022', 'Employee', submit=True)                                       # Submit does not look at the five boxes
+    login('EMP-022', '/my-review')                                                # fills the last 3 boxes, adds the PDF, Submits again
+    page.get_by_role('tab', name='Tổng kết').click()
+    for box, text in (('Điểm mạnh', 'Chủ động đổi mới giáo án.'), ('Khó khăn gặp phải', 'Lớp đông.'), ('Cần cải thiện', 'Quản lý thời gian.')):
+        page.get_by_label(box).fill(text)
+    page.locator('input[type=file]').set_input_files(PDF)
+    expect(page.get_by_text('Đã tải tong_ket_6_thang.pdf')).to_be_visible()
+    submit(page, 'Submit tự đánh giá')                                                             # what is typed is saved first
+    expect(page.locator('main').get_by_text('Self Rated', exact=True).first).to_be_visible()
     login('EMP-020', '/team-review/GS-2026-022')
     page.get_by_role('tab', name='Tổng kết').click()
     expect(page.get_by_text('Hoàn thành 20 giờ bồi dưỡng chuyên môn.')).to_be_visible()
     expect(page.get_by_text('Học thêm khóa phương pháp dạy tích cực.')).to_be_visible()
+    expect(page.get_by_text('Quản lý thời gian.')).to_be_visible()                                 # all 5 boxes and the file
     expect(page.get_by_role('button', name='tong_ket_6_thang.pdf')).to_be_visible()
-    expect(page.get_by_text('Điểm tổng tính ở Year-End')).to_be_visible()                          # the results table, no score
+    expect(page.get_by_text('Có kết quả khi cả hai bên đã Submit')).to_be_visible()                # CR-029: L1 not rated yet
     login('EMP-022', '/my-review')
     page.get_by_role('tab', name='Tổng kết').click()
     expect(page.get_by_label('Thành tích nổi bật')).to_have_count(0)                                # locked: read only now

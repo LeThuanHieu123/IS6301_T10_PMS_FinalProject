@@ -122,6 +122,9 @@ kra:
     kra_name:
       from_field: kra_name
       type: Text(100)
+    description:
+      from_field: description
+      type: Text(1000)
     status:
       from_field: status
       type: Enum

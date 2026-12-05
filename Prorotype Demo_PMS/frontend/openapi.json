@@ -4291,6 +4291,65 @@
     "title": "KraIn",
     "type": "object"
    },
+   "KraLevels": {
+    "properties": {
+     "kra_code": {
+      "title": "Kra Code",
+      "type": "string"
+     },
+     "kra_name": {
+      "title": "Kra Name",
+      "type": "string"
+     },
+     "kra_weight": {
+      "title": "Kra Weight",
+      "type": "number"
+     },
+     "l1": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "L1"
+     },
+     "level": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Level"
+     },
+     "self": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Self"
+     }
+    },
+    "required": [
+     "kra_code",
+     "kra_name",
+     "kra_weight",
+     "self",
+     "l1",
+     "level"
+    ],
+    "title": "KraLevels",
+    "type": "object"
+   },
    "KraLine": {
     "properties": {
      "campus_part": {
@@ -4666,6 +4725,94 @@
      "level_code"
     ],
     "title": "LevelIn",
+    "type": "object"
+   },
+   "LevelResult": {
+    "properties": {
+     "kras": {
+      "items": {
+       "$ref": "#/components/schemas/KraLevels"
+      },
+      "title": "Kras",
+      "type": "array"
+     },
+     "l1_level": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "L1 Level"
+     },
+     "l1_weight": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "L1 Weight"
+     },
+     "label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Label"
+     },
+     "level": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Level"
+     },
+     "self_level": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Self Level"
+     },
+     "self_weight": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Self Weight"
+     }
+    },
+    "required": [
+     "self_weight",
+     "l1_weight",
+     "kras",
+     "self_level",
+     "l1_level",
+     "level",
+     "label"
+    ],
+    "title": "LevelResult",
     "type": "object"
    },
    "Line": {
@@ -5199,6 +5346,9 @@
        }
       ]
      },
+     "result": {
+      "$ref": "#/components/schemas/LevelResult"
+     },
      "revision": {
       "title": "Revision",
       "type": "integer"
@@ -5240,6 +5390,7 @@
      "kras",
      "comments",
      "summary",
+     "result",
      "counts",
      "revision",
      "allowed_actions",

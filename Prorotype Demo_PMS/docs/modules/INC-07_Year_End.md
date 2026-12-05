@@ -31,7 +31,7 @@
 
 ### Spec mà INC-7 sở hữu (sinh từ `spec/`; test phải gắn đúng ID)
 
-Tổng: 93 mục. Gate G4 của INC-7 cần mọi mục dưới đây có test xanh (`python tools/rtm.py --gate INC-7`).
+Tổng: 94 mục. Gate G4 của INC-7 cần mọi mục dưới đây có test xanh (`python tools/rtm.py --gate INC-7`).
 
 **Vế BR**
 
@@ -76,6 +76,7 @@ Tổng: 93 mục. Gate G4 của INC-7 cần mọi mục dưới đây có test x
 - `BR-46.2@INC-7` L1 hoặc người làm thay (khi đánh giá ở menu 5) tải được file lên từng KPI, không bắt buộc; thêm / xóa được tới khi Submit rating, Submit thì khóa (BR-37). _(BA lead chốt 17/11/2026 (decision 0009 G2, I1).)_
 - `BR-46.3@INC-7` Mỗi bên tối đa 5 file mỗi KPI mỗi đợt, mỗi file tối đa 5 MB; loại file: PDF, Word, Excel, PowerPoint, ảnh JPG / PNG; file sai loại, quá dung lượng hoặc quá số lượng bị chặn kèm lý do.
 - `BR-46.4@INC-7` Ai thấy rating của bên nào thì thấy và tải về được file của bên đó: file của nhân viên theo self rating (L1 hoặc người làm thay, Campus HR của campus, Corporate HR thấy từ lúc nhân viên Submit); file của L1 theo L1 rating (BR-36: Campus HR, Corporate HR thấy khi L1 Submit; nhân viên thấy ở Year-End sau publish, ở Mid-Year khi L1 Submit).
+- `BR-47.5` Year-End dùng lại tab Tổng kết, ô thứ 5 tên là Kế hoạch năm tới; Submit Year-End (tự đánh giá và L1 đánh giá) cũng bắt đủ 5 ô như BR-47.1. _(Decision 0031 E4: làm sau khi merge PR #3 (code Year-End).)_
 
 **Rule chỉ có trong docx**
 

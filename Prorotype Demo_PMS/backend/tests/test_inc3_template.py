@@ -1,5 +1,6 @@
 """INC-3 menu 2.2 template bản gốc, create and save: default rubric per KPI line (TS-03.1, BR-04.1), weights required
-0 - 100% (BR-02.1, TS-19.1), save with short totals (BR-02.2, DR-03), KRA 0% (BR-02.4), only Active KPI can be added
+more than 0 up to 100% (BR-02.1, TS-19.1, docs v26), save with short totals (BR-02.2, DR-03), every KRA checked inside
+(BR-02.4, docs v26), only Active KPI can be added
 (BR-01.1), KPI created inside the template (BR-03.3), two editors (DR-05), rights (PM-05)."""
 import pytest
 from conftest import login
@@ -35,15 +36,18 @@ def test_ts19_weights_are_required_and_new_kpi_goes_to_the_library(client):
             'kras': [{'kra_code': 'KRA-07', 'kra_weight': None, 'kpis': [{'kpi_code': 'OPS-03', 'weight_in_kra': None}]}]}
     r = client.post('/api/templates', json=form, headers=h)
     assert r.status_code == 409 and r.json()['code'] == 'BR-02.1'
-    assert 'Bắt buộc nhập trọng số (được nhập 0%)' in r.json()['fields']['kra.KRA-07.kra_weight']
+    assert 'Bắt buộc nhập trọng số KRA, lớn hơn 0%' in r.json()['fields']['kra.KRA-07.kra_weight']
     assert 'Bắt buộc' in r.json()['fields']['kpi.OPS-03.weight_in_kra']
-    for bad in (101, -1, 33.333):
+    for bad in (101, -1, 33.333, 0):                                               # 0%: refused since docs v26 (DR-10)
         r = client.post('/api/templates', json={**form, 'kras': [{**form['kras'][0], 'kra_weight': bad}]}, headers=h)
         assert 'kra.KRA-07.kra_weight' in r.json()['fields']
     form['kras'][0].update(kra_weight=100, kpis=[{'kpi_code': 'OPS-03', 'weight_in_kra': 0},
                                                  {'new_kpi': new_kpi(), 'weight_in_kra': 100}])
+    r = client.post('/api/templates', json=form, headers=h)                         # docs v26: a KPI at 0% is refused (DR-10)
+    assert r.status_code == 409 and 'Trọng số KPI phải lớn hơn 0%' in r.json()['fields']['kpi.OPS-03.weight_in_kra']
+    form['kras'][0]['kpis'][0]['weight_in_kra'], form['kras'][0]['kpis'][1]['weight_in_kra'] = 40, 60
     d = client.post('/api/templates', json=form, headers=h).json()
-    assert kpi_of(d, 'OPS-03')['effective_weight'] == 0.0 and kpi_of(d, 'OPS-04')['effective_weight'] == 100.0
+    assert kpi_of(d, 'OPS-03')['effective_weight'] == 40.0 and kpi_of(d, 'OPS-04')['effective_weight'] == 60.0
     new = kpi_of(d, 'OPS-04')
     assert (new['kpi_status'], new['rubric_status'], new['kpi_actions']) == ('Draft', 'Default', ['activate'])
     lib = client.get('/api/kpis/OPS-04', headers=h).json()
@@ -56,7 +60,7 @@ def test_new_kpi_inside_a_template_is_checked_like_the_kpi_form(client):
     assert client.post('/api/kpis/check', json=bad, headers=h).json()['code'] == 'BR-42.3'
     assert client.post('/api/kpis/check', json=new_kpi(), headers=h).json() == {'ok': True}
     form = three_kpi_template()
-    form['kras'][1]['kpis'].append({'new_kpi': bad, 'weight_in_kra': 0})
+    form['kras'][1]['kpis'].append({'new_kpi': bad, 'weight_in_kra': 10})
     r = client.post('/api/templates', json=form, headers=h)
     assert r.status_code == 409 and 'new.KRA-09.1.cumulative' in r.json()['fields']
 
@@ -65,7 +69,7 @@ def test_new_kpi_inside_a_template_is_checked_like_the_kpi_form(client):
 def test_only_active_kpi_can_be_added(client):
     h = login(client, CHR)
     form = three_kpi_template()
-    form['kras'].append({'kra_code': 'KRA-03', 'kra_weight': 0, 'kpis': [{'kpi_code': 'COM-04', 'weight_in_kra': 100}]})
+    form['kras'].append({'kra_code': 'KRA-03', 'kra_weight': 10, 'kpis': [{'kpi_code': 'COM-04', 'weight_in_kra': 100}]})
     r = client.post('/api/templates', json=form, headers=h)
     assert r.status_code == 409 and r.json()['code'] == 'BR-01.1'
     assert 'chỉ KPI Active' in r.json()['fields']['kpi.COM-04.kpi_code']
@@ -84,10 +88,10 @@ def test_short_totals_save_but_block_publish(client):
     assert r.json()['weight_problems'] == ['Tổng trọng số KRA 80%, cần 100%'] and 'publish' in r.json()['blocked']
     form = form_of(r.json())
     kra_of(form, 'KRA-07')['kpis'][0]['weight_in_kra'] = 50                             # KPI total of KRA-07 = 90%
-    kra_of(form, 'KRA-09')['kra_weight'] = 0                                            # 0%: not checked inside
-    kra_of(form, 'KRA-09')['kpis'][0]['weight_in_kra'] = 10
+    kra_of(form, 'KRA-09')['kpis'][0]['weight_in_kra'] = 10                             # KRA-09 10%: checked inside too (v26)
     d = client.put('/api/templates/TPL-DRAFT', json=form, headers=h).json()
-    assert d['weight_problems'] == ['Tổng trọng số KRA 70%, cần 100%', 'KRA-07 Operational Excellence: tổng trọng số KPI 90%, cần 100%']
+    assert d['weight_problems'] == ['Tổng trọng số KRA 80%, cần 100%', 'KRA-07 Operational Excellence: tổng trọng số KPI 90%, cần 100%',
+                                    'KRA-09 Values & Behaviour (V&B): tổng trọng số KPI 10%, cần 100%']
 
 
 @pytest.mark.req('DR-05')

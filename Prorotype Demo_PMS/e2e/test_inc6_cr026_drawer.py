@@ -106,7 +106,7 @@ def test_kpi_table_has_no_progress_column_and_the_top_bar_stays(page: Page, logi
     expect(table.get_by_role('columnheader', name='Target')).to_have_count(1)
     expect(table.get_by_role('columnheader', name='Tiến độ')).to_have_count(0)
     expect(page.get_by_role('table').get_by_role('progressbar')).to_have_count(0)           # no bar in the KRA table or the KPI tables
-    expect(page.get_by_text(re.compile(r'Đã đánh giá \d+ / \d+ KPI'))).to_be_visible()      # the count of KPI rated stays
+    expect(page.get_by_role('region', name='Tiến độ đánh giá')).to_contain_text('KPI đã đánh giá')   # the count of KPI rated stays (CR-028 card)
 
 
 @pytest.mark.ts('TS-36.1')

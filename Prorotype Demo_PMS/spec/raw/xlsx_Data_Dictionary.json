@@ -503,6 +503,20 @@
  },
  {
   "row": 40,
+  "key": "KRA | description",
+  "cells": [
+   "KRA",
+   "description",
+   "Text(1000)",
+   "",
+   "N",
+   "Chất lượng giảng dạy trên lớp: dự giờ, giáo án…",
+   "Mô tả KRA, có định dạng (đậm, nghiêng, danh sách); hiện ở form KRA và khung KRA khi đánh giá"
+  ],
+  "hash": "89fafb5c6beafe67"
+ },
+ {
+  "row": 41,
   "key": "KRA | status",
   "cells": [
    "KRA",
@@ -516,7 +530,7 @@
   "hash": "a190b8cec4e2586e"
  },
  {
-  "row": 41,
+  "row": 42,
   "key": "KPI | kpi_code",
   "cells": [
    "KPI",
@@ -530,7 +544,7 @@
   "hash": "9730ca18872fa28a"
  },
  {
-  "row": 42,
+  "row": 43,
   "key": "KPI | kra_code",
   "cells": [
    "KPI",
@@ -543,7 +557,7 @@
   "hash": "a6d0b18dab90d37c"
  },
  {
-  "row": 43,
+  "row": 44,
   "key": "KPI | kpi_name",
   "cells": [
    "KPI",
@@ -556,7 +570,7 @@
   "hash": "f7b2a9effba8d446"
  },
  {
-  "row": 44,
+  "row": 45,
   "key": "KPI | description",
   "cells": [
    "KPI",
@@ -568,7 +582,7 @@
   "hash": "217dd694e0c3f0cc"
  },
  {
-  "row": 45,
+  "row": 46,
   "key": "KPI | unit",
   "cells": [
    "KPI",
@@ -581,7 +595,7 @@
   "hash": "3e220219e5477088"
  },
  {
-  "row": 46,
+  "row": 47,
   "key": "KPI | progress_type",
   "cells": [
    "KPI",
@@ -595,7 +609,7 @@
   "hash": "02769398921c543d"
  },
  {
-  "row": 47,
+  "row": 48,
   "key": "KPI | direction",
   "cells": [
    "KPI",
@@ -609,7 +623,7 @@
   "hash": "87222630cce86bdc"
  },
  {
-  "row": 48,
+  "row": 49,
   "key": "KPI | cumulative",
   "cells": [
    "KPI",
@@ -623,7 +637,7 @@
   "hash": "4063233fa60bfc58"
  },
  {
-  "row": 49,
+  "row": 50,
   "key": "KPI | target",
   "cells": [
    "KPI",
@@ -637,7 +651,7 @@
   "hash": "98f63cc7e7dc3f4a"
  },
  {
-  "row": 50,
+  "row": 51,
   "key": "KPI | achievement_input",
   "cells": [
    "KPI",
@@ -651,7 +665,7 @@
   "hash": "55b402e16df539d0"
  },
  {
-  "row": 51,
+  "row": 52,
   "key": "KPI | data_source",
   "cells": [
    "KPI",
@@ -665,7 +679,7 @@
   "hash": "4c38bce7b3ba0b30"
  },
  {
-  "row": 52,
+  "row": 53,
   "key": "KPI | status",
   "cells": [
    "KPI",
@@ -679,7 +693,7 @@
   "hash": "7949313ea14b702e"
  },
  {
-  "row": 53,
+  "row": 54,
   "key": "Rating Scale (hard-code) | level_code",
   "cells": [
    "Rating Scale (hard-code)",
@@ -693,7 +707,7 @@
   "hash": "d1e7db9961f89e1f"
  },
  {
-  "row": 54,
+  "row": 55,
   "key": "Rating Scale (hard-code) | points",
   "cells": [
    "Rating Scale (hard-code)",
@@ -707,7 +721,7 @@
   "hash": "948d8c34e1f48d14"
  },
  {
-  "row": 55,
+  "row": 56,
   "key": "Rating Scale (hard-code) | label",
   "cells": [
    "Rating Scale (hard-code)",
@@ -720,7 +734,7 @@
   "hash": "b5ca1d49155a67e5"
  },
  {
-  "row": 56,
+  "row": 57,
   "key": "Rating Scale (hard-code) | default_from / default_to",
   "cells": [
    "Rating Scale (hard-code)",
@@ -734,7 +748,7 @@
   "hash": "aa31de165ce0d989"
  },
  {
-  "row": 57,
+  "row": 58,
   "key": "Rating Scale (hard-code) | default_description",
   "cells": [
    "Rating Scale (hard-code)",
@@ -746,7 +760,7 @@
   "hash": "9732407141aad20d"
  },
  {
-  "row": 58,
+  "row": 59,
   "key": "Template | template_code",
   "cells": [
    "Template",
@@ -760,7 +774,7 @@
   "hash": "9f50fb9a4750c4b6"
  },
  {
-  "row": 59,
+  "row": 60,
   "key": "Template | template_name",
   "cells": [
    "Template",
@@ -773,7 +787,7 @@
   "hash": "2806ff62434fa1cd"
  },
  {
-  "row": 60,
+  "row": 61,
   "key": "Template | designation_codes",
   "cells": [
    "Template",
@@ -787,7 +801,7 @@
   "hash": "ef8649cc02a751cf"
  },
  {
-  "row": 61,
+  "row": 62,
   "key": "Template | applicable_campus_codes",
   "cells": [
    "Template",
@@ -801,7 +815,7 @@
   "hash": "6dcf237e5494965f"
  },
  {
-  "row": 62,
+  "row": 63,
   "key": "Template | version",
   "cells": [
    "Template",
@@ -815,7 +829,7 @@
   "hash": "aa04a694d94f795e"
  },
  {
-  "row": 63,
+  "row": 64,
   "key": "Template | status",
   "cells": [
    "Template",
@@ -829,7 +843,7 @@
   "hash": "b309faa7ee0e0cd3"
  },
  {
-  "row": 64,
+  "row": 65,
   "key": "Template | published_by",
   "cells": [
    "Template",
@@ -842,7 +856,7 @@
   "hash": "3206af648d3e4f97"
  },
  {
-  "row": 65,
+  "row": 66,
   "key": "Template | published_date",
   "cells": [
    "Template",
@@ -855,7 +869,7 @@
   "hash": "2c72de03e76f111d"
  },
  {
-  "row": 66,
+  "row": 67,
   "key": "Template | revoked_by / revoked_at / revoke_reason",
   "cells": [
    "Template",
@@ -869,7 +883,7 @@
   "hash": "51f535cd824758be"
  },
  {
-  "row": 67,
+  "row": 68,
   "key": "Template | has_submitted_goal",
   "cells": [
    "Template",
@@ -883,7 +897,7 @@
   "hash": "9a1801eb6004d751"
  },
  {
-  "row": 68,
+  "row": 69,
   "key": "Template | rubric_status",
   "cells": [
    "Template",
@@ -897,7 +911,7 @@
   "hash": "10b71a1bf5f150ab"
  },
  {
-  "row": 69,
+  "row": 70,
   "key": "Template KRA line | template_code",
   "cells": [
    "Template KRA line",
@@ -910,7 +924,7 @@
   "hash": "28b79a2cb4537b1a"
  },
  {
-  "row": 70,
+  "row": 71,
   "key": "Template KRA line | kra_code",
   "cells": [
    "Template KRA line",
@@ -923,7 +937,7 @@
   "hash": "e5d878697e760798"
  },
  {
-  "row": 71,
+  "row": 72,
   "key": "Template KRA line | kra_weight",
   "cells": [
    "Template KRA line",
@@ -932,12 +946,12 @@
    "",
    "Y",
    "30%",
-   "Bắt buộc nhập, 0 - 100%; tổng các KRA của template = 100% mới publish / apply được (BR-02)"
+   "Bắt buộc nhập, lớn hơn 0 tới 100% (không được 0%); tổng các KRA của template = 100% mới publish / apply được (BR-02)"
   ],
-  "hash": "84a06755e86e17a9"
+  "hash": "ee55b8f22af9fc3a"
  },
  {
-  "row": 72,
+  "row": 73,
   "key": "Template KRA line | sort_order",
   "cells": [
    "Template KRA line",
@@ -951,7 +965,7 @@
   "hash": "0534241ba930bb90"
  },
  {
-  "row": 73,
+  "row": 74,
   "key": "Template KPI line | template_code",
   "cells": [
    "Template KPI line",
@@ -964,7 +978,7 @@
   "hash": "c0c962252d4975d4"
  },
  {
-  "row": 74,
+  "row": 75,
   "key": "Template KPI line | kpi_code",
   "cells": [
    "Template KPI line",
@@ -977,7 +991,7 @@
   "hash": "e3504af14e1cf7f9"
  },
  {
-  "row": 75,
+  "row": 76,
   "key": "Template KPI line | kra_code",
   "cells": [
    "Template KPI line",
@@ -991,7 +1005,7 @@
   "hash": "45322366d80ec42d"
  },
  {
-  "row": 76,
+  "row": 77,
   "key": "Template KPI line | weight_in_kra",
   "cells": [
    "Template KPI line",
@@ -1000,12 +1014,12 @@
    "",
    "Y",
    "60%",
-   "Bắt buộc nhập, 0 - 100%; tổng các KPI của từng KRA = 100% (BR-02)"
+   "Bắt buộc nhập, lớn hơn 0 tới 100% (không được 0%); tổng các KPI của từng KRA = 100% (BR-02)"
   ],
-  "hash": "f1823ac3a2d91e2d"
+  "hash": "337bb6db9907e236"
  },
  {
-  "row": 77,
+  "row": 78,
   "key": "Template KPI line | effective_weight",
   "cells": [
    "Template KPI line",
@@ -1019,7 +1033,7 @@
   "hash": "50b1cd42ce3a8868"
  },
  {
-  "row": 78,
+  "row": 79,
   "key": "Template KPI line | target / auto_rating",
   "cells": [
    "Template KPI line",
@@ -1033,7 +1047,7 @@
   "hash": "88a469bcd532ff3a"
  },
  {
-  "row": 79,
+  "row": 80,
   "key": "Template KPI line | rubric_status",
   "cells": [
    "Template KPI line",
@@ -1047,7 +1061,7 @@
   "hash": "da03da96928d2010"
  },
  {
-  "row": 80,
+  "row": 81,
   "key": "Template rubric line | template_code",
   "cells": [
    "Template rubric line",
@@ -1061,7 +1075,7 @@
   "hash": "a9d479cb8c249aff"
  },
  {
-  "row": 81,
+  "row": 82,
   "key": "Template rubric line | level_code",
   "cells": [
    "Template rubric line",
@@ -1075,7 +1089,7 @@
   "hash": "08f34cd254a65984"
  },
  {
-  "row": 82,
+  "row": 83,
   "key": "Template rubric line | enabled",
   "cells": [
    "Template rubric line",
@@ -1089,7 +1103,7 @@
   "hash": "e0ff6d0db30db8b1"
  },
  {
-  "row": 83,
+  "row": 84,
   "key": "Template rubric line | range_from",
   "cells": [
    "Template rubric line",
@@ -1103,7 +1117,7 @@
   "hash": "8e021167021322ac"
  },
  {
-  "row": 84,
+  "row": 85,
   "key": "Template rubric line | range_to",
   "cells": [
    "Template rubric line",
@@ -1117,7 +1131,7 @@
   "hash": "9317e0d0b19cbbae"
  },
  {
-  "row": 85,
+  "row": 86,
   "key": "Template rubric line | description",
   "cells": [
    "Template rubric line",
@@ -1130,7 +1144,7 @@
   "hash": "1794259b579b4bb0"
  },
  {
-  "row": 86,
+  "row": 87,
   "key": "Template rubric line | is_default_range / is_default_desc",
   "cells": [
    "Template rubric line",
@@ -1144,7 +1158,7 @@
   "hash": "bcc9a1904bbb0820"
  },
  {
-  "row": 87,
+  "row": 88,
   "key": "Rubric line | template_code + kpi_code",
   "cells": [
    "Rubric line",
@@ -1157,7 +1171,7 @@
   "hash": "c97d90468b2ee5dc"
  },
  {
-  "row": 88,
+  "row": 89,
   "key": "Rubric line | scope",
   "cells": [
    "Rubric line",
@@ -1171,7 +1185,7 @@
   "hash": "27d9b9ab74b0a0e9"
  },
  {
-  "row": 89,
+  "row": 90,
   "key": "Rubric line | level_code",
   "cells": [
    "Rubric line",
@@ -1185,7 +1199,7 @@
   "hash": "e6dd95da3ab708a3"
  },
  {
-  "row": 90,
+  "row": 91,
   "key": "Rubric line | enabled",
   "cells": [
    "Rubric line",
@@ -1199,7 +1213,7 @@
   "hash": "c7fbd8913b498b1d"
  },
  {
-  "row": 91,
+  "row": 92,
   "key": "Rubric line | range_from",
   "cells": [
    "Rubric line",
@@ -1213,7 +1227,7 @@
   "hash": "f001182fb9dd3bfd"
  },
  {
-  "row": 92,
+  "row": 93,
   "key": "Rubric line | range_to",
   "cells": [
    "Rubric line",
@@ -1227,7 +1241,7 @@
   "hash": "81dd5104ef49e1da"
  },
  {
-  "row": 93,
+  "row": 94,
   "key": "Rubric line | description",
   "cells": [
    "Rubric line",
@@ -1240,7 +1254,7 @@
   "hash": "691298e5a803c390"
  },
  {
-  "row": 94,
+  "row": 95,
   "key": "Rubric line | is_default_range / is_default_desc",
   "cells": [
    "Rubric line",
@@ -1254,7 +1268,7 @@
   "hash": "74688874de88954b"
  },
  {
-  "row": 95,
+  "row": 96,
   "key": "Appraisal Cycle | cycle_code",
   "cells": [
    "Appraisal Cycle",
@@ -1268,7 +1282,7 @@
   "hash": "03c342027b066353"
  },
  {
-  "row": 96,
+  "row": 97,
   "key": "Appraisal Cycle | cycle_name",
   "cells": [
    "Appraisal Cycle",
@@ -1281,7 +1295,7 @@
   "hash": "76dcc6fe68482239"
  },
  {
-  "row": 97,
+  "row": 98,
   "key": "Appraisal Cycle | start_date",
   "cells": [
    "Appraisal Cycle",
@@ -1294,7 +1308,7 @@
   "hash": "0827644dccdf0db9"
  },
  {
-  "row": 98,
+  "row": 99,
   "key": "Appraisal Cycle | end_date",
   "cells": [
    "Appraisal Cycle",
@@ -1307,7 +1321,7 @@
   "hash": "f18555730ee3568f"
  },
  {
-  "row": 99,
+  "row": 100,
   "key": "Appraisal Cycle | cloned_from",
   "cells": [
    "Appraisal Cycle",
@@ -1320,7 +1334,7 @@
   "hash": "f505905eb8308a4d"
  },
  {
-  "row": 100,
+  "row": 101,
   "key": "Appraisal Cycle | org_code",
   "cells": [
    "Appraisal Cycle",
@@ -1334,7 +1348,7 @@
   "hash": "997592642e44eae7"
  },
  {
-  "row": 101,
+  "row": 102,
   "key": "Appraisal Cycle | appraisal_year",
   "cells": [
    "Appraisal Cycle",
@@ -1348,7 +1362,7 @@
   "hash": "e0443c0d22c345de"
  },
  {
-  "row": 102,
+  "row": 103,
   "key": "Appraisal Cycle | policy_code",
   "cells": [
    "Appraisal Cycle",
@@ -1362,7 +1376,7 @@
   "hash": "7315d2149b576f73"
  },
  {
-  "row": 103,
+  "row": 104,
   "key": "Appraisal Cycle | policy_fixed_at",
   "cells": [
    "Appraisal Cycle",
@@ -1376,7 +1390,7 @@
   "hash": "1063307bed86c878"
  },
  {
-  "row": 104,
+  "row": 105,
   "key": "Appraisal Cycle | goal_deadline / my_start_date",
   "cells": [
    "Appraisal Cycle",
@@ -1390,7 +1404,7 @@
   "hash": "22bc387db5ec0e80"
  },
  {
-  "row": 105,
+  "row": 106,
   "key": "Appraisal Cycle | goal_lock_date",
   "cells": [
    "Appraisal Cycle",
@@ -1404,7 +1418,7 @@
   "hash": "588b987ee50d1806"
  },
  {
-  "row": 106,
+  "row": 107,
   "key": "Appraisal Cycle | my_self_due / my_l1_due / my_close_date",
   "cells": [
    "Appraisal Cycle",
@@ -1418,7 +1432,7 @@
   "hash": "573ce5fe711787c6"
  },
  {
-  "row": 107,
+  "row": 108,
   "key": "Appraisal Cycle | ye_start_date / ye_self_due / ye_l1_due",
   "cells": [
    "Appraisal Cycle",
@@ -1432,7 +1446,7 @@
   "hash": "1a80a29fb0695d28"
  },
  {
-  "row": 108,
+  "row": 109,
   "key": "Appraisal Cycle | norm_start / publish_start",
   "cells": [
    "Appraisal Cycle",
@@ -1446,7 +1460,7 @@
   "hash": "5d00d3d1be59ed0f"
  },
  {
-  "row": 109,
+  "row": 110,
   "key": "Appraisal Cycle | status",
   "cells": [
    "Appraisal Cycle",
@@ -1459,7 +1473,7 @@
   "hash": "b8b8fd456ae3f70c"
  },
  {
-  "row": 110,
+  "row": 111,
   "key": "Appraisal Policy | policy_code",
   "cells": [
    "Appraisal Policy",
@@ -1473,7 +1487,7 @@
   "hash": "a5000f7c937c13b4"
  },
  {
-  "row": 111,
+  "row": 112,
   "key": "Appraisal Policy | policy_name",
   "cells": [
    "Appraisal Policy",
@@ -1486,7 +1500,7 @@
   "hash": "65b146b8a9517d00"
  },
  {
-  "row": 112,
+  "row": 113,
   "key": "Appraisal Policy | description",
   "cells": [
    "Appraisal Policy",
@@ -1499,7 +1513,7 @@
   "hash": "dc66cb47c83eebe4"
  },
  {
-  "row": 113,
+  "row": 114,
   "key": "Appraisal Policy | appraisal_year",
   "cells": [
    "Appraisal Policy",
@@ -1513,7 +1527,7 @@
   "hash": "5ce43a5eb5e2e788"
  },
  {
-  "row": 114,
+  "row": 115,
   "key": "Appraisal Policy | applicable_campus",
   "cells": [
    "Appraisal Policy",
@@ -1527,7 +1541,7 @@
   "hash": "84889ff1f4656aa3"
  },
  {
-  "row": 115,
+  "row": 116,
   "key": "Appraisal Policy | self_weight",
   "cells": [
    "Appraisal Policy",
@@ -1541,7 +1555,7 @@
   "hash": "11f132c1a292de7b"
  },
  {
-  "row": 116,
+  "row": 117,
   "key": "Appraisal Policy | l1_weight",
   "cells": [
    "Appraisal Policy",
@@ -1555,7 +1569,7 @@
   "hash": "31ca6abd43487862"
  },
  {
-  "row": 117,
+  "row": 118,
   "key": "Appraisal Policy | self_ext_max_days",
   "cells": [
    "Appraisal Policy",
@@ -1569,7 +1583,7 @@
   "hash": "13b4125fb12c60ea"
  },
  {
-  "row": 118,
+  "row": 119,
   "key": "Appraisal Policy | l1_late_last_date",
   "cells": [
    "Appraisal Policy",
@@ -1583,7 +1597,7 @@
   "hash": "8dfeca0f094cfc73"
  },
  {
-  "row": 119,
+  "row": 120,
   "key": "Appraisal Policy | goal_lock_days",
   "cells": [
    "Appraisal Policy",
@@ -1597,7 +1611,7 @@
   "hash": "db17d03452b410e9"
  },
  {
-  "row": 120,
+  "row": 121,
   "key": "Appraisal Policy | goal_resubmit_days",
   "cells": [
    "Appraisal Policy",
@@ -1611,7 +1625,7 @@
   "hash": "951a455aa4e51dc3"
  },
  {
-  "row": 121,
+  "row": 122,
   "key": "Appraisal Policy | cloned_from",
   "cells": [
    "Appraisal Policy",
@@ -1624,7 +1638,7 @@
   "hash": "5452621e29828c8d"
  },
  {
-  "row": 122,
+  "row": 123,
   "key": "Appraisal Policy | is_active",
   "cells": [
    "Appraisal Policy",
@@ -1638,7 +1652,7 @@
   "hash": "1aa38b5f2295cff6"
  },
  {
-  "row": 123,
+  "row": 124,
   "key": "Appraisal Policy | created_by / updated_by / updated_at",
   "cells": [
    "Appraisal Policy",
@@ -1652,7 +1666,7 @@
   "hash": "20cdb4d2675c8545"
  },
  {
-  "row": 124,
+  "row": 125,
   "key": "Appraisal Policy | version / change_reason",
   "cells": [
    "Appraisal Policy",
@@ -1666,7 +1680,7 @@
   "hash": "4022c697d4baad5e"
  },
  {
-  "row": 125,
+  "row": 126,
   "key": "Campus Template | template_code + org_code + cycle_code",
   "cells": [
    "Campus Template",
@@ -1680,7 +1694,7 @@
   "hash": "386879b971d1f6ce"
  },
  {
-  "row": 126,
+  "row": 127,
   "key": "Campus Template | carried_from",
   "cells": [
    "Campus Template",
@@ -1694,7 +1708,7 @@
   "hash": "bb45442c652e786c"
  },
  {
-  "row": 127,
+  "row": 128,
   "key": "Campus Template | base_version",
   "cells": [
    "Campus Template",
@@ -1708,7 +1722,7 @@
   "hash": "5debba720350a9fa"
  },
  {
-  "row": 128,
+  "row": 129,
   "key": "Campus Template | status",
   "cells": [
    "Campus Template",
@@ -1722,7 +1736,7 @@
   "hash": "b958dfe19ec6ad14"
  },
  {
-  "row": 129,
+  "row": 130,
   "key": "Campus Template | status_before_request",
   "cells": [
    "Campus Template",
@@ -1736,7 +1750,7 @@
   "hash": "24e98d25a8dc8918"
  },
  {
-  "row": 130,
+  "row": 131,
   "key": "Campus Template | override_lines",
   "cells": [
    "Campus Template",
@@ -1750,7 +1764,7 @@
   "hash": "553cc744f3af8a30"
  },
  {
-  "row": 131,
+  "row": 132,
   "key": "Campus Request | req_code",
   "cells": [
    "Campus Request",
@@ -1764,7 +1778,7 @@
   "hash": "139ec14377dbc12a"
  },
  {
-  "row": 132,
+  "row": 133,
   "key": "Campus Request | template_code + org_code + cycle_code",
   "cells": [
    "Campus Request",
@@ -1778,7 +1792,7 @@
   "hash": "16b9099a176b010e"
  },
  {
-  "row": 133,
+  "row": 134,
   "key": "Campus Request | base_version",
   "cells": [
    "Campus Request",
@@ -1792,7 +1806,7 @@
   "hash": "1d22b40ad368acd4"
  },
  {
-  "row": 134,
+  "row": 135,
   "key": "Campus Request | change_lines",
   "cells": [
    "Campus Request",
@@ -1806,7 +1820,7 @@
   "hash": "2962d89f19f0c4eb"
  },
  {
-  "row": 135,
+  "row": 136,
   "key": "Campus Request | requested_by / requested_at",
   "cells": [
    "Campus Request",
@@ -1820,7 +1834,7 @@
   "hash": "8d4be6af2415fbe3"
  },
  {
-  "row": 136,
+  "row": 137,
   "key": "Campus Request | status",
   "cells": [
    "Campus Request",
@@ -1834,7 +1848,7 @@
   "hash": "ab9625def0b72e4e"
  },
  {
-  "row": 137,
+  "row": 138,
   "key": "Campus Request | reviewed_by / review_comment",
   "cells": [
    "Campus Request",
@@ -1848,7 +1862,7 @@
   "hash": "419d537ce6054ab7"
  },
  {
-  "row": 138,
+  "row": 139,
   "key": "Goal Sheet | goal_sheet_id",
   "cells": [
    "Goal Sheet",
@@ -1862,7 +1876,7 @@
   "hash": "821ef424018ea472"
  },
  {
-  "row": 139,
+  "row": 140,
   "key": "Goal Sheet | cycle_code",
   "cells": [
    "Goal Sheet",
@@ -1875,7 +1889,7 @@
   "hash": "792656f20a030cf7"
  },
  {
-  "row": 140,
+  "row": 141,
   "key": "Goal Sheet | emp_code",
   "cells": [
    "Goal Sheet",
@@ -1888,7 +1902,7 @@
   "hash": "27ede1f50419cf16"
  },
  {
-  "row": 141,
+  "row": 142,
   "key": "Goal Sheet | template_code",
   "cells": [
    "Goal Sheet",
@@ -1902,7 +1916,7 @@
   "hash": "fd18a093c4b8db8c"
  },
  {
-  "row": 142,
+  "row": 143,
   "key": "Goal Sheet | l1_emp_code",
   "cells": [
    "Goal Sheet",
@@ -1916,7 +1930,7 @@
   "hash": "bfd37249d81a6255"
  },
  {
-  "row": 143,
+  "row": 144,
   "key": "Goal Sheet | calibration_pool",
   "cells": [
    "Goal Sheet",
@@ -1930,7 +1944,7 @@
   "hash": "8a5341da4695b5e9"
  },
  {
-  "row": 144,
+  "row": 145,
   "key": "Goal Sheet | status",
   "cells": [
    "Goal Sheet",
@@ -1943,7 +1957,7 @@
   "hash": "7b1eae7420acaa9f"
  },
  {
-  "row": 145,
+  "row": 146,
   "key": "Goal Sheet | source_version",
   "cells": [
    "Goal Sheet",
@@ -1957,7 +1971,7 @@
   "hash": "1374f7fd89942a80"
  },
  {
-  "row": 146,
+  "row": 147,
   "key": "Goal Sheet | reapplied_at / resubmit_due",
   "cells": [
    "Goal Sheet",
@@ -1971,7 +1985,7 @@
   "hash": "5b5dbd1c3cdec457"
  },
  {
-  "row": 147,
+  "row": 148,
   "key": "Goal Sheet | self_due_date",
   "cells": [
    "Goal Sheet",
@@ -1985,7 +1999,7 @@
   "hash": "76d0687cd6057ba5"
  },
  {
-  "row": 148,
+  "row": 149,
   "key": "Goal Sheet | self_ext_reason / self_ext_by",
   "cells": [
    "Goal Sheet",
@@ -1999,7 +2013,7 @@
   "hash": "115a4a433d084df9"
  },
  {
-  "row": 149,
+  "row": 150,
   "key": "Goal Sheet | self_missing",
   "cells": [
    "Goal Sheet",
@@ -2013,7 +2027,7 @@
   "hash": "baf58de54f26aaf5"
  },
  {
-  "row": 150,
+  "row": 151,
   "key": "Goal Sheet | my_incomplete",
   "cells": [
    "Goal Sheet",
@@ -2027,7 +2041,7 @@
   "hash": "b26aa5aa8d747565"
  },
  {
-  "row": 151,
+  "row": 152,
   "key": "Goal Sheet | l1_missing",
   "cells": [
    "Goal Sheet",
@@ -2041,7 +2055,7 @@
   "hash": "d025a0573b3557e9"
  },
  {
-  "row": 152,
+  "row": 153,
   "key": "Goal Sheet | my_l1_submitted_by / ye_l1_submitted_by",
   "cells": [
    "Goal Sheet",
@@ -2055,7 +2069,7 @@
   "hash": "d23da68632cc0e06"
  },
  {
-  "row": 153,
+  "row": 154,
   "key": "Goal Sheet | my_self_submitted_at / my_l1_submitted_at",
   "cells": [
    "Goal Sheet",
@@ -2069,7 +2083,7 @@
   "hash": "8588eef5aebd30d4"
  },
  {
-  "row": 154,
+  "row": 155,
   "key": "Goal Sheet | ye_self_score",
   "cells": [
    "Goal Sheet",
@@ -2083,7 +2097,7 @@
   "hash": "18103a013d197bf7"
  },
  {
-  "row": 155,
+  "row": 156,
   "key": "Goal Sheet | ye_l1_score",
   "cells": [
    "Goal Sheet",
@@ -2097,7 +2111,7 @@
   "hash": "462ebc749879e623"
  },
  {
-  "row": 156,
+  "row": 157,
   "key": "Goal Sheet | pre_norm_score",
   "cells": [
    "Goal Sheet",
@@ -2111,7 +2125,7 @@
   "hash": "85856b4927517157"
  },
  {
-  "row": 157,
+  "row": 158,
   "key": "Goal Sheet | pre_norm_level",
   "cells": [
    "Goal Sheet",
@@ -2125,7 +2139,7 @@
   "hash": "39ca9baaa3ee1e19"
  },
  {
-  "row": 158,
+  "row": 159,
   "key": "Goal Sheet | norm_pct",
   "cells": [
    "Goal Sheet",
@@ -2138,7 +2152,7 @@
   "hash": "6839a1cc886b011e"
  },
  {
-  "row": 159,
+  "row": 160,
   "key": "Goal Sheet | final_score",
   "cells": [
    "Goal Sheet",
@@ -2152,7 +2166,7 @@
   "hash": "e9e489f525c8ab7e"
  },
  {
-  "row": 160,
+  "row": 161,
   "key": "Goal Sheet | final_level",
   "cells": [
    "Goal Sheet",
@@ -2166,7 +2180,7 @@
   "hash": "239a9befb02a1500"
  },
  {
-  "row": 161,
+  "row": 162,
   "key": "Goal Sheet | published_date",
   "cells": [
    "Goal Sheet",
@@ -2178,7 +2192,7 @@
   "hash": "31759c6beced7022"
  },
  {
-  "row": 162,
+  "row": 163,
   "key": "Goal Line | goal_sheet_id",
   "cells": [
    "Goal Line",
@@ -2190,7 +2204,7 @@
   "hash": "948c109f837c38e3"
  },
  {
-  "row": 163,
+  "row": 164,
   "key": "Goal Line | kpi_code",
   "cells": [
    "Goal Line",
@@ -2203,7 +2217,7 @@
   "hash": "7cb833e8e430ddd3"
  },
  {
-  "row": 164,
+  "row": 165,
   "key": "Goal Line | kra_code",
   "cells": [
    "Goal Line",
@@ -2216,7 +2230,7 @@
   "hash": "33f418518ac1eb75"
  },
  {
-  "row": 165,
+  "row": 166,
   "key": "Goal Line | kra_weight / weight_in_kra",
   "cells": [
    "Goal Line",
@@ -2230,7 +2244,7 @@
   "hash": "aab0b028ea314e4f"
  },
  {
-  "row": 166,
+  "row": 167,
   "key": "Goal Line | target",
   "cells": [
    "Goal Line",
@@ -2243,7 +2257,7 @@
   "hash": "232e00801572d2fd"
  },
  {
-  "row": 167,
+  "row": 168,
   "key": "Goal Line | ye_self_achievement",
   "cells": [
    "Goal Line",
@@ -2257,7 +2271,7 @@
   "hash": "5d74505ceac888ae"
  },
  {
-  "row": 168,
+  "row": 169,
   "key": "Goal Line | ye_l1_achievement",
   "cells": [
    "Goal Line",
@@ -2271,7 +2285,7 @@
   "hash": "22b46a853f77710f"
  },
  {
-  "row": 169,
+  "row": 170,
   "key": "Goal Line | my_self_achievement / my_l1_achievement",
   "cells": [
    "Goal Line",
@@ -2285,7 +2299,7 @@
   "hash": "759ca0dbf46b2f17"
  },
  {
-  "row": 170,
+  "row": 171,
   "key": "Goal Line | progress",
   "cells": [
    "Goal Line",
@@ -2299,7 +2313,7 @@
   "hash": "31c0ba5aab43ec90"
  },
  {
-  "row": 171,
+  "row": 172,
   "key": "Goal Line | suggested_level",
   "cells": [
    "Goal Line",
@@ -2313,7 +2327,7 @@
   "hash": "3640bf01e3443ff6"
  },
  {
-  "row": 172,
+  "row": 173,
   "key": "Goal Line | my_self_level / my_l1_level",
   "cells": [
    "Goal Line",
@@ -2327,7 +2341,7 @@
   "hash": "697c4de93234cb19"
  },
  {
-  "row": 173,
+  "row": 174,
   "key": "Goal Line | ye_self_level",
   "cells": [
    "Goal Line",
@@ -2341,7 +2355,7 @@
   "hash": "67fd3503955cb347"
  },
  {
-  "row": 174,
+  "row": 175,
   "key": "Goal Line | ye_l1_level",
   "cells": [
    "Goal Line",
@@ -2355,7 +2369,7 @@
   "hash": "8d51745e944781f8"
  },
  {
-  "row": 175,
+  "row": 176,
   "key": "Goal Line | ye_kpi_score",
   "cells": [
    "Goal Line",
@@ -2369,7 +2383,7 @@
   "hash": "0d17e909305e4c42"
  },
  {
-  "row": 176,
+  "row": 177,
   "key": "KPI Attachment | attachment_id",
   "cells": [
    "KPI Attachment",
@@ -2381,7 +2395,7 @@
   "hash": "ee4260ef480d8616"
  },
  {
-  "row": 177,
+  "row": 178,
   "key": "KPI Attachment | goal_sheet_id",
   "cells": [
    "KPI Attachment",
@@ -2395,7 +2409,7 @@
   "hash": "0c51a6bec6b48a24"
  },
  {
-  "row": 178,
+  "row": 179,
   "key": "KPI Attachment | kpi_code",
   "cells": [
    "KPI Attachment",
@@ -2409,7 +2423,7 @@
   "hash": "21c00f0121dda2aa"
  },
  {
-  "row": 179,
+  "row": 180,
   "key": "KPI Attachment | phase",
   "cells": [
    "KPI Attachment",
@@ -2423,7 +2437,7 @@
   "hash": "a4bf75597d91a20b"
  },
  {
-  "row": 180,
+  "row": 181,
   "key": "KPI Attachment | side",
   "cells": [
    "KPI Attachment",
@@ -2437,7 +2451,7 @@
   "hash": "06f2286758a96bd9"
  },
  {
-  "row": 181,
+  "row": 182,
   "key": "KPI Attachment | file_name / file_type / file_size",
   "cells": [
    "KPI Attachment",
@@ -2451,7 +2465,7 @@
   "hash": "c68cdc8c95d18b01"
  },
  {
-  "row": 182,
+  "row": 183,
   "key": "KPI Attachment | uploaded_by / uploaded_at",
   "cells": [
    "KPI Attachment",
@@ -2465,7 +2479,7 @@
   "hash": "cbbc9cd5d3ec3897"
  },
  {
-  "row": 183,
+  "row": 184,
   "key": "Feedback | feedback_id",
   "cells": [
    "Feedback",
@@ -2477,7 +2491,7 @@
   "hash": "03fef0dd0eecdf66"
  },
  {
-  "row": 184,
+  "row": 185,
   "key": "Feedback | goal_sheet_id",
   "cells": [
    "Feedback",
@@ -2489,7 +2503,7 @@
   "hash": "4583cc5232193fe5"
  },
  {
-  "row": 185,
+  "row": 186,
   "key": "Feedback | kpi_code",
   "cells": [
    "Feedback",
@@ -2503,7 +2517,7 @@
   "hash": "77cb7aa6c0e0ceba"
  },
  {
-  "row": 186,
+  "row": 187,
   "key": "Feedback | parent_id",
   "cells": [
    "Feedback",
@@ -2517,7 +2531,7 @@
   "hash": "33ea45ea9ad40719"
  },
  {
-  "row": 187,
+  "row": 188,
   "key": "Feedback | reply_to_id",
   "cells": [
    "Feedback",
@@ -2531,7 +2545,7 @@
   "hash": "123a8f1e61483772"
  },
  {
-  "row": 188,
+  "row": 189,
   "key": "Feedback | phase",
   "cells": [
    "Feedback",
@@ -2545,7 +2559,7 @@
   "hash": "a9370cbf1f8922c4"
  },
  {
-  "row": 189,
+  "row": 190,
   "key": "Feedback | from_emp_code / from_role",
   "cells": [
    "Feedback",
@@ -2559,7 +2573,7 @@
   "hash": "48d99b967fb1afc2"
  },
  {
-  "row": 190,
+  "row": 191,
   "key": "Feedback | content",
   "cells": [
    "Feedback",
@@ -2571,7 +2585,7 @@
   "hash": "1b79195424abe252"
  },
  {
-  "row": 191,
+  "row": 192,
   "key": "Feedback | created_at",
   "cells": [
    "Feedback",
@@ -2583,7 +2597,7 @@
   "hash": "9126c2647bb3170f"
  },
  {
-  "row": 192,
+  "row": 193,
   "key": "Comment Reaction | feedback_id",
   "cells": [
    "Comment Reaction",
@@ -2597,7 +2611,7 @@
   "hash": "3336f222e12bc65a"
  },
  {
-  "row": 193,
+  "row": 194,
   "key": "Comment Reaction | emp_code",
   "cells": [
    "Comment Reaction",
@@ -2611,7 +2625,7 @@
   "hash": "ca82ce224fc371fc"
  },
  {
-  "row": 194,
+  "row": 195,
   "key": "Comment Reaction | reaction",
   "cells": [
    "Comment Reaction",
@@ -2625,7 +2639,7 @@
   "hash": "e8001366c5aee741"
  },
  {
-  "row": 195,
+  "row": 196,
   "key": "Comment Reaction | reacted_at",
   "cells": [
    "Comment Reaction",
@@ -2639,7 +2653,7 @@
   "hash": "0c32e069f30178e3"
  },
  {
-  "row": 196,
+  "row": 197,
   "key": "Comment Attachment | id",
   "cells": [
    "Comment Attachment",
@@ -2651,7 +2665,7 @@
   "hash": "88b485962750211d"
  },
  {
-  "row": 197,
+  "row": 198,
   "key": "Comment Attachment | feedback_id",
   "cells": [
    "Comment Attachment",
@@ -2665,7 +2679,7 @@
   "hash": "ffa45e1131012f9b"
  },
  {
-  "row": 198,
+  "row": 199,
   "key": "Comment Attachment | file_name",
   "cells": [
    "Comment Attachment",
@@ -2679,7 +2693,7 @@
   "hash": "c6e80abda912a55b"
  },
  {
-  "row": 199,
+  "row": 200,
   "key": "Comment Attachment | mime_type",
   "cells": [
    "Comment Attachment",
@@ -2693,7 +2707,7 @@
   "hash": "3d7d4337f233236e"
  },
  {
-  "row": 200,
+  "row": 201,
   "key": "Comment Attachment | size_bytes",
   "cells": [
    "Comment Attachment",
@@ -2707,7 +2721,7 @@
   "hash": "4e627d7d034d0e8a"
  },
  {
-  "row": 201,
+  "row": 202,
   "key": "Comment Attachment | uploaded_by",
   "cells": [
    "Comment Attachment",
@@ -2721,7 +2735,7 @@
   "hash": "33c141deb350551a"
  },
  {
-  "row": 202,
+  "row": 203,
   "key": "Comment Attachment | uploaded_at",
   "cells": [
    "Comment Attachment",
@@ -2735,7 +2749,7 @@
   "hash": "74a62673d98c3e44"
  },
  {
-  "row": 203,
+  "row": 204,
   "key": "Review Summary | goal_sheet_id",
   "cells": [
    "Review Summary",
@@ -2747,7 +2761,7 @@
   "hash": "1d27b720a6eb20ee"
  },
  {
-  "row": 204,
+  "row": 205,
   "key": "Review Summary | phase",
   "cells": [
    "Review Summary",
@@ -2761,7 +2775,7 @@
   "hash": "63926bf781510e2c"
  },
  {
-  "row": 205,
+  "row": 206,
   "key": "Review Summary | side",
   "cells": [
    "Review Summary",
@@ -2775,21 +2789,21 @@
   "hash": "80cd99ca0c40fb97"
  },
  {
-  "row": 206,
+  "row": 207,
   "key": "Review Summary | achievements / strengths / challenges / improvements / action_plan",
   "cells": [
    "Review Summary",
    "achievements / strengths / challenges / improvements / action_plan",
    "Text(1000)",
    "",
-   "N",
+   "Y",
    "",
-   "Thành tích nổi bật / Điểm mạnh / Khó khăn gặp phải / Cần cải thiện / Kế hoạch nửa cuối năm (Year-End: Kế hoạch năm tới); chữ thường, không bắt buộc (BR-47)"
+   "Thành tích nổi bật / Điểm mạnh / Khó khăn gặp phải / Cần cải thiện / Kế hoạch nửa cuối năm (Year-End: Kế hoạch năm tới); chữ thường; bắt buộc khi Submit, Lưu nháp được khi còn trống (BR-47)"
   ],
-  "hash": "42cdd30d32b4fc22"
+  "hash": "0a8ebed96e8c0221"
  },
  {
-  "row": 207,
+  "row": 208,
   "key": "Review Summary | saved_by / on_behalf_of",
   "cells": [
    "Review Summary",
@@ -2803,7 +2817,7 @@
   "hash": "d08b9fc13dc80fb7"
  },
  {
-  "row": 208,
+  "row": 209,
   "key": "Review Summary | saved_at",
   "cells": [
    "Review Summary",
@@ -2817,7 +2831,7 @@
   "hash": "c5f61b4fd94d655b"
  },
  {
-  "row": 209,
+  "row": 210,
   "key": "Notification Setting | event_code",
   "cells": [
    "Notification Setting",
@@ -2831,7 +2845,7 @@
   "hash": "2703f994a2b802b7"
  },
  {
-  "row": 210,
+  "row": 211,
   "key": "Notification Setting | enabled",
   "cells": [
    "Notification Setting",
@@ -2845,7 +2859,7 @@
   "hash": "b5da2a10a39a8414"
  },
  {
-  "row": 211,
+  "row": 212,
   "key": "Notification Setting | template",
   "cells": [
    "Notification Setting",
@@ -2859,7 +2873,7 @@
   "hash": "2766c74c967e958c"
  },
  {
-  "row": 212,
+  "row": 213,
   "key": "Notification Setting | offset_days",
   "cells": [
    "Notification Setting",
@@ -2873,7 +2887,7 @@
   "hash": "ebf10f3155435af3"
  },
  {
-  "row": 213,
+  "row": 214,
   "key": "Notification Setting | recipients",
   "cells": [
    "Notification Setting",
@@ -2887,7 +2901,7 @@
   "hash": "2bb8682eabe24307"
  },
  {
-  "row": 214,
+  "row": 215,
   "key": "Notification Setting | updated_by",
   "cells": [
    "Notification Setting",
@@ -2901,7 +2915,7 @@
   "hash": "69bd5160b4131620"
  },
  {
-  "row": 215,
+  "row": 216,
   "key": "Guideline Distribution | level_code",
   "cells": [
    "Guideline Distribution",
@@ -2914,7 +2928,7 @@
   "hash": "0cd59e5a54c309d9"
  },
  {
-  "row": 216,
+  "row": 217,
   "key": "Guideline Distribution | standard_share",
   "cells": [
    "Guideline Distribution",
@@ -2928,7 +2942,7 @@
   "hash": "2d62847c3464ebb5"
  },
  {
-  "row": 217,
+  "row": 218,
   "key": "Guideline Distribution | tolerance",
   "cells": [
    "Guideline Distribution",
@@ -2942,7 +2956,7 @@
   "hash": "522a69a5ae5b3e1d"
  },
  {
-  "row": 218,
+  "row": 219,
   "key": "Normalization Record | norm_id",
   "cells": [
    "Normalization Record",
@@ -2954,7 +2968,7 @@
   "hash": "1b1483d778eb2612"
  },
  {
-  "row": 219,
+  "row": 220,
   "key": "Normalization Record | cycle_code",
   "cells": [
    "Normalization Record",
@@ -2967,7 +2981,7 @@
   "hash": "f01ea74cb8f91b04"
  },
  {
-  "row": 220,
+  "row": 221,
   "key": "Normalization Record | scope_type",
   "cells": [
    "Normalization Record",
@@ -2981,7 +2995,7 @@
   "hash": "3b0da1ca72aa8a35"
  },
  {
-  "row": 221,
+  "row": 222,
   "key": "Normalization Record | pool_or_emp",
   "cells": [
    "Normalization Record",
@@ -2994,7 +3008,7 @@
   "hash": "93bc18a74bd4e90c"
  },
  {
-  "row": 222,
+  "row": 223,
   "key": "Normalization Record | level_code",
   "cells": [
    "Normalization Record",
@@ -3007,7 +3021,7 @@
   "hash": "4a7bab923d3b2724"
  },
  {
-  "row": 223,
+  "row": 224,
   "key": "Normalization Record | suggested_level",
   "cells": [
    "Normalization Record",
@@ -3021,7 +3035,7 @@
   "hash": "262874cf6b9488eb"
  },
  {
-  "row": 224,
+  "row": 225,
   "key": "Normalization Record | reason",
   "cells": [
    "Normalization Record",
@@ -3035,7 +3049,7 @@
   "hash": "0a16b99ce03bc16b"
  },
  {
-  "row": 225,
+  "row": 226,
   "key": "Normalization Record | round_no",
   "cells": [
    "Normalization Record",
@@ -3048,7 +3062,7 @@
   "hash": "a47fa6b60e9de199"
  },
  {
-  "row": 226,
+  "row": 227,
   "key": "Normalization Record | applied_by",
   "cells": [
    "Normalization Record",
@@ -3061,7 +3075,7 @@
   "hash": "a6d62a1866cd08b2"
  },
  {
-  "row": 227,
+  "row": 228,
   "key": "Normalization Record | status",
   "cells": [
    "Normalization Record",

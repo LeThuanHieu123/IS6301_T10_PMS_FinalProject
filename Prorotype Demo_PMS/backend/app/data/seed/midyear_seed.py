@@ -6,7 +6,8 @@ Numbers come from the sample generator (services/rating/sample.py, fixed seed: s
 same progress / suggestion code as the screens, so each level equals the suggestion of its box (no nhận xét needed).
 The L1 box of a Manual KPI starts from the employee's number (BR-18.2) and the L1 picks the same level most of the time.
 The employee submits between 02/06 and 19/06/2025, the L1 (Reports To at load, decision 0009 F3) between 22/06 and
-14/07/2025; History rows carry those dates. No comments for 2025."""
+14/07/2025; History rows carry those dates. Each side has its five Tổng kết boxes filled (sample text, saved when that side
+submitted: decision 0031 B2, CR-028). No comments for 2025."""
 import datetime as dt
 from zoneinfo import ZoneInfo
 
@@ -14,7 +15,9 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.data.config_tables import AppraisalCycle
+from app.data.feedback_tables import ReviewSummary
 from app.data.goal_tables import GoalLine, GoalSheet
+from app.data.seed import summary_text
 from app.data.system_tables import AuditLog
 from app.services.rating import sample
 
@@ -53,6 +56,9 @@ def seed_l4(db: Session) -> dict[str, int]:
         _rate_lines(db, gs)
         self_at, l1_at, closed_at = _times(gs.emp_code)
         gs.my_self_submitted_at, gs.my_l1_submitted_at, gs.my_l1_submitted_by = self_at, l1_at, gs.l1_emp_code
+        for side, who, at in (('Employee', gs.emp_code, self_at), ('L1', gs.l1_emp_code, l1_at)):
+            db.add(ReviewSummary(goal_sheet_id=gs.goal_sheet_id, phase='MY', side=side, saved_by=who, saved_at=at,
+                                 **summary_text.boxes(gs.emp_code, side)))
         _audit(db, gs, 'submit_my_self', 'Goal Submitted', 'MY Self-Rated', gs.emp_code, 'EMP', self_at)
         _audit(db, gs, 'submit_my_l1', 'MY Self-Rated', 'MY Manager-Rated', gs.l1_emp_code, 'L1', l1_at)
         _audit(db, gs, 'date_my_close', 'MY Manager-Rated', 'MY Completed', None, 'SYS', closed_at)

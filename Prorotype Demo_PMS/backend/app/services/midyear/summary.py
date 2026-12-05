@@ -4,8 +4,10 @@ rating of the KPIs.
 - Who: the employee while his self rating is a draft (PM-18 U), the L1 or the person acting for him while his rating is a
   draft (PM-28 U, a backup also PM-27 X). The same actions, windows and 31/07 lock as the rating of the KPIs (save_self /
   save_l1), so there is no new button to guard.
-- Boxes: Thành tích nổi bật, Điểm mạnh, Khó khăn gặp phải, Cần cải thiện, Kế hoạch nửa cuối năm; plain text, 0 - 1.000 letters
-  each, none required, Submit never checks them (BR-47.1). Year-End (INC-7) reuses the rows with phase YE.
+- Boxes: Thành tích nổi bật, Điểm mạnh, Khó khăn gặp phải, Cần cải thiện, Kế hoạch nửa cuối năm; plain text, up to 1.000
+  letters each. A draft may be saved with empty boxes; the Submit of a side needs all five (BR-47.1 from docx / xlsx bản 24;
+  BA lead 03/12/2026, decision 0031 B2, E1; CR-028), see `gaps`. Year-End (INC-7) reuses the rows with phase YE and the same
+  rule (BR-47.5, after the merge of PR #3).
 - A save is checked against the revision of the goal sheet and adds one (DR-05); a refused save changes nothing.
 - Who sees a side = who sees the rating of that side (core/visibility.py, BR-47.3); the files of the tab are the files of the
   side with no KPI (attachments.py, BR-47.2)."""
@@ -53,6 +55,13 @@ def save(db: Session, actor: Actor, gs: GoalSheet, side: Side, rev: int | None, 
     row.saved_by, row.on_behalf_of, row.saved_at = actor.emp_code, acting, now
     gs.revision += 1
     db.flush()
+
+
+def gaps(db: Session, gs: GoalSheet, side: str) -> dict[str, str]:
+    """The boxes of this side still empty, as {'summary.<box>': message}: the Submit of the side is refused while any is
+    (decision 0031 B2). Text made of spaces only counts as empty."""
+    row = row_of(db, gs, side)
+    return {f'summary.{k}': f'Nhập "{LABELS[k]}" trước khi Submit' for k in BOXES if not (row and (getattr(row, k) or '').strip())}
 
 
 def side_view(db: Session, gs: GoalSheet, side: str, files: list[dict]) -> dict:

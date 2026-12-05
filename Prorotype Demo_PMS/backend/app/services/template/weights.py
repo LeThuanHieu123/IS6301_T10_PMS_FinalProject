@@ -18,16 +18,20 @@ def pct(v) -> str:
     return f'{d:f}'
 
 
-def weight_error(v) -> str | None:
-    """BR-02.1: required, 0 - 100%, no min / max beyond that; Numeric(5,2) so at most 2 decimals."""
+def weight_error(v, kind: str) -> str | None:
+    """BR-02.1 (docs v26): every KRA and every KPI in its KRA weighs more than 0 up to 100%, required; 0% is refused on save,
+    in the template and in the campus version (DR-10: C01 setting VB-02 of TPL-TCH from 20% to 0%, or KRA Teaching Quality
+    to 0%, is refused). Numeric(5,2) so at most 2 decimals. `kind` = 'KRA' or 'KPI', the word in the message."""
     if v is None or v == '':
-        return 'Bắt buộc nhập trọng số (được nhập 0%) (BR-02.1)'
+        return f'Bắt buộc nhập trọng số {kind}, lớn hơn 0% (BR-02.1)'
     try:
         d = dec(v)
     except InvalidOperation:
-        return 'Trọng số là số từ 0 đến 100 (BR-02.1)'
+        return f'Trọng số {kind} là số lớn hơn 0 tới 100 (BR-02.1)'
     if not d.is_finite() or not 0 <= d <= HUNDRED:
-        return 'Trọng số từ 0 đến 100% (BR-02.1)'
+        return f'Trọng số {kind} lớn hơn 0 tới 100% (BR-02.1)'
+    if d == 0:
+        return f'Trọng số {kind} phải lớn hơn 0% (DR-10)'
     if d.as_tuple().exponent < -2:
         return 'Trọng số tối đa 2 chữ số lẻ'
     return None
@@ -47,13 +51,14 @@ def kpi_total(kra: dict) -> Decimal:
 
 
 def weight_problems(content: dict) -> list[str]:
-    """BR-02.2: KRA total = 100% and KPI total of each KRA = 100%; BR-02.4: a KRA at 0% is not checked inside."""
+    """BR-02.2: KRA total = 100% and KPI total of each KRA = 100%; BR-02.4 (docs v26): every KRA is checked inside, no
+    KRA at 0% is left out any more."""
     out = []
     total = kra_total(content)
     if total != HUNDRED:
         out.append(f'Tổng trọng số KRA {pct(total)}%, cần 100%')
     for k in content['kras']:
-        if dec(k['kra_weight']) > 0 and kpi_total(k) != HUNDRED:
+        if kpi_total(k) != HUNDRED:
             out.append(f'{k["kra_code"]} {k["kra_name"]}: tổng trọng số KPI {pct(kpi_total(k))}%, cần 100%')
     return out
 

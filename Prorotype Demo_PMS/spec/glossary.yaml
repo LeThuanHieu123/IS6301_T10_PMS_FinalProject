@@ -143,307 +143,307 @@ terms:
   example: 'ACA-01: điểm phiếu dự giờ (thang 100), target 80'
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: KRA (Key Result Area)
   meaning: Nhóm KPI cùng chủ đề. Trong library không có trọng số; trọng số KRA chỉ có khi đưa KRA vào template. Không có rubric; điểm KRA tổng hợp từ các KPI con
   example: KRA "Student Outcomes" gồm ACA-03, ACA-04
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: KPI Parameter Library
   meaning: Thư viện chứa toàn bộ KRA và KPI
   example: '24 KPI: 1 Draft, 1 Inactive, còn lại Active'
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Group KPI / Cascaded KPI
   meaning: Ngoài phạm vi. KPI tập thể được chia xuống từng người
   example: Tỷ lệ học sinh nghỉ học của cả campus
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: V&B (Values & Behaviour)
   meaning: KRA về giá trị và hành vi, có trong mọi template
   example: 'VB-04: tỷ lệ ngày đi làm đúng giờ'
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Designation Based Template
   meaning: Bộ KRA - KPI + trọng số 2 tầng + rubric áp cho một nhóm chức danh. Target lấy từ library
   example: TPL-NAS cho kế toán, IT support, hành chính, y tế
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Trọng số KRA
-  meaning: Mức quan trọng của một KRA trong template, 0 - 100%. Tổng trọng số các KRA của template phải đúng 100%
+  meaning: Mức quan trọng của một KRA trong template, lớn hơn 0 tới 100% (không được 0%). Tổng trọng số các KRA của template phải đúng 100%
   example: 'TPL-TCH: Student Outcomes 35%'
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Trọng số KPI (trong KRA)
-  meaning: Mức quan trọng của KPI trong KRA của nó, 0 - 100%. Tổng trọng số các KPI của từng KRA phải đúng 100%. Bắt buộc nhập khi thêm KPI vào template
+  meaning: Mức quan trọng của KPI trong KRA của nó, lớn hơn 0 tới 100% (không được 0%). Tổng trọng số các KPI của từng KRA phải đúng 100%. Bắt buộc nhập khi thêm KPI vào template
   example: 'Trong Student Outcomes: ACA-03 60%, ACA-04 40%'
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Trọng số hiệu lực
   meaning: Phần của KPI trên cả template = trọng số KRA × trọng số KPI. Hệ thống tự tính, chỉ để xem
   example: 'ACA-03: 35% × 60% = 21%'
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Lưu khi chưa đủ 100%
   meaning: Corporate HR lưu được template Draft (hoặc template đang Revoked để sửa) dù tổng chưa đủ; Publish / gửi duyệt / apply thì cả 2 tầng phải đúng 100%
   example: 'TPL-DRAFT tổng KRA 80%: lưu được, chưa publish được'
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Target (mục tiêu)
   meaning: Giá trị cần đạt của KPI, là thuộc tính của KPI trong library. Corporate HR đặt, mọi template và mọi campus dùng chung; campus không sửa
   example: 'ACA-01: target 80 điểm phiếu dự giờ'
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Achievement (thực đạt)
   meaning: 'Kết quả thực tế của KPI trong đợt đánh giá. Mỗi KPI có hai ô: Achievement (Emp.) do nhân viên nhập khi tự đánh giá, Achievement (Manager) do L1 nhập khi đánh giá. Achievement chỉ để hệ thống
     gợi ý mức; điểm tính từ mức hai bên chọn'
   example: 'ACA-01: nhân viên nhập 93, L1 sửa thành 86'
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Progress
   meaning: 'So achievement với target. Percentage = achievement ÷ target × 100; Number = lấy thẳng achievement. KPI càng thấp càng tốt: target ÷ achievement × 100. Ở Mid-Year, KPI cộng dồn trong năm so
     với mốc giữa năm = 50% target (BR-17)'
   example: Target dạy 8 tiết, dạy 7 tiết → progress 87.5%
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Rating scale (thang 10 mức)
   meaning: 'Thang cố định, hard-code: 1A (10 điểm), 1B (9) … 5B (1). Hiển thị nửa số nửa chữ. 1A là tốt nhất'
   example: 2A = Exceeds Expectations = 8 điểm
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Rubric (barem đánh giá)
   meaning: 'Bảng 10 dòng của một KPI trong một template: mức điểm + achievement range + description'
   example: Rubric ACA-01 trong TPL-TCH
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Achievement range
   meaning: Khoảng progress ứng với một mức (trên màn hình cũ gọi là "Range compare with target"). Tính cả "from", không tính "to"
   example: 'Default 4A: từ 85% đến dưới 95%'
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Description (rubric)
   meaning: Diễn giải ý nghĩa của mức và achievement range đó, để L1 và nhân viên hiểu giống nhau
   example: '"Áp dụng ở 70% - 80% số lớp, có minh chứng..."'
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Default rubric (global)
   meaning: Rubric hệ thống tự sinh cho từng KPI khi Corporate HR tạo template, lấy từ rubric chung của template (lúc tạo template = thang 10 mức). KPI còn Default thì đổi theo khi rubric chung đổi
   example: ACA-02 trong TPL-TCH dùng default
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Customized rubric
   meaning: 'Rubric đã được sửa và lưu. Cấu hình cấp trung ương: Corporate HR sửa trên bản gốc. Cấu hình cấp đơn vị: Campus HR đề xuất, chỉ có hiệu lực khi Corporate HR duyệt'
   example: COM-01 của C02 (REQ-001)
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Rubric chung của template
   meaning: 'Rubric 10 mức gắn với template, hệ thống sinh khi tạo template (từ thang 10 mức), range tính theo % so với target. Corporate HR sửa rubric chung thì mọi KPI còn Default của template đổi theo
     (KPI Number: % × target); KPI đã sửa riêng giữ nguyên'
   example: 'TPL-AST: nới range, tắt 1A; ACA-02, COM-02, COM-03, VB-04 đổi theo, ACA-01 giữ'
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Enable Rating
   meaning: Bật / tắt một mức trong rubric. Mức tắt thì L1 và nhân viên (khi tự đánh giá) không chọn được, range gộp vào mức kế dưới
   example: TPL-AST tắt 1A
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Auto Rating (checkbox)
   meaning: '"Auto Rating based on Achievement Range", thuộc tính của KPI trong library do Corporate HR đặt. Bật = số tự đồng bộ vào cả hai ô achievement và mức được gợi ý tự động (Automation). Tắt = nhân
     viên nhập ô của mình, ô của L1 điền sẵn số của nhân viên (Manual). Campus không sửa'
   example: 'COM-03 (giờ đào tạo từ LMS): bật'
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Reset To Default
   meaning: Đưa rubric về mặc định; chọn được reset Achievement range, Description, hoặc cả hai. Rubric của KPI về rubric chung của template; rubric chung về thang 10 mức
   example: Reset range ACA-01, giữ description đã viết
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: 'Bản gốc: cấu hình cấp trung ương (Global Template)'
   meaning: 'Template do Corporate HR tạo, có version. Status: Draft / Published / Revoked. Campus không sửa trực tiếp'
   example: TPL-TCH v1
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Revoke
   meaning: Corporate HR thu hồi template đã Published để sửa. Template giữ status Revoked trong lúc sửa; publish lại thì lên version mới. Chưa có nhân viên nào Submit goal từ template thì xóa được
   example: Revoke TPL-SRT để thêm KPI COM-02
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: 'Bản campus: cấu hình cấp đơn vị (Campus Version)'
   meaning: 'Bản chỉnh của một campus trên nền một version bản gốc; chỉ lưu phần khác: chọn / bỏ / thêm KRA - KPI, trọng số KRA, trọng số KPI, rubric. Có hiệu lực khi được duyệt (mục 5.2)'
   example: 'Bản C02 của TPL-TCH: hạ range COM-01'
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Status của campus
   meaning: 'Mỗi template ở mỗi campus có một status: New, Applied, Waiting Approval, Approved, Rejected, Revoked (mục 5.2 C)'
   example: 'TPL-TCH tại C02: Approved'
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Yêu cầu duyệt (request)
   meaning: Một lần campus gửi bản chỉnh cho Corporate HR; xem ở tab Yêu cầu sửa đổi; status Waiting Approval, Approved, Rejected, Withdrawn
   example: REQ-002 bị từ chối, REQ-003 được duyệt, REQ-004 tự rút
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Appraisal Parameter Library
   meaning: 'Danh mục tiêu chí đánh giá: KRA - KPI library và template library, dùng chung cho Corporate HR và Campus HR'
   example: Menu 2
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Publish template
   meaning: Corporate HR công bố template xuống các campus trong Cơ sở áp dụng; mỗi campus đó nhận status New
   example: Công bố ngày 05/01/2026, trước khi campus gửi yêu cầu
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Cơ sở áp dụng
   meaning: Các campus dùng một template, Corporate HR chọn ở bản gốc; Campus HR chỉ thấy template áp cho campus mình
   example: 'TPL-DRAFT: C01, C03'
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Version (của bản gốc)
   meaning: 'Số lần bản gốc (global) được Corporate HR publish: publish lần đầu là v1, revoke rồi publish lại thì cộng 1. Draft chưa publish thì chưa có version'
   example: 'TPL-TCH v1; revoke rồi publish lại: v2'
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Global Version áp dụng
   meaning: Version bản gốc mà bản campus đang dựa vào (hoặc một yêu cầu dựa vào lúc gửi). Bản gốc lên version mới thì campus vẫn ở version cũ tới khi xử lý
   example: 'TPL-TCH đã lên v2, C02 chưa xử lý: Global Version áp dụng của C02 là v1; REQ-005 gửi lúc còn v1: là v1'
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Master data / Status
   meaning: Dữ liệu nền dùng lại nhiều chu kỳ / trạng thái của bản ghi, đổi khi một task hoàn thành
   example: KPI ở status Active mới được chọn vào template
   source:
     docx_table: 8
-    hash: 5345ddcaf4061058
+    hash: 6549048c32c835be
 - term: Appraisal Cycle
   meaning: Một kỳ đánh giá của một campus, thường là một năm; Campus HR tạo hoặc clone
   example: CYC-2026 của C01, từ 01/2026 đến 12/2026
   source:
     docx_table: 9
-    hash: e823f1be065c8546
+    hash: fab1f601c290bc8a
 - term: Create / Clone Cycle
   meaning: Tạo chu kỳ mới hoặc sao chép từ năm trước
   example: Clone CYC-2025 thành CYC-2026
   source:
     docx_table: 9
-    hash: e823f1be065c8546
+    hash: fab1f601c290bc8a
 - term: Apply Template
   meaning: 'Campus HR bấm Apply một template ở menu 2.2 (trong chu kỳ đang chọn): bản đó thành bản đang dùng của campus và hệ thống tự giao mục tiêu cho nhân viên theo chức danh'
   example: 'C01 Apply TPL-TCH ngày 14/01/2026: mọi Teacher của C01 nhận goal sheet TPL-TCH'
   source:
     docx_table: 9
-    hash: e823f1be065c8546
+    hash: fab1f601c290bc8a
 - term: Goal / Goal Sheet
   meaning: 'Bộ mục tiêu (KRA, KPI, trọng số 2 tầng, target, rubric) của một người trong một chu kỳ. Là bản chụp (snapshot) của template lúc giao: sửa template sau đó không làm đổi goal sheet'
   example: Goal Sheet của EMP-022 có 11 KPI
   source:
     docx_table: 9
-    hash: e823f1be065c8546
+    hash: fab1f601c290bc8a
 - term: Cửa sổ điều chỉnh mục tiêu
   meaning: Khoảng thời gian trước Mid-Year mà campus còn đổi được bản đang dùng của template; đổi thì mọi nhân viên của template đó ở campus xem và Submit lại. Số ngày đặt ở Appraisal Policy
   example: Tới hết 01/05/2026; Submit lại trong 7 ngày
   source:
     docx_table: 9
-    hash: e823f1be065c8546
+    hash: fab1f601c290bc8a
 - term: Assign Goal (tự động / thủ công)
   meaning: Hệ thống tự giao theo template. Khi lỗi, Campus HR giao lại bằng tay
   example: Giao lại sau khi phát hiện trùng template
   source:
     docx_table: 9
-    hash: e823f1be065c8546
+    hash: fab1f601c290bc8a
 - term: Duplicate template / Unmapped designation
   meaning: Một người khớp hai template / chức danh chưa có template
   example: Test TS-08
   source:
     docx_table: 9
-    hash: e823f1be065c8546
+    hash: fab1f601c290bc8a
 - term: Submit Goal
   meaning: Nhân viên xác nhận đã đọc và đồng ý với mục tiêu
   example: Nộp trước 28/02
   source:
     docx_table: 9
-    hash: e823f1be065c8546
+    hash: fab1f601c290bc8a
 - term: Mid-Year Review
   meaning: Đánh giá giữa năm, chỉ để định hướng, không tính vào final rating; Employee, L1 và HR trao đổi bằng comment, không giới hạn số lượt; hết 31/07 hệ thống tự đóng (BR-43)
   example: Tháng 6 và tháng 7; comment mở tới hết 30/09
   source:
     docx_table: 9
-    hash: e823f1be065c8546
+    hash: fab1f601c290bc8a
 - term: Year-End Review
   meaning: 'Đánh giá cuối năm. Cả self rating và L1 rating đều được tính: 30% self + 70% L1, rồi chuẩn hóa thành final rating. Employee không trao đổi với L1'
   example: Tháng 10 và tháng 11
   source:
     docx_table: 9
-    hash: e823f1be065c8546
+    hash: fab1f601c290bc8a
 - term: Trao đổi Year-End (L1 ↔ HR)
   meaning: Comment / respond nhiều vòng giữa L1 và Campus HR / Corporate HR trên goal sheet, nội bộ, Employee không bao giờ thấy. Không mở lại rating L1 đã Submit; HR muốn điều chỉnh thì qua chuẩn hóa
   example: Campus HR hỏi vì sao COM-02 chọn 3B; L1 trả lời
   source:
     docx_table: 9
-    hash: e823f1be065c8546
+    hash: fab1f601c290bc8a
 - term: Self-rating / Manager rating
   meaning: Nhân viên tự chọn mức / L1 chọn mức (1A - 5B) cho từng KPI. Ở Year-End cả hai đều vào điểm
   example: 'ACA-01: tự chọn 1B, L1 chọn 2A'
   source:
     docx_table: 9
-    hash: e823f1be065c8546
+    hash: fab1f601c290bc8a
 - term: 'Tỷ lệ Self : L1'
   meaning: 'Phần đóng góp của self rating và L1 rating vào điểm Year-End. Mặc định 30% : 70%, chỉ Corporate HR đặt ở Appraisal Policy (menu 8.1)'
   example: '30 : 70'
   source:
     docx_table: 9
-    hash: e823f1be065c8546
+    hash: fab1f601c290bc8a
 - term: Appraisal Policy
   meaning: 'Tham số đánh giá của một năm cho một nhóm campus: tỷ lệ Self : L1, số ngày gia hạn tối đa, hạn đánh giá tối đa của L1, số ngày khóa điều chỉnh mục tiêu, số ngày Submit lại. Chỉ Corporate HR
     tạo / sửa / bật tắt (Active / Inactive); chu kỳ chốt policy lúc kích hoạt'
   example: 'POL-2026: 5 campus, 30 : 70, gia hạn 5 ngày làm việc, hạn đánh giá tối đa của L1 15/12/2026, khóa 30 ngày, Submit lại 7 ngày'
   source:
     docx_table: 9
-    hash: e823f1be065c8546
+    hash: fab1f601c290bc8a
 - term: Gia hạn tự đánh giá
   meaning: 'Campus HR lùi hạn tự đánh giá Year-End cho từng người, tối đa số ngày làm việc Corporate HR đặt ở Appraisal Policy (POL-2026: 5 ngày). Quá hạn mà chưa Submit thì phần self tính 5B'
   example: Hạn 31/10 → muộn nhất 06/11/2026
   source:
     docx_table: 9
-    hash: e823f1be065c8546
+    hash: fab1f601c290bc8a
 - term: L1 đánh giá trễ
   meaning: L1 đánh giá Year-End sau hạn 30/11, tới hết hạn đánh giá tối đa ghi ở Appraisal Policy; trong khoảng này không ai phải bấm gia hạn, hệ thống chỉ báo hạn và nhắc. Quá hạn tối đa thì khóa, người
     đó không vào chuẩn hóa (BR-44)
   example: Hạn 30/11 → muộn nhất 15/12/2026
   source:
     docx_table: 9
-    hash: e823f1be065c8546
+    hash: fab1f601c290bc8a
 - term: Comment Mid-Year
   meaning: 'Comment chung cho cả goal sheet hoặc trực tiếp trên từng KPI, giữa Employee, L1 và Campus HR / Corporate HR, không giới hạn số lượt. Mỗi comment có thể được trả lời (dưới comment gốc có tối
     đa 3 tầng trả lời), kèm file (tối đa 5 file mỗi comment) và thả cảm xúc (Thích, Yêu thích, Hoan hô, Wow, Buồn). Không có nút Yes / No: gateway "Feedback / Respond?" trong BPMN chỉ thể hiện con người
@@ -451,26 +451,26 @@ terms:
   example: L1 comment ở ACA-01 kèm 1 file PDF, nhân viên trả lời, L1 trả lời tiếp, Campus HR thả Thích rồi góp ý chung
   source:
     docx_table: 9
-    hash: e823f1be065c8546
+    hash: fab1f601c290bc8a
 - term: Tổng kết Mid-Year
   meaning: 'Phần tổng kết của mỗi bên (nhân viên khi tự đánh giá, L1 khi đánh giá), gồm 5 ô chữ thường: Thành tích nổi bật, Điểm mạnh, Khó khăn gặp phải, Cần cải thiện, Kế hoạch nửa cuối năm, kèm file.
-    Không bắt buộc, không tính điểm. Đi cùng bảng Kết quả Mid-Year (mức từng KPI của hai bên) ở tab Tổng kết (BR-47)'
+    Cả 5 ô bắt buộc khi Submit (Mid-Year và Year-End), không tính điểm. Đi cùng bảng Kết quả Mid-Year (mức KRA và mức tổng Mid-Year của hai bên, chỉ để tham khảo) ở tab Tổng kết (BR-47)'
   example: Nhân viên điền Thành tích nổi bật và Kế hoạch nửa cuối năm; L1 điền Điểm mạnh và Cần cải thiện
   source:
     docx_table: 9
-    hash: e823f1be065c8546
+    hash: fab1f601c290bc8a
 - term: 'Rating Data: Manual / Automation'
   meaning: Theo Auto Rating của KPI. Ở cả hai chế độ nhân viên và L1 đều sửa được ô achievement của mình và chọn mức khác mức gợi ý (bắt buộc kèm nhận xét) trước khi Submit
   example: 'COM-02: hệ thống gợi ý 4A, L1 chọn 3B kèm nhận xét'
   source:
     docx_table: 9
-    hash: e823f1be065c8546
+    hash: fab1f601c290bc8a
 - term: Notification
   meaning: Thông báo do system task gửi
   example: '"Notify to Manager" sau khi nhân viên nộp tự đánh giá'
   source:
     docx_table: 9
-    hash: e823f1be065c8546
+    hash: fab1f601c290bc8a
 - term: Điểm của mức
   meaning: 'Đổi mức ra điểm: 1A = 10 … 5B = 1'
   example: 2A = 8 điểm
