@@ -73,6 +73,133 @@ File: `use-case/UC-02_Danh_gia.drawio`, `.png`.
 
 File: `use-case/UC-03_Chuan_hoa_cong_bo_dashboard.drawio`, `.png`.
 
+### Hình UC-M1. Sơ đồ use case menu 1 Dashboard
+
+**Tóm tắt:** Mọi role đăng nhập bằng tài khoản Active, xem Overview theo role và mở báo cáo D1 - D10 trong phạm vi dữ liệu của mình.
+
+- Chỉ nhân viên có User Account Active mới đăng nhập được PMS (BR-30.2).
+- Overview là trang mặc định của mọi role; tài khoản chưa có role chỉ thấy 1.1 (ghi "chưa có việc") và 7.1 (menu_access MN-1.1, DR-32).
+- 10 trang D1 - D10 mở từ thẻ, biểu đồ và danh sách "Tất cả báo cáo" trong Overview nên "Mở báo cáo D1 - D10" là «extend» của "Xem Overview theo role" (menu_access MN-1.1, decision 0009).
+- Lọc theo chu kỳ, campus, department, category, L1 và xem danh sách nhân viên, xuất Excel là «extend» của việc mở báo cáo (menu 1.1).
+- Campus HR và L1 Manager kế thừa Employee nên dùng được mọi use case của Employee; số liệu mỗi role thấy theo quy tắc xem của BR-36 (BR-36.6).
+
+File: `use-case/UC-M1_Dashboard.drawio`, `.png`.
+
+### Hình UC-M2.1. Sơ đồ use case menu 2.1 KRA - KPI Library
+
+**Tóm tắt:** Corporate HR quản lý danh mục KRA - KPI; Campus HR chỉ xem.
+
+- Corporate HR tạo, sửa KRA và KPI cùng mọi thuộc tính của KPI: đơn vị, cách đo, chiều tốt, cộng dồn trong năm, target, Auto Rating (BR-42.1, BR-42.3, BR-42.4).
+- KRA và KPI trong library không có trọng số; KRA không có rubric (BR-03.1).
+- Sửa thuộc tính KPI và tắt KPI đều «include» bước kiểm KPI có đang nằm trong template Published: nếu có thì không Inactive được và không sửa target, cách đo, chiều tốt, cộng dồn, Auto Rating (BR-42.2).
+- Chỉ KPI Active mới chọn được khi thêm vào template (BR-01.1).
+- Campus HR thấy menu 2.1 để xem (menu_access MN-2.1).
+
+File: `use-case/UC-M2.1_KRA_KPI_Library.drawio`, `.png`.
+
+### Hình UC-M2.2. Sơ đồ use case menu 2.2 Designation Based Template Library
+
+**Tóm tắt:** Corporate HR soạn và Publish template theo chức danh; Campus HR Apply template cho campus, đề xuất sửa và gửi duyệt; hệ thống giao mục tiêu và gửi thông báo của luồng duyệt.
+
+- Corporate HR tạo, sửa template: chức danh, Cơ sở áp dụng, KRA - KPI, trọng số 2 tầng; "Customize rubric" là «extend» của việc soạn template (BR-02.1, BR-04.1, BR-06.1).
+- Publish chỉ được khi Cơ sở áp dụng có ít nhất một campus, 2 tầng trọng số đủ 100% và mọi KPI Active; template Published muốn sửa thì Revoke trước (BR-02.2, BR-38.2, BR-38.6).
+- Xóa được template Draft, và template Revoked khi chưa có nhân viên nào Submit goal giao từ template đó (BR-38.7, BR-38.8).
+- Campus HR xem template áp cho campus mình theo chu kỳ, Apply bản gốc, bản mang sang hoặc bản đã duyệt; Apply «include» "Tự giao mục tiêu" cho nhân viên của campus (BR-10.1, BR-39.2, BR-39.10).
+- Khi bản gốc có version mới, Campus HR chọn Theo hết (Apply ngay) hoặc Giữ giá trị cũ (phải gửi duyệt) (BR-40.3, BR-40.4, BR-40.5).
+- Campus HR đề xuất sửa KRA - KPI, trọng số, rubric rồi gửi duyệt; việc gửi «include» thông báo "Có yêu cầu sửa đổi mới" tới Corporate HR có campus đó trong campus phụ trách (BR-10.3, BR-41.7).
+- Corporate HR duyệt hoặc từ chối cả yêu cầu, từ chối bắt buộc có lý do; việc này «include» thông báo tới Campus HR: "Yêu cầu được duyệt" hoặc "Yêu cầu bị từ chối" kèm lý do (BR-11.1, BR-11.2, BR-41.8).
+- Campus HR Withdraw được yêu cầu đang chờ; template ở campus về status ngay trước khi gửi (BR-41.3).
+- Yêu cầu còn chờ tới ngày khóa thì hệ thống tự từ chối, lý do tự điền và báo Campus HR (BR-39.7).
+
+File: `use-case/UC-M2.2_Template_Library.drawio`, `.png`.
+
+### Hình UC-M3. Sơ đồ use case menu 3 Employee Goal Setting
+
+**Tóm tắt:** HR theo dõi và xử lý ngoại lệ goal sheet; Employee xem rubric và Submit mục tiêu; hệ thống nhắc hạn.
+
+- Corporate HR và Campus HR xem danh sách goal sheet và kết quả giao trong phạm vi của mình (menu 3, BR-12.1).
+- Nhân viên khớp hơn một template vào danh sách trùng; HR giao lại thủ công (Manually Re-Assign Goal) (BR-14.1).
+- Campus HR gia hạn tự đánh giá Year-End cho từng nhân viên của campus mình, tối đa số ngày làm việc của policy, bắt buộc lý do (BR-34.1).
+- Corporate HR xem mọi campus; việc giao lại và gia hạn của Corporate HR là trên goal sheet của Campus HR, vì Campus HR không tự xử lý goal sheet của mình (phạm vi dữ liệu menu 3 trong spec/menu.yaml).
+- HR comment ở Mid-Year và trao đổi nội bộ với L1 ở Year-End (BR-16.1, BR-37.2).
+- Employee xem goal sheet của mình và Submit mục tiêu trước hạn 28/02; nút Submit chỉ bật khi đã mở rubric của mọi KPI nên Submit «include» "Xem rubric từng KPI" (BR-15.1).
+- Goal sheet được áp lại trong cửa sổ điều chỉnh thì nhân viên Submit lại (BR-15.2).
+- L1 Manager xem goal sheet của direct report (menu_access MN-3).
+- Hệ thống nhắc nộp mục tiêu và nhắc Submit lại khi quá hạn (DR-33, BR-39.8).
+
+File: `use-case/UC-M3_Employee_Goal_Setting.drawio`, `.png`.
+
+### Hình UC-M4. Sơ đồ use case menu 4 Normalization
+
+**Tóm tắt:** Corporate HR chuẩn hóa điểm của từng campus trên Calibration Board và Publish kết quả.
+
+- Chỉ Corporate HR thấy menu 4 và được chuẩn hóa, công bố (menu_access MN-4, BR-24.1).
+- Calibration Board hiện bell curve 3 đường và mức gợi ý; campus ít hơn số nhân viên tối thiểu thì không có mức gợi ý (BR-25.2, BR-26.1, BR-28.1).
+- Tab Cài đặt chuẩn hóa: guideline distribution và số nhân viên tối thiểu (BR-27.1, BR-25.2).
+- Chọn mức cho campus hoặc từng nhân viên bắt buộc lý do và «include» "Tính lại điểm (Re-Calculate Rating Score)"; mức theo nhân viên ghi đè mức theo campus (BR-23.1, BR-23.2, BR-24.2, BR-32.4).
+- "Xem trước Post Norm" là «extend» của việc chọn mức (BR-28.1).
+- Publish có popup xác nhận, «include» lưu bản cài đặt chuẩn hóa của chu kỳ và gửi thông báo kết quả (BR-27.3, BR-44.5).
+- Tab Lịch sử chuẩn hóa để xem lại (menu 4).
+- Hệ thống báo Corporate HR có campus trong campus phụ trách bắt đầu chuẩn hóa, một lần vào 01/12 (BR-32.7, DR-43).
+
+File: `use-case/UC-M4_Normalization.drawio`, `.png`.
+
+### Hình UC-M5. Sơ đồ use case menu 5 Team Appraisal Review
+
+**Tóm tắt:** L1 Manager (hoặc backup resource làm thay) đánh giá direct report ở Mid-Year và Year-End; hệ thống nhắc và khóa theo hạn.
+
+- Danh sách direct report có nhãn "Làm thay cho …" khi backup resource làm thay L1 đã nghỉ mà chưa có người thay (BR-45.2, BR-45.3).
+- L1 đánh giá Mid-Year sau khi nhân viên đã Submit tự đánh giá, điền Tổng kết rồi Submit (BR-43.2, BR-47.1).
+- Comment, trả lời, thả cảm xúc, đính kèm file trong Mid-Year (BR-16.1, BR-16.5, BR-16.6, BR-16.7).
+- L1 đánh giá Year-End từng KPI và ghi nhận xét; không trao đổi với nhân viên ở Year-End (BR-37.1, BR-47.5).
+- Đánh giá Mid-Year và Year-End đều «include» nhập Achievement (Manager), chọn mức theo rubric với mức gợi ý và tải tài liệu (BR-17.2, BR-18.2, BR-18.3).
+- Đánh giá Year-End «include» "Tính điểm Year-End", chạy khi L1 Submit (BR-32.3, BR-20.2).
+- L1 trao đổi nội bộ với Campus HR / Corporate HR trong Year-End tới khi publish (BR-37.2).
+- L1 xem điểm L1 và điểm Year-End trước chuẩn hóa của team (BR-36.2).
+- Hệ thống nhắc L1 theo lịch ở 8.4; quá hạn tối đa mà chưa Submit thì khóa, gắn cờ "Thiếu L1 rating" (BR-43.1, BR-44.2, BR-44.3).
+
+File: `use-case/UC-M5_Team_Appraisal_Review.drawio`, `.png`.
+
+### Hình UC-M6. Sơ đồ use case menu 6 My Appraisal Rating & Review
+
+**Tóm tắt:** Employee tự đánh giá Mid-Year và Year-End, trao đổi ở Mid-Year và xem kết quả sau khi Publish.
+
+- Campus HR và L1 cũng thấy menu 6 nhờ role Employee (menu_access MN-6).
+- Tự đánh giá Mid-Year và Year-End đều «include» nhập Achievement (Emp.), chọn mức theo rubric với mức gợi ý, tải tài liệu (BR-17.2, BR-18.1, BR-18.2, BR-18.3).
+- Nhân viên phải đánh giá đủ mọi KPI có trọng số hiệu lực > 0 và điền Tổng kết mới Submit (BR-19.1, BR-47.1, BR-47.5).
+- Comment, trả lời, thả cảm xúc, đính kèm file trong Mid-Year (BR-16.1, BR-16.4).
+- Xem đánh giá Mid-Year của L1 và bảng Kết quả Mid-Year (BR-47.4).
+- Sau Publish, nhân viên xem final rating, điểm self và điểm L1 tổng, mức từng KPI và nhận xét của L1 (BR-36.5).
+- Hệ thống nhắc tự đánh giá; hết hạn Year-End (kể cả gia hạn) mà chưa Submit thì khóa, phần self = 5B, cờ "Thiếu self-rating" (BR-43.1, BR-34.2).
+
+File: `use-case/UC-M6_My_Appraisal.drawio`, `.png`.
+
+### Hình UC-M7. Sơ đồ use case menu 7 Organization
+
+**Tóm tắt:** Mọi role xem cơ cấu tổ chức và danh bạ nhân viên; Corporate HR bật / tắt PMS eligible của chức danh; HRMS đồng bộ hồ sơ.
+
+- Org Structure hiện mọi nhân viên Active, org chart và backup resource của từng nhân viên (BR-30.1, BR-45.1).
+- Employee Directory xem theo phạm vi: đơn vị mình, nhân viên làm ở HQ xem mọi campus, L1 thêm direct report (menu_access MN-7.2, decision 0008).
+- Corporate HR bật / tắt cờ PMS eligible ở tab Designation; đổi cờ chỉ ảnh hưởng lần giao mục tiêu sau (menu 7.1, DR-19).
+- HRMS đưa nhân viên mới, nghỉ việc, đổi Reports To, backup vào PMS; PMS chỉ đọc (BR-29.1, BR-45.1, BR-13.2).
+- Campus HR và L1 Manager kế thừa Employee (menu_access MN-7.1, MN-7.2).
+
+File: `use-case/UC-M7_Organization.drawio`, `.png`.
+
+### Hình UC-M8. Sơ đồ use case menu 8 Configuration
+
+**Tóm tắt:** Corporate HR cấu hình policy, chu kỳ, tài khoản và thông báo; Campus HR làm phần của campus mình; mọi role xem cấu hình thông báo.
+
+- Corporate HR tạo, sửa, clone, bật / tắt Appraisal Policy; mỗi lần lưu ghi lý do; Campus HR chỉ xem (BR-35.2, BR-35.9, menu_access MN-8.1).
+- Corporate HR tạo, clone, kích hoạt chu kỳ của mọi campus; Campus HR chỉ campus mình; chỉ Corporate HR đóng chu kỳ, khi mọi campus đã Publish (DR-45, BR-35.5).
+- Corporate HR và Campus HR tạo, khóa, mở khóa tài khoản; Campus HR chỉ gán / bỏ role Campus HR cho nhân viên campus mình (DR-46).
+- Chỉ Corporate HR gán role Corporate HR và campus phụ trách (DR-46, BR-12.1).
+- Mọi role xem 8.4, chỉ Corporate HR bật / tắt, sửa mẫu và lịch nhắc (menu_access MN-8.4).
+- Hệ thống gửi 23 loại thông báo theo sự kiện và lịch nhắc (BR-32.1, DR-33).
+- HRMS chuyển nhân viên sang Inactive thì hệ thống tự khóa tài khoản (BR-30.3).
+
+File: `use-case/UC-M8_Configuration.drawio`, `.png`.
+
 ---
 
 ## 2. Sơ đồ hoạt động (activity, swimlane dọc)
@@ -442,6 +569,7 @@ Sinh lại khi model đổi (chạy trong `Prorotype Demo_PMS/backend`): `PYTHON
 - `dio.py`: dựng draw.io bằng tọa độ tuyệt đối; tự soát đường cắt hình, hai đường cắt / chồng nhau, nhãn đè hình / đè nhau, chữ tràn, đường chạy dọc biên lane, chữ đè biên lane.
 - `uc.py`, `ad.py`: nguồn của các hình use case, activity. Chạy `python uc.py ../use-case`, `python ad.py ../activity`; phải in "0 lỗi soát".
 - `st.py`: nguồn của 11 hình state (`python st.py ../state`).
+- `ucm.py`: nguồn của 9 hình use case theo menu UC-M1 .. UC-M8 (`python ucm.py ../use-case`), dùng lại `incl`, `lab_mid`, `gen_route` của `uc.py`.
 - `render_all.py [lọc] [scale]`: `.drawio` → PNG, gọi `_build/render.py` (Playwright + Edge + thư viện draw.io từ CDN, không cần draw.io desktop, không phụ thuộc đường dẫn máy cá nhân; cần `pip install playwright`). `render_mmd.py [lọc] [scale]`: `.mmd` → PNG (Playwright + Edge + mermaid 10.9.1).
 - `gen_dbml.py`: sinh DBML từ model SQLAlchemy.
 - Sửa tay `.drawio` trong draw.io cũng được, nhưng chạy lại `uc.py` / `ad.py` sẽ ghi đè.
