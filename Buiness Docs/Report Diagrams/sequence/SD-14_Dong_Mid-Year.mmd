@@ -1,0 +1,21 @@
+%% SD-14. Job đóng Mid-Year: nộp mục tiêu thay, Mid-Year Completed, gắn cờ (SP6)
+%% Nguồn: services/midyear/close_job.py run, close_sheet; core/jobs.py
+%% BR-43.3, BR-43.4, BR-43.5, BR-43.6
+sequenceDiagram
+    title SD-14. Job đóng Mid-Year: nộp mục tiêu thay, Mid-Year Completed, gắn cờ (SP6)
+    autonumber
+    participant JOB as Job hằng ngày
+    participant MY as Dịch vụ Mid-Year
+    participant DB as CSDL
+
+    JOB->>MY: Ngày sau ngày đóng Mid-Year (01/08)
+    MY->>DB: Tìm goal sheet Assigned, Goal Submitted, Mid-Year Self-Rated, Mid-Year Manager-Rated của chu kỳ đã qua ngày đóng
+    loop Mỗi goal sheet
+        opt Goal sheet còn Assigned
+            MY->>DB: Hệ thống nộp thay mục tiêu đang được giao
+        end
+        opt Thiếu tự đánh giá hoặc đánh giá của L1
+            MY->>DB: Gắn cờ Mid-Year chưa hoàn tất (không chặn Year-End)
+        end
+        MY->>DB: Goal sheet → Mid-Year Completed, khóa rating, ghi nhật ký người làm Hệ thống
+    end

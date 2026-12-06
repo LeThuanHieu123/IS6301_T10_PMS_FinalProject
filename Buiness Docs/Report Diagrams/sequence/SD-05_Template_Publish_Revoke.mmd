@@ -1,0 +1,51 @@
+%% SD-05. Corporate HR tạo, Publish và Revoke template bản gốc (SP1)
+%% Nguồn: api/templates.py create, save, publish, revoke; services/template/templates.py, publish.py, revision.py; services/campus/review.py withdrawn_by_revoke
+%% BR-02.2, BR-04.1, BR-38.2, BR-38.3, BR-38.6, BR-40.3, BR-40.7, BR-41.4, BR-41.5; DR-05, DR-33
+sequenceDiagram
+    title SD-05. Corporate HR tạo, Publish và Revoke template bản gốc (SP1)
+    autonumber
+    actor CHR as Corporate HR
+    actor CAHR as Campus HR
+    participant UI as Giao diện menu 2.2
+    participant API as API template
+    participant TS as Dịch vụ template
+    participant CS as Dịch vụ bản campus
+    participant NT as Dịch vụ thông báo
+    participant DB as CSDL
+
+    CHR->>UI: Tạo template: chức danh, Cơ sở áp dụng, KRA - KPI, trọng số
+    UI->>API: POST /templates
+    API->>TS: Tạo template
+    TS->>DB: Template Draft, mã TPL-xxx, rubric chung và default rubric 10 mức cho từng KPI
+    CHR->>UI: Sửa và lưu (kèm số bản lưu đang xem)
+    UI->>API: PUT /templates/{code}
+    API->>TS: Kiểm số bản lưu
+    alt Tài khoản khác vừa lưu
+        TS-->>UI: Từ chối, yêu cầu tải lại trang
+    else Đúng bản đang xem
+        TS->>DB: Lưu, tăng số bản lưu (Draft lưu được khi tổng chưa đủ 100%)
+    end
+    CHR->>UI: Publish
+    UI->>API: POST /templates/{code}/publish
+    API->>TS: Kiểm Cơ sở áp dụng, 2 tầng trọng số 100%, KPI Active, rubric
+    alt Chưa đủ điều kiện
+        TS-->>UI: Chặn, báo điều kiện chưa đạt
+    else Đủ điều kiện
+        TS->>DB: Template → Published (lần đầu v1, publish lại version + 1), lưu nội dung version
+        loop Mỗi campus của Cơ sở áp dụng có chu kỳ đang chạy
+            TS->>CS: Template ở campus → New (chưa có thì tạo, mang bản đang dùng của chu kỳ trước)
+        end
+        TS-->>UI: Template Published
+    end
+    CHR->>UI: Revoke, ghi lý do
+    UI->>API: POST /templates/{code}/revoke
+    API->>TS: Kiểm lý do
+    TS->>DB: Template → Revoked, lưu lý do (Corporate HR sửa được khi vẫn Revoked)
+    loop Mỗi campus của chu kỳ đang chạy
+        TS->>CS: Template ở campus → Revoked
+        opt Campus còn yêu cầu đang chờ duyệt
+            CS->>DB: Yêu cầu → Withdrawn, lý do Corporate HR đã revoke template
+            CS->>NT: Báo Campus HR: Yêu cầu bị rút do revoke template
+            NT-->>CAHR: Thông báo Yêu cầu bị rút do revoke template
+        end
+    end

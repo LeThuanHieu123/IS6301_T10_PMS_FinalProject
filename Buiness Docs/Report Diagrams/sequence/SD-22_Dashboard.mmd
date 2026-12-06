@@ -1,0 +1,25 @@
+%% SD-22. Dashboard: Overview theo role, báo cáo D1 - D10, xuất Excel (menu 1)
+%% Nguồn: docs/RTM.md dòng INC-9 (OV-CHR, OV-CAHR, OV-L1, OV-EMP, D1 - D10, PM-37); docs/00_SDLC_Plan.md INC-9; decision 0009; CR-003
+%% BR-27.2, BR-36.6, BR-36.9, BR-45.5; DR-14, DR-31, DR-36; PM-35, PM-37
+%% Prototype chưa làm Dashboard (INC-9 0 / 28 test), không có API và dịch vụ riêng nên chỉ vẽ ở mức hệ thống.
+sequenceDiagram
+    title SD-22. Dashboard: Overview theo role, báo cáo D1 - D10, xuất Excel (menu 1)
+    autonumber
+    actor U as Người dùng
+    participant UI as Giao diện menu 1
+    participant SYS as Hệ thống PMS
+    participant DB as CSDL
+
+    U->>UI: Corporate HR, Campus HR, L1 hoặc nhân viên mở Overview (trang mặc định sau đăng nhập)
+    UI->>SYS: Lấy Overview theo role (nhiều role thì mỗi role một tab)
+    SYS->>DB: Đọc số liệu trong phạm vi: Corporate HR tất cả, Campus HR campus mình (trừ goal sheet của Campus HR), L1 team, nhân viên của mình
+    SYS-->>UI: Thẻ và biểu đồ theo role, cảnh báo lệch guideline tính trên cả chu kỳ
+    U->>UI: Mở một báo cáo từ thẻ, biểu đồ hoặc danh sách Tất cả báo cáo
+    UI->>SYS: Lấy báo cáo D1 - D10 kèm bộ lọc chu kỳ, campus, department, category, L1
+    SYS->>DB: Đọc dữ liệu theo quy tắc xem từng giai đoạn
+    SYS-->>UI: Báo cáo và danh sách nhân viên (sau publish hiện điểm trước và sau chuẩn hóa)
+    opt Xuất Excel
+        U->>UI: Xuất Excel
+        UI->>SYS: Xuất báo cáo đang lọc
+        SYS-->>UI: File Excel
+    end

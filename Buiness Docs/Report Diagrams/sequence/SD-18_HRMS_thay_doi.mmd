@@ -1,0 +1,33 @@
+%% SD-18. HRMS đổi Reports To, đưa nhân viên mới, báo nghỉ việc (giả lập)
+%% Nguồn: api/demo_hrms.py; services/hrms_mock/apply.py set_reports_to, set_status, add_employee; services/goal/l1.py follow_reports_to; joiner.py on_new_person; access/lock.py lock_for_inactive
+%% BR-13.2, BR-13.3, BR-29.1, BR-29.2, BR-30.1, BR-30.3, BR-32.2
+sequenceDiagram
+    title SD-18. HRMS đổi Reports To, đưa nhân viên mới, báo nghỉ việc
+    autonumber
+    participant HRMS as HRMS (giả lập)
+    actor EMP as Nhân viên mới
+    participant API as API nhận thay đổi HRMS
+    participant HR as Dịch vụ hồ sơ nhân viên
+    participant GS as Dịch vụ giao mục tiêu
+    participant AC as Dịch vụ tài khoản
+    participant NT as Dịch vụ thông báo
+    participant DB as CSDL
+
+    HRMS->>API: Gửi thay đổi hồ sơ nhân viên
+    API->>HR: Áp từng thay đổi, ghi nhật ký nguồn HRMS
+    alt Đổi Reports To
+        HR->>HR: Kiểm không tạo vòng lặp quản lý, người quản lý mới còn Active
+        HR->>DB: Cập nhật Reports To, sơ đồ tổ chức đổi theo
+        HR->>GS: Goal sheet chưa Published, chu kỳ chưa Closed đổi sang L1 mới
+    else Nhân viên mới
+        HR->>DB: Thêm hồ sơ nhân viên
+        HR->>GS: Kiểm Active, chức danh PMS eligible, có tài khoản Active
+        opt Campus đã giao mục tiêu lần đầu và chưa qua 31/07
+            GS->>DB: Tạo goal sheet Assigned theo bản đang dùng của campus
+            GS->>NT: Báo nhân viên: Đã giao mục tiêu
+            NT-->>EMP: Thông báo Đã giao mục tiêu
+        end
+    else Nghỉ việc (status Inactive)
+        HR->>DB: Status → Inactive, rời sơ đồ tổ chức
+        HR->>AC: Khóa tài khoản PMS của nhân viên
+    end

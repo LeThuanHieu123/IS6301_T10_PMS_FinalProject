@@ -1,0 +1,45 @@
+%% SD-25. Cấu hình 23 loại thông báo (menu 8.4) và gửi thông báo theo sự kiện, theo lịch nhắc
+%% Nguồn: api/notification_settings.py; services/notify/catalog.py, settings.py update, send.py notify, schedule.py is_reminder_day; các job nhắc (goal/reminders.py, midyear/reminders.py, yearend/reminders.py, yearend/l1_jobs.py)
+%% BR-32.1; DR-33; 23 loại = 15 sự kiện + 8 nhắc hạn theo tài liệu bản 29
+%% Prototype có 21 loại; 2 loại Có yêu cầu sửa đổi mới (BR-41.7) và Yêu cầu bị từ chối (BR-41.8) vẽ theo tài liệu bản 29 (decision 0037), sẽ bổ sung code riêng.
+sequenceDiagram
+    title SD-25. Cấu hình 23 loại thông báo và gửi theo sự kiện, theo lịch nhắc
+    autonumber
+    actor CHR as Corporate HR
+    actor R as Người nhận
+    participant UI as Giao diện menu 8.4
+    participant API as API cấu hình thông báo
+    participant SV as Dịch vụ nghiệp vụ
+    participant JOB as Job nhắc hằng ngày
+    participant NT as Dịch vụ thông báo
+    participant DB as CSDL
+
+    CHR->>UI: Mở danh sách 23 loại thông báo
+    UI->>API: GET /notification-settings
+    API->>DB: Đọc bật / tắt, mẫu nội dung, lịch nhắc của từng loại
+    API-->>UI: 15 loại sự kiện, 8 loại nhắc hạn, người nhận (chỉ xem), biến dùng được
+    CHR->>UI: Bật / tắt, sửa mẫu nội dung, sửa lịch nhắc
+    UI->>API: PUT /notification-settings/{loại}
+    API->>NT: Kiểm mẫu bắt buộc, tối đa 1.000 ký tự, chỉ dùng biến của loại đó
+    NT->>NT: Loại sự kiện không có lịch nhắc, loại nhắc hạn có ít nhất 1 ngày, không lặp, trong khoảng cho phép
+    alt Sai
+        NT-->>UI: Báo lỗi dưới từng ô
+    else Hợp lệ
+        NT->>DB: Lưu cấu hình, người và lúc sửa
+    end
+    SV->>NT: Có sự kiện thuộc 15 loại:<br/>Đã giao mục tiêu, Nhân viên chưa có template, Chưa có Appraisal Policy để kích hoạt chu kỳ,<br/>Goal sheet được áp lại, Có yêu cầu sửa đổi mới, Yêu cầu được duyệt, Yêu cầu bị từ chối,<br/>Yêu cầu bị hệ thống từ chối, Yêu cầu bị rút do revoke template,<br/>Nhân viên đã tự đánh giá Mid-Year, L1 đã đánh giá Mid-Year, Comment Mid-Year mới,<br/>Nhân viên đã tự đánh giá Year-End, Bắt đầu chuẩn hóa, Đã công bố kết quả
+    NT->>DB: Đọc cấu hình của loại
+    alt Loại đang tắt
+        NT-->>SV: Không gửi
+    else Loại đang bật
+        NT->>DB: Điền biến vào mẫu, lưu thông báo chuông cho từng người nhận
+        NT-->>R: Thông báo trên chuông
+    end
+    loop Mỗi ngày
+        JOB->>NT: Kiểm 8 loại nhắc hạn:<br/>Nhắc nộp mục tiêu, Nhắc Apply template, Chưa Submit lại mục tiêu,<br/>Nhắc tự đánh giá Mid-Year, Nhắc L1 đánh giá Mid-Year, Nhắc tự đánh giá Year-End,<br/>Nhắc L1 đánh giá Year-End, L1 đánh giá Year-End trễ hạn
+        NT->>DB: Lấy hạn của từng người, lịch nhắc (hạn + số ngày lệch) của loại
+        opt Hôm nay là ngày nhắc, loại đang bật, người nhận còn việc chưa làm
+            NT->>DB: Lưu thông báo chuông
+            NT-->>R: Thông báo nhắc hạn
+        end
+    end

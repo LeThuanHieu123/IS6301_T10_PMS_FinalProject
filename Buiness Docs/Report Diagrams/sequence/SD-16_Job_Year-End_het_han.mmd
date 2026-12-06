@@ -1,0 +1,31 @@
+%% SD-16. Job Year-End: hết hạn tự đánh giá (5B), nhắc L1, L1 quá hạn tối đa
+%% Nguồn: services/yearend/due_job.py; l1_jobs.py lock, remind; core/jobs.py
+%% BR-18.2, BR-34.2, BR-36.9, BR-44.1, BR-44.2, BR-44.3; DR-29
+sequenceDiagram
+    title SD-16. Job Year-End: hết hạn tự đánh giá, nhắc L1, L1 quá hạn tối đa
+    autonumber
+    actor L1 as L1 Manager
+    actor CAHR as Campus HR
+    participant JOB as Job hằng ngày
+    participant YE as Dịch vụ Year-End
+    participant NT as Dịch vụ thông báo
+    participant DB as CSDL
+
+    JOB->>YE: Khóa hết hạn tự đánh giá
+    YE->>DB: Tìm goal sheet Mid-Year Completed đã qua hạn tự đánh giá (31/10 hoặc hạn đã gia hạn)
+    loop Mỗi goal sheet
+        YE->>DB: Mức tự đánh giá mọi KPI = 5B, cờ Thiếu self-rating, goal sheet → YE Self-Missing
+    end
+    JOB->>YE: Nhắc L1 theo cấu hình 8.4
+    alt Ngày nhắc quanh hạn L1 (30/11)
+        YE->>NT: Nhắc L1 đánh giá Year-End, kèm số nhân viên đang chờ
+        NT-->>L1: Thông báo Nhắc L1 đánh giá Year-End
+    else Ngày nhắc sau 30/11, chưa qua hạn tối đa
+        YE->>NT: L1 đánh giá Year-End trễ hạn, gửi người đánh giá và Campus HR
+        NT-->>L1: Thông báo L1 đánh giá Year-End trễ hạn
+        NT-->>CAHR: Thông báo L1 đánh giá Year-End trễ hạn (không đếm goal sheet của Campus HR)
+    end
+    JOB->>YE: Khóa L1 quá hạn tối đa của policy (15/12)
+    loop Mỗi goal sheet còn chờ L1
+        YE->>DB: Cờ Thiếu L1 rating, goal sheet → YE Manager-Missing (không tính điểm, không vào chuẩn hóa)
+    end

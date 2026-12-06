@@ -460,6 +460,287 @@ File: `sequence/SD-04_De_xuat_sua_template_duyet.mmd`, `.png`.
 
 Ghi chú bộ hình: SD-04 là hình thêm so với đề xuất, vì luồng duyệt yêu cầu của campus hay được hỏi khi demo menu 2.2.
 
+### Hình SD-05. Sơ đồ tuần tự Corporate HR tạo, Publish và Revoke template bản gốc
+
+**Tóm tắt:** Corporate HR tạo template, Publish khi đủ điều kiện để các campus nhận bản mới, và Revoke có lý do khi cần dừng template.
+
+- Tạo template thì hệ thống đặt Draft, mã TPL-xxx, sinh rubric chung và default rubric 10 mức cho từng KPI (BR-04.1).
+- Lưu kèm số bản lưu đang xem; tài khoản khác vừa lưu thì bị từ chối, phải tải lại trang (DR-05). Draft lưu được khi tổng trọng số chưa đủ 100% (BR-02.2).
+- Publish kiểm Cơ sở áp dụng, 2 tầng trọng số 100%, KPI Active và rubric; chưa đủ thì chặn (BR-02.2, BR-38.6).
+- Publish lần đầu là v1, Publish lại từ Revoked thì version + 1; mỗi campus của Cơ sở áp dụng có chu kỳ đang chạy về New, campus chưa có chu kỳ thì nhận khi kích hoạt (BR-41.5, BR-40.7).
+- Revoke bắt buộc ghi lý do; template và các bản campus đang chạy sang Revoked (BR-38.2, BR-38.3).
+- Campus còn yêu cầu đang chờ duyệt thì yêu cầu bị rút và hệ thống báo Campus HR "Yêu cầu bị rút do revoke template" (BR-41.4).
+
+Nguồn code: `api/templates.py` (create, save, publish, revoke), `services/template/templates.py`, `publish.py`, `revision.py`, `services/campus/review.py`.
+
+File: `sequence/SD-05_Template_Publish_Revoke.mmd`, `.png`.
+
+### Hình SD-06. Sơ đồ tuần tự Campus HR xử lý version mới: Theo hết hoặc Giữ giá trị cũ
+
+**Tóm tắt:** Campus HR chọn Theo hoặc Giữ cho từng item khác bản đang dùng; Theo hết thì Apply ngay, có item Giữ thì phải gửi Corporate HR duyệt.
+
+- Hệ thống ghép bản theo lựa chọn rồi kiểm 2 tầng trọng số 100%; chưa đúng thì chặn và gợi ý dùng Đề xuất thay đổi (BR-02.3, BR-39.5).
+- Theo hết: xem trước số nhân viên được giao, trùng template, phải Submit lại; xác nhận thì template ở campus sang Applied và hệ thống giao mục tiêu như SD-01 (BR-40.4, BR-39.10).
+- Có item Giữ: tạo yêu cầu REQ-xxx, yêu cầu và template ở campus sang Waiting Approval; bản đang dùng vẫn giữ hiệu lực (BR-40.5, BR-41.6).
+- Gửi duyệt thì hệ thống báo Corporate HR phụ trách campus "Có yêu cầu sửa đổi mới" (BR-41.7).
+- Corporate HR duyệt thì template ở campus sang Approved và hệ thống báo Campus HR "Yêu cầu được duyệt" (BR-40.3).
+- Corporate HR từ chối phải ghi lý do; template ở campus sang Rejected và hệ thống báo Campus HR "Yêu cầu bị từ chối" kèm lý do (BR-11.1, BR-41.8).
+- Hai thông báo BR-41.7, BR-41.8 vẽ theo tài liệu bản 29 (decision 0037); prototype chưa gửi hai thông báo này (DR-33).
+
+Nguồn code: `api/campus.py` (version, approve, reject), `services/campus/apply.py`, `send.py`, `review.py`, `services/goal/assign.py`.
+
+File: `sequence/SD-06_Version_moi_Theo_Giu.mmd`, `.png`.
+
+### Hình SD-07. Sơ đồ tuần tự yêu cầu sửa đổi của campus: Withdraw, bị từ chối, hoặc tự Rejected ở ngày khóa
+
+**Tóm tắt:** Yêu cầu đang chờ duyệt kết thúc theo một trong ba lối; lối nào có Campus HR chịu tác động thì đều có thông báo.
+
+- Gửi yêu cầu thì hệ thống nhớ status trước khi gửi và báo Corporate HR "Có yêu cầu sửa đổi mới"; mỗi template ở mỗi campus chỉ một yêu cầu đang chờ (BR-41.6, BR-41.7).
+- Campus HR Withdraw thì yêu cầu sang Withdrawn và template ở campus về status trước khi gửi (BR-41.3).
+- Corporate HR từ chối trước ngày khóa, bắt buộc lý do; yêu cầu và template ở campus sang Rejected, hệ thống báo Campus HR "Yêu cầu bị từ chối" (BR-11.1, BR-41.8).
+- Tới ngày khóa mà chưa ai xử lý, job hằng ngày tự Rejected kèm lý do tự điền và báo Campus HR "Yêu cầu bị hệ thống từ chối"; Campus HR gửi lại được khi chu kỳ Closed (BR-39.6, BR-39.7).
+- Thông báo BR-41.7, BR-41.8 vẽ theo tài liệu bản 29 (decision 0037); prototype chưa gửi (DR-33).
+
+Nguồn code: `api/campus.py` (withdraw, reject), `services/campus/review.py` (withdraw, reject, auto_reject), `lock_job.py`.
+
+File: `sequence/SD-07_Withdraw_tu_Rejected.mmd`, `.png`.
+
+### Hình SD-08. Sơ đồ tuần tự Corporate HR tạo, sửa, bật / tắt Appraisal Policy
+
+**Tóm tắt:** Policy tạo mới luôn Inactive; mỗi lần sửa là một version có lý do; bật / tắt bị chặn khi trùng campus hoặc còn chu kỳ đang dùng.
+
+- Tạo mới hoặc clone thì hệ thống kiểm từng trường và đặt mã POL-năm, Inactive, version 1 (BR-35.2, BR-35.4, BR-35.11).
+- Mỗi lần lưu phải ghi lý do và tạo một version mới; không đổi gì thì không lưu (BR-35.9).
+- Trường đã khóa theo chu kỳ đã chốt policy (bắt đầu giao mục tiêu, sang Year-End) thì không sửa được (BR-35.7, BR-35.10).
+- Đổi số ngày khóa thì ngày khóa của các chu kỳ đã chốt policy được tính lại (BR-35.6).
+- Bật bị chặn khi campus đã thuộc policy Active khác cùng năm; tắt bị chặn khi còn chu kỳ chưa Closed đã chốt policy (BR-35.3, BR-35.8).
+
+Nguồn code: `api/policies.py`, `services/policy/policies.py`, `rules.py`, `locks.py`, `actions.py`.
+
+File: `sequence/SD-08_Appraisal_Policy.mmd`, `.png`.
+
+### Hình SD-09. Sơ đồ tuần tự tạo, kích hoạt chu kỳ và job đổi giai đoạn theo ngày
+
+**Tóm tắt:** Campus HR tạo hoặc clone chu kỳ, kích hoạt khi có policy Active; job hằng ngày đưa chu kỳ qua Mid-Year, Year-End, Normalization.
+
+- Tạo hoặc clone chu kỳ thì chu kỳ ở Draft, mã CYC-năm theo campus; clone chỉ lấy ngày, không lấy policy (BR-35.5, DR-44).
+- Kích hoạt bị chặn khi campus đã có chu kỳ khác đang chạy cùng năm (DR-41).
+- Chưa có policy Active cho campus + năm thì không kích hoạt được và hệ thống báo Corporate HR "Chưa có Appraisal Policy để kích hoạt chu kỳ" (BR-35.5).
+- Kích hoạt được thì chu kỳ chốt mã policy, tính ngày khóa và mọi template Published áp cho campus về New (BR-39.3, BR-40.7); ngày khóa không sau hạn nộp mục tiêu thì có cảnh báo (DR-02).
+- Job hằng ngày: 01/06 sang Mid-Year, 01/10 sang Year-End, 01/12 sang Normalization và báo Corporate HR "Bắt đầu chuẩn hóa" một lần (DR-26).
+
+Nguồn code: `api/cycles.py`, `services/cycle/cycles.py`, `activate.py`, `milestones.py`, `stage_job.py`, `services/campus/rows.py`.
+
+File: `sequence/SD-09_Chu_ky_tao_kich_hoat.mmd`, `.png`.
+
+### Hình SD-10. Sơ đồ tuần tự nhân viên xem rubric và nộp mục tiêu
+
+**Tóm tắt:** Nhân viên mở rubric của mọi KPI rồi mới Submit được; nộp trễ vẫn được tới khi đóng Mid-Year.
+
+- Chỉ lần mở rubric của chính nhân viên mới được ghi nhận; L1, HR mở không tính (BR-15.1).
+- Nút Submit chỉ bật khi mọi KPI đã được mở rubric (BR-15.1).
+- Submit kèm số bản lưu; goal sheet vừa bị áp lại hoặc đồng bộ thì bị từ chối, phải tải lại trang (DR-05).
+- Submit thì goal sheet sang Goal Submitted; hạn 28/02 và hạn Submit lại chỉ dùng để nhắc (BR-15.2, BR-39.8).
+
+Nguồn code: `api/goal_sheets.py` (rubric-viewed, submit), `services/goal/submit.py`, `goal_actions.py`.
+
+File: `sequence/SD-10_Nop_muc_tieu.mmd`, `.png`.
+
+### Hình SD-11. Sơ đồ tuần tự Campus HR giao lại goal sheet Exception trùng template
+
+**Tóm tắt:** Nhân viên khớp nhiều template thì Campus HR chọn một template trong danh sách khớp; hệ thống giao lại và báo nhân viên.
+
+- Campus HR giao lại cho campus mình; goal sheet của Campus HR do Corporate HR giao lại (PM-16, DR-29).
+- Hệ thống chỉ cho chọn template đang khớp chức danh và đã Apply ở campus (BR-14.1).
+- Giao lại thì goal sheet sang Assigned theo bản đang dùng của campus, có hạn nộp mới, và hệ thống báo nhân viên "Đã giao mục tiêu" (BR-32.2).
+- Giao lại được nhiều dòng một lúc; một dòng sai thì không lưu dòng nào (BR-14.1).
+
+Nguồn code: `api/goal_sheets.py` (reassign), `services/goal/reassign.py`, `goal_actions.py`, `assign.py`.
+
+File: `sequence/SD-11_Giao_lai_goal_sheet.mmd`, `.png`.
+
+### Hình SD-12. Sơ đồ tuần tự Mid-Year: nhân viên tự đánh giá, L1 đánh giá
+
+**Tóm tắt:** Hai bên cùng một luồng Lưu nháp rồi Submit; Submit kiểm đủ mọi ô và báo bên còn lại.
+
+- Lưu nháp không bắt buộc ô nào; số người dùng tự nhập không bị đồng bộ ghi đè (BR-18.1); mức phải còn bật trong rubric (DR-27).
+- Submit cần đủ achievement, mức, nhận xét khi chọn khác mức gợi ý và đủ Tổng kết; thiếu thì báo hết một lần (BR-19.1, BR-47.1, DR-18, DR-22).
+- Nhân viên Submit thì goal sheet sang Mid-Year Self-Rated, KPI Manual điền sẵn ô L1 bằng số của nhân viên, hệ thống báo người đánh giá (BR-18.2, BR-32.5).
+- L1 Submit thì goal sheet sang Mid-Year Manager-Rated, lưu người thực sự Submit (L1, backup hoặc L1 mới) và báo nhân viên (BR-45.2, BR-32.5).
+- Hạn 20/06 và 15/07 chỉ dùng để nhắc (BR-43.1).
+
+Nguồn code: `api/midyear.py`, `services/midyear/rating.py`, `rater.py`.
+
+File: `sequence/SD-12_Mid-Year_danh_gia.mmd`, `.png`.
+
+### Hình SD-13. Sơ đồ tuần tự Mid-Year: comment, trả lời, cảm xúc, file đính kèm
+
+**Tóm tắt:** Người trong cuộc trao đổi comment nhiều lượt trong giai đoạn Mid-Year; comment mới được báo cho người còn lại, cảm xúc thì không.
+
+- Comment chung hoặc trên một KPI, trả lời tối đa 3 tầng, không giới hạn lượt, không đổi status goal sheet (BR-16.1, BR-16.2, BR-16.5).
+- Comment tối đa 1.000 chữ, kèm tối đa 5 file, mỗi file tối đa 5 MB, đúng loại; một file sai thì không lưu cả comment (BR-16.7).
+- Chỉ viết được khi chu kỳ ở Mid-Year; từ Year-End chỉ đọc (BR-16.4).
+- Hệ thống báo "Comment Mid-Year mới" cho nhân viên, người đánh giá và HR đã từng comment, trừ người viết (BR-16.3).
+- Cảm xúc: 5 loại, mỗi người một cảm xúc trên một comment, chọn lại thì bỏ; không có thông báo (BR-16.6).
+
+Nguồn code: `api/midyear.py` (comments, reaction), `services/midyear/comments.py`, `reactions.py`, `comment_files.py`.
+
+File: `sequence/SD-13_Mid-Year_comment.mmd`, `.png`.
+
+### Hình SD-14. Sơ đồ tuần tự job đóng Mid-Year
+
+**Tóm tắt:** Ngày sau ngày đóng Mid-Year, hệ thống đưa mọi goal sheet đang mở sang Mid-Year Completed, nộp mục tiêu thay khi cần và gắn cờ khi thiếu đánh giá.
+
+- Job chọn goal sheet Assigned, Goal Submitted, Mid-Year Self-Rated, Mid-Year Manager-Rated của chu kỳ đã qua ngày đóng; Exception giữ nguyên (BR-43.3).
+- Goal sheet còn Assigned thì hệ thống nộp thay mục tiêu đang được giao (BR-43.6).
+- Thiếu tự đánh giá hoặc đánh giá của L1 thì gắn cờ "Mid-Year chưa hoàn tất"; cờ không chặn Year-End (BR-43.4, BR-43.5).
+
+Nguồn code: `services/midyear/close_job.py`.
+
+File: `sequence/SD-14_Dong_Mid-Year.mmd`, `.png`.
+
+### Hình SD-15. Sơ đồ tuần tự gia hạn tự đánh giá Year-End
+
+**Tóm tắt:** HR gia hạn tự đánh giá Year-End cho từng goal sheet, có lý do, không quá số ngày làm việc tối đa của policy.
+
+- Campus HR gia hạn goal sheet của campus mình; Corporate HR gia hạn goal sheet của Campus HR (PM-23, DR-29).
+- Chỉ gia hạn trong giai đoạn Year-End, goal sheet còn chờ tự đánh giá và hạn hiện tại chưa qua (BR-34.1, DR-30).
+- Hạn mới phải sau hạn hiện tại và không quá số ngày làm việc tối đa sau 31/10 theo policy; bắt buộc lý do (BR-34.1, DR-30).
+- Mỗi lần gia hạn ghi nhật ký hạn cũ, hạn mới, lý do; hôm nay là ngày nhắc của hạn mới thì nhắc nhân viên ngay (BR-34.1).
+
+Nguồn code: `api/yearend.py` (extend), `services/yearend/extend.py`, `extend_rules.py`, `reminders.py`.
+
+File: `sequence/SD-15_Gia_han_Year-End.mmd`, `.png`.
+
+### Hình SD-16. Sơ đồ tuần tự job Year-End: hết hạn tự đánh giá, nhắc L1, L1 quá hạn tối đa
+
+**Tóm tắt:** Job hằng ngày khóa phần tự đánh giá quá hạn (tính 5B), nhắc L1 theo lịch 8.4, và khóa goal sheet L1 chưa đánh giá khi qua hạn tối đa.
+
+- Quá hạn tự đánh giá mà chưa Submit: mọi KPI tính mức 5B, cờ "Thiếu self-rating", goal sheet sang YE Self-Missing (BR-34.2).
+- Quanh 30/11 hệ thống nhắc người đánh giá kèm số nhân viên đang chờ (BR-44.1).
+- Sau 30/11 tới hạn tối đa, hệ thống báo trễ hạn cho người đánh giá và Campus HR; Campus HR không được đếm goal sheet của Campus HR (BR-44.2, BR-36.9).
+- Qua hạn tối đa của policy (15/12): cờ "Thiếu L1 rating", goal sheet sang YE Manager-Missing, không tính điểm, không vào chuẩn hóa (BR-44.3).
+
+Nguồn code: `services/yearend/due_job.py`, `l1_jobs.py`.
+
+File: `sequence/SD-16_Job_Year-End_het_han.mmd`, `.png`.
+
+### Hình SD-17. Sơ đồ tuần tự backup làm thay L1 đã nghỉ việc
+
+**Tóm tắt:** L1 nghỉ việc mà chưa có L1 mới thì backup của L1 đánh giá thay, có nhãn "Làm thay cho".
+
+- Người đánh giá là Reports To hiện tại khi còn Active; có L1 mới thì L1 mới làm (BR-29.2, BR-29.4).
+- L1 đã nghỉ thì backup làm thay nếu backup Active, có tài khoản Active và không phải chính nhân viên (BR-45.4, BR-45.7).
+- Không có backup dùng được thì goal sheet ghi "chưa có người đánh giá" (BR-45.5).
+- Submit của backup lưu người thực sự Submit và L1 được làm thay (BR-45.2).
+
+Nguồn code: `services/midyear/rater.py`, `services/goal/l1.py`, `services/midyear/rating.py`.
+
+File: `sequence/SD-17_Backup_lam_thay_L1.mmd`, `.png`.
+
+### Hình SD-18. Sơ đồ tuần tự HRMS đổi Reports To, đưa nhân viên mới, báo nghỉ việc
+
+**Tóm tắt:** Mỗi thay đổi từ HRMS được ghi nhật ký và kéo theo thay đổi trong PMS: L1 của goal sheet, goal sheet cho nhân viên mới, khóa tài khoản khi nghỉ việc.
+
+- Đổi Reports To: kiểm không tạo vòng lặp và người quản lý mới còn Active; goal sheet chưa Published của chu kỳ chưa Closed đổi sang L1 mới (BR-29.1, BR-29.2).
+- Nhân viên mới: có goal sheet khi Active, chức danh PMS eligible, có tài khoản Active, campus đã giao mục tiêu lần đầu và chưa qua 31/07; hệ thống báo "Đã giao mục tiêu" (BR-13.2, BR-13.3, BR-32.2).
+- Nghỉ việc: nhân viên rời sơ đồ tổ chức và hệ thống khóa tài khoản PMS (BR-30.1, BR-30.3).
+
+Nguồn code: `api/demo_hrms.py`, `services/hrms_mock/apply.py`, `services/goal/l1.py`, `joiner.py`, `services/access/lock.py`.
+
+File: `sequence/SD-18_HRMS_thay_doi.mmd`, `.png`.
+
+### Hình SD-19. Sơ đồ tuần tự trao đổi nội bộ L1 ↔ HR ở Year-End
+
+**Tóm tắt:** Người đánh giá và HR trao đổi nhiều vòng trên goal sheet Year-End; nhân viên không thấy và trao đổi không mở lại rating.
+
+- Trao đổi chung hoặc trên một KPI, tối đa 1.000 chữ, không sửa, không xóa, không file (BR-37.2).
+- Mở từ Year-End tới khi goal sheet được công bố; không làm mở lại rating (BR-37.3).
+- Không ai trao đổi trên goal sheet của chính mình; Campus HR không trao đổi trên goal sheet của Campus HR (PM-22, DR-29).
+- Không có thông báo vì danh mục 8.4 không có loại này.
+
+Nguồn code: `api/yearend.py` (talk), `services/yearend/talk.py`, `ye_actions.py`.
+
+File: `sequence/SD-19_Trao_doi_L1_HR_Year-End.mmd`, `.png`.
+
+### Hình SD-20. Sơ đồ tuần tự Corporate HR lưu tab Cài đặt chuẩn hóa
+
+**Tóm tắt:** Corporate HR sửa guideline 10 mức và số nhân viên tối thiểu của pool; hệ thống kiểm tổng 100% trước khi lưu.
+
+- Chu kỳ đã publish thì xem bản cài đặt lưu lúc publish (BR-27.3).
+- Đủ 10 mức 1A … 5B, mỗi tỷ lệ chuẩn và mức lệch cho phép 0 - 100%, tổng tỷ lệ chuẩn đúng 100% (BR-27.1).
+- Số nhân viên tối thiểu của pool từ 1 (BR-25.2); danh mục mức −15% … +15% chỉ xem (BR-23.1).
+- Lưu thì ghi nhật ký người và lúc lưu (PM-36).
+
+Nguồn code: `api/normalization.py` (settings), `services/normalization/settings.py`.
+
+File: `sequence/SD-20_Cai_dat_chuan_hoa.mmd`, `.png`.
+
+### Hình SD-21. Sơ đồ tuần tự Corporate HR đóng chu kỳ
+
+**Tóm tắt:** Chu kỳ chỉ đóng được khi campus đã publish; đóng xong thì khóa điều chỉnh template của campus được gỡ.
+
+- Chỉ đóng được chu kỳ ở status Published (BR-39.9).
+- Tới khi chu kỳ Closed, Campus HR không Apply và không gửi yêu cầu sửa template (BR-39.6).
+
+Nguồn code: `api/cycles.py` (close), `services/cycle/close.py`.
+
+File: `sequence/SD-21_Dong_chu_ky.mmd`, `.png`.
+
+### Hình SD-22. Sơ đồ tuần tự Dashboard: Overview, báo cáo D1 - D10, xuất Excel
+
+**Tóm tắt:** Mỗi role xem Overview của mình, mở báo cáo D1 - D10 từ Overview, lọc và xuất Excel trong phạm vi dữ liệu được xem.
+
+- Nhiều role thì mỗi role một tab Overview (DR-36).
+- Phạm vi: Corporate HR tất cả, Campus HR campus mình trừ goal sheet của Campus HR, L1 team, nhân viên của mình (BR-36.6, BR-36.9, PM-37).
+- Cảnh báo lệch guideline ở Overview và D7 tính trên cả chu kỳ (BR-27.2).
+- Sau publish, Campus HR và L1 thấy cả điểm trước và sau chuẩn hóa (DR-14).
+- Prototype chưa làm Dashboard (INC-9), nên hình vẽ ở mức hệ thống theo RTM.
+
+Nguồn: `docs/RTM.md` (dòng INC-9: OV-CHR, OV-CAHR, OV-L1, OV-EMP, D1 - D10), `docs/00_SDLC_Plan.md`, CR-003.
+
+File: `sequence/SD-22_Dashboard.mmd`, `.png`.
+
+### Hình SD-23. Sơ đồ tuần tự đăng nhập, role, menu và kiểm quyền từng thao tác
+
+**Tóm tắt:** Đăng nhập cấp token; mỗi request đọc lại tài khoản; nút nào hiện thì API chấp nhận, nút ẩn thì API từ chối.
+
+- Tài khoản Locked hoặc nhân viên đã nghỉ thì không đăng nhập được và mất quyền ngay ở request kế tiếp (BR-30.2).
+- Role gán tay chỉ có Corporate HR, Campus HR; L1 Manager và nhân viên do hệ thống suy ra; menu theo role (DR-32).
+- Quyền trên một dữ liệu chọn theo quan hệ với dữ liệu đó; trên goal sheet của chính mình chỉ có quyền nhân viên (DR-29).
+- `allowed_actions` và API ghi dùng cùng một lần kiểm quyền và điều kiện nghiệp vụ.
+
+Nguồn code: `api/auth.py`, `core/auth.py`, `core/permissions.py`, `core/actions.py`.
+
+File: `sequence/SD-23_Dang_nhap_quyen.mmd`, `.png`.
+
+### Hình SD-24. Sơ đồ tuần tự tài khoản: tạo, khóa, mở khóa
+
+**Tóm tắt:** HR tạo tài khoản cho nhân viên còn Active, khóa và mở khóa trong phạm vi của mình; tài khoản mới hoặc vừa mở khóa có thể được giao goal sheet ngay.
+
+- Mỗi nhân viên một tài khoản, chỉ tạo khi nhân viên còn Active (BR-30.2).
+- Campus HR chỉ quản lý tài khoản campus mình và chỉ gán role Campus HR (DR-46); campus phụ trách chỉ dành cho Corporate HR (BR-12.1).
+- Không tự khóa tài khoản của mình; mở khóa bị chặn khi nhân viên đã nghỉ (BR-30.2).
+- Tạo hoặc mở khóa tài khoản thì nhân viên đủ điều kiện được giao goal sheet nếu campus đã giao mục tiêu (BR-13.2).
+
+Nguồn code: `api/accounts.py`, `services/access/accounts.py`, `lock.py`, `guards.py`, `services/goal/joiner.py`.
+
+File: `sequence/SD-24_Tai_khoan.mmd`, `.png`.
+
+### Hình SD-25. Sơ đồ tuần tự cấu hình 23 loại thông báo và gửi thông báo
+
+**Tóm tắt:** Corporate HR bật / tắt, sửa mẫu và lịch nhắc của 23 loại; thông báo sự kiện gửi khi có sự kiện, thông báo nhắc hạn gửi theo lịch mỗi ngày.
+
+- 15 loại sự kiện: Đã giao mục tiêu; Nhân viên chưa có template; Chưa có Appraisal Policy để kích hoạt chu kỳ; Goal sheet được áp lại; Có yêu cầu sửa đổi mới; Yêu cầu được duyệt; Yêu cầu bị từ chối; Yêu cầu bị hệ thống từ chối; Yêu cầu bị rút do revoke template; Nhân viên đã tự đánh giá Mid-Year; L1 đã đánh giá Mid-Year; Comment Mid-Year mới; Nhân viên đã tự đánh giá Year-End; Bắt đầu chuẩn hóa; Đã công bố kết quả (DR-33).
+- 8 loại nhắc hạn: Nhắc nộp mục tiêu; Nhắc Apply template; Chưa Submit lại mục tiêu; Nhắc tự đánh giá Mid-Year; Nhắc L1 đánh giá Mid-Year; Nhắc tự đánh giá Year-End; Nhắc L1 đánh giá Year-End; L1 đánh giá Year-End trễ hạn (DR-33).
+- Mẫu nội dung bắt buộc, tối đa 1.000 ký tự, chỉ dùng biến của loại đó; loại sự kiện không có lịch nhắc; loại nhắc hạn có ít nhất một ngày nhắc, không lặp (DR-33).
+- Loại đang tắt thì không gửi (BR-32.1).
+- Prototype có 21 loại; "Có yêu cầu sửa đổi mới" (BR-41.7) và "Yêu cầu bị từ chối" (BR-41.8) vẽ theo tài liệu bản 29 (decision 0037).
+
+Nguồn code: `api/notification_settings.py`, `services/notify/catalog.py`, `settings.py`, `send.py`, `schedule.py`.
+
+File: `sequence/SD-25_Thong_bao.mmd`, `.png`.
+
 ---
 
 ## 4. Sơ đồ trạng thái (state)

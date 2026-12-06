@@ -1,0 +1,51 @@
+%% SD-06. Campus HR xử lý version mới của template: Theo hết (Apply ngay) hoặc Giữ giá trị cũ (gửi duyệt) (SP2)
+%% Nguồn: api/campus.py new_version, approve, reject; services/campus/apply.py version, send.py create, review.py approve, reject; services/goal/assign.py on_apply
+%% BR-02.3, BR-39.4, BR-39.5, BR-39.10, BR-40.3, BR-40.4, BR-40.5, BR-41.6, BR-41.7, BR-41.8, BR-11.1; DR-33
+%% Hai thông báo BR-41.7, BR-41.8 vẽ theo tài liệu bản 29 (decision 0037); prototype chưa có, sẽ bổ sung code riêng.
+sequenceDiagram
+    title SD-06. Campus HR xử lý version mới: Theo hết (Apply ngay) hoặc Giữ giá trị cũ (gửi duyệt) (SP2)
+    autonumber
+    actor CAHR as Campus HR
+    actor CHR as Corporate HR
+    participant UI as Giao diện menu 2.2
+    participant API as API bản campus
+    participant CS as Dịch vụ bản campus
+    participant GS as Dịch vụ giao mục tiêu
+    participant NT as Dịch vụ thông báo
+    participant DB as CSDL
+
+    CAHR->>UI: Mở drawer Version mới, mỗi item khác bản đang dùng chọn Theo hoặc Giữ
+    UI->>API: POST .../campus/{org}/version (xem trước)
+    API->>CS: Kiểm quyền, số bản lưu, ghép bản theo lựa chọn
+    CS->>CS: Kiểm 2 tầng trọng số 100%
+    alt Chưa đúng 100%
+        CS-->>UI: Chặn, gợi ý dùng Đề xuất thay đổi để sửa trọng số
+    else Không có item Giữ (Theo hết)
+        CS-->>UI: Xem trước: số nhân viên được giao, trùng template, phải Submit lại
+        CAHR->>UI: Xác nhận Apply
+        UI->>API: POST .../campus/{org}/version
+        API->>CS: Apply ngay, không cần duyệt
+        CS->>DB: Template ở campus → Applied, đặt bản đang dùng = bản gốc mới nhất
+        CS->>GS: Giao mục tiêu cho campus và áp lại goal sheet của template (sang SD-01)
+    else Có item Giữ
+        CS-->>UI: Danh sách dòng New / Old, cần gửi duyệt
+        CAHR->>UI: Send for Approval
+        UI->>API: POST .../campus/{org}/version
+        API->>CS: Tạo yêu cầu REQ-xxx (bản đang dùng giữ hiệu lực)
+        CS->>DB: Yêu cầu → Waiting Approval, template ở campus → Waiting Approval
+        CS->>NT: Báo Corporate HR phụ trách campus: Có yêu cầu sửa đổi mới
+        NT-->>CHR: Thông báo Có yêu cầu sửa đổi mới
+        alt Corporate HR duyệt
+            CHR->>API: POST /campus-requests/{req}/approve
+            API->>CS: Duyệt cả yêu cầu
+            CS->>DB: Template ở campus → Approved (chờ Apply)
+            CS->>NT: Báo Campus HR: Yêu cầu được duyệt
+            NT-->>CAHR: Thông báo Yêu cầu được duyệt
+        else Corporate HR từ chối (bắt buộc lý do)
+            CHR->>API: POST /campus-requests/{req}/reject
+            API->>CS: Kiểm lý do
+            CS->>DB: Template ở campus → Rejected, lưu lý do từng dòng
+            CS->>NT: Báo Campus HR: Yêu cầu bị từ chối, kèm lý do
+            NT-->>CAHR: Thông báo Yêu cầu bị từ chối (kèm lý do)
+        end
+    end
