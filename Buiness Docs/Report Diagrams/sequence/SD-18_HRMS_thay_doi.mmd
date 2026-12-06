@@ -5,7 +5,7 @@ sequenceDiagram
     title SD-18. HRMS đổi Reports To, đưa nhân viên mới, báo nghỉ việc
     autonumber
     participant HRMS as HRMS (giả lập)
-    actor EMP as Nhân viên mới
+    actor EMP as Employee
     participant API as API nhận thay đổi HRMS
     participant HR as Dịch vụ hồ sơ nhân viên
     participant GS as Dịch vụ giao mục tiêu
@@ -16,7 +16,7 @@ sequenceDiagram
     HRMS->>API: Gửi thay đổi hồ sơ nhân viên
     API->>HR: Áp từng thay đổi, ghi nhật ký nguồn HRMS
     alt Đổi Reports To
-        HR->>HR: Kiểm không tạo vòng lặp quản lý, người quản lý mới còn Active
+        HR->>HR: Kiểm không tạo vòng lặp quản lý, quản lý mới còn Active
         HR->>DB: Cập nhật Reports To, sơ đồ tổ chức đổi theo
         HR->>GS: Goal sheet chưa Published, chu kỳ chưa Closed đổi sang L1 mới
     else Nhân viên mới

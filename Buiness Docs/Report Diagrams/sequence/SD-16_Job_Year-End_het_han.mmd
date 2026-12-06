@@ -21,7 +21,7 @@ sequenceDiagram
         YE->>NT: Nhắc L1 đánh giá Year-End, kèm số nhân viên đang chờ
         NT-->>L1: Thông báo Nhắc L1 đánh giá Year-End
     else Ngày nhắc sau 30/11, chưa qua hạn tối đa
-        YE->>NT: L1 đánh giá Year-End trễ hạn, gửi người đánh giá và Campus HR
+        YE->>NT: L1 đánh giá Year-End trễ hạn, gửi bên đánh giá và Campus HR
         NT-->>L1: Thông báo L1 đánh giá Year-End trễ hạn
         NT-->>CAHR: Thông báo L1 đánh giá Year-End trễ hạn (không đếm goal sheet của Campus HR)
     end

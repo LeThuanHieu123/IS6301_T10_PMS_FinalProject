@@ -14,7 +14,7 @@ sequenceDiagram
     UI->>API: GET /normalization/settings
     API->>NS: Lấy guideline 10 mức, số nhân viên tối thiểu của pool, danh mục mức −15% … +15%
     NS->>DB: Đọc cài đặt (chu kỳ đã publish thì đọc bản lưu lúc publish)
-    NS-->>UI: Cài đặt đang dùng, người và lúc lưu gần nhất
+    NS-->>UI: Cài đặt đang dùng, tài khoản và lúc lưu gần nhất
     CHR->>UI: Sửa tỷ lệ chuẩn, mức lệch cho phép từng mức, số nhân viên tối thiểu
     UI->>API: PUT /normalization/settings
     API->>NS: Kiểm đủ 10 mức 1A … 5B, mỗi tỷ lệ 0 - 100%, tối đa 2 chữ số lẻ, tổng 100%, tối thiểu từ 1

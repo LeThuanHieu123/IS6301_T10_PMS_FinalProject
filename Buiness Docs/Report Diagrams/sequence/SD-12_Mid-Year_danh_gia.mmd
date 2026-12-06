@@ -4,7 +4,7 @@
 sequenceDiagram
     title SD-12. Mid-Year: nhân viên tự đánh giá, L1 đánh giá (SP5, SP6)
     autonumber
-    actor EMP as Nhân viên
+    actor EMP as Employee
     actor L1 as L1 Manager
     participant UI as Giao diện menu 6 / menu 5
     participant API as API Mid-Year
@@ -24,12 +24,12 @@ sequenceDiagram
     else Đủ
         MY->>DB: Goal sheet → Mid-Year Self-Rated, khóa phần nhân viên
         MY->>DB: KPI Manual: điền sẵn ô L1 bằng số của nhân viên (trừ khi L1 đã tự nhập)
-        MY->>NT: Báo người đánh giá: Nhân viên đã tự đánh giá Mid-Year
+        MY->>NT: Báo bên đánh giá: Nhân viên đã tự đánh giá Mid-Year
         NT-->>L1: Thông báo Nhân viên đã tự đánh giá Mid-Year
     end
     L1->>UI: Nhập achievement, chọn mức, nhận xét từng KPI, điền Tổng kết
     UI->>API: PUT .../mid-year/l1 (Lưu nháp)
-    API->>MY: Kiểm quyền người đánh giá hiện tại (L1, backup hoặc L1 mới)
+    API->>MY: Kiểm quyền bên đánh giá hiện tại (L1, backup hoặc L1 mới)
     MY->>DB: Lưu nháp phần L1
     L1->>UI: Submit đánh giá
     UI->>API: POST .../mid-year/l1/submit
@@ -37,7 +37,7 @@ sequenceDiagram
     alt Còn thiếu
         MY-->>UI: Chặn, báo mọi KPI và ô còn thiếu
     else Đủ
-        MY->>DB: Goal sheet → Mid-Year Manager-Rated, lưu người thực sự Submit
+        MY->>DB: Goal sheet → Mid-Year Manager-Rated, lưu tài khoản thực sự Submit
         MY->>NT: Báo nhân viên: L1 đã đánh giá Mid-Year
         NT-->>EMP: Thông báo L1 đã đánh giá Mid-Year
     end

@@ -5,7 +5,7 @@ sequenceDiagram
     title SD-15. Gia hạn tự đánh giá Year-End (menu 3)
     autonumber
     actor HR as HR
-    actor EMP as Nhân viên
+    actor EMP as Employee
     participant UI as Giao diện menu 3
     participant API as API Year-End
     participant YE as Dịch vụ Year-End
@@ -19,7 +19,7 @@ sequenceDiagram
     alt Thiếu lý do, hạn mới không sau hạn hiện tại hoặc quá số ngày làm việc tối đa của policy
         YE-->>UI: Chặn, báo ngày muộn nhất
     else Hợp lệ
-        YE->>DB: Lưu hạn mới, lý do, người gia hạn, ghi nhật ký hạn cũ → hạn mới
+        YE->>DB: Lưu hạn mới, lý do, HR gia hạn, ghi nhật ký hạn cũ → hạn mới
         opt Hôm nay là ngày nhắc của hạn mới mà không phải của hạn cũ
             YE->>NT: Nhắc tự đánh giá Year-End
             NT-->>EMP: Thông báo Nhắc tự đánh giá Year-End
