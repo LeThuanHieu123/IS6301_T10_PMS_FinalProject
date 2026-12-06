@@ -399,11 +399,11 @@
    "Config",
    "Tham số đánh giá của một năm cho một nhóm campus: tỷ lệ Self : L1 của điểm Year-End, số ngày gia hạn tự đánh giá tối đa, hạn đánh giá tối đa của L1 ở Year-End, số ngày khóa điều chỉnh mục tiêu, số ngày Submit lại",
    "Corporate HR",
-   "SP2 - SP4, SP7, SP8",
+   "SP1 (tạo, bật), SP2 - SP4, SP7, SP8",
    "Active / Inactive (toggle)",
    "1 policy : n campus; một campus chỉ thuộc 1 policy Active trong cùng năm; Appraisal Cycle chốt policy lúc kích hoạt (BR-35)"
   ],
-  "hash": "29a7f84eb8baa238"
+  "hash": "3fb5868aec94f0c5"
  },
  {
   "row": 30,

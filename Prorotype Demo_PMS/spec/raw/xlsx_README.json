@@ -9,11 +9,11 @@
  },
  {
   "row": 2,
-  "key": "Phiên bản 27 - 06/12/2026 - bảng chuẩn hóa: Publish qua hộp xác nhận, cảnh báo theo Final (Post Norm), lưu cài đặt chuẩn hóa khi publish (BR-27, BR-44). Chỉ giữ nội dung đã chốt. Dữ liệu là giả lập, đã ẩn danh; không chứa dữ liệu khách hàng thật.",
+  "key": "Phiên bản 28 - 06/12/2026 - BPMN thêm bước đầu tiên của Corporate HR Create and Activate Appraisal Policy (SP1); không đổi business rule. Chỉ giữ nội dung đã chốt. Dữ liệu là giả lập, đã ẩn danh; không chứa dữ liệu khách hàng thật.",
   "cells": [
-   "Phiên bản 27 - 06/12/2026 - bảng chuẩn hóa: Publish qua hộp xác nhận, cảnh báo theo Final (Post Norm), lưu cài đặt chuẩn hóa khi publish (BR-27, BR-44). Chỉ giữ nội dung đã chốt. Dữ liệu là giả lập, đã ẩn danh; không chứa dữ liệu khách hàng thật."
+   "Phiên bản 28 - 06/12/2026 - BPMN thêm bước đầu tiên của Corporate HR Create and Activate Appraisal Policy (SP1); không đổi business rule. Chỉ giữ nội dung đã chốt. Dữ liệu là giả lập, đã ẩn danh; không chứa dữ liệu khách hàng thật."
   ],
-  "hash": "6890c10570016703"
+  "hash": "8f0a44ff6b33591e"
  },
  {
   "row": 4,
@@ -62,6 +62,15 @@
  },
  {
   "row": 9,
+  "key": "Phiên bản 28 (so với 27)",
+  "cells": [
+   "Phiên bản 28 (so với 27)",
+   "BPMN tổng thêm task đầu tiên của Corporate HR \"Create and Activate Appraisal Policy\" (Start → policy → gateway gộp → Create KPI parameter library). Entity_Overview E23, Data_Flow dòng 24 và Status_Catalog của Appraisal Policy ghi SP1 là nơi tạo và bật policy. Không đổi business rule."
+  ],
+  "hash": "286fc5a9bf2763b4"
+ },
+ {
+  "row": 10,
   "key": "Phiên bản 27 (so với 26)",
   "cells": [
    "Phiên bản 27 (so với 26)",
@@ -70,7 +79,7 @@
   "hash": "6117a959245ba071"
  },
  {
-  "row": 10,
+  "row": 11,
   "key": "Phiên bản 26 (so với 25)",
   "cells": [
    "Phiên bản 26 (so với 25)",
@@ -79,7 +88,7 @@
   "hash": "b80a906608d61fc9"
  },
  {
-  "row": 11,
+  "row": 12,
   "key": "Phiên bản 25 (so với 24)",
   "cells": [
    "Phiên bản 25 (so với 24)",
@@ -88,7 +97,7 @@
   "hash": "846f81e7638a9cc3"
  },
  {
-  "row": 12,
+  "row": 13,
   "key": "Phiên bản 24 (so với 23)",
   "cells": [
    "Phiên bản 24 (so với 23)",
@@ -97,7 +106,7 @@
   "hash": "0b0036d7290b4ba8"
  },
  {
-  "row": 13,
+  "row": 14,
   "key": "Phiên bản 23 (so với 22)",
   "cells": [
    "Phiên bản 23 (so với 22)",
@@ -106,7 +115,7 @@
   "hash": "0cb850437beaf021"
  },
  {
-  "row": 14,
+  "row": 15,
   "key": "Phiên bản 22 (so với 21)",
   "cells": [
    "Phiên bản 22 (so với 21)",
@@ -115,7 +124,7 @@
   "hash": "1fbd8b6f87711861"
  },
  {
-  "row": 15,
+  "row": 16,
   "key": "Phiên bản 21 (so với 20)",
   "cells": [
    "Phiên bản 21 (so với 20)",
@@ -124,7 +133,7 @@
   "hash": "e8d7206d517e8109"
  },
  {
-  "row": 16,
+  "row": 17,
   "key": "Phiên bản 20 (so với 19)",
   "cells": [
    "Phiên bản 20 (so với 19)",
@@ -133,7 +142,7 @@
   "hash": "81c50f76edd34a10"
  },
  {
-  "row": 17,
+  "row": 18,
   "key": "Phiên bản 19 (so với 18)",
   "cells": [
    "Phiên bản 19 (so với 18)",
@@ -142,7 +151,7 @@
   "hash": "f76ee6f401bb40ac"
  },
  {
-  "row": 18,
+  "row": 19,
   "key": "Phiên bản 18 (so với 16.1; bản 17 đã hủy)",
   "cells": [
    "Phiên bản 18 (so với 16.1; bản 17 đã hủy)",
@@ -151,7 +160,7 @@
   "hash": "2f318e31adb15536"
  },
  {
-  "row": 19,
+  "row": 20,
   "key": "Phiên bản 16.1 (so với 16; chỉ đổi xlsx)",
   "cells": [
    "Phiên bản 16.1 (so với 16; chỉ đổi xlsx)",
@@ -160,7 +169,7 @@
   "hash": "57e55e9bebe2a266"
  },
  {
-  "row": 20,
+  "row": 21,
   "key": "Phiên bản 16 (so với 15)",
   "cells": [
    "Phiên bản 16 (so với 15)",
@@ -169,7 +178,7 @@
   "hash": "0bc69378b2c6917a"
  },
  {
-  "row": 21,
+  "row": 22,
   "key": "Phiên bản 15 (so với 14)",
   "cells": [
    "Phiên bản 15 (so với 14)",
@@ -178,7 +187,7 @@
   "hash": "ca29861ac0bfd7fc"
  },
  {
-  "row": 22,
+  "row": 23,
   "key": "Phiên bản 14 (so với 13)",
   "cells": [
    "Phiên bản 14 (so với 13)",
@@ -187,7 +196,7 @@
   "hash": "50f3635c156f5cb8"
  },
  {
-  "row": 23,
+  "row": 24,
   "key": "Phiên bản 13 (so với 11; bản 12 chỉ đổi docx)",
   "cells": [
    "Phiên bản 13 (so với 11; bản 12 chỉ đổi docx)",
@@ -196,7 +205,7 @@
   "hash": "4711a0a09ce9de03"
  },
  {
-  "row": 24,
+  "row": 25,
   "key": "Phiên bản 11 (so với 10)",
   "cells": [
    "Phiên bản 11 (so với 10)",
@@ -205,7 +214,7 @@
   "hash": "0e7dd6db8ba87083"
  },
  {
-  "row": 25,
+  "row": 26,
   "key": "Phiên bản 10 (so với 9.5)",
   "cells": [
    "Phiên bản 10 (so với 9.5)",
@@ -214,7 +223,7 @@
   "hash": "43222822553ebf59"
  },
  {
-  "row": 26,
+  "row": 27,
   "key": "Phiên bản 9.5 (so với 9.4)",
   "cells": [
    "Phiên bản 9.5 (so với 9.4)",
@@ -223,7 +232,7 @@
   "hash": "a37252bc44e9916b"
  },
  {
-  "row": 27,
+  "row": 28,
   "key": "Dữ liệu chu kỳ 2025",
   "cells": [
    "Dữ liệu chu kỳ 2025",
@@ -232,7 +241,7 @@
   "hash": "d6aca9c2b1c7fbab"
  },
  {
-  "row": 28,
+  "row": 29,
   "key": "Phiên bản 9.4 (so với 9.3)",
   "cells": [
    "Phiên bản 9.4 (so với 9.3)",
@@ -241,7 +250,7 @@
   "hash": "4d09f519b28d2409"
  },
  {
-  "row": 29,
+  "row": 30,
   "key": "Phiên bản 9.3 (so với 9.2)",
   "cells": [
    "Phiên bản 9.3 (so với 9.2)",
@@ -250,7 +259,7 @@
   "hash": "a8114069ec7e648a"
  },
  {
-  "row": 30,
+  "row": 31,
   "key": "Nguồn tham khảo",
   "cells": [
    "Nguồn tham khảo",
@@ -259,7 +268,7 @@
   "hash": "f095b828ea3b18c1"
  },
  {
-  "row": 31,
+  "row": 32,
   "key": "Ô màu vàng",
   "cells": [
    "Ô màu vàng",
@@ -268,7 +277,7 @@
   "hash": "08cda02685b0e040"
  },
  {
-  "row": 32,
+  "row": 33,
   "key": "Ô xanh lá",
   "cells": [
    "Ô xanh lá",
@@ -277,7 +286,7 @@
   "hash": "2cbec5afc4f13c91"
  },
  {
-  "row": 33,
+  "row": 34,
   "key": "Tài liệu đi kèm",
   "cells": [
    "Tài liệu đi kèm",
@@ -286,7 +295,7 @@
   "hash": "bfa9170cf90e1a24"
  },
  {
-  "row": 35,
+  "row": 36,
   "key": "Sheet",
   "cells": [
    "Sheet",
@@ -295,7 +304,7 @@
   "hash": "4928e1c6b5da0cfc"
  },
  {
-  "row": 36,
+  "row": 37,
   "key": "Menu_Structure",
   "cells": [
    "Menu_Structure",
@@ -304,7 +313,7 @@
   "hash": "60edbc95bb209a29"
  },
  {
-  "row": 37,
+  "row": 38,
   "key": "Entity_Overview",
   "cells": [
    "Entity_Overview",
@@ -313,7 +322,7 @@
   "hash": "932dd921536f360b"
  },
  {
-  "row": 38,
+  "row": 39,
   "key": "Data_Flow",
   "cells": [
    "Data_Flow",
@@ -322,7 +331,7 @@
   "hash": "09f1ec19adb129db"
  },
  {
-  "row": 39,
+  "row": 40,
   "key": "Status_Catalog",
   "cells": [
    "Status_Catalog",
@@ -331,7 +340,7 @@
   "hash": "2683275853dc787d"
  },
  {
-  "row": 40,
+  "row": 41,
   "key": "Data_Dictionary",
   "cells": [
    "Data_Dictionary",
@@ -340,7 +349,7 @@
   "hash": "507dd9886e92acd6"
  },
  {
-  "row": 41,
+  "row": 42,
   "key": "Business_Rules",
   "cells": [
    "Business_Rules",
@@ -349,7 +358,7 @@
   "hash": "4bc7cac239f18372"
  },
  {
-  "row": 42,
+  "row": 43,
   "key": "Role_Permission",
   "cells": [
    "Role_Permission",
@@ -358,7 +367,7 @@
   "hash": "46d8d294aca49369"
  },
  {
-  "row": 43,
+  "row": 44,
   "key": "Org_Unit",
   "cells": [
    "Org_Unit",
@@ -367,7 +376,7 @@
   "hash": "3cc4acd5471c0ead"
  },
  {
-  "row": 44,
+  "row": 45,
   "key": "Department",
   "cells": [
    "Department",
@@ -376,7 +385,7 @@
   "hash": "1ef81893d90fecb2"
  },
  {
-  "row": 45,
+  "row": 46,
   "key": "Designation",
   "cells": [
    "Designation",
@@ -385,7 +394,7 @@
   "hash": "b8c8256c74cb6c19"
  },
  {
-  "row": 46,
+  "row": 47,
   "key": "Employee",
   "cells": [
    "Employee",
@@ -394,7 +403,7 @@
   "hash": "9a4c24378bc7a835"
  },
  {
-  "row": 47,
+  "row": 48,
   "key": "User_Account",
   "cells": [
    "User_Account",
@@ -403,7 +412,7 @@
   "hash": "2ebae8a7e5d10089"
  },
  {
-  "row": 48,
+  "row": 49,
   "key": "Functional_Role",
   "cells": [
    "Functional_Role",
@@ -412,7 +421,7 @@
   "hash": "6788f68c40798ad2"
  },
  {
-  "row": 49,
+  "row": 50,
   "key": "KRA",
   "cells": [
    "KRA",
@@ -421,7 +430,7 @@
   "hash": "e6a571a2b40ba2e3"
  },
  {
-  "row": 50,
+  "row": 51,
   "key": "KPI_Library",
   "cells": [
    "KPI_Library",
@@ -430,7 +439,7 @@
   "hash": "365dfd9efcdae56c"
  },
  {
-  "row": 51,
+  "row": 52,
   "key": "Rating_Scale",
   "cells": [
    "Rating_Scale",
@@ -439,7 +448,7 @@
   "hash": "001eef0f79f1c883"
  },
  {
-  "row": 52,
+  "row": 53,
   "key": "Template_Library",
   "cells": [
    "Template_Library",
@@ -448,7 +457,7 @@
   "hash": "dea6b6d64cbd2c07"
  },
  {
-  "row": 53,
+  "row": 54,
   "key": "Template_KRA",
   "cells": [
    "Template_KRA",
@@ -457,7 +466,7 @@
   "hash": "d68a8b52707ca817"
  },
  {
-  "row": 54,
+  "row": 55,
   "key": "Template_KPI",
   "cells": [
    "Template_KPI",
@@ -466,7 +475,7 @@
   "hash": "0533aeda678172ef"
  },
  {
-  "row": 55,
+  "row": 56,
   "key": "Rubric_Custom",
   "cells": [
    "Rubric_Custom",
@@ -475,7 +484,7 @@
   "hash": "1983340a2e3be722"
  },
  {
-  "row": 56,
+  "row": 57,
   "key": "Local_Config_CR",
   "cells": [
    "Local_Config_CR",
@@ -484,7 +493,7 @@
   "hash": "3a22bcfab12c417d"
  },
  {
-  "row": 57,
+  "row": 58,
   "key": "Appraisal_Cycle",
   "cells": [
    "Appraisal_Cycle",
@@ -493,7 +502,7 @@
   "hash": "156ee51d04da7154"
  },
  {
-  "row": 58,
+  "row": 59,
   "key": "Normalization",
   "cells": [
    "Normalization",
@@ -502,7 +511,7 @@
   "hash": "aaf34ccd7779e902"
  },
  {
-  "row": 59,
+  "row": 60,
   "key": "Calibration_Pool",
   "cells": [
    "Calibration_Pool",
@@ -511,7 +520,7 @@
   "hash": "a73f50e874f2f725"
  },
  {
-  "row": 60,
+  "row": 61,
   "key": "Sample_Calculation",
   "cells": [
    "Sample_Calculation",
@@ -520,7 +529,7 @@
   "hash": "d1fb4c3f334ffaa4"
  },
  {
-  "row": 61,
+  "row": 62,
   "key": "Test_Scenarios",
   "cells": [
    "Test_Scenarios",

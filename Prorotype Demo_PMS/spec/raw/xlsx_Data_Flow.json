@@ -332,13 +332,13 @@
   "key": "24",
   "cells": [
    "24",
-   "SP2 → SP8",
+   "SP1 → SP2 → SP8",
    "Corporate HR → Appraisal Policy",
    "Appraisal Cycle.policy_code → Goal Sheet",
    "Chu kỳ chốt policy Active theo campus + năm lúc kích hoạt; hệ thống đọc số ngày khóa và số ngày Submit lại khi áp lại mục tiêu, số ngày gia hạn khi Campus HR gia hạn, hạn đánh giá tối đa của L1 khi khóa phần đánh giá của L1, tỷ lệ Self : L1 khi tính điểm Year-End",
-   "Create / Clone new Appraisal Cycle; Apply Template Library to Employee; Calculate Score pre Normalization (BR-35)"
+   "Create and Activate Appraisal Policy; Create / Clone new Appraisal Cycle; Apply Template Library to Employee; Calculate Score pre Normalization (BR-35)"
   ],
-  "hash": "5fc44142c8fe59db"
+  "hash": "8bc806cc9e86765d"
  },
  {
   "row": 29,

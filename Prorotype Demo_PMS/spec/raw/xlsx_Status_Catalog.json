@@ -362,9 +362,9 @@
    "Mặc định khi tạo / clone; chu kỳ không dùng được. Corporate HR soạn policy năm sau ở status này",
    "Corporate HR tạo, clone hoặc tắt toggle (chặn tắt khi còn chu kỳ chưa Closed đã chốt policy)",
    "Active",
-   "SP2"
+   "SP1"
   ],
-  "hash": "cbd6a76a3005f468"
+  "hash": "d9fc77323bdb93e3"
  },
  {
   "row": 31,
@@ -373,11 +373,11 @@
    "Appraisal Policy",
    "Active",
    "Chu kỳ của các campus áp dụng trong năm đó dùng policy này; chặn bật nếu trùng campus với policy Active khác cùng năm",
-   "Corporate HR bật toggle (BR-35)",
+   "Corporate HR bật toggle (Create and Activate Appraisal Policy, BR-35)",
    "Inactive",
-   "SP2 - SP8"
+   "SP1 - SP8"
   ],
-  "hash": "6e1fdde27e6be4c4"
+  "hash": "26f17eca9a539115"
  },
  {
   "row": 32,
