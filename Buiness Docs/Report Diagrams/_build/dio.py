@@ -47,6 +47,7 @@ class D:
     def __init__(self, name, fs=FS):
         self.name, self.fs = name, fs
         self.vs, self.es, self.lanes, self.labels = {}, [], [], []
+        self.top = []        # cell không soát, vẽ trên cùng (vạch trong hình)
         self.extra = []      # (id, xml) cell không soát (đường kẻ chú giải...)
 
     # ---------- hình ----------
@@ -329,6 +330,7 @@ class D:
         for v in self.vs.values():
             out.append(f'<mxCell id="{v.id}" value="{esc(v.text)}" style="{v.style}" vertex="1" parent="1">'
                        f'<mxGeometry x="{v.x}" y="{v.y}" width="{v.w}" height="{v.h}" as="geometry"/></mxCell>')
+        out += self.top
         for n, (x, y, w, h), lab in self.labels:
             if lab is None:
                 continue

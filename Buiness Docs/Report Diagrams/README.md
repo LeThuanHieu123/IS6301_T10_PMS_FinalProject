@@ -904,6 +904,124 @@ File: `state/ST-11_User_Account.drawio`, `.png`.
 
 ---
 
+## 5. Sơ đồ luồng dữ liệu (DFD)
+
+Ký hiệu Gane-Sarson dùng cho mọi hình: tác nhân ngoài là hình chữ nhật viền đậm, tiến trình là hình bo góc có ô số ở trên, kho dữ liệu là hình hở bên phải có ô mã D1 .. D7. Tác nhân hoặc kho xuất hiện lần thứ hai trong cùng hình là bản lặp (vạch chéo góc dưới phải của tác nhân, vạch đứng thêm bên trái của kho), để mọi luồng là đoạn thẳng ngang và không cắt nhau.
+
+Mức 0 chia theo SP1 .. SP8 (không theo 8 menu) vì một menu gồm nhiều bước của nhiều SP (menu 5 có cả Mid-Year và Year-End, menu 2.2 có cả SP1 và SP2), còn SP1 .. SP8 là chuỗi nghiệp vụ đã chốt ở BPMN và AD-SP1 .. AD-SP8. Các tiến trình trao đổi dữ liệu qua kho, không nối thẳng với nhau.
+
+Kho dữ liệu theo nhóm bảng của ERD: D1 Tổ chức - tài khoản, D2 Thư viện - template, D3 Bản campus (bản campus, yêu cầu sửa), D4 Policy - chu kỳ, D5 Goal sheet - đánh giá (dòng KPI, comment, trao đổi), D6 Chuẩn hóa, D7 Thông báo - nhật ký (cấu hình 8.4, thông báo chuông).
+
+### Hình DFD-0. Sơ đồ ngữ cảnh hệ thống PMS
+
+**Tóm tắt:** PMS là một tiến trình; sáu tác nhân ngoài gửi và nhận dữ liệu.
+
+- Corporate HR gửi thư viện, template, policy, tài khoản, quyết định duyệt, mức chuẩn hóa; nhận yêu cầu sửa template, Calibration Board, thông báo (SP1, SP2, SP8).
+- Campus HR gửi chu kỳ, lựa chọn Apply, yêu cầu sửa template, giao lại, gia hạn, trao đổi Year-End; nhận kết quả duyệt, thông báo, nhắc hạn (SP2, SP3, SP7).
+- L1 Manager gửi đánh giá Mid-Year, Year-End, comment; Employee gửi Submit mục tiêu, tự đánh giá, comment và nhận mục tiêu, kết quả (SP4 .. SP8).
+- HRMS gửi hồ sơ nhân viên, Reports To, status (BR-29.1, BR-30.3); hệ thống nguồn achievement gửi số của KPI Auto Rating On (BR-18.1, giả lập trong prototype).
+
+File: `dfd/DFD-0_Ngu_canh.drawio`, `.png`.
+
+### Hình DFD mức 0. Tám tiến trình theo SP1 .. SP8
+
+**Tóm tắt:** Tám tiến trình SP1 .. SP8, bảy kho D1 .. D7; tiến trình 2 có đủ thông báo của yêu cầu sửa template.
+
+- 1 Thiết lập master data và template: KRA - KPI, template, rubric, policy, tài khoản, cấu hình thông báo; Publish / Revoke ghi bản campus New / Revoked và báo Campus HR yêu cầu bị rút (BR-04.1, BR-35, BR-40.7, BR-41.4, BR-41.5, DR-33).
+- 2 Mở chu kỳ, cấu hình template cấp campus: báo Corporate HR "Có yêu cầu sửa đổi mới" khi gửi yêu cầu và báo Campus HR "Yêu cầu bị từ chối" khi bị từ chối (BR-35.5, BR-40.3 .. BR-40.6, BR-41.7, BR-41.8).
+- 3 Giao mục tiêu: nhận hồ sơ từ HRMS, đọc bản đang dùng, ghi goal sheet, báo nhân viên và Corporate HR (BR-13, BR-14, BR-29.2, BR-32.2).
+- 4 Xem và nộp mục tiêu: lần mở rubric, Submit, áp lại khi có bản mới, nhắc hạn (BR-15.1, BR-15.2, BR-39.4, BR-39.8).
+- 5, 6 Mid-Year: tự đánh giá, L1 đánh giá, comment, đóng Mid-Year (BR-16, BR-18, BR-19.1, BR-43, BR-47.1).
+- 7 Year-End: tự đánh giá, gia hạn, L1 đánh giá, trao đổi L1 ↔ HR, nhắc và khóa quá hạn, tính điểm (BR-32.3, BR-33.1, BR-34, BR-37.2, BR-44).
+- 8 Chuẩn hóa và công bố: cài đặt, Calibration Board, Publish, đóng chu kỳ (BR-23, BR-24, BR-27.1, BR-32.7, BR-39.9).
+
+File: `dfd/DFD-L0_Muc_0.drawio`, `.png`.
+
+### Hình DFD-1.1. Tách tiến trình 1: thiết lập master data và template (SP1)
+
+- 1.1 KRA - KPI và 1.2 template, rubric ghi vào D2; 1.2 chỉ lấy KPI Active (BR-01.1, BR-04.1, BR-05.1).
+- 1.3 Publish / Revoke đọc chu kỳ đang chạy ở D4, ghi version template và bản campus New / Revoked, báo Campus HR yêu cầu bị rút (BR-38.2, BR-40.7, BR-41.4, BR-41.5).
+- 1.4 Appraisal Policy, 1.5 tài khoản (nhân viên còn Active, BR-30.2), 1.6 cấu hình thông báo (DR-33).
+
+Nguồn code: `services/library/`, `services/template/`, `services/policy/`, `services/access/accounts.py`, `services/notify/settings.py`.
+
+File: `dfd/DFD-1.1_SP1.drawio`, `.png`.
+
+### Hình DFD-1.2. Tách tiến trình 2: mở chu kỳ, cấu hình template cấp campus (SP2)
+
+- 2.1 Kích hoạt chu kỳ đọc policy Active, ghi chu kỳ và bản campus New; chưa có policy thì báo Corporate HR (BR-35.5, BR-40.7).
+- 2.2 Apply đọc version template, ghi bản đang dùng (BR-40.4, BR-39.10).
+- 2.3 Gửi yêu cầu sửa ghi yêu cầu Waiting Approval và báo Corporate HR "Có yêu cầu sửa đổi mới" (BR-41.6, BR-41.7).
+- 2.4 Duyệt / từ chối ghi Approved / Rejected và báo Campus HR được duyệt hoặc bị từ chối kèm lý do (BR-11.1, BR-41.8).
+- 2.5 Withdraw đưa yêu cầu về Withdrawn; tới ngày khóa hệ thống tự Rejected và báo Campus HR (BR-41.3, BR-39.7).
+
+Nguồn code: `services/cycle/activate.py`, `services/campus/apply.py`, `send.py`, `review.py`, `lock_job.py`.
+
+File: `dfd/DFD-1.2_SP2.drawio`, `.png`.
+
+### Hình DFD-1.3. Tách tiến trình 3: giao mục tiêu (SP3)
+
+- 3.1 Nhận thay đổi HRMS: ghi hồ sơ nhân viên, khóa tài khoản khi nghỉ việc, đổi L1 của goal sheet chưa Published (BR-29.2, BR-30.3).
+- 3.2 Giao mục tiêu tự động: đọc nhân viên eligible và bản đang dùng, ghi goal sheet Assigned hoặc Exception, báo nhân viên và Corporate HR (BR-13.1, BR-14.2, BR-32.2).
+- 3.3 Giao lại goal sheet trùng template (BR-14.1); 3.4 nhắc Apply template theo lịch 8.4 (BR-39.12).
+
+Nguồn code: `services/hrms_mock/apply.py`, `services/goal/assign.py`, `joiner.py`, `reassign.py`, `apply_reminder.py`.
+
+File: `dfd/DFD-1.3_SP3.drawio`, `.png`.
+
+### Hình DFD-1.4. Tách tiến trình 4: xem và nộp mục tiêu (SP4)
+
+- 4.1 Xem mục tiêu và rubric, ghi lần mở rubric của chính nhân viên; 4.2 Submit (BR-15.1).
+- 4.3 Áp lại goal sheet khi bản đang dùng đổi trong cửa sổ điều chỉnh, báo nhân viên và L1 (BR-39.4, DR-08).
+- 4.4 Nhắc nộp mục tiêu và nhắc Submit lại quá hạn cho nhân viên và Campus HR (BR-39.8).
+
+Nguồn code: `services/goal/submit.py`, `reapply.py`, `submit_reminder.py`, `reminders.py`.
+
+File: `dfd/DFD-1.4_SP4.drawio`, `.png`.
+
+### Hình DFD-1.5. Tách tiến trình 5: Mid-Year, nhân viên tự đánh giá (SP5)
+
+- 5.1 Đồng bộ achievement của KPI Auto Rating On (BR-18.1); 5.2 tự đánh giá và báo L1 (BR-19.1, BR-32.5).
+- 5.3 Comment, trả lời, file, cảm xúc; comment mới báo bên còn lại (BR-16.3, BR-16.6, BR-16.7); 5.4 nhắc tự đánh giá (BR-43.1).
+
+Nguồn code: `services/midyear/sync.py`, `rating.py`, `comments.py`, `reactions.py`, `comment_files.py`, `reminders.py`.
+
+File: `dfd/DFD-1.5_SP5.drawio`, `.png`.
+
+### Hình DFD-1.6. Tách tiến trình 6: Mid-Year, L1 đánh giá và đóng Mid-Year (SP6)
+
+- 6.1 L1 đánh giá: đọc Reports To và backup ở D1 để xác định bên đánh giá, báo nhân viên (BR-45.2, BR-32.5).
+- 6.2 Comment như 5.3; 6.3 nhắc L1 (BR-43.1).
+- 6.4 Đóng Mid-Year: nộp thay goal sheet còn Assigned, Mid-Year Completed, gắn cờ khi thiếu đánh giá (BR-43.3 .. BR-43.6).
+
+Nguồn code: `services/midyear/rating.py`, `rater.py`, `comments.py`, `reminders.py`, `close_job.py`.
+
+File: `dfd/DFD-1.6_SP6.drawio`, `.png`.
+
+### Hình DFD-1.7. Tách tiến trình 7: Year-End, đánh giá và tính điểm (SP7)
+
+- 7.1 Tự đánh giá Year-End, báo L1 (BR-32.6); 7.2 gia hạn và khóa hết hạn tự đánh giá (5B) (BR-34.1, BR-34.2).
+- 7.3 L1 đánh giá; 7.4 trao đổi L1 ↔ HR không thông báo (BR-37.2).
+- 7.5 Nhắc L1, báo trễ hạn cho L1 và Campus HR, khóa Manager-Missing khi qua hạn tối đa (BR-44.1 .. BR-44.3).
+- 7.6 Tính điểm Year-End theo tỷ lệ self : L1 của policy chốt vào chu kỳ (BR-32.3, BR-33.1).
+- Corporate HR cũng gia hạn và trao đổi trên goal sheet của Campus HR (DR-29); hình chỉ vẽ Campus HR cho gọn.
+
+Nguồn code: `services/yearend/rating.py`, `l1_rating.py`, `extend.py`, `due_job.py`, `talk.py`, `l1_jobs.py`, `scoring.py`.
+
+File: `dfd/DFD-1.7_SP7.drawio`, `.png`.
+
+### Hình DFD-1.8. Tách tiến trình 8: chuẩn hóa và công bố kết quả (SP8)
+
+- 8.1 Cài đặt chuẩn hóa (BR-25.2, BR-27.1); 8.2 áp mức trên Calibration Board, tính lại điểm cuối cùng (BR-23.1, BR-23.2, BR-24.1).
+- 8.3 Publish campus: goal sheet Published, lưu bản cài đặt, chu kỳ Published, báo nhân viên (BR-24.2, BR-27.3, BR-32.7).
+- 8.4 Đóng chu kỳ khi đã Published (BR-39.9).
+
+Nguồn code: `services/normalization/settings.py`, `apply.py`, `publish.py`, `services/cycle/close.py`.
+
+File: `dfd/DFD-1.8_SP8.drawio`, `.png`.
+
+---
+
 ## 6. Sơ đồ thực thể liên kết (ERD)
 
 ### Hình ERD-01. Sơ đồ ERD lõi của PMS
@@ -941,6 +1059,7 @@ Sinh lại khi model đổi (chạy trong `Prorotype Demo_PMS/backend`): `PYTHON
 - `uc.py`, `ad.py`: nguồn của các hình use case, activity. Chạy `python uc.py ../use-case`, `python ad.py ../activity`; phải in "0 lỗi soát".
 - `st.py`: nguồn của 11 hình state (`python st.py ../state`).
 - `ad_sp.py`: nguồn của 6 hình activity AD-SP1 .. AD-SP6 (`python ad_sp.py ../activity`), dùng lại lớp `G` của `ad.py`.
+- `dfd.py`: nguồn của 10 hình DFD (`python dfd.py ../dfd`), ký hiệu Gane-Sarson, mỗi tiến trình một hàng; `dio.py` có thêm lớp `top` để vạch trong hình (ô số tiến trình, bản lặp) nằm trên hình.
 - `ucm.py`: nguồn của 9 hình use case theo menu UC-M1 .. UC-M8 (`python ucm.py ../use-case`), dùng lại `incl`, `lab_mid`, `gen_route` của `uc.py`.
 - `render_all.py [lọc] [scale]`: `.drawio` → PNG, gọi `_build/render.py` (Playwright + Edge + thư viện draw.io từ CDN, không cần draw.io desktop, không phụ thuộc đường dẫn máy cá nhân; cần `pip install playwright`). `render_mmd.py [lọc] [scale]`: `.mmd` → PNG (Playwright + Edge + mermaid 10.9.1).
 - `gen_dbml.py`: sinh DBML từ model SQLAlchemy.
