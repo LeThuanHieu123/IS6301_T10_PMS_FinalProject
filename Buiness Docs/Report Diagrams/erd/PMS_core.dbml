@@ -1,0 +1,232 @@
+// PMS (Performance Management System), Nhóm 3. ERD lõi cho slide: 15 bảng, chỉ cột khóa và cột nghiệp vụ chính.
+// Sinh từ model SQLAlchemy thật (Prorotype Demo_PMS/backend/app/data/*_tables.py), ghi chú theo spec/data_dictionary.yaml
+// và status theo spec/statuses.yaml. Dán toàn bộ file vào https://dbdiagram.io/d rồi Export PNG / PDF.
+// Tên bảng / cột là tên vật lý trong code (tiếng Anh, snake_case); tên nghiệp vụ ở Note.
+
+Project PMS_core {
+  database_type: 'PostgreSQL'
+}
+
+Table org_unit [headercolor: #6c8ebf] {
+  org_code varchar(12) [pk]
+  org_name varchar(100) [not null]
+  org_type varchar(20) [not null]
+  parent_org_code varchar(12)
+  status varchar(10) [not null]
+  Note: 'Data_Dictionary: Org Unit'
+}
+
+Table designation [headercolor: #6c8ebf] {
+  designation_code varchar(12) [pk]
+  name_vn varchar(60) [not null]
+  employee_category varchar(15) [not null]
+  pms_eligible varchar(1) [not null]
+  Note: 'Data_Dictionary: Designation'
+}
+
+Table employee [headercolor: #6c8ebf] {
+  emp_code varchar(10) [pk]
+  full_name varchar(100) [not null]
+  org_code varchar(12) [not null]
+  designation_code varchar(12) [not null]
+  reports_to varchar(10)
+  backup_resource varchar(10)
+  status varchar(10) [not null]
+  Note: 'Data_Dictionary: Employee'
+}
+
+Table kra [headercolor: #9673a6] {
+  kra_code varchar(10) [pk]
+  kra_name varchar(100) [not null]
+  status varchar(10) [not null]
+  Note: 'Data_Dictionary: KRA | Status: Active / Inactive'
+}
+
+Table kpi [headercolor: #9673a6] {
+  kpi_code varchar(10) [pk]
+  kra_code varchar(10) [not null]
+  kpi_name varchar(100) [not null]
+  unit varchar(20)
+  progress_type varchar(12) [not null]
+  target numeric(14,4) [not null]
+  achievement_input varchar(12) [not null]
+  status varchar(10) [not null]
+  Note: 'Data_Dictionary: KPI | Status: Draft / Active / Inactive'
+}
+
+Table template [headercolor: #9673a6] {
+  template_code varchar(10) [pk]
+  template_name varchar(60) [not null]
+  version integer
+  status varchar(10) [not null]
+  Note: 'Data_Dictionary: Template | Status: Draft / Published / Revoked'
+}
+
+Table template_kra_line [headercolor: #9673a6] {
+  id integer [pk, increment]
+  template_code varchar(10) [not null]
+  kra_code varchar(10) [not null]
+  kra_weight numeric(5,2) [not null]
+  Note: 'Data_Dictionary: Template KRA line'
+}
+
+Table template_kpi_line [headercolor: #9673a6] {
+  id integer [pk, increment]
+  template_code varchar(10) [not null]
+  kpi_code varchar(10) [not null]
+  kra_code varchar(10) [not null]
+  weight_in_kra numeric(5,2) [not null]
+  effective_weight numeric(7,4) [not null]
+  Note: 'Data_Dictionary: Template KPI line'
+}
+
+Table rubric_line [headercolor: #9673a6] {
+  id integer [pk, increment]
+  template_code varchar(10) [not null]
+  kpi_code varchar(10) [not null]
+  scope varchar(12) [not null]
+  level_code varchar(2) [not null]
+  enabled varchar(1) [not null]
+  range_from numeric(14,4)
+  range_to numeric(14,4)
+  Note: 'Data_Dictionary: Rubric line'
+}
+
+Table campus_template [headercolor: #d79b00] {
+  id integer [pk, increment]
+  template_code varchar(10) [not null]
+  org_code varchar(12) [not null]
+  cycle_id integer [not null]
+  base_version integer [not null]
+  status varchar(20) [not null]
+  Note: 'Data_Dictionary: Campus Template | Status: New / Applied / Waiting Approval / Approved / Rejected / Revoked'
+}
+
+Table appraisal_policy [headercolor: #82b366] {
+  policy_code varchar(12) [pk]
+  appraisal_year integer [not null]
+  self_weight numeric(5,2) [not null]
+  l1_weight numeric(5,2) [not null]
+  self_ext_max_days integer [not null]
+  l1_late_last_date date [not null]
+  is_active varchar(1) [not null]
+  Note: 'Data_Dictionary: Appraisal Policy | Status: Inactive / Active'
+}
+
+Table appraisal_cycle [headercolor: #82b366] {
+  id integer [pk, increment]
+  cycle_code varchar(12) [not null]
+  org_code varchar(12) [not null]
+  appraisal_year integer [not null]
+  policy_code varchar(12)
+  goal_lock_date date
+  ye_start_date date [not null]
+  ye_self_due date [not null]
+  status varchar(20) [not null]
+  Note: 'Data_Dictionary: Appraisal Cycle | Status: Draft / Active / Mid-Year / Year-End / Normalization / Published / Closed'
+}
+
+Table goal_sheet [headercolor: #6c8ebf] {
+  goal_sheet_id varchar(20) [pk]
+  cycle_id integer [not null]
+  emp_code varchar(10) [not null]
+  template_code varchar(10)
+  l1_emp_code varchar(10)
+  status varchar(20) [not null]
+  self_missing varchar(1) [not null]
+  l1_missing varchar(1) [not null]
+  pre_norm_score numeric(12,6)
+  norm_pct numeric(6,4)
+  final_score numeric(12,6)
+  final_level varchar(2)
+  published_date date
+  Note: 'Data_Dictionary: Goal Sheet | 13 status từ Exception tới Published (spec/statuses.yaml)'
+}
+
+Table goal_line [headercolor: #6c8ebf] {
+  goal_sheet_id varchar(20)
+  kpi_code varchar(10)
+  kra_code varchar(10) [not null]
+  kra_weight numeric(5,2) [not null]
+  weight_in_kra numeric(5,2) [not null]
+  target numeric(14,4) [not null]
+  ye_self_level varchar(2)
+  ye_l1_level varchar(2)
+  ye_kpi_score numeric(12,6)
+  indexes {
+    (goal_sheet_id, kpi_code) [pk]
+  }
+  Note: 'Data_Dictionary: Goal Line'
+}
+
+Table normalization_record [headercolor: #b85450] {
+  norm_id integer [pk, increment]
+  cycle_id integer [not null]
+  scope_type varchar(10) [not null]
+  level_code varchar(8) [not null]
+  reason varchar(500) [not null]
+  applied_by varchar(10) [not null]
+  status varchar(10) [not null]
+  Note: 'Data_Dictionary: Normalization Record | Status: Draft / Applied / Confirmed'
+}
+
+Ref: org_unit.parent_org_code > org_unit.org_code
+Ref: employee.reports_to > employee.emp_code
+Ref: employee.org_code > org_unit.org_code
+Ref: employee.backup_resource > employee.emp_code
+Ref: employee.designation_code > designation.designation_code
+Ref: kpi.kra_code > kra.kra_code
+Ref: template_kra_line.template_code > template.template_code
+Ref: template_kra_line.kra_code > kra.kra_code
+Ref: template_kpi_line.template_code > template.template_code
+Ref: template_kpi_line.(template_code, kra_code) > template_kra_line.(template_code, kra_code)
+Ref: template_kpi_line.kpi_code > kpi.kpi_code
+Ref: rubric_line.kpi_code > kpi.kpi_code
+Ref: rubric_line.template_code > template.template_code
+Ref: campus_template.org_code > org_unit.org_code
+Ref: campus_template.template_code > template.template_code
+Ref: campus_template.cycle_id > appraisal_cycle.id
+Ref: appraisal_cycle.policy_code > appraisal_policy.policy_code
+Ref: appraisal_cycle.org_code > org_unit.org_code
+Ref: goal_sheet.l1_emp_code > employee.emp_code
+Ref: goal_sheet.template_code > template.template_code
+Ref: goal_sheet.emp_code > employee.emp_code
+Ref: goal_sheet.cycle_id > appraisal_cycle.id
+Ref: goal_line.goal_sheet_id > goal_sheet.goal_sheet_id
+Ref: goal_line.kpi_code > kpi.kpi_code
+Ref: goal_line.kra_code > kra.kra_code
+Ref: normalization_record.applied_by > employee.emp_code
+Ref: normalization_record.cycle_id > appraisal_cycle.id
+
+TableGroup "Tổ chức & tài khoản" [color: #6c8ebf] {
+  org_unit
+  designation
+  employee
+}
+
+TableGroup "Thư viện KRA - KPI & template" [color: #9673a6] {
+  kra
+  kpi
+  template
+  template_kra_line
+  template_kpi_line
+  rubric_line
+}
+
+TableGroup "Bản campus" [color: #d79b00] {
+  campus_template
+}
+
+TableGroup "Policy & chu kỳ" [color: #82b366] {
+  appraisal_policy
+  appraisal_cycle
+}
+
+TableGroup "Goal sheet & đánh giá" [color: #6c8ebf] {
+  goal_sheet
+  goal_line
+}
+
+TableGroup "Chuẩn hóa & công bố" [color: #b85450] {
+  normalization_record
+}

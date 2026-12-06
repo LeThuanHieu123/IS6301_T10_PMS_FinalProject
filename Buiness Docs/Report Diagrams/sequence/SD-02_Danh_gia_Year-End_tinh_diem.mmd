@@ -1,0 +1,43 @@
+%% SD-02. Employee Submit tự đánh giá Year-End → L1 đánh giá và Submit → tính điểm (SP7)
+%% Nguồn: api/yearend.py submit; services/yearend/rating.py, l1_rating.py, scoring.py; services/rating/score.py
+%% BR-19.1, BR-47.5, BR-18.2, BR-32.6, BR-32.3, BR-20.1, BR-20.2, BR-21.1, BR-33.1, BR-36.1, BR-37.3, BR-45.3
+sequenceDiagram
+    title SD-02. Employee Submit tự đánh giá Year-End → L1 đánh giá và Submit → tính điểm (SP7)
+    autonumber
+    actor EMP as Employee
+    actor L1 as L1 Manager
+    participant UI as Giao diện menu 6 / menu 5
+    participant API as API Year-End
+    participant YE as Dịch vụ đánh giá Year-End
+    participant SC as Dịch vụ tính điểm
+    participant NT as Dịch vụ thông báo
+    participant DB as CSDL
+
+    EMP->>UI: Nhập Achievement (Emp.), chọn mức, nhận xét, Tổng kết 5 ô
+    UI->>API: POST .../year-end/suggest
+    API-->>UI: Progress và mức gợi ý theo rubric
+    EMP->>UI: Submit tự đánh giá
+    UI->>API: POST .../year-end/self/submit
+    API->>YE: Kiểm quyền, revision, hạn (31/10 hoặc hạn gia hạn)
+    alt Thiếu mức ở KPI nào đó hoặc thiếu ô Tổng kết
+        YE-->>UI: Chặn Submit, chỉ chỗ còn thiếu
+    else Đủ
+        YE->>DB: Lưu self rating, goal sheet → YE Self-Rated
+        YE->>DB: KPI nhập tay: điền sẵn ô Achievement (Manager) bằng số của nhân viên
+        YE->>NT: Notify to Manager (L1 hoặc backup)
+        YE-->>UI: Self rating khóa
+    end
+    L1->>UI: Mở direct report ở menu 5, xem tự đánh giá
+    L1->>UI: Nhập Achievement (Manager), chọn mức, nhận xét từng KPI, Tổng kết
+    UI->>API: PUT .../year-end/l1 (Lưu nháp)
+    L1->>UI: Submit L1 rating
+    UI->>API: POST .../year-end/l1/submit
+    API->>YE: Kiểm quyền (L1 hiện tại hoặc backup), đủ KPI, chưa qua hạn tối đa (15/12)
+    YE->>DB: Goal sheet → YE Manager-Rated, lưu ai đã Submit (kể cả backup)
+    YE->>SC: Calculate Score pre Normalization
+    SC->>DB: Đọc tỷ lệ Self : L1 của policy (30 : 70)
+    SC->>DB: Lưu điểm từng KPI, điểm self / L1 tổng, điểm Year-End và mức, goal sheet → Pre-Normalized
+    opt Chu kỳ đã sang Normalization (L1 Submit sau 01/12)
+        YE->>NT: Báo Corporate HR có nhân viên mới vào chuẩn hóa
+    end
+    YE-->>UI: L1 rating khóa
