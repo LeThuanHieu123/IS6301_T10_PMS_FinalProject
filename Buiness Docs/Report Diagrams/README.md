@@ -245,7 +245,168 @@ Ghi chú bộ hình: SD-04 là hình thêm so với đề xuất, vì luồng du
 
 ---
 
-## 4. Sơ đồ thực thể liên kết (ERD)
+## 4. Sơ đồ trạng thái (state)
+
+Mỗi entity của `spec/statuses.yaml` có một hình. Trên hình chỉ có tên status và tên sự kiện ngắn; với chuyển có gửi thông báo, nhãn ghi theo dạng UML "sự kiện / thông báo". Guard, actor và BR ghi ở đây.
+Khung nét đứt là trạng thái hợp thành (composite state): chỉ để gom các chuyển chung cho gọn, không phải status mới. Ký hiệu H (shallow history) là "quay về status ngay trước đó".
+
+### Hình ST-01. Sơ đồ trạng thái KPI
+
+**Tóm tắt:** KPI trong library đi từ Draft sang Active, rồi được tắt và bật lại giữa Active và Inactive.
+
+- KPI có ba status: Draft, Active, Inactive; chỉ Corporate HR thao tác (statuses KPI; BR-42.1).
+- Corporate HR tạo KPI, KPI mới ở Draft (BR-42.1).
+- Corporate HR kích hoạt KPI sang Active; chỉ KPI Active mới chọn được khi thêm vào template (BR-42.1, BR-01.1).
+- Corporate HR tắt KPI sang Inactive khi KPI không nằm trong template Published nào; nếu đang nằm trong template Published thì hệ thống chặn và liệt kê các template đó (BR-42.2).
+- Corporate HR bật lại KPI Inactive về Active như thao tác thường khi quản lý library (decision 0014 B2).
+- KPI không có bước xóa nên hình không có trạng thái kết thúc.
+
+File: `state/ST-01_KPI.drawio`, `.png`.
+
+### Hình ST-02. Sơ đồ trạng thái KRA
+
+**Tóm tắt:** KRA mới luôn Active, được tắt khi không KPI nào của nó nằm trong template Published, và bật lại được.
+
+- KRA có hai status: Active, Inactive; chỉ Corporate HR thao tác (statuses KRA; BR-42.1).
+- Corporate HR tạo KRA, KRA mới luôn Active (Data_Dictionary KRA.status; BR-42.1).
+- Corporate HR tắt KRA khi không KPI nào của KRA nằm trong template Published (BR-42.1, BR-42.2).
+- KRA Inactive không thêm được vào template, không tạo được KPI mới bên trong, và template có KRA Inactive chưa Publish được (statuses KRA, tự diễn giải CR-014 mục 1).
+- Corporate HR bật lại KRA Inactive về Active (decision 0014 B2).
+
+File: `state/ST-02_KRA.drawio`, `.png`.
+
+### Hình ST-03. Sơ đồ trạng thái Template (bản gốc)
+
+**Tóm tắt:** Template bản gốc đi Draft → Published, muốn sửa thì Revoke rồi Publish lại; Draft và Revoked xóa được theo điều kiện.
+
+- Template bản gốc có ba status: Draft, Published, Revoked; chỉ Corporate HR thao tác (BR-38.1).
+- Corporate HR tạo template ở Draft; hệ thống sinh rubric chung và rubric mặc định cho từng KPI line (BR-38.1, BR-04.1).
+- Publish chỉ được khi Cơ sở áp dụng có ít nhất một campus, trọng số hai tầng đủ 100%, mọi KPI Active và rubric đúng quy tắc range (BR-38.6, BR-02.2).
+- Template Published không sửa trực tiếp; muốn sửa thì Revoke, khi đó mọi campus áp dụng sang Revoked và yêu cầu đang chờ thành Withdrawn (BR-38.2, BR-41.4).
+- Template Revoked được sửa mà vẫn giữ Revoked; Publish lại thì version + 1 và mọi campus trong Cơ sở áp dụng về New (BR-38.3, BR-38.6, BR-41.5).
+- Nhánh "Xóa": Draft xóa được; Revoked chỉ xóa được khi chưa nhân viên nào Submit goal giao từ template (BR-38.7, BR-38.8).
+
+File: `state/ST-03_Template.drawio`, `.png`.
+
+### Hình ST-04. Sơ đồ trạng thái Rubric
+
+**Tóm tắt:** Rubric sinh ra ở Default, thành Customized khi được sửa và về Default khi reset cả range lẫn mô tả.
+
+- Rubric có hai status: Default, Customized (statuses Rubric).
+- Hệ thống sinh rubric Default khi tạo template (rubric chung) và khi thêm KPI vào template (rubric của KPI line) (BR-04.1).
+- Corporate HR sửa rồi lưu rubric thì rubric thành Customized; sửa rubric chung thì mọi KPI line còn Default đổi theo và vẫn Default (BR-06.1).
+- Reset To Default một phần (chỉ range hoặc chỉ mô tả) giữ Customized; reset cả hai thì về Default (BR-07.1).
+- Rubric của bản campus thành Customized khi Campus HR Apply bản đã được duyệt có sửa rubric (BR-06.2, BR-10.3; decision 0022 B2).
+
+File: `state/ST-04_Rubric.drawio`, `.png`.
+
+### Hình ST-05. Sơ đồ trạng thái Campus Template
+
+**Tóm tắt:** Template ở một campus trong một chu kỳ đi giữa New, Applied, Waiting Approval, Approved, Rejected và Revoked, kèm thông báo ở mỗi bước gửi duyệt, duyệt và từ chối.
+
+- Mỗi template ở mỗi campus trong mỗi chu kỳ có một status: New, Applied, Waiting Approval, Approved, Rejected, Revoked (BR-41.1).
+- Khung "Template đang Published" gom mọi status trừ Revoked; khung "Không có yêu cầu đang chờ" gom New, Applied, Approved, Rejected, là các status mà Campus HR còn Apply hoặc gửi duyệt được (BR-41.6).
+- Publish template lần đầu tạo status New cho mọi campus trong Cơ sở áp dụng; kích hoạt chu kỳ cũng tạo New, mang sẵn bản đang dùng của chu kỳ trước (BR-38.6, BR-40.7).
+- Campus HR bấm Apply từ New, Applied, Approved hoặc Rejected (theo hết version mới, nguyên bản gốc, bản mang sang hoặc bản đã duyệt) thì sang Applied và hệ thống giao mục tiêu ngay; từ ngày khóa thì không Apply được, trừ lần Apply đầu (BR-39.2, BR-39.10, BR-39.11, BR-40.4, BR-40.6).
+- Campus HR gửi duyệt (hai tầng 100%, range đúng, trước ngày khóa) thì sang Waiting Approval, và hệ thống báo "Có yêu cầu sửa đổi mới" cho Corporate HR có campus đó trong campus phụ trách, không ai phụ trách thì mọi Corporate HR (BR-02.3, BR-40.5, BR-39.6, BR-41.6, BR-41.7).
+- Corporate HR Approve thì sang Approved và hệ thống báo Campus HR "Yêu cầu được duyệt"; bản đang dùng chỉ đổi khi Campus HR bấm Apply (BR-10.3, BR-39.2; DR-33).
+- Corporate HR Reject (bắt buộc lý do) thì sang Rejected và hệ thống báo Campus HR "Yêu cầu bị từ chối" kèm lý do (BR-11.1, BR-41.8).
+- Tới ngày khóa mà còn Waiting Approval thì hệ thống tự chuyển Rejected, lý do tự điền, báo Campus HR "Yêu cầu bị hệ thống từ chối" (BR-39.7).
+- Campus HR Withdraw thì template ở campus về status ngay trước khi gửi, vẽ bằng ký hiệu H (BR-41.3).
+- Corporate HR revoke template thì mọi status thành Revoked; Publish lại thì về New nếu campus còn trong Cơ sở áp dụng, campus đã bị bỏ thì giữ Revoked (BR-41.4, BR-41.5, BR-38.10).
+
+File: `state/ST-05_Campus_Template.drawio`, `.png`.
+
+### Hình ST-06. Sơ đồ trạng thái yêu cầu sửa đổi của campus (Campus Request)
+
+**Tóm tắt:** Yêu cầu của campus bắt đầu ở Waiting Approval và kết thúc ở Approved, Rejected hoặc Withdrawn, mỗi kết quả đều có thông báo cho bên liên quan.
+
+- Yêu cầu có bốn status riêng: Waiting Approval, Approved, Rejected, Withdrawn (BR-41.1).
+- Campus HR Send for Approval tạo yêu cầu ở Waiting Approval, mỗi template ở một campus chỉ có một yêu cầu đang chờ; hệ thống báo "Có yêu cầu sửa đổi mới" cho Corporate HR phụ trách campus, không ai phụ trách thì mọi Corporate HR (BR-41.1, BR-41.6, BR-41.7).
+- Corporate HR Approve thì yêu cầu sang Approved và hệ thống báo Campus HR "Yêu cầu được duyệt" (BR-10.3; DR-33).
+- Corporate HR Reject thì bắt buộc lý do, ghi được ở từng dòng; yêu cầu sang Rejected và hệ thống báo Campus HR "Yêu cầu bị từ chối" kèm lý do (BR-11.1, BR-41.8).
+- Tới ngày khóa mà yêu cầu còn chờ thì hệ thống tự Rejected với lý do "Đã tới ngày khóa điều chỉnh mục tiêu" và báo Campus HR (BR-39.7).
+- Campus HR Withdraw thì yêu cầu sang Withdrawn (BR-41.3).
+- Corporate HR revoke template thì yêu cầu đang chờ sang Withdrawn với lý do "Corporate HR đã revoke template" và hệ thống báo Campus HR (BR-41.4).
+- Approved, Rejected, Withdrawn là trạng thái cuối của một yêu cầu; muốn sửa tiếp thì Campus HR gửi yêu cầu mới (BR-11.1).
+
+File: `state/ST-06_Campus_Request.drawio`, `.png`.
+
+### Hình ST-07. Sơ đồ trạng thái Appraisal Cycle
+
+**Tóm tắt:** Chu kỳ đi từ Draft, được kích hoạt, chuyển giai đoạn theo mốc ngày, rồi Publish và đóng.
+
+- Corporate HR hoặc Campus HR tạo hoặc clone chu kỳ ở Draft; clone không chép policy (BR-35.5; DR-45).
+- Kích hoạt chỉ được khi đã có policy Active cho campus và năm đó; chu kỳ chốt mã policy lúc kích hoạt, và campus chưa có chu kỳ khác đang chạy cùng năm (BR-35.5; DR-41). Corporate HR cũng kích hoạt được cho mọi campus (BR-12.1).
+- Hệ thống chuyển giai đoạn theo mốc ngày: 01/06 sang Mid-Year, 01/10 sang Year-End và khóa comment Mid-Year, 01/12 sang Normalization và báo Corporate HR bắt đầu chuẩn hóa (BR-16.4, BR-32.7; DR-26; milestones.yaml).
+- Corporate HR Publish kết quả của campus thì chu kỳ của campus sang Published; mỗi campus một chu kỳ (BR-24.1, BR-44.5).
+- Corporate HR đóng chu kỳ ở menu 8.2 khi mọi campus đã Publish (BR-39.9; Q-06).
+
+File: `state/ST-07_Appraisal_Cycle.drawio`, `.png`.
+
+### Hình ST-08. Sơ đồ trạng thái Appraisal Policy
+
+**Tóm tắt:** Policy tạo ra ở Inactive, được bật và tắt bằng toggle, và chỉ xóa được khi chưa chu kỳ nào chốt.
+
+- Policy chỉ có hai status: Inactive, Active; chỉ Corporate HR thao tác (BR-35.1, BR-35.2).
+- Tạo mới và clone luôn ở Inactive; mã policy do hệ thống sinh (BR-35.2, BR-35.11).
+- Bật chỉ được khi không trùng campus với policy Active khác cùng năm; trùng thì hệ thống báo trùng campus nào với policy nào (BR-35.3).
+- Tắt chỉ được khi không còn chu kỳ chưa Closed đã chốt policy (BR-35.8).
+- Nhánh "Xóa" từ cả hai status chỉ làm được khi chưa chu kỳ nào chốt policy (BR-35.8).
+- Bật / tắt không tạo version, chỉ ghi thành sự kiện (BR-35.9).
+
+File: `state/ST-08_Appraisal_Policy.drawio`, `.png`.
+
+### Hình ST-09. Sơ đồ trạng thái Goal Sheet
+
+**Tóm tắt:** Goal sheet đi từ giao mục tiêu, qua Mid-Year, Year-End, tính điểm, chuẩn hóa tới Published, với nhánh ngoại lệ và nhánh thiếu rating.
+
+- Goal sheet có 13 status; ba status Mid-Year ghi đầy đủ: Mid-Year Self Rated, Mid-Year Manager Rated, Mid-Year Completed (statuses Goal Sheet; decision 0037).
+- Khung "Chưa đóng Mid-Year" gom Assigned, Goal Submitted, Mid-Year Self Rated, Mid-Year Manager Rated để vẽ một chuyển "Hết 31/07"; khung "Chờ L1 đánh giá Year-End" gom YE Self-Rated và YE Self-Missing.
+- Hệ thống giao mục tiêu khi Campus HR Apply, khi HRMS đưa nhân viên mới vào, khi tạo tài khoản hoặc khi nhân viên trở nên đủ điều kiện (tới hết 31/07); khớp đúng một template thì goal sheet ở Assigned (BR-13.1, BR-13.2, BR-39.1, BR-39.10).
+- Nhánh "Trùng / chưa có template": goal sheet vào Exception; chưa có template thì hệ thống báo Corporate HR và Campus HR (BR-14.1, BR-14.2).
+- Nhánh "Giao lại": Campus HR giao lại thủ công (goal sheet của Campus HR thì Corporate HR giao) tới hết 31/07, hoặc hệ thống tự giao khi campus Apply template khớp (BR-14.1, BR-14.2; DR-24).
+- Nhánh "Xóa template": Corporate HR xóa template Revoked thì goal sheet Assigned giao từ đó về Exception (BR-38.7, BR-14.2).
+- Nhân viên Submit mục tiêu khi đã mở rubric của mọi KPI (BR-15.1).
+- Trong cửa sổ điều chỉnh, bản đang dùng của campus đổi thì goal sheet Assigned hoặc Goal Submitted được áp lại về Assigned và nhân viên Submit lại (BR-39.4, BR-15.2).
+- Ở Mid-Year, nhân viên Submit tự đánh giá thì sang Mid-Year Self Rated; L1 Manager Submit thì sang Mid-Year Manager Rated, tới hết 31/07 (BR-43.1, BR-43.2).
+- Hết 31/07 hệ thống đóng Mid-Year: mọi goal sheet trong khung sang Mid-Year Completed; goal sheet còn Assigned thì hệ thống nộp mục tiêu thay; Exception giữ nguyên (BR-43.3, BR-43.6).
+- Ở Year-End, nhân viên Submit tự đánh giá đúng hạn thì sang YE Self-Rated; hết hạn (kể cả gia hạn) thì sang YE Self-Missing và phần self tính 5B (BR-19.1, BR-34.1, BR-34.2).
+- L1 Manager Submit Year-End thì sang YE Manager-Rated; quá hạn tối đa của policy thì sang YE Manager-Missing, không vào chuẩn hóa (BR-44.1, BR-44.3).
+- Hệ thống tính điểm Year-End ngay khi L1 Manager Submit, goal sheet sang Pre-Normalized (BR-32.3, BR-20.2).
+- Corporate HR chọn mức chuẩn hóa thì hệ thống tính lại điểm, goal sheet sang Normalized; chuẩn hóa lại thì vẫn Normalized (BR-32.4, BR-22.1, BR-23.1).
+- Corporate HR Publish campus thì goal sheet sang Published (BR-24.1, BR-44.5).
+- Ba cờ không vẽ thành status: "Mid-Year chưa hoàn tất" (BR-43.4), "Thiếu self-rating" (BR-34.2), "Thiếu L1 rating" (BR-44.3).
+
+File: `state/ST-09_Goal_Sheet.drawio`, `.png`.
+
+### Hình ST-10. Sơ đồ trạng thái Normalization Record
+
+**Tóm tắt:** Bản ghi chuẩn hóa đi Draft → Applied khi hệ thống tính lại điểm, quay về Draft khi chuẩn hóa lại, và Confirmed khi Publish.
+
+- Bản ghi chuẩn hóa có ba status: Draft, Applied, Confirmed (statuses Normalization Record).
+- Corporate HR chọn mức cho campus hoặc từng nhân viên, bắt buộc lý do; bản ghi ở Draft (BR-23.1, BR-24.2).
+- Hệ thống tính lại điểm (Re-Calculate Rating Score) thì bản ghi sang Applied (BR-32.4).
+- Corporate HR chuẩn hóa lại thì bản ghi về Draft; lần tính sau luôn từ điểm trước chuẩn hóa (BR-23.1).
+- Corporate HR Publish campus thì hệ thống đặt bản ghi sang Confirmed (Q-05; DR-23).
+
+File: `state/ST-10_Normalization_Record.drawio`, `.png`.
+
+### Hình ST-11. Sơ đồ trạng thái User Account
+
+**Tóm tắt:** Tài khoản tạo ra ở Active, bị khóa bằng tay hoặc tự khóa khi HRMS chuyển nhân viên sang Inactive, và mở khóa được khi nhân viên còn Active.
+
+- Tài khoản có hai status: Active, Locked; chỉ tài khoản Active mới đăng nhập được (BR-30.2).
+- Corporate HR tạo tài khoản ở menu 8.3; Campus HR tạo cho nhân viên campus mình (BR-30.2; DR-46).
+- Corporate HR khóa tài khoản; Campus HR khóa tài khoản campus mình, trừ Corporate HR và nhân sự cấp cao (BR-30.2; DR-46).
+- HRMS chuyển nhân viên sang Inactive thì hệ thống tự khóa tài khoản (BR-30.3; Q-12).
+- Corporate HR hoặc Campus HR (theo phạm vi như khi khóa) mở khóa khi nhân viên còn Active (BR-30.2; Q-12).
+
+File: `state/ST-11_User_Account.drawio`, `.png`.
+
+---
+
+## 6. Sơ đồ thực thể liên kết (ERD)
 
 ### Hình ERD-01. Sơ đồ ERD lõi của PMS
 
@@ -276,10 +437,12 @@ Sinh lại khi model đổi (chạy trong `Prorotype Demo_PMS/backend`): `PYTHON
 
 ---
 
-## 5. Bộ dựng `_build/`
+## 7. Bộ dựng `_build/`
 
 - `dio.py`: dựng draw.io bằng tọa độ tuyệt đối; tự soát đường cắt hình, hai đường cắt / chồng nhau, nhãn đè hình / đè nhau, chữ tràn, đường chạy dọc biên lane, chữ đè biên lane.
 - `uc.py`, `ad.py`: nguồn của các hình use case, activity. Chạy `python uc.py ../use-case`, `python ad.py ../activity`; phải in "0 lỗi soát".
-- `render_all.py [lọc] [scale]`: `.drawio` → PNG (dùng `_build_scripts/render.py`). `render_mmd.py [lọc] [scale]`: `.mmd` → PNG (Playwright + Edge + mermaid 10.9.1).
+- `st.py`: nguồn của 11 hình state (`python st.py ../state`).
+- `render_all.py [lọc] [scale]`: `.drawio` → PNG, gọi `_build/render.py` (Playwright + Edge + thư viện draw.io từ CDN, không cần draw.io desktop, không phụ thuộc đường dẫn máy cá nhân; cần `pip install playwright`). `render_mmd.py [lọc] [scale]`: `.mmd` → PNG (Playwright + Edge + mermaid 10.9.1).
 - `gen_dbml.py`: sinh DBML từ model SQLAlchemy.
 - Sửa tay `.drawio` trong draw.io cũng được, nhưng chạy lại `uc.py` / `ad.py` sẽ ghi đè.
+- `montage.py out.png a.png b.png ...`: ghép nhiều PNG thành một ảnh để soát nhanh (không phải hình nộp).
