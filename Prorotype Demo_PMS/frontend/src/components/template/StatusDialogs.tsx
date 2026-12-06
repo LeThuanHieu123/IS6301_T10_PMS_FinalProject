@@ -3,7 +3,7 @@ import { fieldErrors } from '@/data/api'
 import type { Template } from '@/data/templates'
 import FormField from '@/components/ds/FormField'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Textarea } from '@/components/ui/textarea'
 
 type Props = { t: Template; open: 'publish' | 'revoke' | null; onPublish: () => Promise<unknown>; onRevoke: (reason: string) => Promise<{ error?: unknown }>; onClose: () => void }
@@ -27,12 +27,14 @@ export default function StatusDialogs({ t, open, onPublish, onRevoke, onClose }:
           <>
             <DialogHeader>
               <DialogTitle>Publish {t.template_code} {again ? `thành v${(t.version ?? 0) + 1}` : 'v1'}?</DialogTitle>
-              <DialogDescription>
+            </DialogHeader>
+            <DialogBody>
+              <DialogDescription className="text-foreground">
                 {again
                   ? `Publish lại lên version mới; các campus trong Cơ sở áp dụng (${t.applicable_campus_codes.join(', ')}) về status New, bản đang dùng của campus giữ hiệu lực tới khi campus xử lý (BR-38.6, BR-40.3).`
                   : `Các campus trong Cơ sở áp dụng (${t.applicable_campus_codes.join(', ')}) nhận status New. Template Published không sửa trực tiếp: muốn sửa thì Revoke trước (BR-38.2).`}
               </DialogDescription>
-            </DialogHeader>
+            </DialogBody>
             <DialogFooter>
               <Button variant="outline" onClick={onClose}>Hủy</Button>
               <Button onClick={async () => { await onPublish(); onClose() }}>Publish</Button>
@@ -40,13 +42,13 @@ export default function StatusDialogs({ t, open, onPublish, onRevoke, onClose }:
           </>
         ) : (
           <>
-            <DialogHeader>
-              <DialogTitle>Revoke {t.template_code}?</DialogTitle>
-              <DialogDescription>Template về Revoked để sửa; campus không sửa, không gửi duyệt, không Apply cho nhân viên mới; goal sheet đã giao giữ nguyên (docx 5.2 B).</DialogDescription>
-            </DialogHeader>
-            <FormField id="rv-reason" label="Lý do Revoke" required error={error} note="Lưu ở tab History">
-              <Textarea id="rv-reason" rows={3} value={reason} aria-invalid={!!error} aria-describedby="rv-reason-msg" onChange={(e) => setReason(e.target.value)} />
-            </FormField>
+            <DialogHeader><DialogTitle>Revoke {t.template_code}?</DialogTitle></DialogHeader>
+            <DialogBody>
+              <DialogDescription className="text-foreground">Template về Revoked để sửa; campus không sửa, không gửi duyệt, không Apply cho nhân viên mới; goal sheet đã giao giữ nguyên (docx 5.2 B).</DialogDescription>
+              <FormField id="rv-reason" label="Lý do Revoke" required error={error} note="Lưu ở tab History">
+                <Textarea id="rv-reason" rows={3} value={reason} aria-invalid={!!error} aria-describedby="rv-reason-msg" onChange={(e) => setReason(e.target.value)} />
+              </FormField>
+            </DialogBody>
             <DialogFooter>
               <Button variant="outline" onClick={onClose}>Hủy</Button>
               <Button variant="destructive" onClick={revoke}>Revoke</Button>

@@ -65,14 +65,14 @@ export default function EmployeeDirectory() {
   ]
   return (
     <div className="space-y-5">
-      <PageHeader title="Employee Directory" count={dir.isSuccess ? `${rows.length} người` : undefined}
+      <PageHeader title="Employee Directory" count={dir.isSuccess ? `${rows.length} nhân viên` : undefined}
         description="Nguồn: HRMS. Màn hình chỉ xem; thay đổi hồ sơ làm ở HRMS." />
       <ListPanel toolbar={<FilterBar fields={fields} onReset={() => setF(NO_FILTER)}
         search={<SearchBox value={q} onChange={setQ} label="Tìm nhân viên" placeholder="Tìm theo tên hoặc mã nhân viên" />} />}>
         {dir.isError && <PanelNote><p className="text-sm text-destructive">{errorText(dir.error)}</p></PanelNote>}
         {dir.isLoading && <PanelNote><div className="space-y-2">{[0, 1, 2, 3, 4, 5].map((i) => <Skeleton key={i} className="h-12 w-full" />)}</div></PanelNote>}
         {dir.isSuccess && rows.length === 0 && (
-          <EmptyState bare icon={SearchX} title="Không có người nào khớp" text="Thử bỏ bớt bộ lọc hoặc đổi từ khóa tìm."
+          <EmptyState bare icon={SearchX} title="Không có nhân viên nào khớp" text="Thử bỏ bớt bộ lọc hoặc đổi từ khóa tìm."
             action={<Button variant="outline" size="sm" onClick={() => { setF(NO_FILTER); setQ('') }}>Xóa bộ lọc và ô tìm</Button>} />
         )}
         {rows.length > 0 && <DataTable label="Danh sách nhân viên" rows={rows} columns={columns} rowKey={(r) => r.emp_code} resetKey={`${q}|${JSON.stringify(f)}`} />}

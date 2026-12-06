@@ -4,7 +4,7 @@ import { toast } from 'sonner'
 import { downloadCommentFile, useBlobUrl, type CommentFileOut } from '@/data/commentFiles'
 import { FOCUS_RING } from '@/lib/focus'
 import { fileSize } from '@/lib/commentFiles'
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Dialog, DialogBody, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 
 /** A small picture inside a comment (JPG / PNG, BR-16.7): at most 160 px high; a click opens it big in a dialog. The picture is
  *  fetched with the token and shown from a blob URL, which `useBlobUrl` gives back when the picture leaves the page. */
@@ -20,10 +20,10 @@ function ImageThumb({ f }: { f: CommentFileOut }) {
       <Dialog open={big} onOpenChange={setBig}>
         <DialogContent className="sm:max-w-4xl">
           <DialogHeader>
-            <DialogTitle className="truncate pr-8 text-base">{f.file_name}</DialogTitle>
+            <DialogTitle className="truncate">{f.file_name}</DialogTitle>
             <DialogDescription className="sr-only">Ảnh trong comment, {fileSize(f.size_bytes)}</DialogDescription>
           </DialogHeader>
-          <img src={url} alt={f.file_name} className="mx-auto max-h-[75vh] max-w-full rounded-lg object-contain" />
+          <DialogBody><img src={url} alt={f.file_name} className="mx-auto max-h-[70vh] max-w-full rounded-lg object-contain" /></DialogBody>
         </DialogContent>
       </Dialog>
     </>

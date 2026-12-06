@@ -2169,11 +2169,62 @@ Guideline Distribution:
   key: ''
   required: Y
   example: ±5%
-  note: Lệch quá thì cảnh báo
+  note: Mức lệch cho phép (điểm phần trăm so với tỷ lệ chuẩn); lệch quá thì cảnh báo (BR-27)
   source:
     sheet: Data_Dictionary
     key: Guideline Distribution | tolerance
-    hash: 522a69a5ae5b3e1d
+    hash: aa46fd70cc4093c2
+Normalization Setting Snapshot:
+- field: cycle_code
+  type: Text(12)
+  key: PK, FK Cycle
+  required: Y
+  example: CYC-2026 (C01)
+  note: Chu kỳ của một campus đã publish; mỗi chu kỳ một bản
+  source:
+    sheet: Data_Dictionary
+    key: Normalization Setting Snapshot | cycle_code
+    hash: 9ceafdde0e3f8bea
+- field: guideline
+  type: List
+  key: ''
+  required: Y
+  example: '3A: 23% ± 5%'
+  note: Tỷ lệ chuẩn và mức lệch cho phép của 10 mức lúc publish
+  source:
+    sheet: Data_Dictionary
+    key: Normalization Setting Snapshot | guideline
+    hash: 73f8fa0c018c5894
+- field: min_pool_size
+  type: Int
+  key: ''
+  required: Y
+  example: '5'
+  note: Số nhân viên tối thiểu của campus lúc publish (BR-25)
+  source:
+    sheet: Data_Dictionary
+    key: Normalization Setting Snapshot | min_pool_size
+    hash: 9744caf6d04f3fee
+- field: saved_at
+  type: Datetime
+  key: ''
+  required: Y
+  example: ''
+  note: Lúc publish; chu kỳ đã publish chỉ xem cài đặt này, không sửa (BR-27)
+  source:
+    sheet: Data_Dictionary
+    key: Normalization Setting Snapshot | saved_at
+    hash: 6b35865e7a1ee8f3
+- field: saved_by
+  type: Text(10)
+  key: FK Employee
+  required: Y
+  example: EMP-004
+  note: Corporate HR bấm Publish
+  source:
+    sheet: Data_Dictionary
+    key: Normalization Setting Snapshot | saved_by
+    hash: 4b26a3aa555b0654
 Normalization Record:
 - field: norm_id
   type: Int

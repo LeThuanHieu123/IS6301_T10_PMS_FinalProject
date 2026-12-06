@@ -1,6 +1,7 @@
 """Menu 4 Normalization (brief INC-08 "INC-8" mục API; Corporate HR only, MN-4): pools of a year, Calibration Board of a
 pool (PM-32), preview (BR-28.1), level for the pool or one person (PM-33), publish (PM-34), the history of the rounds and
-the Settings (PM-36). Rules live in services/normalization."""
+the Settings (PM-36; of the cycle being viewed: a published one shows its snapshot, read only, BR-27.3). Rules live in
+services/normalization."""
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
@@ -25,7 +26,7 @@ from app.data.db import get_db
 from app.data.goal_tables import GoalSheet
 from app.data.org_tables import OrgUnit
 from app.services.cycle.options import cycle_options
-from app.services.normalization import actions, apply, board, history, publish, settings
+from app.services.normalization import actions, apply, board, history, publish, settings, snapshot
 from app.services.normalization import pool as P
 
 router = APIRouter(prefix='/api')
@@ -98,12 +99,21 @@ def records(cycle_id: int, found: list[Granted] = Depends(require('PM-32', 'R'))
     return history.rows(db, P.cycle(db, cycle_id))
 
 
+def _settings(db: Session, actor: Actor, cycle_id: int | None) -> dict:
+    """Settings of the cycle being viewed (BR-27.3): the snapshot of a published one (read only), else those in force."""
+    c = P.cycle(db, cycle_id) if cycle_id else None
+    return {**settings.view(db, snapshot.kept(db, c)),
+            'allowed_actions': A.allowed_actions(db, actor, [actions.SAVE_SETTINGS], c, set())}
+
+
 @router.get('/normalization/settings', response_model=SettingsOut)
-def get_settings(found: list[Granted] = Depends(require('PM-36', 'R')), db: Session = Depends(get_db)):
-    return {**settings.view(db), 'allowed_actions': A.allowed_actions(db, found[0].actor, [actions.SAVE_SETTINGS], None, set())}
+def get_settings(cycle_id: int | None = None, found: list[Granted] = Depends(require('PM-36', 'R')), db: Session = Depends(get_db)):
+    return _settings(db, found[0].actor, cycle_id)
 
 
 @router.put('/normalization/settings', response_model=SettingsOut)
 def save_settings(data: SettingsIn, found: list[Granted] = Depends(require('PM-36', 'U')), db: Session = Depends(get_db)):
-    out = settings.save(db, found[0].actor, [x.model_dump() for x in data.guideline], data.min_pool_size)
-    return {**out, 'allowed_actions': A.allowed_actions(db, found[0].actor, [actions.SAVE_SETTINGS], None, set())}
+    actor = found[0].actor
+    A.ensure(db, actor, actions.SAVE_SETTINGS, P.cycle(db, data.cycle_id) if data.cycle_id else None, set())
+    settings.save(db, actor, [x.model_dump() for x in data.guideline], data.min_pool_size)
+    return _settings(db, actor, data.cycle_id)

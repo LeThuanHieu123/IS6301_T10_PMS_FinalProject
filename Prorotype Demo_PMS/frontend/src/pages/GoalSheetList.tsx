@@ -38,7 +38,7 @@ function cards(rows: GoalRow[]): FilterCard[] {
   const lost = n('not_given')
   const out: FilterCard[] = [
     { value: '', label: 'Tất cả nhân viên', count: rows.length,
-      hint: lost ? `đủ điều kiện trong chu kỳ, kể cả ${lost} người không được giao` : 'đủ điều kiện nhận mục tiêu trong chu kỳ' },
+      hint: lost ? `đủ điều kiện trong chu kỳ, kể cả ${lost} nhân viên không được giao` : 'đủ điều kiện nhận mục tiêu trong chu kỳ' },
     { value: 'pending', label: 'Chưa giao - Trùng', count: n('pending'), hint: 'chưa giao, trùng template, chưa có template' },
     { value: 'assigned', label: 'Assigned', count: n('assigned'), hint: 'đã giao, chờ nhân viên nộp' },
     { value: 'submitted', label: 'Đã nộp mục tiêu', count: n('submitted'), hint: 'Goal Submitted trở đi' },

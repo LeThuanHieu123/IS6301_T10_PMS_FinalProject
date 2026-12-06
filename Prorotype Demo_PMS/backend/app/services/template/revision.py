@@ -7,7 +7,7 @@ from app.data.template_tables import Template
 
 def check(t: Template, revision: int | None) -> None:
     if revision != t.revision:
-        raise RuleError('DR-05', f'{t.template_code} vừa được người khác lưu (bản lưu thứ {t.revision}, bạn đang xem bản thứ '
+        raise RuleError('DR-05', f'{t.template_code} vừa được tài khoản khác lưu (bản lưu thứ {t.revision}, bạn đang xem bản thứ '
                                  f'{revision}). Tải lại trang để xem bản mới rồi làm lại (DR-05).')
 
 

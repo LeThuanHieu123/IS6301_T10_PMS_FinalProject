@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { ScrollArea } from '@/components/ui/scroll-area'
+import BrandMark from '@/components/BrandMark'
 
 /** Sign-in (CR-008 layout): brand panel on the left, demo accounts + form on the right.
  *  Only active accounts of active employees can sign in; the backend says why not (BR-30.2). */
@@ -43,7 +44,7 @@ export default function Login() {
     <div className="grid min-h-screen bg-background lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
       <aside className="hidden flex-col justify-between bg-ink p-10 text-white lg:flex">
         <div className="flex items-center gap-3">
-          <div className="grid size-10 place-items-center rounded-lg bg-brand text-lg font-bold text-white">P</div>
+          <BrandMark className="size-14" />
           <div className="leading-tight">
             <div className="font-semibold text-white">PMS</div>
             <div className="text-sm text-ink-muted">VietGrowth Group</div>

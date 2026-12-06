@@ -106,4 +106,4 @@ def test_messages_say_campus_and_people_by_the_guideline_are_whole(client, db):
     again = apply_pool(client, h, 'C01', 'NL-M10')
     assert again.status_code == 409 and again.json()['message'] == 'Campus C01 đã publish: không chuẩn hóa lại được'
     stale = client.post(f'/api/pools/{board(client, h, "C02")["cycle_id"]}/publish', json={'revision': 99}, headers=h)
-    assert stale.status_code == 409 and stale.json()['message'].startswith('Campus C02 vừa được người khác chuẩn hóa')
+    assert stale.status_code == 409 and stale.json()['message'].startswith('Campus C02 vừa được Corporate HR khác chuẩn hóa')

@@ -96,7 +96,7 @@ def ye_late_2026(db: Session) -> None:
         steps.rate_l1(db, sheet(db, e))
 
 
-register(Scenario('S-YE2026L1', 'L1 đánh giá Year-End ngày 05/11/2026: mọi người đã tự đánh giá hoặc bị 5B; EMP-020 đánh giá dở '
+register(Scenario('S-YE2026L1', 'L1 đánh giá Year-End ngày 05/11/2026: mọi nhân viên đã tự đánh giá hoặc bị 5B; EMP-020 đánh giá dở '
                   'EMP-021, chưa ai Submit (TS-10.2, TS-28.1, TS-34.2); sau S-YE2026', dt.date(2026, 11, 5), ye_l1_2026, 'INC-7'))
 register(Scenario('S-YELATE2026', 'TS-32.1 ngày 16/12/2026: gần hết đã có điểm trước chuẩn hóa; C04 EMP-056 Submit EMP-057, '
                   'EMP-058 ngày 10/12, EMP-059 sang YE Manager-Missing; sau S-YE2026L1', dt.date(2026, 12, 16), ye_late_2026, 'INC-7'))

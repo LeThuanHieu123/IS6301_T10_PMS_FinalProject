@@ -89,9 +89,9 @@
    "(một màn hình)",
    "Corporate HR",
    "SP8",
-   "Chọn chu kỳ và pool (một campus: toàn bộ nhân viên được đánh giá). Bảng điểm Year-End trước chuẩn hóa (30% self + 70% L1; chỉ người L1 đã đánh giá xong; cờ \"Thiếu self-rating\"; lọc Academic / Non-Academic chỉ để xem); bell curve Ideal / Actual / Normalized; thẻ từng mức; mức gợi ý; chọn Scale Up / No Change / Scale Down cho pool hoặc từng người kèm lý do; xem trước Post Norm; Publish final rating. Nút Settings: guideline distribution, danh mục mức -15% … +15%, số người tối thiểu của pool"
+   "Chọn chu kỳ và pool (một campus: toàn bộ nhân viên được đánh giá). Bảng điểm Year-End trước chuẩn hóa (30% self + 70% L1; chỉ người L1 đã đánh giá xong; cờ \"Thiếu self-rating\"; lọc Academic / Non-Academic chỉ để xem); 3 tab. Bảng chuẩn hóa: bell curve Ideal (Standard), Actual (Pre Norm), Final (Post Norm); thẻ từng mức; mức gợi ý; chọn Scale Up / No Change / Scale Down cho pool hoặc từng người kèm lý do; xem trước Post Norm; Publish final rating qua hộp xác nhận (nhân viên chưa áp mức nhận No Change 0% kèm lý do). Cài đặt chuẩn hóa: guideline distribution (tỷ lệ chuẩn, mức lệch cho phép), danh mục mức -15% … +15%, số nhân viên tối thiểu của campus; chu kỳ đã publish chỉ xem bản lưu lúc publish. Lịch sử chuẩn hóa: các vòng áp mức và publish"
   ],
-  "hash": "55f936480bd62b13"
+  "hash": "80dc1ee74fa8e297"
  },
  {
   "row": 10,

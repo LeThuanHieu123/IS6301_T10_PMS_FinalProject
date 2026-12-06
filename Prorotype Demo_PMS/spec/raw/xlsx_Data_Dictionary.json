@@ -2951,12 +2951,82 @@
    "",
    "Y",
    "±5%",
-   "Lệch quá thì cảnh báo"
+   "Mức lệch cho phép (điểm phần trăm so với tỷ lệ chuẩn); lệch quá thì cảnh báo (BR-27)"
   ],
-  "hash": "522a69a5ae5b3e1d"
+  "hash": "aa46fd70cc4093c2"
  },
  {
   "row": 219,
+  "key": "Normalization Setting Snapshot | cycle_code",
+  "cells": [
+   "Normalization Setting Snapshot",
+   "cycle_code",
+   "Text(12)",
+   "PK, FK Cycle",
+   "Y",
+   "CYC-2026 (C01)",
+   "Chu kỳ của một campus đã publish; mỗi chu kỳ một bản"
+  ],
+  "hash": "9ceafdde0e3f8bea"
+ },
+ {
+  "row": 220,
+  "key": "Normalization Setting Snapshot | guideline",
+  "cells": [
+   "Normalization Setting Snapshot",
+   "guideline",
+   "List",
+   "",
+   "Y",
+   "3A: 23% ± 5%",
+   "Tỷ lệ chuẩn và mức lệch cho phép của 10 mức lúc publish"
+  ],
+  "hash": "73f8fa0c018c5894"
+ },
+ {
+  "row": 221,
+  "key": "Normalization Setting Snapshot | min_pool_size",
+  "cells": [
+   "Normalization Setting Snapshot",
+   "min_pool_size",
+   "Int",
+   "",
+   "Y",
+   "5",
+   "Số nhân viên tối thiểu của campus lúc publish (BR-25)"
+  ],
+  "hash": "9744caf6d04f3fee"
+ },
+ {
+  "row": 222,
+  "key": "Normalization Setting Snapshot | saved_at",
+  "cells": [
+   "Normalization Setting Snapshot",
+   "saved_at",
+   "Datetime",
+   "",
+   "Y",
+   "",
+   "Lúc publish; chu kỳ đã publish chỉ xem cài đặt này, không sửa (BR-27)"
+  ],
+  "hash": "6b35865e7a1ee8f3"
+ },
+ {
+  "row": 223,
+  "key": "Normalization Setting Snapshot | saved_by",
+  "cells": [
+   "Normalization Setting Snapshot",
+   "saved_by",
+   "Text(10)",
+   "FK Employee",
+   "Y",
+   "EMP-004",
+   "Corporate HR bấm Publish"
+  ],
+  "hash": "4b26a3aa555b0654"
+ },
+ {
+  "row": 224,
   "key": "Normalization Record | norm_id",
   "cells": [
    "Normalization Record",
@@ -2968,7 +3038,7 @@
   "hash": "1b1483d778eb2612"
  },
  {
-  "row": 220,
+  "row": 225,
   "key": "Normalization Record | cycle_code",
   "cells": [
    "Normalization Record",
@@ -2981,7 +3051,7 @@
   "hash": "f01ea74cb8f91b04"
  },
  {
-  "row": 221,
+  "row": 226,
   "key": "Normalization Record | scope_type",
   "cells": [
    "Normalization Record",
@@ -2995,7 +3065,7 @@
   "hash": "3b0da1ca72aa8a35"
  },
  {
-  "row": 222,
+  "row": 227,
   "key": "Normalization Record | pool_or_emp",
   "cells": [
    "Normalization Record",
@@ -3008,7 +3078,7 @@
   "hash": "93bc18a74bd4e90c"
  },
  {
-  "row": 223,
+  "row": 228,
   "key": "Normalization Record | level_code",
   "cells": [
    "Normalization Record",
@@ -3021,7 +3091,7 @@
   "hash": "4a7bab923d3b2724"
  },
  {
-  "row": 224,
+  "row": 229,
   "key": "Normalization Record | suggested_level",
   "cells": [
    "Normalization Record",
@@ -3035,7 +3105,7 @@
   "hash": "262874cf6b9488eb"
  },
  {
-  "row": 225,
+  "row": 230,
   "key": "Normalization Record | reason",
   "cells": [
    "Normalization Record",
@@ -3049,7 +3119,7 @@
   "hash": "0a16b99ce03bc16b"
  },
  {
-  "row": 226,
+  "row": 231,
   "key": "Normalization Record | round_no",
   "cells": [
    "Normalization Record",
@@ -3062,7 +3132,7 @@
   "hash": "a47fa6b60e9de199"
  },
  {
-  "row": 227,
+  "row": 232,
   "key": "Normalization Record | applied_by",
   "cells": [
    "Normalization Record",
@@ -3075,7 +3145,7 @@
   "hash": "a6d62a1866cd08b2"
  },
  {
-  "row": 228,
+  "row": 233,
   "key": "Normalization Record | status",
   "cells": [
    "Normalization Record",

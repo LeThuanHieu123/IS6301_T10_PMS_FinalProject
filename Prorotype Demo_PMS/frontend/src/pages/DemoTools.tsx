@@ -43,7 +43,7 @@ export default function DemoTools() {
     const { data, error } = await api.POST('/api/demo/switch-user', { body: { username: who } })
     if (error || !data) return toast.error(errorText(error))
     await signIn(data.token)
-    toast.success('Đã đổi người dùng')
+    toast.success('Đã đổi tài khoản')
   }
 
   return (
@@ -59,7 +59,7 @@ export default function DemoTools() {
           </CardContent>
         </Card>
         <Card>
-          <CardHeader><CardTitle>Đổi người dùng</CardTitle><CardDescription>Đăng nhập thẳng bằng tài khoản khác (chỉ ở demo mode).</CardDescription></CardHeader>
+          <CardHeader><CardTitle>Đổi tài khoản</CardTitle><CardDescription>Đăng nhập thẳng bằng tài khoản khác (chỉ ở demo mode).</CardDescription></CardHeader>
           <CardContent className="space-y-3">
             <FormField id="demo-who" label="Tài khoản">
               <Combobox id="demo-who" value={who} onChange={setWho} placeholder="Chọn tài khoản" searchLabel="Tìm tên, mã, campus"
@@ -91,11 +91,11 @@ export default function DemoTools() {
           </CardContent>
         </Card>
         <Card>
-          <CardHeader><CardTitle>Sinh đánh giá Year-End cho người còn lại</CardTitle><CardDescription>Sau khi tự đánh giá mẫu một người và
+          <CardHeader><CardTitle>Sinh đánh giá Year-End cho nhân viên còn lại</CardTitle><CardDescription>Sau khi tự đánh giá mẫu một nhân viên và
             đổi ngày demo: mọi goal sheet 2026 còn mở được tự đánh giá (khi còn hạn) và L1 đánh giá qua đúng luồng, điểm trước chuẩn hóa
-            bằng điểm của sheet Calibration_Pool (CR-001). Người không ai đánh giá thì bỏ qua.</CardDescription></CardHeader>
+            bằng điểm của sheet Calibration_Pool (CR-001). Nhân viên không có L1 hay backup đánh giá thì bỏ qua.</CardDescription></CardHeader>
           <CardContent>
-            <Button disabled={busy} onClick={() => run('Đã sinh đánh giá Year-End cho người còn lại', () => generateYearEnd())}>Sinh đánh giá Year-End</Button>
+            <Button disabled={busy} onClick={() => run('Đã sinh đánh giá Year-End cho nhân viên còn lại', () => generateYearEnd())}>Sinh đánh giá Year-End</Button>
           </CardContent>
         </Card>
       </div>

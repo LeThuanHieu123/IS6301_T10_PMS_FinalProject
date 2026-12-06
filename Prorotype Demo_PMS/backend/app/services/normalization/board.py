@@ -5,14 +5,19 @@ Numbers are Decimal strings (6 digits, a level percent 4 digits) so the screen n
   (a late entry never takes the pool level by itself, DR-25; review G4.8 lượt 0 F10);
 - distribution before (Year-End Rating) and after (Normalized Rating, or the rating before for nobody normalized yet), with
   the deviation and the warning of each level (BR-27.1) and the people by the guideline as a whole number (CR-033 B4);
-- preview: the same with a level being tried, nothing saved (BR-28.1)."""
+- `alert` of a level = what the screen warns about (CR-034, decision 0036 B1, B3, C1): Final (Post Norm) off the guideline
+  (post_warn; Final = Actual while nobody has a level) and the campus not published yet (after publish nothing is
+  coloured, the deviation is still given); `warn` (Actual) stays for the dashboard of INC-9 (BR-27.2);
+- the guideline and the minimum of a published cycle come from its snapshot (BR-27.3, snapshot.py);
+- preview: the same with a level being tried, nothing saved (BR-28.1), with the levels off the guideline on Final now and
+  with the level tried (CR-034 B12)."""
 from decimal import Decimal
 
 from sqlalchemy.orm import Session
 
 from app.data.config_tables import AppraisalCycle
 from app.data.org_tables import Designation, OrgUnit
-from app.services.normalization import calc, settings
+from app.services.normalization import calc, settings, snapshot
 from app.services.normalization import pool as P
 
 D6, D4 = Decimal('0.000001'), Decimal('0.0001')
@@ -28,9 +33,9 @@ def s4(v: Decimal | None) -> str | None:
 
 def numbers(db: Session, c: AppraisalCycle) -> dict:
     """Pool mean, gap and suggestion on the people in the pool now (BR-26.1, BR-26.2)."""
-    g = settings.guideline(db)
+    g = snapshot.guideline(db, c)
     scores = [gs.pre_norm_score for gs in P.members(db, c)]
-    ideal, minimum = calc.ideal_mean(g), settings.min_pool_size(db)
+    ideal, minimum = calc.ideal_mean(g), snapshot.min_pool_size(db, c)
     return {'guideline': g, 'ideal': ideal, 'min': minimum, 'scores': scores,
             'mean': calc.pool_mean(scores) if scores else None, 'gap': calc.gap(ideal, scores) if scores else None,
             'suggested': calc.suggest(scores, ideal, minimum)}
@@ -68,12 +73,17 @@ def _rows(db: Session, c: AppraisalCycle, pcts: dict) -> list[dict]:
             for gs, e in P.split(db, c)['members']]
 
 
-def _dist(members: list[dict], guideline: list[dict]) -> list[dict]:
+def _dist(members: list[dict], guideline: list[dict], published: bool) -> list[dict]:
     before = calc.distribution([m['pre_norm_level'] for m in members], guideline)
     after = calc.distribution([m['post_level'] or m['pre_norm_level'] for m in members], guideline)
     return [{**{k: (s6(v) if isinstance(v, Decimal) else v) for k, v in b.items()},
              'post_count': a['count'], 'post_share': s6(a['share']), 'post_deviation': s6(a['deviation']),
-             'post_warn': a['warn']} for b, a in zip(before, after, strict=True)]
+             'post_warn': a['warn'], 'alert': a['warn'] and not published} for b, a in zip(before, after, strict=True)]
+
+
+def _off(dist: list[dict]) -> list[str]:
+    """Levels whose Final (Post Norm) is off the guideline (BR-27.1, decision 0036 B1)."""
+    return [r['level_code'] for r in dist if r['post_warn']]
 
 
 def _short(rows) -> list[dict]:
@@ -97,12 +107,15 @@ def board(db: Session, c: AppraisalCycle, allowed: list[str], ask: dict) -> dict
                             'round_no': rec.round_no, 'status': rec.status} if rec else None),
             'recommended': len(rows) if s else 0,
             'normalized_for': sum(1 for m in rows if m['pct'] is not None and Decimal(m['pct']) != 0),
-            'distribution': _dist(rows, n['guideline']), 'members': rows,
+            'distribution': _dist(rows, n['guideline'], c.status in snapshot.PUBLISHED), 'members': rows,
             'waiting': _short(parts['waiting']), 'missing': _short(parts['missing']),
             'allowed_actions': allowed, 'publish_info': ask}
 
 
 def preview(db: Session, c: AppraisalCycle, try_pool: str | None, try_people: dict | None) -> dict:
-    n = numbers(db, c)
+    n, published = numbers(db, c), c.status in snapshot.PUBLISHED
     rows = _rows(db, c, _pcts(db, c, try_pool, try_people))
-    return {'distribution': _dist(rows, n['guideline']), 'members': rows, 'changed_count': sum(1 for m in rows if m['changed'])}
+    dist = _dist(rows, n['guideline'], published)
+    now = _dist(_rows(db, c, _pcts(db, c)), n['guideline'], published)
+    return {'distribution': dist, 'members': rows, 'changed_count': sum(1 for m in rows if m['changed']),
+            'people': len(rows), 'off_before': _off(now), 'off_after': _off(dist)}

@@ -56,7 +56,7 @@ export default function OrgStructure() {
 
   return (
     <div className="space-y-5">
-      <PageHeader title="Org Structure" description="Dữ liệu tổ chức từ HRMS, PMS chỉ xem. Số người tính người đang làm việc (Active)." />
+      <PageHeader title="Org Structure" description="Dữ liệu tổ chức từ HRMS, PMS chỉ xem. Số nhân viên chỉ tính nhân viên đang làm việc (Active)." />
       <Tabs defaultValue="org">
         <TabsList>
           <TabsTrigger value="org">Tổ chức</TabsTrigger>
@@ -80,7 +80,7 @@ export default function OrgStructure() {
           {view === 'report' && (target
             ? <ReportView key={`${target.org}|${target.dept}`} target={target} layout={layout} selected={selected} focus={focus} onSelect={setSelected}
                 category={category} categoryOf={(code) => people?.find((r) => r.emp_code === code)?.category} />
-            : <p className="text-sm text-muted-foreground">Bạn chỉ xem được tổng quan tổ chức; org chart theo người nằm ngoài phạm vi của tài khoản này.</p>)}
+            : <p className="text-sm text-muted-foreground">Bạn chỉ xem được tổng quan tổ chức; org chart theo nhân viên nằm ngoài phạm vi của tài khoản này.</p>)}
         </TabsContent>
         {designations.isSuccess && (
           <TabsContent value="designation" className="space-y-2 pt-3">
@@ -109,7 +109,7 @@ function ReportView({ target, layout, selected, focus, onSelect, category, categ
   const dimmed = (n: ChartNode) => !!category && n.kind === 'person' && !!n.emp_code && categoryOf(n.emp_code) !== category
   return (
     <div className="space-y-2">
-      <p className="text-xs text-muted-foreground">Vẽ theo Reports To. Bấm vào một người để xem thông tin và backup resource; kéo để di chuyển chart.</p>
+      <p className="text-xs text-muted-foreground">Vẽ theo Reports To. Bấm vào một nhân viên để xem thông tin và backup resource; kéo để di chuyển chart.</p>
       {chart.isError && <p className="text-destructive">{errorText(chart.error)}</p>}
       {chart.data && <OrgChart chart={chart.data} layout={layout} selected={selected} focus={focus} dimmed={dimmed} onPick={(n) => { setPicked(n); onSelect(n.key) }} />}
       <PersonPanel node={picked} onClose={() => setPicked(null)} />

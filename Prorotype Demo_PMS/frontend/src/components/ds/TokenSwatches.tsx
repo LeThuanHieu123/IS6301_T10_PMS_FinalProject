@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react'
 /** Colour swatches of the design-system page. Values are read from the CSS variables at run time, so this page can
  *  never disagree with index.css (no colour code is written in a component). */
 const BRAND = [
-  { name: 'Rose', variable: '--brand-rose', cls: 'bg-primary', role: 'Primary: nút chính, đường dẫn, menu / tab / chip đang chọn, focus' },
-  { name: 'Emerald', variable: '--brand-emerald', cls: 'bg-brand', role: 'Secondary: ô logo, số đếm cạnh tiêu đề, điểm nhấn thương hiệu' },
+  { name: 'Rose', variable: '--brand-rose', cls: 'bg-primary', role: 'Primary: logo, nút chính, đường dẫn, menu / tab / chip đang chọn, focus' },
+  { name: 'Emerald', variable: '--brand-emerald', cls: 'bg-brand', role: 'Secondary: số đếm cạnh tiêu đề, điểm nhấn thương hiệu' },
   { name: 'Indigo', variable: '--brand-indigo', cls: 'bg-tertiary', role: 'Tertiary: biểu đồ, thẻ số liệu' },
   { name: 'Mực', variable: '--brand-ink', cls: 'bg-ink', role: 'Sắc đậm nhất của Indigo: chữ, khối trái trang đăng nhập' },
 ]

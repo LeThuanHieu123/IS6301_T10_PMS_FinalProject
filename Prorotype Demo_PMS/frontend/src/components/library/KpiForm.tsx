@@ -41,7 +41,7 @@ const CHOICES: Record<string, Opt[]> = {
   progress_type: [{ value: 'Percentage', label: 'Percentage (achievement ÷ target)' }, { value: 'Number', label: 'Number (achievement thuần)' }],
   direction: [{ value: 'Higher', label: 'Higher (càng cao càng tốt)' }, { value: 'Lower', label: 'Lower (càng thấp càng tốt)' }],
   cumulative: [{ value: 'N', label: 'N' }, { value: 'Y', label: 'Y (cộng dồn qua các tháng)' }],
-  achievement_input: [{ value: 'Manual', label: 'Manual (người đánh giá nhập)' }, { value: 'Automation', label: 'Automation (đồng bộ tự động)' }],
+  achievement_input: [{ value: 'Manual', label: 'Manual (nhập tay khi đánh giá)' }, { value: 'Automation', label: 'Automation (đồng bộ tự động)' }],
 }
 
 /** Create / edit form of a KPI (menu 2.1, also the drawer "Tạo KPI mới" of a template), shown in a FormDrawer. Every field is a field

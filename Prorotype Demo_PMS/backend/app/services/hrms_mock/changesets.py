@@ -59,7 +59,7 @@ def _leave(code: str, set_id: str) -> Callable[[Session, dict], None]:
 
 def _new_coordinator(db: Session, out: dict) -> None:
     if db.get(Employee, 'EMP-037').status != 'Inactive':
-        raise RuleError('DEMO', 'Chạy "EMP-037 nghỉ việc" trước: HRMS chỉ gửi người thay khi vị trí đã trống')
+        raise RuleError('DEMO', 'Chạy "EMP-037 nghỉ việc" trước: HRMS chỉ gửi nhân viên thay khi vị trí đã trống')
     apply.add_employee(db, 'new-coordinator-c02', NEW_COORDINATOR, out)
     for code in TEAM_037:
         apply.set_reports_to(db, 'new-coordinator-c02', apply.employee(db, code), 'EMP-073', out)
@@ -70,7 +70,7 @@ CHANGESETS = {c.id: c for c in [
               'HRMS chuyển Hoàng Gia Huy (EMP-037, Segment Coordinator C02) sang Inactive; Reports To của EMP-038/039/040 chưa đổi.',
               _inactive('EMP-037'), _leave('EMP-037', 'emp037-leaves')),
     ChangeSet('new-coordinator-c02', 'Coordinator mới thay EMP-037',
-              'HRMS gửi hồ sơ EMP-073 Mai Đức Khang (từ onboarding) và đổi Reports To của EMP-038/039/040 sang người mới. '
+              'HRMS gửi hồ sơ EMP-073 Mai Đức Khang (từ onboarding) và đổi Reports To của EMP-038/039/040 sang nhân viên mới. '
               'Tạo tài khoản là bước riêng của Corporate HR ở 8.3.',
               lambda db: db.get(Employee, 'EMP-073') is not None, _new_coordinator),
     ChangeSet('emp002-leaves', 'EMP-002 nghỉ việc',

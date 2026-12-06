@@ -27,7 +27,7 @@ export default function HistoryTable({ cycleId }: { cycleId: number }) {
     <ListPanel>
       {r.isLoading && <PanelNote><Skeleton className="h-24 w-full" /></PanelNote>}
       {r.isSuccess && (r.data.length === 0
-        ? <EmptyState bare icon={History} title="Chưa có lần chuẩn hóa nào" text="Áp mức cho campus hoặc cho một người ở tab Bảng chuẩn hóa." />
+        ? <EmptyState bare icon={History} title="Chưa có lần chuẩn hóa nào" text="Áp mức cho campus hoặc cho một nhân viên ở tab Bảng chuẩn hóa." />
         : <DataTable label="Lịch sử chuẩn hóa" rows={r.data} columns={cols} rowKey={(x) => `${x.at}|${x.target}|${x.event}`} />)}
     </ListPanel>
   )

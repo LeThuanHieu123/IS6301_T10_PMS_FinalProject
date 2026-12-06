@@ -43,7 +43,7 @@ def assign_block(c: AppraisalCycle | None, day: dt.date) -> tuple[str, str] | No
         return 'TR', f'{label(c)} đang {c.status}: chỉ giao mục tiêu khi chu kỳ Active hoặc Mid-Year'
     if day > c.my_close_date:
         return 'DR-24', (f'Đã qua ngày đóng Mid-Year {c.my_close_date:%d/%m/%Y} của {label(c)}: không giao mục tiêu nữa, '
-                         'goal sheet Exception giữ nguyên và người đó không được đánh giá trong chu kỳ (BR-13.3, DR-24)')
+                         'goal sheet Exception giữ nguyên và nhân viên đó không được đánh giá trong chu kỳ (BR-13.3, DR-24)')
     return None
 
 

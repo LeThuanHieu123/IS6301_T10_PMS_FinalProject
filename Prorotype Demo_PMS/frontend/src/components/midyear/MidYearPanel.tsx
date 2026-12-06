@@ -18,7 +18,7 @@ import KraTable from '@/components/midyear/KraTable'
 import ReviewHeader, { type HeaderSlots } from '@/components/midyear/ReviewHeader'
 import SummaryTab from '@/components/midyear/SummaryTab'
 import RubricGrid from '@/components/template/RubricGrid'
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Dialog, DialogBody, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Skeleton } from '@/components/ui/skeleton'
 
 /** Where the block is shown: menu 6 rates the employee side, menu 5 the L1 side, menu 3 only reads ratings (comments
@@ -134,13 +134,13 @@ export default function MidYearPanel({ gsId, place, slots, phase = 'MY' }: Props
       {editing && <ConfirmBox open={confirm} onClose={() => setConfirm(false)} onConfirm={submit} confirm="Submit"
         title={`${words(editing)[0]} ${b.cycle_code}?`} text={words(editing)[1]} />}
       <Dialog open={!!rubric} onOpenChange={(o) => !o && setRubric(null)}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-4xl">
+        <DialogContent className="sm:max-w-4xl">
           {rubric && <>
             <DialogHeader>
               <DialogTitle>Rubric của {rubric.kpi_code} · {rubric.kpi_name}</DialogTitle>
               <DialogDescription>Bản chụp lúc giao goal sheet. {phase === 'YE' ? 'Year-End so với target cả năm, kể cả KPI cộng dồn' : 'Mid-Year của KPI cộng dồn so với mốc giữa năm = 50% target'} (BR-17.5).</DialogDescription>
             </DialogHeader>
-            <RubricGrid rubric={rubric.rubric} progressType={rubric.progress_type} unit={rubric.unit} plain />
+            <DialogBody><RubricGrid rubric={rubric.rubric} progressType={rubric.progress_type} unit={rubric.unit} plain /></DialogBody>
           </>}
         </DialogContent>
       </Dialog>

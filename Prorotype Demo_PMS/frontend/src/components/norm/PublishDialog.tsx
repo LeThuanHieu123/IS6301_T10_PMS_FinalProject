@@ -10,7 +10,7 @@ import { pctText } from '@/lib/norm'
 import CountedTextarea from '@/components/ds/CountedTextarea'
 import FormField from '@/components/ds/FormField'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 
 type Props = { b: Board; open: boolean; onClose: () => void; onShowPending: () => void }
 
@@ -45,7 +45,7 @@ export default function PublishDialog({ b, open, onClose, onShowPending }: Props
       return
     }
     await Promise.all(['board', 'pools', 'norm-records'].map((k) => qc.invalidateQueries({ queryKey: [k] })))
-    toast.success(`Đã publish campus ${b.org_code} (${info.people} người)`)
+    toast.success(`Đã publish campus ${b.org_code} (${info.people} nhân viên)`)
     onClose()
   }
   const keep = `${info.no_change.name} ${pctText(info.no_change.pct)}`
@@ -55,12 +55,14 @@ export default function PublishDialog({ b, open, onClose, onShowPending }: Props
         <DialogContent className="sm:max-w-xl">
           <DialogHeader>
             <DialogTitle>Chưa publish được campus {b.org_code}</DialogTitle>
-            <DialogDescription>Publish được khi mọi người trong campus đã có L1 rating hoặc đã qua hạn tối đa của L1.</DialogDescription>
+            <DialogDescription>Publish được khi mọi nhân viên trong campus đã có L1 rating hoặc đã qua hạn tối đa của L1.</DialogDescription>
           </DialogHeader>
-          <ul className="space-y-3 text-sm">
-            <Row icon={TriangleAlert} tone="text-amber-700 dark:text-amber-300"><b className="font-semibold">{info.waiting} người</b> chưa có L1 rating</Row>
-            <Row icon={Lock}>L1 còn hạn đánh giá tới <b className="font-semibold">{fmt(info.l1_last_date)}</b></Row>
-          </ul>
+          <DialogBody>
+            <ul className="space-y-3 text-sm">
+              <Row icon={TriangleAlert} tone="text-amber-700 dark:text-amber-300"><b className="font-semibold">{info.waiting} nhân viên</b> chưa có L1 rating</Row>
+              <Row icon={Lock}>L1 còn hạn đánh giá tới <b className="font-semibold">{fmt(info.l1_last_date)}</b></Row>
+            </ul>
+          </DialogBody>
           <DialogFooter><Button variant="outline" onClick={onClose}>Đóng</Button></DialogFooter>
         </DialogContent>
       </Dialog>
@@ -73,27 +75,29 @@ export default function PublishDialog({ b, open, onClose, onShowPending }: Props
           <DialogTitle>Publish campus {b.org_code}?</DialogTitle>
           <DialogDescription>Kiểm lại trước khi công bố kết quả chuẩn hóa.</DialogDescription>
         </DialogHeader>
-        <ul className="space-y-3 text-sm">
-          <Row icon={Users}><b className="font-semibold">{info.people} người</b> trong campus {b.org_code}</Row>
-          <Row icon={CircleCheck} tone="text-emerald-700 dark:text-emerald-300"><b className="font-semibold">{info.normalized} người</b> đã áp mức</Row>
-          {info.pending > 0 && info.pool_level && (
-            <Row icon={SlidersHorizontal}>Mức chung đang áp: <b className="font-semibold">{info.pool_level.name} ({pctText(info.pool_level.pct)})</b>, không tự áp cho người vào sau</Row>
-          )}
+        <DialogBody>
+          <ul className="space-y-3 text-sm">
+            <Row icon={Users}><b className="font-semibold">{info.people} nhân viên</b> trong campus {b.org_code}</Row>
+            <Row icon={CircleCheck} tone="text-emerald-700 dark:text-emerald-300"><b className="font-semibold">{info.normalized} nhân viên</b> đã áp mức</Row>
+            {info.pending > 0 && info.pool_level && (
+              <Row icon={SlidersHorizontal}>Mức chung đang áp: <b className="font-semibold">{info.pool_level.name} ({pctText(info.pool_level.pct)})</b>, không tự áp cho nhân viên vào sau</Row>
+            )}
+            {info.pending > 0 && (
+              <Row icon={CircleDashed} tone="text-amber-700 dark:text-amber-300">
+                <p><b className="font-semibold">{info.pending} nhân viên</b> chưa áp mức → giữ nguyên điểm ({keep})</p>
+                <button type="button" onClick={onShowPending}
+                  className={`mt-1 rounded-sm font-medium text-primary underline-offset-4 hover:underline ${FOCUS_RING}`}>Xem trong bảng</button>
+              </Row>
+            )}
+          </ul>
           {info.pending > 0 && (
-            <Row icon={CircleDashed} tone="text-amber-700 dark:text-amber-300">
-              <p><b className="font-semibold">{info.pending} người</b> chưa áp mức → giữ nguyên điểm ({keep})</p>
-              <button type="button" onClick={onShowPending}
-                className={`mt-1 rounded-sm font-medium text-primary underline-offset-4 hover:underline ${FOCUS_RING}`}>Xem trong bảng</button>
-            </Row>
+            <FormField id="pub-reason" label="Lý do giữ nguyên điểm" required error={errors.reason}>
+              <CountedTextarea id="pub-reason" rows={3} max={500} value={reason} onChange={(e) => setReason(e.target.value)}
+                aria-invalid={!!errors.reason} />
+            </FormField>
           )}
-        </ul>
-        {info.pending > 0 && (
-          <FormField id="pub-reason" label="Lý do giữ nguyên điểm" required error={errors.reason}>
-            <CountedTextarea id="pub-reason" rows={3} max={500} value={reason} onChange={(e) => setReason(e.target.value)}
-              aria-invalid={!!errors.reason} />
-          </FormField>
-        )}
-        <p className="text-sm font-medium">Sau publish nhân viên thấy kết quả, không chuẩn hóa lại được.</p>
+          <p className="text-sm font-medium">Sau publish nhân viên thấy kết quả, không chuẩn hóa lại được.</p>
+        </DialogBody>
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>Hủy</Button>
           <Button disabled={busy} onClick={go}>Publish</Button>

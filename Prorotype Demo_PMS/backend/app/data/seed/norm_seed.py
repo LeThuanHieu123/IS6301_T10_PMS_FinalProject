@@ -3,7 +3,8 @@
   levels (rows 16 - 25: standard share, tolerance), the Settings row (minimum people of a pool = 5, BR-25.2);
 - the normalization of cycle 2025 (already Closed in the xlsx): each pool gets its suggested level (No Change under the
   minimum) with the reason "Theo mức gợi ý của pool", by Corporate HR EMP-004 on 10/12/2025, then is published on
-  12/12/2025: 43 goal sheets Published with norm_pct / final_score / final_level, records Confirmed. Written directly
+  12/12/2025: 43 goal sheets Published with norm_pct / final_score / final_level, records Confirmed, and the settings
+  kept for each published cycle (default settings, BR-27.3; CR-034, decision 0036 C2). Written directly
   with History rows of those dates (the cycle is Closed, so the screens' commands cannot run), with the same arithmetic
   as the board (services/normalization/calc.py)."""
 import datetime as dt
@@ -15,7 +16,13 @@ from sqlalchemy.orm import Session
 
 from app.data.config_tables import AppraisalCycle
 from app.data.goal_tables import GoalSheet
-from app.data.norm_tables import GuidelineDistribution, NormalizationLevel, NormalizationRecord, NormalizationSetting
+from app.data.norm_tables import (
+    GuidelineDistribution,
+    NormalizationLevel,
+    NormalizationRecord,
+    NormalizationSetting,
+    NormalizationSettingSnapshot,
+)
 from app.data.seed.loader import rows
 from app.data.system_tables import AuditLog
 from app.services.normalization import calc
@@ -26,7 +33,7 @@ CHR = 'EMP-004'
 APPLIED_AT = dt.datetime(2025, 12, 10, 10, 0, tzinfo=TZ)
 PUBLISHED_AT = dt.datetime(2025, 12, 12, 16, 0, tzinfo=TZ)
 REASON = 'Theo mức gợi ý của pool'
-EXPECTED_L6 = {'normalization_level': 7, 'guideline_distribution': 10, 'published_2025': 43}
+EXPECTED_L6 = {'normalization_level': 7, 'guideline_distribution': 10, 'published_2025': 43, 'setting_snapshot': 5}
 
 
 def _reference(db: Session) -> None:
@@ -59,6 +66,9 @@ def _publish_2025(db: Session) -> None:
                                   level_code=code, suggested_level=code, reason=REASON, round_no=1, applied_by=CHR,
                                   status='Confirmed')
         db.add(rec)
+        db.add(NormalizationSettingSnapshot(cycle_id=c.id, min_pool_size=5, saved_at=PUBLISHED_AT, saved_by=CHR, guideline=[
+            {'level_code': g['level_code'], 'standard_share': f"{g['standard_share']:f}", 'tolerance': f"{g['tolerance']:f}"}
+            for g in guide]))
         key = f'{c.id}/Pool/{c.org_code}'
         name = db.get(NormalizationLevel, code).name
         _audit(db, 'Normalization Record', key, 'choose_level', None, 'Draft', CHR, 'CHR', APPLIED_AT,
@@ -82,4 +92,4 @@ def seed_l6(db: Session) -> dict[str, int]:
     published = db.scalar(select(func.count()).select_from(GoalSheet).join(AppraisalCycle, AppraisalCycle.id == GoalSheet.cycle_id)
                           .where(AppraisalCycle.appraisal_year == YEAR, GoalSheet.status == 'Published'))
     return {'normalization_level': count(NormalizationLevel), 'guideline_distribution': count(GuidelineDistribution),
-            'published_2025': published}
+            'published_2025': published, 'setting_snapshot': count(NormalizationSettingSnapshot)}

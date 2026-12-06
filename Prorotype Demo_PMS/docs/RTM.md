@@ -11,7 +11,7 @@
 | INC-5 | 58 / 58 |
 | INC-6 | 59 / 59 |
 | INC-7 | 94 / 94 |
-| INC-8 | 62 / 62 |
+| INC-8 | 63 / 63 |
 | INC-9 | 0 / 28 |
 | P3 | 15 / 15 |
 | P5 | 0 / 2 |
@@ -85,14 +85,15 @@
 | BR-23.1 | INC-8 | Mức chuẩn hóa -15% .. +15%, bước 5%, có No Change (0%); chuẩn hóa lại luôn tính từ điểm trước chuẩn  | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
 | BR-23.2 | INC-8 | Mức theo người ghi đè mức theo pool. | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_cr033_publish.py, backend/tests/test_inc8_norm_oracle.py |
 | BR-24.1 | INC-8 | Chỉ Corporate HR được chuẩn hóa và công bố. | backend/tests/test_inc8_board_api.py, backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_cr033_publish.py, backend/tests/test_inc8_publish.py |
-| BR-24.2 | INC-8 | Chuẩn hóa bắt buộc ghi lý do; chỉnh riêng từng người phải có lý do riêng. | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_cr033_publish.py, backend/tests/test_inc8_visibility.py, e2e/test_inc8_cr033_ui.py |
+| BR-24.2 | INC-8 | Chuẩn hóa bắt buộc ghi lý do; chỉnh riêng từng người phải có lý do riêng. | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_cr033_publish.py, backend/tests/test_inc8_visibility.py, e2e/test_inc8_cr033_ui.py, e2e/test_inc8_cr034_ui.py |
 | BR-25.1 | INC-8 | Pool = mọi nhân viên được đánh giá của một campus trong chu kỳ; Academic và Non-Academic chung pool; | backend/tests/test_inc8_board_api.py, backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
-| BR-25.2 | INC-8 | Pool có ít người hơn số người tối thiểu của pool (Settings của menu 4, mặc định 5) thì không có mức  | backend/tests/test_inc8_board_api.py, backend/tests/test_inc8_norm_oracle.py |
+| BR-25.2 | INC-8 | Pool có ít người hơn số người tối thiểu của pool (Settings của menu 4, mặc định 5) thì không có mức  | backend/tests/test_inc8_board_api.py, backend/tests/test_inc8_cr034_settings.py, backend/tests/test_inc8_norm_oracle.py |
 | BR-26.1 | INC-8 | Mức gợi ý của pool = (điểm TB của bell curve chuẩn ÷ điểm TB pool) - 1, làm tròn tới bước 5% (rơi đú | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
 | BR-26.2 | INC-8 | Điểm TB pool tính trên mọi người đang ở trong pool, kể cả người bị tính 5B phần self (BR-34). | backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
-| BR-27.1 | INC-8 | Guideline distribution (Corporate HR cấu hình ở Settings của menu 4) chỉ để tham chiếu: cảnh báo khi | backend/tests/test_inc8_board_api.py, backend/tests/test_inc8_cr033_publish.py, backend/tests/test_inc8_norm_oracle.py, e2e/test_inc8_cr033_ui.py |
+| BR-27.1 | INC-8 | Guideline distribution (Corporate HR cấu hình ở tab Cài đặt chuẩn hóa của menu 4) chỉ để tham chiếu: | backend/tests/test_inc8_board_api.py, backend/tests/test_inc8_cr033_publish.py, backend/tests/test_inc8_cr034_settings.py, backend/tests/test_inc8_norm_oracle.py, e2e/test_inc8_cr033_ui.py, e2e/test_inc8_cr034_ui.py |
+| BR-27.3 | INC-8 | Khi publish, hệ thống lưu lại cài đặt chuẩn hóa đang dùng cho campus đó (tỷ lệ chuẩn và mức lệch cho | backend/tests/test_inc8_cr034_settings.py, e2e/test_inc8_cr034_ui.py |
 | BR-27.2 | INC-9 | Ở Overview và trang D7, cảnh báo lệch guideline tính trên cả chu kỳ (mọi pool), ghi kèm số người lệc | - |
-| BR-28.1 | INC-8 | Calibration Board hiện rating đã làm tròn; Corporate HR xem được điểm số lẻ (tooltip / cột phụ) và x | backend/tests/test_inc8_board_api.py, backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_norm_oracle.py |
+| BR-28.1 | INC-8 | Calibration Board hiện rating đã làm tròn; Corporate HR xem được điểm số lẻ (tooltip / cột phụ) và x | backend/tests/test_inc8_board_api.py, backend/tests/test_inc8_board_oracle.py, backend/tests/test_inc8_cr034_settings.py, backend/tests/test_inc8_norm_oracle.py, e2e/test_inc8_cr034_ui.py |
 | BR-28.2 | INC-8 | Nhân viên chỉ thấy rating cuối cùng. | backend/tests/test_inc8_visibility.py |
 | BR-29.1 | INC-1 | L1 của nhân viên = reports_to hiện tại trong hồ sơ Employee (HRMS), theo org chart; functional manag | backend/tests/test_inc1_org_structure.py |
 | BR-29.2 | INC-5 | Goal sheet luôn theo L1 hiện tại (l1 suy ra từ Reports To, không chép cố định), trừ goal sheet đã Pu | backend/tests/test_inc5_locks.py |
@@ -193,7 +194,7 @@
 | BR-44.2 | INC-7 | Hệ thống chỉ báo hạn và nhắc (L1, kèm báo Campus HR) theo lịch ở 8.4; không tự đánh giá thay. | backend/tests/test_inc7_l1_late_backup.py |
 | BR-44.3 | INC-7 | Quá hạn tối đa mà L1 chưa Submit: khóa phần đánh giá, goal sheet sang YE Manager-Missing, cờ 'Thiếu  | backend/tests/test_inc7_cr031_steps.py, backend/tests/test_inc7_l1_late_backup.py |
 | BR-44.4 | INC-8 | Người được L1 đánh giá trễ vào pool khi L1 Submit; mức gợi ý của pool tính lại; pool đã có mức chuẩn | backend/tests/test_inc8_cr033_publish.py, backend/tests/test_inc8_late_leave.py, e2e/test_inc8_cr033_ui.py |
-| BR-44.5 | INC-8 | Corporate HR publish một pool khi mọi người trong pool đã có L1 rating hoặc đã qua hạn đánh giá tối  | backend/tests/test_inc8_cr033_publish.py, backend/tests/test_inc8_late_leave.py, backend/tests/test_inc8_publish.py, e2e/test_inc8_cr033_ui.py |
+| BR-44.5 | INC-8 | Corporate HR publish một pool khi mọi người trong pool đã có L1 rating hoặc đã qua hạn đánh giá tối  | backend/tests/test_inc8_cr033_publish.py, backend/tests/test_inc8_cr034_settings.py, backend/tests/test_inc8_late_leave.py, backend/tests/test_inc8_publish.py, e2e/test_inc8_cr033_ui.py |
 | BR-44.6 | INC-8 | Sau publish, nhân viên YE Manager-Missing thấy 'Chưa có kết quả: thiếu L1 rating' ở menu 6. | backend/tests/test_inc8_publish.py, backend/tests/test_inc8_visibility.py |
 | BR-45.1 | INC-1 | Mỗi nhân viên có thể có một backup resource, dữ liệu từ HRMS, PMS chỉ đọc, không có chức năng gán; b | backend/tests/test_inc1_hrms.py, backend/tests/test_inc1_org_structure.py |
 | BR-45.2 | INC-6 | L1 Inactive mà chưa có người thay: backup resource của L1 làm thay mọi việc Mid-Year của L1 với các  | backend/tests/test_inc6_backup.py, backend/tests/test_inc6_cr025_summary_rules.py |
@@ -403,11 +404,11 @@
 | PM-31 | INC-7 | Xem L1 rating đã Submit và điểm Year-End trước chuẩn hóa / SP7, SP8 / CHR: R/all, CAHR: R/campus (tr | backend/tests/test_inc7_l1_rating.py, backend/tests/test_inc7_l1_view_talk.py |
 | PM-31@INC-8 | INC-8 | Xem L1 rating đã Submit và điểm Year-End trước chuẩn hóa / SP7, SP8 / CHR: R/all, CAHR: R/campus (tr | backend/tests/test_inc8_visibility.py |
 | PM-32 | INC-8 | Calibration Board (bell curve, pool, mức gợi ý, Post Norm) trước publish / SP8 / CHR: RU/all | backend/tests/test_inc8_board_api.py, backend/tests/test_inc8_board_oracle.py |
-| PM-33 | INC-8 | Chuẩn hóa (Scale Up / No Change / Scale Down) / SP8 / CHR: X/all | backend/tests/test_inc8_board_api.py, backend/tests/test_inc8_board_oracle.py |
-| PM-34 | INC-8 | Công bố điểm cuối cùng / SP8 / CHR: X/all | backend/tests/test_inc8_board_api.py, backend/tests/test_inc8_cr033_publish.py, backend/tests/test_inc8_publish.py, e2e/test_inc8_cr033_ui.py |
+| PM-33 | INC-8 | Chuẩn hóa (Scale Up / No Change / Scale Down) / SP8 / CHR: X/all | backend/tests/test_inc8_board_api.py, backend/tests/test_inc8_board_oracle.py, e2e/test_inc8_cr034_ui.py |
+| PM-34 | INC-8 | Công bố điểm cuối cùng / SP8 / CHR: X/all | backend/tests/test_inc8_board_api.py, backend/tests/test_inc8_cr033_publish.py, backend/tests/test_inc8_cr034_settings.py, backend/tests/test_inc8_publish.py, e2e/test_inc8_cr033_ui.py, e2e/test_inc8_cr034_ui.py |
 | PM-35 | INC-8 | Xem điểm cuối cùng / SP8 / CHR: R/all, CAHR: R/campus (trừ goal sheet của Campus HR), L1: R/team, EM | backend/tests/test_inc8_visibility.py |
 | PM-35@INC-9 | INC-9 | Xem điểm cuối cùng / SP8 / CHR: R/all, CAHR: R/campus (trừ goal sheet của Campus HR), L1: R/team, EM | - |
-| PM-36 | INC-8 | Cấu hình guideline distribution, mức chuẩn hóa / SP8 / CHR: CRU/all | backend/tests/test_inc8_board_api.py, e2e/test_inc8_cr033_ui.py |
+| PM-36 | INC-8 | Cấu hình guideline distribution, mức chuẩn hóa / SP8 / CHR: CRU/all | backend/tests/test_inc8_board_api.py, backend/tests/test_inc8_cr034_settings.py, e2e/test_inc8_cr033_ui.py, e2e/test_inc8_cr034_ui.py |
 | PM-37 | INC-9 | Xem Dashboard Overview và trang báo cáo D1 - D10 / Tất cả / CHR: R/all, CAHR: R/campus (trừ goal she | - |
 | PM-38 | INC-2 | Cấu hình thông báo (menu 8.4: loại, mẫu nội dung, lịch nhắc hạn) / Tất cả / CHR: CRU/all, CAHR: R/al | backend/tests/test_inc2_notification.py, e2e/test_inc2_config.py |
 | PM-39 | P3 | Gửi thông báo / Tất cả / SYS: X | backend/tests/test_p3_core.py |

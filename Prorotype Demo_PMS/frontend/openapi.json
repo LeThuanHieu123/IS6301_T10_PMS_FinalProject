@@ -5374,6 +5374,10 @@
    },
    "LevelRow": {
     "properties": {
+     "alert": {
+      "title": "Alert",
+      "type": "boolean"
+     },
      "count": {
       "title": "Count",
       "type": "integer"
@@ -5445,7 +5449,8 @@
      "post_count",
      "post_share",
      "post_deviation",
-     "post_warn"
+     "post_warn",
+     "alert"
     ],
     "title": "LevelRow",
     "type": "object"
@@ -7485,12 +7490,33 @@
       },
       "title": "Members",
       "type": "array"
+     },
+     "off_after": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Off After",
+      "type": "array"
+     },
+     "off_before": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Off Before",
+      "type": "array"
+     },
+     "people": {
+      "title": "People",
+      "type": "integer"
      }
     },
     "required": [
      "distribution",
      "members",
-     "changed_count"
+     "changed_count",
+     "people",
+     "off_before",
+     "off_after"
     ],
     "title": "Preview",
     "type": "object"
@@ -9259,6 +9285,17 @@
    "SettingsIn": {
     "additionalProperties": false,
     "properties": {
+     "cycle_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cycle Id"
+     },
      "guideline": {
       "items": {
        "$ref": "#/components/schemas/GuidelineIn"
@@ -9315,6 +9352,17 @@
       "title": "Min Pool Size",
       "type": "integer"
      },
+     "snapshot_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Snapshot At"
+     },
      "updated_at": {
       "anyOf": [
        {
@@ -9345,6 +9393,7 @@
      "levels",
      "updated_by",
      "updated_at",
+     "snapshot_at",
      "allowed_actions"
     ],
     "title": "SettingsOut",
@@ -16397,6 +16446,22 @@
    "get": {
     "operationId": "get_settings_api_normalization_settings_get",
     "parameters": [
+     {
+      "in": "query",
+      "name": "cycle_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cycle Id"
+      }
+     },
      {
       "in": "header",
       "name": "authorization",

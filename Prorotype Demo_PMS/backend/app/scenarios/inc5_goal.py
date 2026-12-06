@@ -76,7 +76,7 @@ def reapply_2026(db: Session) -> None:
         apply.apply(db, hr, ct, 'follow', ct.revision)
 
 
-register(Scenario('S-GOAL2026', 'Goal sheet giao lúc campus Apply ở 2.2 ngày 14/01 (43 goal sheet), 40 người nộp mục tiêu tới 27/02; '
+register(Scenario('S-GOAL2026', 'Goal sheet giao lúc campus Apply ở 2.2 ngày 14/01 (43 goal sheet), 40 nhân viên nộp mục tiêu tới 27/02; '
                   'còn EMP-022, EMP-031, EMP-032 chưa nộp, sau S-CAMPUS2026', dt.date(2026, 3, 1), goals_2026, 'INC-5'))
 register(Scenario('S-REAPPLY2026', 'TS-27.1: TPL-NAS v2 (OPS-01), Campus HR C01 Apply ngày 15/03 → 8 goal sheet TPL-NAS của C01 '
                   'áp lại, hạn Submit lại 22/03/2026, sau S-GOAL2026', dt.date(2026, 3, 15), reapply_2026, 'INC-5'))

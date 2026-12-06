@@ -36,7 +36,7 @@ export default function OrgToolbar(p: Props) {
     // makes no chip, but the choice is kept for when the user switches back (reviewer CR008_1 finding 6).
     { key: 'category', label: 'Category', value: p.view === 'report' ? p.category : '', onChange: p.onCategory, disabled: p.view !== 'report',
       options: [{ value: '', label: 'Tất cả' }, { value: 'Academic', label: 'Academic' }, { value: 'Non-Academic', label: 'Non-Academic' }],
-      hint: p.view !== 'report' ? 'Category lọc người, chỉ dùng ở chế độ Theo quan hệ báo cáo.' : undefined },
+      hint: p.view !== 'report' ? 'Category lọc nhân viên, chỉ dùng ở chế độ Theo quan hệ báo cáo.' : undefined },
   ]
   return (
     <FilterBar fields={fields} search={p.people ? <PersonSearch people={p.people} onFind={p.onFind} /> : undefined}
@@ -66,7 +66,7 @@ function PersonSearch({ people, onFind }: { people: DirectoryRow[]; onFind: (r: 
   }, [people, q])
   return (
     <div className="relative">
-      <SearchBox value={q} label="Tìm người" placeholder="Tìm theo tên hoặc mã nhân viên"
+      <SearchBox value={q} label="Tìm nhân viên" placeholder="Tìm theo tên hoặc mã nhân viên"
         onChange={(v) => { setQ(v); setOpen(true) }} onFocus={() => setOpen(true)} onBlur={() => setTimeout(() => setOpen(false), 150)} />
       {open && q.trim() && (
         <ul className="absolute right-0 top-full z-20 mt-1 w-full overflow-hidden rounded-lg border bg-popover shadow-md">

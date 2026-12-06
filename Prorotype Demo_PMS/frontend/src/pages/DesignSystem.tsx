@@ -64,7 +64,7 @@ export default function DesignSystem() {
         <div className="space-y-2 rounded-xl border bg-card p-5 shadow-xs">
           <div className="text-2xl font-bold tracking-tight">Tiêu đề trang 24 px, đậm 700</div>
           <div className="text-base font-semibold">Tiêu đề khối 16 px, đậm 600</div>
-          <p className="text-sm">Chữ thường 14 px: Người quản lý trực tiếp đã nhận xét ở kỳ đánh giá giữa năm.</p>
+          <p className="text-sm">Chữ thường 14 px: L1 đã nhận xét ở kỳ đánh giá giữa năm.</p>
           <p className="text-xs text-muted-foreground">Chữ nhỏ 12 px: nhãn ô lọc, dòng phụ trong ô bảng.</p>
         </div>
       </Section>
@@ -83,7 +83,7 @@ export default function DesignSystem() {
 
       <Section title="Bộ lọc và bảng" note="Khung trắng: ô tìm + nút Bộ lọc + nút chính; bảng có # và cột đặt sẵn độ rộng; chân bảng phân trang (CR-013). Trạng thái là badge.">
         <ListPanel toolbar={<FilterBar fields={fields} onReset={() => { setUnit(''); setStatus('') }}
-          search={<SearchBox value={q} onChange={setQ} label="Tìm người mẫu" placeholder="Tìm theo tên hoặc mã" />}
+          search={<SearchBox value={q} onChange={setQ} label="Tìm nhân viên mẫu" placeholder="Tìm theo tên hoặc mã" />}
           aside={<Button><Plus className="size-4" />Hành động chính</Button>} />}>
           {rows.length === 0
             ? <EmptyState bare icon={Inbox} title="Không có dòng nào khớp" text="Thử bỏ bớt bộ lọc hoặc đổi từ khóa tìm." />
@@ -131,7 +131,7 @@ export default function DesignSystem() {
 
       <Section title="Thẻ số bấm để lọc" note="Decision 0024 B3: bấm thẻ thì danh sách dưới chỉ còn dòng của thẻ đó, bấm lại để bỏ lọc. Thẻ ca hiếm (đỏ) chỉ hiện khi có. Số dưới đây chỉ là ví dụ.">
         <FilterCards label="Ví dụ thẻ lọc" value={card} onChange={setCard} items={[
-          { value: '', label: 'Tất cả nhân viên (ví dụ)', count: 20, hint: 'kể cả 1 người không được giao' },
+          { value: '', label: 'Tất cả nhân viên (ví dụ)', count: 20, hint: 'kể cả 1 nhân viên không được giao' },
           { value: 'a', label: 'Assigned (ví dụ)', count: 4, hint: 'đã giao, chờ nộp' },
           { value: 'b', label: 'Đã nộp mục tiêu (ví dụ)', count: 15, hint: 'Goal Submitted trở đi' },
           { value: 'c', label: 'Không được giao (ví dụ)', count: 1, tone: 'danger', hint: 'tới sau ngày đóng Mid-Year' },

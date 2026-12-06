@@ -16,6 +16,7 @@ nullable:
   - {column: goal_sheet.l1_emp_code, dd_required: "Y", reason: "L1 = Reports To hiện tại (BR-29.2); hồ sơ HRMS thiếu Reports To thì goal sheet vẫn giao, ô L1 để trống thay vì ghi sai người (brief INC-05). Dữ liệu mẫu: mọi người được đánh giá đều có Reports To"}
 
 extra_columns:
+  - {table: normalization_setting_snapshot, columns: [cycle_id], reason: "Khóa chính = chu kỳ của campus (Data_Dictionary cycle_code; BR-27.3, CR-034)"}
   - {table: campus_template, columns: [cycle_id, carried_snapshot_id], reason: "Chu kỳ của dòng và bản mang sang từ chu kỳ trước (Data_Dictionary cycle_code, carried_from; v19 decision 0022 B2)"}
   - {table: campus_request, columns: [cycle_id], reason: "Chu kỳ của yêu cầu (Data_Dictionary cycle_code; v19)"}
   - {table: "*", column: id, reason: "Khóa tự tăng cho bảng có khóa ghép; UNIQUE theo khóa phân tích (02 mục 2)"}
@@ -55,6 +56,7 @@ extra_columns:
   - {table: campus_request, columns: [created_by, created_at, updated_by, updated_at], reason: "Như kra (decision 0015 B3); tạo = requested_by / requested_at; cập nhật = người duyệt, từ chối, rút, hoặc Corporate HR revoke template (yêu cầu bị rút); job tự từ chối không đổi"}
 
 computed_fields:
+  - {fields: [normalization_setting_snapshot.cycle_code], reason: "Lưu cycle_id (khóa appraisal_cycle.id, cũng là khóa chính: mỗi chu kỳ của một campus một bản), mã chu kỳ đọc qua khóa đó như campus_template (BR-27.3, CR-034)"}
   - {fields: [campus_template.cycle_code, campus_request.cycle_code], reason: "Lưu cycle_id (khóa appraisal_cycle.id, như goal_sheet.cycle_id), mã chu kỳ đọc qua khóa đó: CYC-2026 có ở mỗi campus nên mã một mình không chỉ ra chu kỳ (v19, decision 0022 B2)"}
   - {fields: [campus_template.carried_from], reason: "Lưu carried_snapshot_id (→ campus_snapshot): bản đang dùng của chu kỳ trước là một snapshot không đổi; dòng của chu kỳ trước đọc lại qua snapshot đó (BR-40.7, decision 0022 B2)"}
   - {fields: [template.has_submitted_goal], reason: "Tự tính khi đọc (Data_Dictionary: 'Tự tính'): có goal sheet giao từ template đã được Submit; INC-3 chưa có goal sheet nên là N, INC-5 tính từ goal sheet, kể cả goal sheet đã Submit rồi bị áp lại (History có submit_goal; BR-38.7, BR-38.8, decision 0021 B1)"}
@@ -67,6 +69,7 @@ foreign_keys:
   - {table: rubric_line, when: "scope = mã campus", references: "(template_code, scope) → campus_template (template_code, org_code); kpi_code → kpi", reason: "KPI do campus thêm có rubric riêng (BR-10.1, BR-40.1). v19: rubric riêng của lần Apply gần nhất của campus (mọi chu kỳ); bản của từng chu kỳ nằm trong campus_snapshot. Postgres không có khóa ngoại có điều kiện: kiểm ở service (services/campus/current.py), test bất biến test_campus_rubrics_always_belong_to_a_bản_campus"}
 
 list_fields:
+  - {field: normalization_setting_snapshot.guideline, physical: "JSONB [{level_code, standard_share, tolerance}] của 10 mức, số dạng phân số (BR-27.3, CR-034)"}
   - {field: user_account.role_codes, physical: "bảng nối user_account_role (chỉ role gán tay CHR / CAHR)"}
   - {field: user_account.assigned_campus, physical: "bảng nối user_account_campus ('Tất cả' = 5 dòng)"}
   - {field: appraisal_policy.applicable_campus, physical: "bảng nối appraisal_policy_campus"}

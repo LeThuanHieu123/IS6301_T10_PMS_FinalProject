@@ -1,6 +1,6 @@
 {
  "docx_section::(đầu tài liệu)": {
-  "src": "fae8508c1904379a",
+  "src": "0cf626863b5ea5d9",
   "yaml": null
  },
  "docx_section::1. Bối cảnh và phạm vi": {
@@ -88,7 +88,7 @@
   "yaml": null
  },
  "docx_section::4.10. SP8. Tính điểm, chuẩn hóa (calibration) và công bố kết quả (System, Corporate HR, Employee)": {
-  "src": "37130599cf51381a",
+  "src": "cf701237ea6f262d",
   "yaml": null
  },
  "docx_section::4.2. Bản đồ 8 sub-process": {
@@ -144,7 +144,7 @@
   "yaml": null
  },
  "docx_section::5.1.2. Appraisal Policy: mốc neo của chu kỳ": {
-  "src": "c76b8787b8463fe9",
+  "src": "a8b46adcafdc90c2",
   "yaml": null
  },
  "docx_section::5.2. Template Library dùng chung: cấu hình cấp trung ương và cấu hình cấp đơn vị": {
@@ -180,11 +180,11 @@
   "yaml": null
  },
  "docx_section::6.6. Bell curve và guideline distribution": {
-  "src": "14ed61786dc7d756",
+  "src": "8609691d9ecb9dbf",
   "yaml": null
  },
  "docx_section::6.7. Chuẩn hóa (calibration / normalization)": {
-  "src": "f4d32a610ffa6709",
+  "src": "de50acd56bf2abe1",
   "yaml": null
  },
  "docx_section::6.8. Nguồn tham khảo đã đọc": {
@@ -220,7 +220,7 @@
   "yaml": null
  },
  "docx_table::01": {
-  "src": "bf1d38504c1a2f63",
+  "src": "aa4c9c306daff285",
   "yaml": null
  },
  "docx_table::02": {
@@ -256,7 +256,7 @@
   "yaml": null
  },
  "docx_table::10": {
-  "src": "6029d80b18cf606d",
+  "src": "5510131c6a910cbc",
   "yaml": null
  },
  "docx_table::11": {
@@ -284,7 +284,7 @@
   "yaml": null
  },
  "docx_table::17": {
-  "src": "e036e854cc2f0301",
+  "src": "b2b3e26fb0781f1d",
   "yaml": null
  },
  "docx_table::18": {
@@ -380,7 +380,7 @@
   "yaml": null
  },
  "docx_table::41": {
-  "src": "0eef042e549238a9",
+  "src": "09193dfbd040d3df",
   "yaml": null
  },
  "docx_table::42": {
@@ -392,7 +392,7 @@
   "yaml": null
  },
  "docx_table::44": {
-  "src": "3d04a64082b7cffb",
+  "src": "f81665656d5ee477",
   "yaml": null
  },
  "docx_table::45": {
@@ -508,8 +508,8 @@
   "yaml": "70c7cb895893c934"
  },
  "row::Business_Rules::BR-27#BR-27": {
-  "src": "60bb61f1dd65260a",
-  "yaml": "2b772c240866e1b7"
+  "src": "e874cccb85d435df",
+  "yaml": "4f6c279816266a91"
  },
  "row::Business_Rules::BR-28#BR-28": {
   "src": "b25d109f8d21fcd6",
@@ -576,8 +576,8 @@
   "yaml": "15fe10480121362f"
  },
  "row::Business_Rules::BR-44#BR-44": {
-  "src": "91e29fab5b106ed4",
-  "yaml": "3bc468d153506d71"
+  "src": "422e0b6efca79ce8",
+  "yaml": "5538277a73068ed4"
  },
  "row::Business_Rules::BR-45#BR-45": {
   "src": "5a76d8e45ffba25d",
@@ -1172,15 +1172,15 @@
   "yaml": null
  },
  "sheet::Calibration_Pool": {
-  "src": "44b1b428e13f2dba",
+  "src": "1268f290cc20c509",
   "yaml": null
  },
  "sheet::Data_Dictionary": {
-  "src": "5b0dcade0b479528",
+  "src": "5ff5ef407e52b8dd",
   "yaml": null
  },
  "sheet::Data_Flow": {
-  "src": "5491b389219841fd",
+  "src": "6ae2933ad9235b64",
   "yaml": null
  },
  "sheet::Department": {
@@ -1196,7 +1196,7 @@
   "yaml": null
  },
  "sheet::Entity_Overview": {
-  "src": "c12673f1e09907e6",
+  "src": "1bf3a4774e49ad3e",
   "yaml": null
  },
  "sheet::Functional_Role": {
@@ -1216,11 +1216,11 @@
   "yaml": null
  },
  "sheet::Menu_Structure": {
-  "src": "8cd40029f13b673d",
+  "src": "f0b623a43ed37eee",
   "yaml": null
  },
  "sheet::Normalization": {
-  "src": "bb471abdb9e40218",
+  "src": "2518ec8b3c4b74f1",
   "yaml": null
  },
  "sheet::Org_Unit": {
@@ -1228,7 +1228,7 @@
   "yaml": null
  },
  "sheet::README": {
-  "src": "057f7d2d595f9a75",
+  "src": "19a556cd73944902",
   "yaml": null
  },
  "sheet::Rating_Scale": {
@@ -1353,7 +1353,7 @@
  },
  "yaml::docx_rules.yaml::DR-25": {
   "src": null,
-  "yaml": "d7520792d0b922a0"
+  "yaml": "e038aa392d0ac66a"
  },
  "yaml::docx_rules.yaml::DR-26": {
   "src": null,
@@ -1464,7 +1464,7 @@
   "yaml": "c767fe0842784ca3"
  },
  "yaml::menu_access.yaml": {
-  "src": "8cd40029f13b673d",
+  "src": "f0b623a43ed37eee",
   "yaml": "0b052dc657baafe2"
  },
  "yaml::permissions.yaml::visibility": {
@@ -1472,7 +1472,7 @@
   "yaml": "0a78c52e7ea2197a"
  },
  "yaml::physical_overrides.yaml": {
-  "src": "5b0dcade0b479528",
-  "yaml": "2235fcae08546954"
+  "src": "5ff5ef407e52b8dd",
+  "yaml": "1f533d73c2e28bed"
  }
 }

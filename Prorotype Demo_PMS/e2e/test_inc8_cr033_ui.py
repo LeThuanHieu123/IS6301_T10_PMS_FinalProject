@@ -1,7 +1,7 @@
 """CR-033 E2E (decision 0035 B1, B4 - B10): menu 4 for Corporate HR EMP-004 and the tab row of a goal sheet at menu 3.
 - tabs "Bảng chuẩn hóa" → "Cài đặt chuẩn hóa" → "Lịch sử chuẩn hóa"; selectors "Campus" (C01 · name) then "Chu kỳ"; no word
   "pool" anywhere on the page; tab Cài đặt read only with "Sửa" opening the drawer, also before normalization opens;
-- 10 level cards in 2 rows × 5 at 1440 px, three lines "người · %", no line broken or cut;
+- 10 level cards in 2 rows × 5 at 1440 px, three lines "nhân viên · %" (CR-034 B8), no line broken or cut;
 - the warning icon on the tab, the bar under the tabs closes with X and opens again from the tab, whole people per line;
 - Publish: one idea per line, the reason only when people still have no level, "Xem trong bảng" filters the table,
   publish with the reason; the BR-44.5 case only tells why, with a single Đóng;
@@ -40,7 +40,7 @@ def test_board_tabs_cards_warning_bar_and_publish_box(page: Page, login):
     expect(main.get_by_role('button', name='Settings')).to_have_count(0)
     _no_pool(page)
 
-    cards = page.get_by_role('group', name='Lọc người theo mức').get_by_role('button')
+    cards = page.get_by_role('group', name='Lọc nhân viên theo mức').get_by_role('button')
     expect(cards).to_have_count(10)
     tops = cards.evaluate_all('bs => bs.map(b => Math.round(b.getBoundingClientRect().top))')
     assert len(set(tops)) == 2 and tops.count(tops[0]) == 5, tops                        # 2 rows × 5 at 1440 px (B9)
@@ -48,15 +48,15 @@ def test_board_tabs_cards_warning_bar_and_publish_box(page: Page, login):
                              ' || (e.tagName !== "BUTTON" && e.getBoundingClientRect().height > 26)).length')
     assert bad == 0                                                                       # nothing cut, no line broken
     expect(cards.first).to_contain_text('Ideal (Standard)')
-    expect(cards.first).to_contain_text(re.compile(r'Actual \(Pre Norm\)\s*\d+ người · '))
+    expect(cards.first).to_contain_text(re.compile(r'Actual \(Pre Norm\)\s*\d+ nhân viên · '))
     expect(cards.first).to_contain_text('Final (Post Norm)')
 
     board_tab = tabs.nth(0)
-    expect(board_tab.locator('svg')).to_be_visible()                                    # the amber icon with the count (B10)
+    expect(board_tab.get_by_role('img', name='Có mức lệch guideline')).to_be_visible()   # amber chip, no number (CR-034 B2)
     bar = main.get_by_role('status').filter(has_text='mức lệch guideline')
     expect(bar).to_contain_text('chỉ cảnh báo, không chặn publish')
     first = bar.locator('p').nth(1).inner_text()
-    assert re.match(r'^\d[AB]: Ideal \d+ người \(.+\) · Actual \d+ người \(.+\) · Final \d+ người \(.+\)$', first), first
+    assert re.match(r'^\d[AB]: Ideal \d+ nhân viên \(.+\) · Actual \d+ nhân viên \(.+\) · Final \d+ nhân viên \(.+\)$', first), first
     bar.get_by_role('button', name='Đóng').click()
     expect(bar).to_have_count(0)
     board_tab.click()
@@ -68,22 +68,22 @@ def test_board_tabs_cards_warning_bar_and_publish_box(page: Page, login):
     box = page.get_by_role('dialog')
     lines = box.get_by_role('listitem')
     expect(lines).to_have_count(3)                                                        # one idea per line (A3c)
-    expect(lines.nth(0)).to_have_text('19 người trong campus C01')
-    expect(lines.nth(1)).to_have_text('0 người đã áp mức')
-    expect(lines.nth(2)).to_contain_text('19 người chưa áp mức → giữ nguyên điểm (No Change 0%)')
+    expect(lines.nth(0)).to_have_text('19 nhân viên trong campus C01')
+    expect(lines.nth(1)).to_have_text('0 nhân viên đã áp mức')
+    expect(lines.nth(2)).to_contain_text('19 nhân viên chưa áp mức → giữ nguyên điểm (No Change 0%)')
     expect(box).to_contain_text('Sau publish nhân viên thấy kết quả, không chuẩn hóa lại được.')
     box.get_by_role('button', name='Publish').click()
     expect(box.get_by_text('Nhập lý do')).to_be_visible()                                # BR-24.2 under the field
     box.get_by_role('button', name='Xem trong bảng').click()
     expect(page.get_by_role('dialog')).to_have_count(0)
-    rows = page.get_by_role('table', name='Người trong campus').locator('tbody tr')
+    rows = page.get_by_role('table', name='Nhân viên trong campus').locator('tbody tr')
     expect(rows.first).to_contain_text('Pre-Normalized')                                 # filter "Áp mức" = Chưa áp mức
     expect(rows.filter(has_not_text='Pre-Normalized')).to_have_count(0)
     page.get_by_role('button', name='Publish').click()
     box = page.get_by_role('dialog')
     box.get_by_label('Lý do giữ nguyên điểm').fill(KEEP)
     box.get_by_role('button', name='Publish').click()
-    expect(page.get_by_text('Đã publish campus C01 (19 người)')).to_be_visible()
+    expect(page.get_by_text('Đã publish campus C01 (19 nhân viên)')).to_be_visible()
     expect(main.get_by_role('button', name='Publish')).to_have_count(0)
     page.get_by_role('tab', name='Lịch sử chuẩn hóa').click()
     expect(main).to_contain_text('Campus C01')
@@ -91,8 +91,10 @@ def test_board_tabs_cards_warning_bar_and_publish_box(page: Page, login):
     _no_pool(page)
     page.get_by_role('tab', name='Cài đặt chuẩn hóa').click()
     expect(page.get_by_role('region', name='Guideline distribution')).to_be_visible()
-    expect(main).to_contain_text('Số người tối thiểu của campus')
+    expect(main).to_contain_text('Số nhân viên tối thiểu của campus')
     _no_pool(page)
+    expect(main.get_by_role('button', name='Sửa')).to_be_disabled()                       # C01 published: read only (CR-034 B4)
+    _campus(page, 'C02')
     main.get_by_role('button', name='Sửa').click()
     expect(page.get_by_role('dialog')).to_contain_text('Cài đặt chuẩn hóa')
 
@@ -106,8 +108,9 @@ def test_publish_box_only_tells_why_while_someone_waits_for_the_l1(page: Page, l
     page.get_by_role('button', name='Publish').click()
     box = page.get_by_role('dialog')
     expect(box).to_contain_text('Chưa publish được campus C04')
-    expect(box.get_by_role('listitem')).to_have_text(['1 người chưa có L1 rating', 'L1 còn hạn đánh giá tới 15/12/2026'])
-    expect(box.get_by_role('button', name='Đóng', exact=True)).to_be_visible()
+    expect(box.get_by_role('listitem')).to_have_text(['1 nhân viên chưa có L1 rating', 'L1 còn hạn đánh giá tới 15/12/2026'])
+    foot = box.locator('[data-slot=dialog-footer]')                                       # the X is "Đóng" too (CR-034 B5)
+    expect(foot.get_by_role('button', name='Đóng', exact=True)).to_be_visible()
     expect(box.get_by_role('button', name='Publish')).to_have_count(0)
     expect(box).not_to_contain_text('EMP-059')
 
@@ -119,7 +122,8 @@ def test_settings_tab_works_before_the_campus_opens_normalization(page: Page, lo
     main = page.locator('main')
     expect(main).to_contain_text('Campus chưa mở chuẩn hóa')
     main.get_by_role('tab', name='Cài đặt chuẩn hóa').click()
-    expect(page.get_by_role('region', name='Danh mục mức chuẩn hóa')).to_contain_text('NL-000')
+    main.get_by_role('button', name=re.compile('^Danh mục mức chuẩn hóa')).click()       # a frame closed at first (CR-034 B6)
+    expect(page.get_by_role('table', name='Danh mục mức chuẩn hóa')).to_contain_text('NL-000')
     _no_pool(page)
 
 

@@ -14,7 +14,7 @@ PANEL = '[data-slot="popover-content"]'
 def test_directory_filter_bar_follows_the_role(page: Page, login):
     tok = login(CAHR_C01, '/org/directory')
     n = len(api('/api/employees', token=tok)['rows'])                     # default: Active only
-    expect(page.get_by_role('heading', name='Employee Directory').locator('..')).to_contain_text(f'{n} người')
+    expect(page.get_by_role('heading', name='Employee Directory').locator('..')).to_contain_text(f'{n} nhân viên')
     page.get_by_role('button', name='Bộ lọc').click()
     panel = page.locator(PANEL)
     expect(panel.get_by_role('combobox')).to_have_count(5)                 # đơn vị, department, designation, category, trạng thái
@@ -27,7 +27,7 @@ def test_directory_filter_bar_follows_the_role(page: Page, login):
     expect(page.get_by_label('1 bộ lọc đang bật')).to_be_visible()
     page.get_by_role('button', name='Xóa bộ lọc').click()
     expect(chip).to_have_count(0)
-    expect(page.get_by_role('heading', name='Employee Directory').locator('..')).to_contain_text(f'{n} người')
+    expect(page.get_by_role('heading', name='Employee Directory').locator('..')).to_contain_text(f'{n} nhân viên')
 
     login(L1_C01, '/org/directory')
     page.get_by_role('button', name='Bộ lọc').click()

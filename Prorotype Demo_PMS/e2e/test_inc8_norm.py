@@ -21,7 +21,7 @@ def test_corporate_hr_normalizes_and_publishes_c01_then_the_employee_reads_2b(pa
     expect(main).to_contain_text('−15%')
     expect(main).to_contain_text('Điểm TB campus 6.5812')
     expect(page.get_by_role('region', name='Bell curve của campus')).to_be_visible()
-    expect(page.get_by_role('group', name='Lọc người theo mức').get_by_role('button')).to_have_count(10)
+    expect(page.get_by_role('group', name='Lọc nhân viên theo mức').get_by_role('button')).to_have_count(10)
     row = page.get_by_role('row').filter(has_text='EMP-022')
     expect(row).to_contain_text('7.7580')
     expect(row).to_contain_text('Pre-Normalized')
@@ -30,7 +30,7 @@ def test_corporate_hr_normalizes_and_publishes_c01_then_the_employee_reads_2b(pa
     drawer = page.get_by_role('dialog')
     expect(drawer).to_contain_text('Áp mức cho campus C01')
     expect(drawer.get_by_label('Mức chuẩn hóa')).to_contain_text('Scale Down 15% (gợi ý)')
-    expect(drawer).to_contain_text('người đổi rating')
+    expect(drawer).to_contain_text('nhân viên đổi rating')                                     # CR-034 B8
     drawer.get_by_role('button', name='Áp mức').click()
     expect(drawer.get_by_text('Nhập lý do')).to_be_visible()                                          # BR-24.2
     drawer.get_by_label('Lý do').fill('Pool đánh giá cao hơn bell curve chuẩn')
@@ -48,7 +48,7 @@ def test_corporate_hr_normalizes_and_publishes_c01_then_the_employee_reads_2b(pa
 
     page.get_by_role('button', name='Publish').click()
     box = page.get_by_role('dialog')
-    expect(box).to_contain_text('19 người đã áp mức')                                                # everybody has the level
+    expect(box).to_contain_text('19 nhân viên đã áp mức')                                                # everybody has the level
     expect(box.get_by_label('Lý do giữ nguyên điểm')).to_have_count(0)
     box.get_by_role('button', name='Publish').click()
     expect(page.get_by_text('Đã publish campus C01')).to_be_visible()

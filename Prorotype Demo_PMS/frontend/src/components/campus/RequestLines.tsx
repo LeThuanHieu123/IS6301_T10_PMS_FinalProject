@@ -4,7 +4,7 @@ import DataTable from '@/components/ds/DataTable'
 import ListPanel from '@/components/ds/ListPanel'
 import RowActions from '@/components/ds/RowActions'
 import RubricGrid from '@/components/template/RubricGrid'
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Dialog, DialogBody, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 
 const NOTE_TONE: Record<string, string> = { 'Mới đề xuất': 'text-tertiary', 'Giữ giá trị đang dùng': 'text-foreground', 'Đã duyệt trước': 'text-muted-foreground' }
 
@@ -27,14 +27,14 @@ export default function RequestLines({ r }: { r: RequestDetail }) {
         ]}
         actions={(x) => <RowActions label={x.item} actions={x.rubric_new ? [{ key: 'rubric', label: 'Xem rubric', onClick: () => setOpen(x) }] : []} />} />
       <Dialog open={!!open} onOpenChange={(o) => !o && setOpen(null)}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-6xl">
+        <DialogContent className="sm:max-w-6xl">
           {open?.rubric_new && (
             <>
               <DialogHeader>
                 <DialogTitle>{open.item}: {r.org_code} đề xuất</DialogTitle>
                 <DialogDescription>{open.new}</DialogDescription>
               </DialogHeader>
-              <div className={`grid gap-6 ${open.rubric_old ? 'xl:grid-cols-2' : ''}`}>
+              <DialogBody className={`grid gap-6 space-y-0 ${open.rubric_old ? 'xl:grid-cols-2' : ''}`}>
                 {open.rubric_old && (
                   <section aria-label="Rubric bản gốc" className="space-y-2">
                     <h3 className="text-base font-semibold">Bản gốc v{r.base_version}</h3>
@@ -45,7 +45,7 @@ export default function RequestLines({ r }: { r: RequestDetail }) {
                   <h3 className="text-base font-semibold">Đề xuất của {r.org_code}</h3>
                   <RubricGrid rubric={open.rubric_new} progressType={open.progress_type ?? ''} unit={open.unit} />
                 </section>
-              </div>
+              </DialogBody>
             </>
           )}
         </DialogContent>

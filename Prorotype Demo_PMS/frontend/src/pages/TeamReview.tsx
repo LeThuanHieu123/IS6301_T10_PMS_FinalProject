@@ -32,7 +32,7 @@ function cards(rows: TeamRow[], round: string): FilterCard[] {
   if (round === 'YE') {                                  // Year-End steps once the cycle reached Year-End (INC-7b)
     const missing = n('missing')
     const out: FilterCard[] = [
-      { value: '', label: 'Tất cả', count: rows.length, hint: 'người bạn đánh giá trong chu kỳ' },
+      { value: '', label: 'Tất cả', count: rows.length, hint: 'nhân viên bạn đánh giá trong chu kỳ' },
       { value: 'waiting_self', label: 'Chờ tự đánh giá', count: n('waiting_self'), hint: 'nhân viên chưa Submit Year-End' },
       { value: 'waiting_me', label: 'Chờ tôi đánh giá', count: n('waiting_me'), hint: 'đã tự đánh giá hoặc bị tính 5B, chờ L1' },
       { value: 'done', label: 'Đã đánh giá', count: n('done'), hint: 'L1 đã Submit, đã có điểm trước chuẩn hóa' },
@@ -41,7 +41,7 @@ function cards(rows: TeamRow[], round: string): FilterCard[] {
   }
   const flagged = n('incomplete')
   const out: FilterCard[] = [
-    { value: '', label: 'Tất cả', count: rows.length, hint: 'người bạn đánh giá trong chu kỳ' },
+    { value: '', label: 'Tất cả', count: rows.length, hint: 'nhân viên bạn đánh giá trong chu kỳ' },
     { value: 'waiting_self', label: 'Chờ tự đánh giá', count: n('waiting_self'), hint: 'nhân viên chưa Submit Mid-Year' },
     { value: 'waiting_me', label: 'Chờ tôi đánh giá', count: n('waiting_me'), hint: 'đã tự đánh giá, chờ L1 đánh giá' },
     { value: 'done', label: 'Đã đánh giá', count: n('done'), hint: 'L1 đã Submit rating Mid-Year' },
@@ -95,8 +95,8 @@ export default function TeamReview() {
   ]
   return (
     <div className="space-y-5">
-      <PageHeader title="Team Appraisal Review" count={list.isSuccess ? `${rows.length} người` : undefined}
-        description="Người bạn đánh giá trong chu kỳ: direct report, và direct report của L1 đã nghỉ việc mà bạn là backup resource."
+      <PageHeader title="Team Appraisal Review" count={list.isSuccess ? `${rows.length} nhân viên` : undefined}
+        description="Nhân viên bạn đánh giá trong chu kỳ: direct report, và direct report của L1 đã nghỉ việc mà bạn là backup resource."
         actions={list.data && <CycleSelect cycles={list.data.cycles} value={shown} onChange={(v) => { setCycle(v); setCard('') }} />} />
       {list.isSuccess && all.length > 0 && <FilterCards label={`Lọc theo bước ${round === 'YE' ? 'Year-End' : 'Mid-Year'}`} items={cards(found, round)} value={card} onChange={setCard} />}
       <ListPanel toolbar={<FilterBar fields={fields} onReset={() => { setStatus(''); stamp.reset() }}
@@ -106,7 +106,7 @@ export default function TeamReview() {
         {list.isSuccess && (rows.length === 0
           ? <EmptyState bare icon={SearchX} title={all.length ? 'Không có dòng nào khớp' : 'Chưa có ai để đánh giá trong chu kỳ này'}
               text={all.length ? 'Thử bỏ chọn thẻ, bỏ bớt bộ lọc hoặc đổi từ khóa tìm.' : 'Danh sách theo Reports To ở HRMS.'} />
-          : <DataTable label="Người bạn đánh giá" rows={rows} columns={columns} rowKey={(r) => r.goal_sheet_id} resetKey={`${shown}|${card}|${q}|${status}|${stamp.key}`}
+          : <DataTable label="Nhân viên bạn đánh giá" rows={rows} columns={columns} rowKey={(r) => r.goal_sheet_id} resetKey={`${shown}|${card}|${q}|${status}|${stamp.key}`}
               onOpen={(r) => navigate(link(r.goal_sheet_id, shown))}
               actions={(r) => <RowActions label={r.goal_sheet_id} detail={link(r.goal_sheet_id, shown)} actions={[]} />} />)}
       </ListPanel>

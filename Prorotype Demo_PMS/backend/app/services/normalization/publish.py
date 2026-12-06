@@ -11,7 +11,9 @@ allowed). One command, one transaction:
 2. Normalization Records Applied → Confirmed (system, DR-23);
 3. the cycle of the campus Normalization → Published;
 4. RESULT_PUBLISHED to the people of the campus and to those with YE Manager-Missing still Active (they read "Chưa có kết
-   quả"; a person who left is not told, review G4.8 lượt 1 F3).
+   quả"; a person who left is not told, review G4.8 lượt 1 F3);
+5. the settings in force are kept for this cycle (BR-27.3, snapshot.py; CR-034 B4): its board and tab Cài đặt read them
+   from now on, so editing the settings later never moves a result already published.
 A board revision that changed since the screen read it is refused (DR-05, pool.check_revision), checked once at the start
 so the levels of step 0 never make the publish refuse itself.
 `ask` gives the confirm box its numbers (counts only, never the codes of the people, decision 0035 A8, C1)."""
@@ -20,7 +22,7 @@ from sqlalchemy.orm import Session
 from app.core import actions, clock, state_machine
 from app.core.context import SYSTEM, Actor
 from app.data.config_tables import AppraisalCycle
-from app.services.normalization import apply, settings
+from app.services.normalization import apply, settings, snapshot
 from app.services.normalization import pool as P
 from app.services.normalization.actions import PUBLISH, publish_block
 from app.services.notify.send import notify
@@ -73,9 +75,10 @@ def publish(db: Session, actor: Actor, c: AppraisalCycle, rev: int | None = None
             state_machine.transition(db, 'Normalization Record', rec, apply.record_key(c, rec.scope_type, rec.pool_or_emp),
                                      'publish_pool', SYSTEM, 'SYS')
     state_machine.transition(db, 'Appraisal Cycle', c, f'{c.cycle_code} {c.org_code}', 'publish_pool', actor, 'CHR',
-                             reason=f'Publish campus {c.org_code}: {done} người')
+                             reason=f'Publish campus {c.org_code}: {done} nhân viên')
     people = [gs.emp_code for gs, _ in parts['members'] if gs.status == 'Published']
     people += [gs.emp_code for gs, e in parts['missing'] if e.status == 'Active']
     notify(db, 'RESULT_PUBLISHED', people, {'chu kỳ': c.cycle_name}, link='/my-review')
+    snapshot.keep(db, actor, c)
     db.flush()
     return done

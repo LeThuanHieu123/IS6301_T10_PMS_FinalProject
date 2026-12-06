@@ -73,7 +73,7 @@ export default function NotificationSettings() {
   return (
     <div className="space-y-5">
       <PageHeader title="Notification" count={list.isSuccess ? `${rows.length} loại` : undefined}
-        description={`Thông báo vào chuông của từng người, không gửi email. Người nhận theo business rule.${list.isSuccess && !canEdit ? ' Chỉ Corporate HR bật / tắt và sửa; bạn chỉ xem.' : ''}`} />
+        description={`Thông báo vào chuông của từng tài khoản, không gửi email. Người nhận theo business rule.${list.isSuccess && !canEdit ? ' Chỉ Corporate HR bật / tắt và sửa; bạn chỉ xem.' : ''}`} />
       <ListPanel toolbar={<FilterBar fields={fields} onReset={() => { setGroup(''); setStage(''); setState(''); stamp.reset() }}
         search={<SearchBox value={q} onChange={setQ} label="Tìm loại thông báo" placeholder="Tìm tên, mã hoặc khi nào gửi…" />} />}>
         {list.isError && <PanelNote><p className="text-sm text-destructive">Không tải được cấu hình thông báo: {errorText(list.error)}</p></PanelNote>}

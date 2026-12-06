@@ -68,7 +68,7 @@ def test_l1_reminder_counts_people_waiting(client, db):
     go(db, dt.date(2026, 7, 12))
     got = told(db, 'MY_L1_REMINDER')
     assert [(n.recipient_emp, n.biz_date) for n in got] == [('EMP-020', dt.date(2026, 7, 12))]
-    assert 'còn 1 người chờ bạn đánh giá Mid-Year' in got[0].body
+    assert 'còn 1 nhân viên chờ bạn đánh giá Mid-Year' in got[0].body
     assert kpis(block(client, login(client, CHR_004), 'GS-2026-022'))['ACA-01']['l1'] is None
 
 

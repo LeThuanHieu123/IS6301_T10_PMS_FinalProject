@@ -10,7 +10,7 @@ import { toForm } from '@/lib/templateDraft'
 import AddKpiPick from '@/components/template/AddKpiPick'
 import AddKpiWeights from '@/components/template/AddKpiWeights'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Dialog, DialogBody, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Skeleton } from '@/components/ui/skeleton'
 
 /** "Thêm KRA & KPI" of the tab KRA & KPI (CR-015 mục 7, decision 0015 B7): a big popup in the middle of the screen, not a
@@ -55,25 +55,25 @@ export default function AddKpiDialog({ t, open, onClose }: { t: Template; open: 
   const loading = kras.isLoading || kpis.isLoading
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="flex max-h-[92vh] flex-col gap-0 p-0 sm:max-w-6xl">
-        <DialogHeader className="border-b px-6 pt-5 pb-4">
+      <DialogContent className="max-h-[92vh] sm:max-w-6xl">
+        <DialogHeader>
           <div className="flex items-center gap-2">
             {step === 'weights' && (
               <Button variant="ghost" size="icon-lg" aria-label="Quay lại bước chọn KPI" title="Quay lại bước chọn KPI" onClick={() => setStep('pick')} className="-ml-2">
                 <ArrowLeft className="size-5" />
               </Button>
             )}
-            <DialogTitle className="text-xl">{step === 'pick' ? 'Thêm KPI từ library' : 'Trọng số của KRA, KPI'}</DialogTitle>
+            <DialogTitle>{step === 'pick' ? 'Thêm KPI từ library' : 'Trọng số của KRA, KPI'}</DialogTitle>
           </div>
           <DialogDescription>{t.template_code} · {t.template_name} · bước {step === 'pick' ? '1' : '2'} / 2</DialogDescription>
         </DialogHeader>
-        <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
+        <DialogBody className="space-y-0">
           {loading && <Skeleton className="h-64 w-full" />}
           {!loading && step === 'pick' && <AddKpiPick kras={kras.data?.rows ?? []} kpis={kpis.data?.rows ?? []} inTemplate={inTemplate} picked={picked} onToggle={toggle} />}
           {!loading && step === 'weights' && <AddKpiWeights groups={groups} weights={weights} errors={errors} onUnpick={unpick}
             onWeight={(k, v) => setWeights((old) => ({ ...old, [k]: v }))} />}
-        </div>
-        <div className="flex flex-wrap items-center gap-3 border-t px-6 py-4">
+        </DialogBody>
+        <div className="flex shrink-0 flex-wrap items-center gap-3 border-t px-6 py-4">
           <div>
             <div className="text-sm text-muted-foreground">{step === 'pick' ? 'KPI đã chọn' : 'Tổng trọng số KRA sau khi thêm'}</div>
             <div className={`text-xl font-semibold tabular-nums ${step === 'weights' && kraTotal !== 100 ? 'text-destructive' : ''}`}>

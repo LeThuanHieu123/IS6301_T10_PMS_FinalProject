@@ -13,7 +13,7 @@ from app.services.org.people import display_name
 from app.services.template import view
 from app.services.template.weights import effective
 
-EVENT_LABEL = {'auto_assign_goal': 'Giao mục tiêu tự động', 'hrms_new_employee': 'Giao mục tiêu (người mới vào từ HRMS)',
+EVENT_LABEL = {'auto_assign_goal': 'Giao mục tiêu tự động', 'hrms_new_employee': 'Giao mục tiêu (nhân viên mới vào từ HRMS)',
                'create_account': 'Giao mục tiêu (tài khoản vừa tạo)', 'manual_reassign_goal': 'Giao lại thủ công',
                'submit_goal': 'Submit mục tiêu', 'reapply_template': 'Áp lại theo bản mới',
                'note_new_version': 'Ghi bản mới (mục tiêu không đổi)', 'delete_template': 'Template bị xóa',

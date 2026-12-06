@@ -46,8 +46,9 @@ class LevelRow(BaseModel):
     warn: bool
     post_count: int
     post_share: str
-    post_deviation: str
+    post_deviation: str                 # Final (Post Norm) − standard: the corner "Lệch" of a level card (CR-034 B1)
     post_warn: bool
+    alert: bool                         # what the screen warns about: post_warn while the campus is not published (CR-034 B1, B3)
 
 
 class Member(BaseModel):
@@ -58,7 +59,7 @@ class Member(BaseModel):
     category: str | None
     status: str
     self_missing: bool
-    late_entry: bool                    # Mới vào pool: Pre-Normalized while the pool has a level (DR-25)
+    late_entry: bool                    # vào sau khi áp mức campus: Pre-Normalized while the pool has a level (DR-25)
     pre_norm_score: str | None
     pre_norm_level: str | None
     own_pct: str | None
@@ -128,6 +129,9 @@ class Preview(BaseModel):
     distribution: list[LevelRow]
     members: list[Member]
     changed_count: int
+    people: int
+    off_before: list[str]               # levels off the guideline on Final now (CR-034 B12: "Mức lệch guideline: 5 → 3")
+    off_after: list[str]                # the same with the level being tried
 
 
 class PreviewIn(Strict):
@@ -179,7 +183,8 @@ class SettingsOut(BaseModel):
     levels: list[LevelItem]
     updated_by: str | None
     updated_at: str | None
-    allowed_actions: list[str]          # save_settings (PM-36 U)
+    snapshot_at: str | None             # a published cycle: when its snapshot was kept (BR-27.3), the tab is read only
+    allowed_actions: list[str]          # save_settings (PM-36 U; not for a published cycle, BR-27.3)
 
 
 class GuidelineIn(Strict):
@@ -191,3 +196,4 @@ class GuidelineIn(Strict):
 class SettingsIn(Strict):
     guideline: list[GuidelineIn]
     min_pool_size: int | None = None
+    cycle_id: int | None = None         # the cycle being viewed: a published one refuses the save (BR-27.3)

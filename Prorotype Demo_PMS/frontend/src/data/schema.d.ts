@@ -3404,6 +3404,8 @@ export interface components {
         };
         /** LevelRow */
         LevelRow: {
+            /** Alert */
+            alert: boolean;
             /** Count */
             count: number;
             /** Deviation */
@@ -4043,6 +4045,12 @@ export interface components {
             distribution: components["schemas"]["LevelRow"][];
             /** Members */
             members: components["schemas"]["Member"][];
+            /** Off After */
+            off_after: string[];
+            /** Off Before */
+            off_before: string[];
+            /** People */
+            people: number;
         };
         /** PreviewIn */
         PreviewIn: {
@@ -4598,6 +4606,8 @@ export interface components {
         };
         /** SettingsIn */
         SettingsIn: {
+            /** Cycle Id */
+            cycle_id?: number | null;
             /** Guideline */
             guideline: components["schemas"]["GuidelineIn"][];
             /** Min Pool Size */
@@ -4615,6 +4625,8 @@ export interface components {
             levels: components["schemas"]["LevelItem"][];
             /** Min Pool Size */
             min_pool_size: number;
+            /** Snapshot At */
+            snapshot_at: string | null;
             /** Updated At */
             updated_at: string | null;
             /** Updated By */
@@ -8055,7 +8067,9 @@ export interface operations {
     };
     get_settings_api_normalization_settings_get: {
         parameters: {
-            query?: never;
+            query?: {
+                cycle_id?: number | null;
+            };
             header?: {
                 authorization?: string | null;
             };

@@ -247,9 +247,9 @@
    "1B",
    "Có",
    "",
-   "Phân bố rating của 43 người (thẻ Standard / Actual / Post Norm và dữ liệu vẽ bell curve)"
+   "Phân bố rating của 43 nhân viên (thẻ Ideal (Standard) / Actual (Pre Norm) / Final (Post Norm) và dữ liệu vẽ bell curve)"
   ],
-  "hash": "7ae7bb3b8c6e8ea3"
+  "hash": "8b22d7e7db84a1f1"
  },
  {
   "row": 13,
@@ -270,14 +270,14 @@
    "Có",
    "",
    "Mức",
-   "Standard (Ideal)",
-   "Actual (số người)",
-   "Actual (%)",
-   "Post Norm (số người)",
-   "Post Norm (%)",
-   "Cảnh báo sau"
+   "Ideal (Standard)",
+   "Actual (Pre Norm, số NV)",
+   "Actual (Pre Norm, %)",
+   "Final (Post Norm, số NV)",
+   "Final (Post Norm, %)",
+   "Cảnh báo (theo Final)"
   ],
-  "hash": "9f23626d83c50fda"
+  "hash": "3a1bb447bb135b87"
  },
  {
   "row": 14,

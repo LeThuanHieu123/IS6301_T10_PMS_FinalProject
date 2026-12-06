@@ -55,7 +55,7 @@ def test_ts32_1_late_l1_reminders_then_the_lock(client, db):
     mine = [g for g in c04 if g.emp_code not in campus_hr_codes(db)]
     assert len(mine) < len(c04)                                                                           # C04 has goal sheets of Campus HR
     to_hr = next(n for n in told(db, 'YE_L1_LATE_REMINDER') if n.recipient_emp == 'EMP-060')
-    assert f'còn {len(mine)} người' in to_hr.body                                                         # BR-36.9: theirs not counted
+    assert f'còn {len(mine)} nhân viên' in to_hr.body                                                         # BR-36.9: theirs not counted
     assert db.scalar(select(func.count()).select_from(GoalSheet).where(GoalSheet.cycle_code == 'CYC-2026',
                                                                        GoalSheet.status == 'Pre-Normalized')) == 1   # nobody rated in her place
     go(db, dt.date(2026, 12, 2))

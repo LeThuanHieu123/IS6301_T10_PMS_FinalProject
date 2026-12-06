@@ -105,11 +105,11 @@
  },
  {
   "row": 14,
-  "key": "Guideline distribution = bell curve chuẩn (đường Ideal / cột Standard). Tham chiếu, không phải quota",
+  "key": "Guideline distribution = bell curve chuẩn (đường Ideal (Standard)). Tham chiếu, không phải quota",
   "cells": [
-   "Guideline distribution = bell curve chuẩn (đường Ideal / cột Standard). Tham chiếu, không phải quota"
+   "Guideline distribution = bell curve chuẩn (đường Ideal (Standard)). Tham chiếu, không phải quota"
   ],
-  "hash": "1f1ef3d961c89445"
+  "hash": "b99775fa0e8b3f91"
  },
  {
   "row": 15,
@@ -118,10 +118,10 @@
    "Mức",
    "Điểm",
    "Tỷ lệ chuẩn",
-   "Dung sai",
+   "Mức lệch cho phép",
    "Tỷ lệ × điểm"
   ],
-  "hash": "4db6166add03df7b"
+  "hash": "0e1777026ebda1fd"
  },
  {
   "row": 16,

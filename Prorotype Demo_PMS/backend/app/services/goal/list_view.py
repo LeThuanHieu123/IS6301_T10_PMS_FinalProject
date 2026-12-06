@@ -78,7 +78,7 @@ def row(db: Session, actor: Actor, gs: GoalSheet) -> dict:
 def _closed_note(c: AppraisalCycle, m: match.Match) -> str:
     head = (f'{m.candidates[0]} chưa Apply ở {c.org_code} tới hết ngày đóng Mid-Year {c.my_close_date:%d/%m/%Y}'
             if m.reason == match.NOT_APPLIED else f'Chưa có goal sheet tới hết ngày đóng Mid-Year {c.my_close_date:%d/%m/%Y}')
-    return f'{head}: người này không có mục tiêu và không được đánh giá trong {c.cycle_code} (BR-13.3, DR-24)'
+    return f'{head}: nhân viên này không có mục tiêu và không được đánh giá trong {c.cycle_code} (BR-13.3, DR-24)'
 
 
 def _not_given(db: Session, c: AppraisalCycle, emp: Employee, rel: str, closed: bool) -> dict:

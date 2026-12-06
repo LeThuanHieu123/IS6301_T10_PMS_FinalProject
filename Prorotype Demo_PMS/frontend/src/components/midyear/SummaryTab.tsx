@@ -18,7 +18,7 @@ type Props = {
  *  order it is computed (CR-031, decision 0034 B4): scores by KRA, totals, then the final rating. */
 export default function SummaryTab({ b, editing, draft, onSave, onDone, jump, onJumped }: Props) {
   const can = (a: string) => b.allowed_actions.includes(a)
-  const rater = b.rater ? `${b.rater.full_name}${b.rater.acting_for ? ` (làm thay cho ${b.rater.acting_for.full_name})` : ''}` : (b.l1 ?? 'chưa có người đánh giá')
+  const rater = b.rater ? `${b.rater.full_name}${b.rater.acting_for ? ` (làm thay cho ${b.rater.acting_for.full_name})` : ''}` : (b.l1 ?? 'chưa có L1 đánh giá')
   return (
     <div className="space-y-6">
       <SummarySideCard b={b} side="Employee" title="Tự đánh giá" person={b.full_name} data={b.summary.self} hidden={hiddenText(b, 'Employee')}

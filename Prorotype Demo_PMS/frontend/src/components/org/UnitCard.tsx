@@ -15,7 +15,7 @@ export function UnitCard({ u, kids, collapsed, onToggle, onOpen }: { u: Unit; ki
         <div className="min-w-0 flex-1">
           <div className="line-clamp-2 text-sm font-semibold leading-snug text-brand" title={u.org_name}>{u.org_name}</div>
           <div className="text-xs text-muted-foreground">{u.org_code} · {u.org_type}{u.city ? ` · ${u.city}` : ''}</div>
-          <div className="text-xs text-muted-foreground">{u.departments.length ? `${u.departments.length} department · ` : ''}{people} người</div>
+          <div className="text-xs text-muted-foreground">{u.departments.length ? `${u.departments.length} department · ` : ''}{people} nhân viên</div>
         </div>
         {kids > 0 && (
           <button type="button" onClick={onToggle} aria-label={collapsed ? `Mở ${u.org_name}` : `Thu ${u.org_name}`}
@@ -41,7 +41,7 @@ export function DeptCard({ d, onOpen }: { d: Dept; onOpen: () => void }) {
         <div className="line-clamp-2 min-w-0 flex-1 text-sm leading-snug" title={d.dept_name}>{d.dept_name}</div>
       </div>
       <div className="mt-1 flex items-center justify-between pl-6 text-xs text-muted-foreground">
-        <span>{d.active_count} người</span>
+        <span>{d.active_count} nhân viên</span>
         {d.allowed_actions.includes('show_details') && (
           <button type="button" onClick={onOpen} className="inline-flex min-h-6 items-center text-xs font-medium text-primary hover:underline">Show details</button>
         )}

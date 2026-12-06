@@ -479,5 +479,20 @@
    "Thuộc Feedback (BR-16)"
   ],
   "hash": "c82ce4cc5993aedd"
+ },
+ {
+  "row": 35,
+  "key": "E31",
+  "cells": [
+   "E31",
+   "Normalization Setting Snapshot (bản lưu cài đặt chuẩn hóa)",
+   "Transaction",
+   "Cài đặt chuẩn hóa đang dùng lúc publish một campus: tỷ lệ chuẩn và mức lệch cho phép từng mức, số nhân viên tối thiểu; chu kỳ đã publish hiện bell curve, thẻ từng mức và tab Cài đặt theo bản này",
+   "System (khi Corporate HR publish)",
+   "SP8",
+   "-",
+   "Thuộc chu kỳ của một campus; mỗi campus một bản (BR-27)"
+  ],
+  "hash": "e4a02d9f2554a10d"
  }
 ]

@@ -89,7 +89,7 @@ export function CampusNotice({ t }: { t: Template }) {
   if (!c.has_current && c.carried && c.status === 'New') notes.push({ tone: 'text-muted-foreground', text: `Chu kỳ mới: ${c.org_code} mang sẵn bản của chu kỳ trước (${c.carried}); bấm Apply là dùng lại, không cần duyệt (BR-40.7).` })
   else if (!c.has_current) notes.push({ tone: 'text-muted-foreground', text: `${c.org_code} chưa Apply trong ${c.cycle_code}: đang xem bản gốc v${c.latest_version}; chưa ai được giao mục tiêu từ template này.` })
   const firstApply = !!c.lock_date && !c.has_current && ['apply', 'apply_approved', 'apply_original'].some((a) => c.allowed_actions.includes(a))
-  if (firstApply) notes.push({ tone: 'text-primary', text: `Đã qua ngày khóa ${fmt(c.lock_date ?? '')}: không gửi duyệt được nữa (BR-39.6). ${c.org_code} chưa Apply ${t.template_code} lần nào trong ${c.cycle_code}: lần Apply đầu vẫn bấm được tới hết ngày đóng Mid-Year, người chờ được giao ngay (BR-39.11).` })
+  if (firstApply) notes.push({ tone: 'text-primary', text: `Đã qua ngày khóa ${fmt(c.lock_date ?? '')}: không gửi duyệt được nữa (BR-39.6). ${c.org_code} chưa Apply ${t.template_code} lần nào trong ${c.cycle_code}: lần Apply đầu vẫn bấm được tới hết ngày đóng Mid-Year, nhân viên chờ được giao ngay (BR-39.11).` })
   else if (c.lock_date && c.blocked.propose) notes.push({ tone: 'text-destructive', text: c.blocked.propose })
   if (c.status === 'Revoked') notes.push({ tone: 'text-muted-foreground', text: 'Template đang Revoked: campus không sửa, không gửi duyệt, không Apply (BR-38.4). Bản đang dùng giữ nguyên.' })
   return notes.length ? <div className="space-y-1">{notes.map((n) => <p key={n.text} role="status" className={`text-sm ${n.tone}`}>{n.text}</p>)}</div> : null

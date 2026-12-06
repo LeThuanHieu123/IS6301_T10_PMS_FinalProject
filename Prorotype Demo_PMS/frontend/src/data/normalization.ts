@@ -37,8 +37,10 @@ export const useRecords = (id: number | undefined) => useQuery({
   queryFn: () => unwrap(api.GET('/api/pools/{cycle_id}/records', path(id!))),
 })
 
-export const useNormSettings = (enabled = true) => useQuery({
-  queryKey: ['norm-settings'], enabled, queryFn: () => unwrap(api.GET('/api/normalization/settings')),
+// Settings of the cycle being viewed (CR-034 B4, BR-27.3): a published one gives the snapshot kept at its publish, read only.
+export const useNormSettings = (cycle_id: number | undefined, enabled = true) => useQuery({
+  queryKey: ['norm-settings', cycle_id ?? null], enabled,
+  queryFn: () => unwrap(api.GET('/api/normalization/settings', { params: { query: { cycle_id } } })),
 })
 
 export const previewLevels = (id: number, level_code: string | null, people: Record<string, string> | null) =>
@@ -55,7 +57,7 @@ export const applyPerson = (gs_id: string, level_code: string, reason: string, r
 export const publishPool = (id: number, revision: number, reason: string | null) =>
   api.POST('/api/pools/{cycle_id}/publish', { ...path(id), body: { revision, reason } })
 
-export const saveNormSettings = (guideline: GuidelineIn[], min_pool_size: number | null) =>
-  api.PUT('/api/normalization/settings', { body: { guideline, min_pool_size } })
+export const saveNormSettings = (guideline: GuidelineIn[], min_pool_size: number | null, cycle_id: number | null) =>
+  api.PUT('/api/normalization/settings', { body: { guideline, min_pool_size, cycle_id } })
 
 export const closeCycle = (id: number) => api.POST('/api/cycles/{cycle_id}/close', path(id))

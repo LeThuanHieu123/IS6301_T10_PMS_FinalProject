@@ -833,6 +833,24 @@ guideline_distribution:
     tolerance:
       from_field: tolerance
       type: Decimal(5,2)
+normalization_setting_snapshot:
+  entity: Normalization Setting Snapshot
+  columns:
+    cycle_code:
+      from_field: cycle_code
+      type: Text(12)
+    guideline:
+      from_field: guideline
+      type: List
+    min_pool_size:
+      from_field: min_pool_size
+      type: Int
+    saved_at:
+      from_field: saved_at
+      type: Datetime
+    saved_by:
+      from_field: saved_by
+      type: Text(10)
 normalization_record:
   entity: Normalization Record
   columns:

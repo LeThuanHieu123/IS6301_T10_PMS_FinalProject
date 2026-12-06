@@ -5,6 +5,7 @@ import {
 import { NavLink, useLocation } from 'react-router'
 import { useEnter } from '@/lib/motion'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import BrandMark from '@/components/BrandMark'
 
 export type NavItem = { id: string; path: string; label: string }
 
@@ -47,12 +48,12 @@ export default function NavMenu({ groups, collapsed, canCollapse, onToggle }: Pr
     <nav className="border-b border-sidebar-border bg-sidebar text-sidebar-foreground md:sticky md:top-0 md:h-screen md:overflow-y-auto md:border-r md:border-b-0">
       {collapsed ? (
         <div className="flex flex-col items-center gap-3 pt-5 pb-4">
-          <div className="grid size-9 place-items-center rounded-lg bg-brand text-base font-bold text-white" title="PMS · VietGrowth Group">P</div>
+          <span title="PMS · VietGrowth Group"><BrandMark className="size-10" /></span>
           {toggle}
         </div>
       ) : (
         <div className="flex items-center gap-2.5 px-5 pt-5 pb-5">
-          <div className="grid size-9 shrink-0 place-items-center rounded-lg bg-brand text-base font-bold text-white">P</div>
+          <BrandMark className="size-10" />
           <div className="min-w-0 flex-1 leading-tight">
             <div className="text-sm font-semibold">PMS</div>
             <div className="text-xs text-sidebar-muted">VietGrowth Group</div>

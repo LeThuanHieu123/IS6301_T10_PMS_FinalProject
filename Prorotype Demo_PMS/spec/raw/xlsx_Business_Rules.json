@@ -343,10 +343,10 @@
    "BR-27",
    "SP8",
    "Rule",
-   "Guideline distribution (bell curve chuẩn) chỉ để tham chiếu: hệ thống cảnh báo khi tỷ lệ người ở một mức lệch quá ±5 điểm phần trăm so với guideline, không chặn công bố. Cảnh báo tính trên nhóm đang xem và ghi kèm số người lệch: từng pool trên Calibration Board; cả chu kỳ (mọi pool) ở Overview và trang D7.",
+   "Guideline distribution (bell curve chuẩn) chỉ để tham chiếu: hệ thống cảnh báo khi tỷ lệ nhân viên ở một mức lệch khỏi tỷ lệ chuẩn quá mức lệch cho phép của mức (mặc định ±5 điểm phần trăm; vd 3A chuẩn 23% ± 5%: từ 18% đến 28% là đạt), không chặn công bố. Cảnh báo tính trên nhóm đang xem và ghi kèm số nhân viên lệch: từng pool trên Bảng chuẩn hóa, tính trên Final (Post Norm) (chưa áp mức thì Final = Actual), chu kỳ đã publish không hiện cảnh báo; cả chu kỳ (mọi pool) ở Overview và trang D7. Khi publish, hệ thống lưu lại cài đặt chuẩn hóa đang dùng cho campus đó (tỷ lệ chuẩn và mức lệch cho phép từng mức, số nhân viên tối thiểu); chu kỳ đã publish luôn hiện theo bản lưu này và chỉ xem được cài đặt, không sửa; sửa cài đặt chỉ ảnh hưởng các campus chưa publish.",
    "Cả 43 người, trước chuẩn hóa: 2B +18.23, 3A -11.37, 4A -5.02 điểm phần trăm; sau khi áp mức gợi ý cho 5 pool không còn mức nào lệch quá 5. Pool C02 - C05 chỉ có 6 người (một người = 16.7%) nên từng pool trước và sau chuẩn hóa đều còn mức lệch."
   ],
-  "hash": "60bb61f1dd65260a"
+  "hash": "e874cccb85d435df"
  },
  {
   "row": 32,
@@ -546,10 +546,10 @@
    "BR-44",
    "SP7, SP8",
    "Exception",
-   "Year-End: hạn L1 đánh giá là 30/11. Appraisal Policy ghi hạn đánh giá tối đa của L1 là một ngày cụ thể (l1_late_last_date; POL-2026: 15/12/2026); từ sau hạn tới hết ngày đó L1 vẫn đánh giá và Submit được, không ai phải bấm gia hạn; tab Year-End của L1 vẫn mở dù chu kỳ đã sang chuẩn hóa. Hệ thống chỉ gửi thông báo báo hạn và nhắc (L1, kèm báo Campus HR) theo lịch cấu hình ở menu 8.4; không tự đánh giá thay. Quá hạn tối đa mà L1 chưa Submit: hệ thống khóa phần đánh giá, goal sheet sang YE Manager-Missing (cờ \"Thiếu L1 rating\"), không vào chuẩn hóa và không có final rating trong chu kỳ; Campus HR / Corporate HR xử lý ngoài hệ thống; sau publish, nhân viên đó thấy \"Chưa có kết quả: thiếu L1 rating\" ở menu 6. Người được L1 đánh giá trễ vào pool khi L1 Submit, mức gợi ý của pool tính lại; pool đã có mức chuẩn hóa thì người mới vào ở Pre-Normalized, không tự nhận mức của pool, Corporate HR áp mức (có lý do) rồi mới publish được. Corporate HR publish một pool khi mọi người trong pool đã có L1 rating hoặc đã qua hạn đánh giá tối đa.",
+   "Year-End: hạn L1 đánh giá là 30/11. Appraisal Policy ghi hạn đánh giá tối đa của L1 là một ngày cụ thể (l1_late_last_date; POL-2026: 15/12/2026); từ sau hạn tới hết ngày đó L1 vẫn đánh giá và Submit được, không ai phải bấm gia hạn; tab Year-End của L1 vẫn mở dù chu kỳ đã sang chuẩn hóa. Hệ thống chỉ gửi thông báo báo hạn và nhắc (L1, kèm báo Campus HR) theo lịch cấu hình ở menu 8.4; không tự đánh giá thay. Quá hạn tối đa mà L1 chưa Submit: hệ thống khóa phần đánh giá, goal sheet sang YE Manager-Missing (cờ \"Thiếu L1 rating\"), không vào chuẩn hóa và không có final rating trong chu kỳ; Campus HR / Corporate HR xử lý ngoài hệ thống; sau publish, nhân viên đó thấy \"Chưa có kết quả: thiếu L1 rating\" ở menu 6. Người được L1 đánh giá trễ vào pool khi L1 Submit, mức gợi ý của pool tính lại; pool đã có mức chuẩn hóa thì người mới vào ở Pre-Normalized, không tự nhận mức của pool, Corporate HR áp mức (có lý do) rồi mới publish được. Corporate HR publish một pool khi mọi người trong pool đã có L1 rating hoặc đã qua hạn đánh giá tối đa. Bấm Publish mở hộp xác nhận ghi số nhân viên của campus, số đã áp mức và số chưa áp mức (không liệt kê từng người); nhân viên chưa áp mức (kể cả người vào sau) nhận No Change 0% với lý do bắt buộc Corporate HR nhập ngay trong hộp, rồi mới publish (DR-25).",
    "L1 C04 Submit ngày 10/12: người đó vào pool C04. Tới hết 15/12/2026 vẫn chưa Submit: hệ thống khóa, người đó không có final rating; Corporate HR publish pool C04 với những người còn lại."
   ],
-  "hash": "91e29fab5b106ed4"
+  "hash": "422e0b6efca79ce8"
  },
  {
   "row": 49,

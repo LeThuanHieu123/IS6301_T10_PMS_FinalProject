@@ -6,9 +6,9 @@
    "ĐỒ ÁN CUỐI KỲ PTTK HTTT NÂNG CAO: TÀI LIỆU ĐỊNH HƯỚNG NGHIỆP VỤ PMS",
    "Môn: Phân tích thiết kế hệ thống thông tin nâng cao (IS6301). Giảng viên: Cô Nhạn. Nhóm 3.",
    "Thành viên: Lê Thuận Hiếu (BA lead), Hưng Nguyễn (BA, QC), Hưng Tăng (BA), Huy (Developer lead).",
-   "Phiên bản 26, ngày 05/12/2026: trọng số KRA và trọng số KPI đều phải lớn hơn 0%, không có KRA / KPI 0% (BR-02); mục 4.3, 6.4. Tập đoàn giả lập: VietGrowth Group. Quy trình dùng file PMS_Đồ án cuối kỳ_Final_Ver.bpmn (bản rút gọn, không có group KPI và L2 Manager). Tài liệu chỉ giữ những gì nhóm đã chốt; các phương án không chọn đã được bỏ."
+   "Phiên bản 27, ngày 06/12/2026: màn hình chuẩn hóa có 3 tab, Publish qua hộp xác nhận (No Change 0% cho nhân viên chưa áp mức), cảnh báo lệch tính trên Final (Post Norm), lưu cài đặt chuẩn hóa khi publish (BR-27, BR-44); mục 4.10, 5.1.2, 6.6, 6.7, 8. Tập đoàn giả lập: VietGrowth Group. Quy trình dùng file PMS_Đồ án cuối kỳ_Final_Ver.bpmn (bản rút gọn, không có group KPI và L2 Manager). Tài liệu chỉ giữ những gì nhóm đã chốt; các phương án không chọn đã được bỏ."
   ],
-  "hash": "fae8508c1904379a"
+  "hash": "0cf626863b5ea5d9"
  },
  {
   "heading": "1. Bối cảnh và phạm vi",
@@ -451,10 +451,10 @@
    "Đưa ra rating cuối cùng công bằng giữa các campus và các L1, rồi công bố cho nhân viên.",
    "Diễn giải các bước",
    "Calculate Score pre Normalization và Notify Corp HR to start Normalization: hai system task nằm ở lane L1. Calculate chạy ngay khi L1 nộp điểm. Notify chạy một lần ngày 01/12 (chu kỳ sang Normalization); L1 Submit trễ sau ngày đó thì hệ thống báo Corporate HR có người mới vào pool. Hệ thống tính điểm KPI Year-End (30% self + 70% L1) → điểm KRA → điểm Year-End (số lẻ), cách tính ở mục 6.5.",
-   "Review Rating Score Pre Normalization: Corporate HR mở Calibration Board: chọn pool (một campus), xem bell curve Ideal / Actual, thẻ từng mức, mức gợi ý của pool. Chỉ có người đã được L1 đánh giá xong; người L1 đánh giá trễ (tới hạn tối đa 15/12) vào board khi L1 Submit, mức gợi ý của pool tính lại.",
+   "Review Rating Score Pre Normalization: Corporate HR mở Bảng chuẩn hóa (Calibration Board, menu 4): chọn campus (một pool) và chu kỳ, xem bell curve Ideal (Standard), Actual (Pre Norm), Final (Post Norm), thẻ từng mức, mức gợi ý của pool. Chỉ có người đã được L1 đánh giá xong; người L1 đánh giá trễ (tới hạn tối đa 15/12) vào board khi L1 Submit, mức gợi ý của pool tính lại.",
    "Normalize Rating Score Option: chọn Scale Up, Keep Rating Score (No Change) hoặc Scale Down cho cả pool hoặc từng người, mức -15% … +15%, bắt buộc ghi lý do.",
    "Re-Calculate Rating Score (system task): điểm sau = điểm Year-End số lẻ × (1 + mức %), làm tròn ra rating. Mức self và mức L1 của từng KPI giữ nguyên.",
-   "Review Re-Calculated Rating Score → Publish Final Rating Score & Feedback for Employee → nhân viên View Final Rating Score & Feedback: final rating, điểm self, điểm L1 và nhận xét của L1 trên từng KPI (không gồm trao đổi nội bộ L1 ↔ HR).",
+   "Review Re-Calculated Rating Score → Publish Final Rating Score & Feedback for Employee → nhân viên View Final Rating Score & Feedback: final rating, điểm self, điểm L1 và nhận xét của L1 trên từng KPI (không gồm trao đổi nội bộ L1 ↔ HR). Bấm Publish mở hộp xác nhận ghi số nhân viên của campus, số đã áp mức và số chưa áp mức (không liệt kê từng người); nhân viên chưa áp mức (kể cả người vào sau) nhận No Change 0% với lý do bắt buộc Corporate HR nhập ngay trong hộp, rồi mới publish (DR-25). Khi publish, hệ thống lưu lại cài đặt chuẩn hóa đang dùng cho campus đó (tỷ lệ chuẩn và mức lệch cho phép từng mức, số nhân viên tối thiểu); chu kỳ đã publish luôn hiện theo bản lưu này và chỉ xem được cài đặt, không sửa; sửa cài đặt chỉ ảnh hưởng các campus chưa publish (BR-27).",
    "Publish theo pool: khi mọi người trong pool đã có L1 rating, hoặc đã qua hạn đánh giá tối đa của L1 (15/12); người quá hạn mà chưa có L1 rating không vào chuẩn hóa, không có final rating (BR-44).",
    "Rẽ nhánh và lặp",
    "Gateway \"Normalize Rating Score Option\" có 3 nhánh: Scale Up, No Change, Scale Down.",
@@ -470,7 +470,7 @@
    "Sheet Calibration_Pool trong file Excel mô phỏng đúng màn hình này, có công thức để thử.",
    "Cách tính và cách đọc bell curve ở mục 6.6, 6.7."
   ],
-  "hash": "37130599cf51381a"
+  "hash": "cf701237ea6f262d"
  },
  {
   "heading": "5. Khung sườn hệ thống (menu item và sub menu item)",
@@ -566,9 +566,9 @@
    "Quá hạn tối đa mà L1 chưa Submit thì hệ thống khóa; người đó không vào chuẩn hóa, không có final rating trong chu kỳ.",
    "History: mỗi lần lưu là một version, bắt buộc ghi lý do; tab History so sánh New / Old như template. Bật / tắt ghi thành sự kiện.",
    "Lưu ý khi chuẩn hóa: nếu hai nhóm campus dùng tỷ lệ khác nhau trong cùng năm, chuẩn hóa vẫn chạy trên điểm Year-End của từng campus; Dashboard D5, D7 ghi tỷ lệ theo campus để giải thích.",
-   "Guideline distribution và danh mục mức chuẩn hóa để ở nút Settings của menu 4, vì chỉ dùng ở bước chuẩn hóa và cũng chỉ Corporate HR dùng."
+   "Guideline distribution (tỷ lệ chuẩn, mức lệch cho phép), danh mục mức chuẩn hóa và số nhân viên tối thiểu để ở tab Cài đặt chuẩn hóa của menu 4, vì chỉ dùng ở bước chuẩn hóa và cũng chỉ Corporate HR dùng. Khi publish, hệ thống lưu lại cài đặt chuẩn hóa đang dùng cho campus đó (tỷ lệ chuẩn và mức lệch cho phép từng mức, số nhân viên tối thiểu); chu kỳ đã publish luôn hiện theo bản lưu này và chỉ xem được cài đặt, không sửa; sửa cài đặt chỉ ảnh hưởng các campus chưa publish (BR-27)."
   ],
-  "hash": "c76b8787b8463fe9"
+  "hash": "a8b46adcafdc90c2"
  },
  {
   "heading": "5.2. Template Library dùng chung: cấu hình cấp trung ương và cấu hình cấp đơn vị",
@@ -798,20 +798,21 @@
   "heading": "6.6. Bell curve và guideline distribution",
   "level": 2,
   "text": [
-   "Hình 16. Bell curve: đường Ideal (guideline distribution), Actual và Normalized của dữ liệu mô phỏng.",
+   "Hình 16. Bell curve: đường Ideal (Standard), Actual (Pre Norm) và Final (Post Norm) của dữ liệu mô phỏng.",
    "Bell curve là gì: đường nối tỷ lệ % số người ở từng mức, từ 5B tới 1A.",
    "Ở một tổ chức bình thường, phần đông nhân viên đạt kỳ vọng (quanh 3A, 3B), ít người rất xuất sắc hoặc rất yếu, nên đường có hình cái chuông.",
-   "Trên Calibration Board có 3 đường:",
-   "Ideal: đường chuẩn mà tập đoàn mong đợi. Standard (guideline) chính là đường Ideal: nối các điểm \"Standard %\" của từng mức thì được đường Ideal.",
-   "Actual: phân bố thật của Year-End Rating trước chuẩn hóa.",
-   "Normalized: phân bố sau khi Corporate HR áp mức chuẩn hóa (xem trước trước khi lưu).",
+   "Trên Bảng chuẩn hóa có 3 đường (thẻ từng mức dùng cùng tên):",
+   "Ideal (Standard): đường chuẩn mà tập đoàn mong đợi. Standard (guideline) chính là đường Ideal: nối các điểm \"Standard %\" của từng mức thì được đường Ideal.",
+   "Actual (Pre Norm): phân bố thật của Year-End Rating trước chuẩn hóa.",
+   "Final (Post Norm): phân bố sau khi Corporate HR áp mức chuẩn hóa (xem trước trước khi lưu); chưa áp mức thì trùng Actual. Hai đường trùng nhau thì trước publish đường Actual nằm trên, sau publish đường Final nằm trên.",
    "Guideline distribution có ý nghĩa gì: là câu trả lời cho câu hỏi \"trong 100 người, bình thường có bao nhiêu người ở mỗi mức?\".",
    "Ví dụ campus 40 người, guideline cho 1A + 1B + 2A là 15%, tức khoảng 6 người. Nếu thực tế có 18 người ở các mức này, có thể các L1 ở campus đó đánh giá dễ.",
-   "Guideline không phải quota: không bắt buộc đúng số người. Hệ thống chỉ cảnh báo khi tỷ lệ người ở một mức lệch quá ±5 điểm phần trăm so với guideline (BR-27) và dùng guideline để tính mức gợi ý. Cảnh báo tính trên nhóm đang xem và ghi kèm số người lệch: từng pool trên Calibration Board; cả chu kỳ ở Overview và trang D7.",
-   "Corporate HR cấu hình tỷ lệ này (nút Settings ở màn hình Normalization, menu 4). Tỷ lệ trong bảng dưới đã chốt.",
+   "Guideline không phải quota: không bắt buộc đúng số nhân viên. Hệ thống chỉ cảnh báo khi tỷ lệ nhân viên ở một mức lệch khỏi tỷ lệ chuẩn quá mức lệch cho phép của mức (mặc định ±5 điểm phần trăm; vd 3A chuẩn 23% ± 5%: từ 18% đến 28% là đạt) (BR-27) và dùng guideline để tính mức gợi ý. Cảnh báo tính trên nhóm đang xem và ghi kèm số nhân viên lệch: từng campus trên Bảng chuẩn hóa, tính trên đường Final (Post Norm) để Corporate HR thấy kết quả sắp công bố còn lệch ở đâu (chưa áp mức thì Final = Actual); cả chu kỳ ở Overview và trang D7. Chu kỳ đã publish không hiện cảnh báo nữa.",
+   "Một mức chuẩn hóa cho cả campus nhân mọi nhân viên với cùng một %, nên cả đường dời sang trái / phải mà không đổi dáng: mức campus đưa điểm trung bình về gần điểm trung bình chuẩn, còn muốn đường Final sát dáng Ideal thì Corporate HR chỉnh mức riêng cho từng nhân viên (BR-23).",
+   "Corporate HR cấu hình tỷ lệ này ở tab Cài đặt chuẩn hóa của menu 4. Tỷ lệ trong bảng dưới đã chốt.",
    "Điểm trung bình của bell curve chuẩn = Σ(tỷ lệ × điểm của mức) = 5.50, nằm giữa 3A (6) và 3B (5). Con số này dùng để tính mức gợi ý ở mục 6.7."
   ],
-  "hash": "14ed61786dc7d756"
+  "hash": "8609691d9ecb9dbf"
  },
  {
   "heading": "6.7. Chuẩn hóa (calibration / normalization)",
@@ -823,7 +824,7 @@
    "Pool = toàn bộ nhân viên được đánh giá của một campus trong chu kỳ (ví dụ pool C01). Academic và Non-Academic đều là nhân viên của campus nên chung một pool; mỗi chu kỳ của một campus là một pool.",
    "Employee Category (Academic / Non-Academic) vẫn giữ để lọc khi xem board và báo cáo, không dùng để chia pool.",
    "Pool dưới 5 người thì không có gợi ý tự động (quá ít để kết luận). Corporate HR vẫn chỉnh được từng người nếu có lý do.",
-   "L1 đánh giá trễ (tới 15/12/2026, BR-44): người được đánh giá trễ vào pool khi L1 Submit, mức gợi ý của pool tính lại. Corporate HR publish một pool khi mọi người đã có L1 rating hoặc đã qua hạn đánh giá tối đa; người quá hạn mà chưa có L1 rating không vào chuẩn hóa.",
+   "L1 đánh giá trễ (tới 15/12/2026, BR-44): người được đánh giá trễ vào pool khi L1 Submit, mức gợi ý của pool tính lại. Corporate HR publish một pool khi mọi người đã có L1 rating hoặc đã qua hạn đánh giá tối đa; người quá hạn mà chưa có L1 rating không vào chuẩn hóa. Bấm Publish mở hộp xác nhận ghi số nhân viên của campus, số đã áp mức và số chưa áp mức (không liệt kê từng người); nhân viên chưa áp mức (kể cả người vào sau) nhận No Change 0% với lý do bắt buộc Corporate HR nhập ngay trong hộp, rồi mới publish (DR-25).",
    "B. Mức chuẩn hóa và công thức",
    "Mức: -15%, -10%, -5%, 0 (No Change), +5%, +10%, +15%. Tối đa ±15%.",
    "Điểm sau chuẩn hóa = MIN(10, MAX(1, điểm Year-End số lẻ × (1 + mức %))), rồi làm tròn ra rating cuối cùng.",
@@ -841,7 +842,7 @@
    "Hệ thống gợi ý theo pool, không gợi ý từng người theo thứ hạng (cách đó ép phân bố và hai người cùng điểm có thể bị gợi ý khác nhau).",
    "Trước chuẩn hóa, mức 2B chiếm 30% trong khi Standard chỉ 12%, chủ yếu do C01 đánh giá dễ. Sau khi áp mức gợi ý, tính trên cả 43 người thì mọi mức nằm trong ±5% so với Standard; tính riêng từng pool thì vẫn còn mức lệch vì pool nhỏ (C02 - C05 mỗi pool 6 người, một người đã là 16.7%): cảnh báo vẫn hiện và không chặn publish.",
    "Với Cao Minh Quân: pool C01 bị -15% → 7.76 × 0.85 = 6.59 → rating cuối 2B (Exceeds Expectations).",
-   "D. Calibration Board: đối chiếu với màn hình mẫu",
+   "D. Bảng chuẩn hóa (Calibration Board): đối chiếu với màn hình mẫu",
    "E. Board hiển thị số đã làm tròn, back-end giữ số lẻ: có ổn không?",
    "Ổn, và là cách phổ biến: người dùng đọc mức (2A, 2B...), hệ thống tính trên số lẻ rồi mới làm tròn để chốt rating cuối.",
    "Rủi ro duy nhất là \"bất ngờ\": hai người cùng hiện 2A nhưng cùng mức chuẩn hóa lại ra kết quả khác nhau.",
@@ -851,7 +852,7 @@
    "Cột Post Norm cập nhật ngay khi chọn mức, trước khi lưu, nên Corporate HR thấy trước ai bị đổi mức.",
    "Nhân viên chỉ thấy rating cuối cùng sau khi publish, không thấy số lẻ."
   ],
-  "hash": "f4d32a610ffa6709"
+  "hash": "de50acd56bf2abe1"
  },
  {
   "heading": "6.8. Nguồn tham khảo đã đọc",

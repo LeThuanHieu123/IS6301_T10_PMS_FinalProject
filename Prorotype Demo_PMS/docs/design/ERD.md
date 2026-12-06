@@ -356,6 +356,13 @@ erDiagram
     INTEGER id PK
     INTEGER min_pool_size
   }
+  normalization_setting_snapshot {
+    INTEGER cycle_id PK
+    JSON guideline
+    INTEGER min_pool_size
+    DATETIME saved_at
+    VARCHAR saved_by FK
+  }
   notification {
     INTEGER id PK
     VARCHAR recipient_emp
@@ -564,6 +571,8 @@ erDiagram
   employee ||--o{ normalization_record : applied_by
   appraisal_cycle ||--o{ normalization_record : cycle_id
   normalization_level ||--o{ normalization_record : level_code
+  appraisal_cycle ||--o{ normalization_setting_snapshot : cycle_id
+  employee ||--o{ normalization_setting_snapshot : saved_by
   employee ||--o{ notification_setting : updated_by
   org_unit ||--o{ org_unit : parent_org_code
   goal_sheet ||--o{ review_summary : goal_sheet_id

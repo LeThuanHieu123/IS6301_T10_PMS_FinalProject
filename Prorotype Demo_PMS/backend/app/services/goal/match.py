@@ -82,7 +82,7 @@ def resolve(db: Session, emp: Employee, cycle_id: int, applying: int | None = No
         if applying is not None and ct.id == applying:
             return Match(candidates=codes, will_apply=True)
         return Match(reason=NOT_APPLIED, candidates=codes,
-                     note=f'{ct.template_code} chưa Apply ở {emp.org_code}: campus bấm Apply ở menu 2.2 thì người này được giao '
+                     note=f'{ct.template_code} chưa Apply ở {emp.org_code}: campus bấm Apply ở menu 2.2 thì nhân viên này được giao '
                           '(decision 0022 B1)')
     revoked = [c for c in templates_of(db, emp.designation_code, ('Revoked',)) if _applies_at(db, c, emp.org_code)]
     if revoked:
@@ -103,9 +103,9 @@ def explain(db: Session, emp: Employee, kept_reason: str, cycle_id: int) -> str:
         code = m.snapshot.template_code
         if kept_reason == MULTIPLE:
             return f'Nay chỉ còn {code} dùng được cho {who}: Campus HR giao lại thủ công, chọn {code} (BR-14.1)'
-        return f'Nay đã có {code} dùng được cho {who}: campus bấm Apply {code} ở menu 2.2 thì người này được giao (BR-14.2)'
+        return f'Nay đã có {code} dùng được cho {who}: campus bấm Apply {code} ở menu 2.2 thì nhân viên này được giao (BR-14.2)'
     if m.reason == NOT_APPLIED:
-        return f'Nay đã có {m.candidates[0]} cho {who} nhưng campus chưa Apply: bấm Apply ở menu 2.2 thì người này được giao (BR-14.2)'
+        return f'Nay đã có {m.candidates[0]} cho {who} nhưng campus chưa Apply: bấm Apply ở menu 2.2 thì nhân viên này được giao (BR-14.2)'
     if m.reason == MULTIPLE:
         return (f'Nay {", ".join(m.candidates)} cùng áp cho {who}: Campus HR chọn một template ở menu 3 (Giao lại template, '
                 'BR-14.1)')

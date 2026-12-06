@@ -76,7 +76,7 @@ def check_revision(db: Session, c: AppraisalCycle, rev: int | None) -> None:
     (scenarios, services) = no check; the screen always sends it."""
     now = revision(db, c)
     if rev is not None and rev != now:
-        raise RuleError('DR-05', f'Campus {c.org_code} vừa được người khác chuẩn hóa (lần {now}, bạn đang xem lần {rev}): '
+        raise RuleError('DR-05', f'Campus {c.org_code} vừa được Corporate HR khác chuẩn hóa (lần {now}, bạn đang xem lần {rev}): '
                                  'tải lại board để xem mức mới rồi làm lại (DR-05).')
 
 

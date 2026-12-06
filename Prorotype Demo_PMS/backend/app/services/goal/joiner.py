@@ -28,5 +28,5 @@ def on_new_person(db: Session, emp_code: str, event: str) -> GoalSheet | None:
     return assign.assign_one(db, c, emp, event, REASON.get(event, event))
 
 
-REASON = {'hrms_new_employee': 'HRMS đưa hồ sơ người mới vào PMS', 'create_account': 'Tài khoản PMS vừa được tạo (menu 8.3)',
+REASON = {'hrms_new_employee': 'HRMS đưa hồ sơ nhân viên mới vào PMS', 'create_account': 'Tài khoản PMS vừa được tạo (menu 8.3)',
           'becomes_eligible': 'Vừa đủ điều kiện (tài khoản được mở khóa hoặc chức danh bật PMS eligible)'}

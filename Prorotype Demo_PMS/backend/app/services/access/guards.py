@@ -28,7 +28,7 @@ def relations(db: Session, actor: Actor, acc: UserAccount) -> set[str]:
 def self_block(actor: Actor, acc: UserAccount, what: str) -> tuple[str, str] | None:
     """(a)"""
     if acc.emp_code == actor.emp_code:
-        return CODE, f'Không tự {what} của chính mình (để luôn còn người quản lý được 8.3)'
+        return CODE, f'Không tự {what} của chính mình (để luôn còn tài khoản quản lý được 8.3)'
     return None
 
 

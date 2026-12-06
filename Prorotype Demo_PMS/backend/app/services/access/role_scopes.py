@@ -8,11 +8,13 @@ from app.data.access_tables import Role
 
 ROLE_INFO = {   # docx 3.2 (scope inherits along the Org Unit tree), 3.6 (role vs designation), design 04 §3, decision 0008
     'CHR': ('manual', 'Gán tay ở 8.3', 'Mọi campus; campus phụ trách chỉ để chia việc, không giới hạn quyền (BR-12.1)'),
-    'CAHR': ('manual', 'Gán tay ở 8.3, chỉ cho nhân viên thuộc một campus (decision 0008)', 'Campus của mình (Org Unit của người giữ role)'),
+    'CAHR': ('manual', 'Gán tay ở 8.3, chỉ cho nhân viên thuộc một campus (decision 0008)', 'Campus của mình (Org Unit của nhân viên giữ role)'),
     'L1': ('auto', 'Hệ thống tự gán: có direct report mang role Employee, hoặc là backup của L1 đã nghỉ (BR-29, BR-45)',
-           'Org chart, hồ sơ: đơn vị mình theo cây Org Unit (người ở HQ: mọi campus) cộng direct report (kể cả team làm thay); chỉ người Active'),
+           'Org chart, hồ sơ: đơn vị mình theo cây Org Unit (nhân viên ở HQ: mọi campus) cộng direct report '
+           '(kể cả team làm thay); chỉ nhân viên Active'),
     'EMP': ('auto', 'Hệ thống tự gán: tài khoản và nhân viên Active, chức danh PMS eligible, thuộc campus (quy tắc tạm tới INC-5)',
-            'Dữ liệu đánh giá của chính mình; org chart, hồ sơ: đơn vị mình theo cây Org Unit (người ở HQ: mọi campus), chỉ người Active (PM-02)'),
+            'Dữ liệu đánh giá của chính mình; org chart, hồ sơ: đơn vị mình theo cây Org Unit (nhân viên ở HQ: mọi campus), '
+            'chỉ nhân viên Active (PM-02)'),
 }
 
 

@@ -21,12 +21,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 const OPEN = ['Normalization', 'Published', 'Closed']
 
-/** Menu 4 Normalization (Corporate HR only; brief INC-08 "INC-8" màn hình 1; CR-033, decision 0035 B5, B7, B8, B10; sample UI
- *  used for the layout only). Top right, like menu 3: "Campus" (C01 · name) then "Chu kỳ" (cycle name), then Publish (opens
- *  its confirm box while the cycle of the campus is in Normalization, `open_publish`). Tabs: "Bảng chuẩn hóa" (with an
- *  amber icon and the number of levels off the guideline; pressing the tab opens the warning bar again), "Cài đặt chuẩn
- *  hóa" (read only + Sửa; works even before the campus opens normalization), "Lịch sử chuẩn hóa". Everything shown comes
- *  from the backend; the words say "campus" (the internal docs keep "pool"). */
+/** Menu 4 Normalization (Corporate HR only; brief INC-08 "INC-8" màn hình 1; CR-033, decision 0035 B5, B7, B8, B10; CR-034,
+ *  decision 0036 B2 - B4; sample UI used for the layout only). Top right, like menu 3: "Campus" (C01 · name) then "Chu kỳ"
+ *  (cycle name), then Publish (opens its confirm box while the cycle of the campus is in Normalization, `open_publish`).
+ *  Tabs: "Bảng chuẩn hóa" (an amber chip with a warning sign, no number, while a level is off the guideline on Final and
+ *  the campus is not published: backend `alert`; pressing the tab opens the warning bar again), "Cài đặt chuẩn hóa" (of
+ *  the cycle shown: read only + Sửa, or the snapshot kept at publish, read only, BR-27.3; works even before the campus
+ *  opens normalization), "Lịch sử chuẩn hóa". Everything shown comes from the backend; the words say "campus" (the
+ *  internal docs keep "pool") and "nhân viên". */
 export default function Normalization() {
   const navigate = useNavigate()
   const cycles = usePoolCycles()
@@ -83,23 +85,18 @@ export default function Normalization() {
           <TabsList>
             <TabsTrigger value="board" onClick={() => setWarnOpen(true)}>
               Bảng chuẩn hóa
-              {warns > 0 && (
-                <span className="inline-flex items-center gap-1" title={`${warns} mức lệch guideline: bấm để xem`}>
-                  <TriangleAlert aria-hidden className="size-4 text-amber-700 dark:text-amber-300" />
-                  <CountBadge n={warns} tone="waiting" /><span className="sr-only">mức lệch guideline</span>
-                </span>
-              )}
+              {warns > 0 && <CountBadge icon={TriangleAlert} tone="waiting" label="Có mức lệch guideline" title="Có mức lệch guideline: bấm để xem" />}
             </TabsTrigger>
             <TabsTrigger value="settings">Cài đặt chuẩn hóa</TabsTrigger>
             <TabsTrigger value="history">Lịch sử chuẩn hóa</TabsTrigger>
           </TabsList>
           <TabsContent value="board" className="pt-2">{boardBody}</TabsContent>
-          <TabsContent value="settings" className="pt-2"><SettingsView onEdit={() => setSettings(true)} /></TabsContent>
+          <TabsContent value="settings" className="pt-2"><SettingsView cycleId={pool?.cycle_id} onEdit={() => setSettings(true)} /></TabsContent>
           <TabsContent value="history" className="pt-2">{b ? <HistoryTable cycleId={b.cycle_id} /> : notOpen}</TabsContent>
         </Tabs>
       )}
       {b && <LevelDrawer b={b} open={drawer} onClose={() => setDrawer(null)} onPreview={setPreview} />}
-      <SettingsDrawer open={settings} onClose={() => setSettings(false)} />
+      <SettingsDrawer cycleId={pool?.cycle_id} open={settings} onClose={() => setSettings(false)} />
       {b && <PublishDialog b={b} open={publish} onClose={() => setPublish(false)} onShowPending={showPending} />}
     </div>
   )

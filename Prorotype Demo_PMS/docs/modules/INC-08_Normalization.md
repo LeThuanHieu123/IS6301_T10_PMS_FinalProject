@@ -3,6 +3,7 @@
 - **Nguồn:** docx 4.10 (SP8), 6.6 - 6.7 (bell curve, chuẩn hóa); xlsx Normalization, Calibration_Pool; BR-19 (vế vào chuẩn hóa), BR-22 - BR-28, BR-32 (Re-Calculate), BR-36 (vế chuẩn hóa, publish), BR-37 (vế publish), BR-44 (vế pool, publish).
 - **Phụ thuộc:** INC-7 (Pre-Normalized, điểm trước chuẩn hóa); INC-2 (chu kỳ sang Normalization ngày 01/12).
 - **Trạng thái brief:** chi tiết (DoR 01/12/2026), pha 1 review G4.8 trước code PASS; pha 2 code xong 02/12/2026 (mục "INC-8" bên dưới; test `backend/tests/test_inc8_*.py`, E2E `e2e/test_inc8_norm.py`).
+- **Cập nhật sau góp ý INC-8 (06/12/2026, docx / xlsx bản 27):** phần dưới là thiết kế lúc code INC-8; chỗ khác đã đổi theo decision 0035 (CR-033) và 0036 (CR-034): menu 4 có 3 tab **Bảng chuẩn hóa** (tên cũ Calibration Board) · **Cài đặt chuẩn hóa** (thay nút Settings) · **Lịch sử chuẩn hóa**; bộ chọn Campus → Chu kỳ, giao diện dùng chữ "campus" thay "pool", "nhân viên" thay "người"; tên đường / thẻ **Ideal (Standard) · Actual (Pre Norm) · Final (Post Norm)**; "dung sai" thành **mức lệch cho phép**; cảnh báo lệch và "Lệch" của thẻ tính trên **Final** (BR-27.1); Publish qua hộp xác nhận, nhân viên chưa áp mức nhận No Change 0% kèm lý do (BR-44.4); khi publish lưu bản cài đặt, chu kỳ đã publish chỉ xem cài đặt (BR-27.3).
 
 ## Màn hình
 - **Calibration Board:**
@@ -169,7 +170,7 @@
 
 ### Spec mà INC-8 sở hữu (sinh từ `spec/`; test phải gắn đúng ID)
 
-Tổng: 62 mục. Gate G4 của INC-8 cần mọi mục dưới đây có test xanh (`python tools/rtm.py --gate INC-8`).
+Tổng: 63 mục. Gate G4 của INC-8 cần mọi mục dưới đây có test xanh (`python tools/rtm.py --gate INC-8`).
 
 **Vế BR**
 
@@ -185,7 +186,8 @@ Tổng: 62 mục. Gate G4 của INC-8 cần mọi mục dưới đây có test x
 - `BR-25.2` Pool có ít người hơn số người tối thiểu của pool (Settings của menu 4, mặc định 5) thì không có mức gợi ý tự động.
 - `BR-26.1` Mức gợi ý của pool = (điểm TB của bell curve chuẩn ÷ điểm TB pool) - 1, làm tròn tới bước 5% (rơi đúng giữa hai bước thì làm tròn ra xa 0: -7.5% thành -10%), giới hạn ±15%. Điểm TB của bell curve chuẩn = Σ(tỷ lệ chuẩn × điểm của mức) theo guideline đang cấu hình (mặc định 5.50); điểm TB pool = trung bình điểm Year-End số lẻ của người trong pool (C01: 128.46 ÷ 19 = 6.761 → 5.50 ÷ 6.761 - 1 = -18.7% → -15%). _(Rơi đúng giữa hai bước 5%: làm tròn ra xa 0 (Q-10b chốt 10/11/2026, DR-28).)_
 - `BR-26.2` Điểm TB pool tính trên mọi người đang ở trong pool, kể cả người bị tính 5B phần self (BR-34).
-- `BR-27.1` Guideline distribution (Corporate HR cấu hình ở Settings của menu 4) chỉ để tham chiếu: cảnh báo khi tỷ lệ người ở một mức lệch khỏi tỷ lệ chuẩn quá dung sai của mức (tolerance, mặc định 0.05 = 5 điểm phần trăm), không chặn công bố. Trên Calibration Board, cảnh báo tính trên pool đang xem và ghi kèm số người lệch.
+- `BR-27.1` Guideline distribution (Corporate HR cấu hình ở tab Cài đặt chuẩn hóa của menu 4) chỉ để tham chiếu: cảnh báo khi tỷ lệ nhân viên ở một mức lệch khỏi tỷ lệ chuẩn quá mức lệch cho phép của mức (tolerance, mặc định 0.05 = 5 điểm phần trăm; vd 3A chuẩn 23% ± 5%: từ 18% đến 28% là đạt), không chặn công bố. Trên Bảng chuẩn hóa, cảnh báo tính trên campus đang xem, trên phân bố Final (Post Norm) (chưa áp mức thì Final = Actual), ghi kèm số nhân viên lệch; chu kỳ đã publish không hiện cảnh báo. _(v27 (decision 0036 B1, B3, B9): cảnh báo theo Final; dung sai đổi tên thành mức lệch cho phép.)_
+- `BR-27.3` Khi publish, hệ thống lưu lại cài đặt chuẩn hóa đang dùng cho campus đó (tỷ lệ chuẩn và mức lệch cho phép từng mức, số nhân viên tối thiểu); chu kỳ đã publish luôn hiện theo bản lưu này và chỉ xem được cài đặt, không sửa; sửa cài đặt chỉ ảnh hưởng các campus chưa publish. _(v27 (decision 0036 B4, CR-034).)_
 - `BR-28.1` Calibration Board hiện rating đã làm tròn; Corporate HR xem được điểm số lẻ (tooltip / cột phụ) và xem trước Post Norm trước khi lưu.
 - `BR-28.2` Nhân viên chỉ thấy rating cuối cùng.
 - `BR-32.4` Re-Calculate Rating Score là system task, chạy khi Corporate HR chọn mức chuẩn hóa.
@@ -195,7 +197,7 @@ Tổng: 62 mục. Gate G4 của INC-8 cần mọi mục dưới đây có test x
 - `BR-36.9@INC-8` Goal sheet của Campus HR: Campus HR mở goal sheet của chính mình thì chỉ có quyền Employee; goal sheet của Campus HR khác (kể cả cùng campus) thì Campus HR không xem (mục tiêu, tự đánh giá, rating, điểm, nhận xét, tài liệu), không comment, không trao đổi với L1. Mọi việc HR trên goal sheet của Campus HR do Corporate HR làm. Apply, giao tự động, áp lại trong cửa sổ điều chỉnh cho cả campus vẫn gồm các goal sheet này. Số liệu Dashboard của Campus HR không tính goal sheet của Campus HR. _(Decision 0009 O1 (CR004_2 Q1, BA lead 18/11/2026). Ví dụ EMP-027 không thấy điểm trước chuẩn hóa 8.10 (2A) của EMP-075; Corporate HR thấy. TS-37.)_
 - `BR-37.4` Publish thì đóng trao đổi L1 ↔ HR; Employee thấy nhận xét của L1, không thấy đoạn trao đổi.
 - `BR-39.9` Chặn của BR-39.6 kéo dài tới khi chu kỳ Closed. _(Q-06 chốt 10/11/2026: Corporate HR đóng ở menu 8.2 khi mọi pool đã publish (PM-41).)_
-- `BR-44.4` Người được L1 đánh giá trễ vào pool khi L1 Submit; mức gợi ý của pool tính lại; pool đã có mức chuẩn hóa thì người mới vào ở Pre-Normalized, không tự nhận mức của pool, Corporate HR áp mức (có lý do) rồi mới publish được (DR-25). _(Q-08 chốt 10/11/2026 (DR-25): không tự nhận mức; Corporate HR áp mức rồi mới publish.)_
+- `BR-44.4` Người được L1 đánh giá trễ vào pool khi L1 Submit; mức gợi ý của pool tính lại; pool đã có mức chuẩn hóa thì người mới vào ở Pre-Normalized, không tự nhận mức của pool, Corporate HR áp mức (có lý do) rồi mới publish được (DR-25). Bấm Publish mở hộp xác nhận ghi số nhân viên của campus, số đã áp mức và số chưa áp mức (không liệt kê từng người); nhân viên chưa áp mức (kể cả người vào sau) nhận No Change 0% với lý do bắt buộc Corporate HR nhập ngay trong hộp, rồi mới publish. _(Q-08 chốt 10/11/2026 (DR-25): không tự nhận mức; Corporate HR áp mức rồi mới publish. v27 (decision 0035 B5, CR-033): áp No Change 0% có lý do ngay trong hộp xác nhận Publish.)_
 - `BR-44.5` Corporate HR publish một pool khi mọi người trong pool đã có L1 rating hoặc đã qua hạn đánh giá tối đa.
 - `BR-44.6` Sau publish, nhân viên YE Manager-Missing thấy 'Chưa có kết quả: thiếu L1 rating' ở menu 6.
 - `BR-46.4@INC-8` Ai thấy rating của bên nào thì thấy và tải về được file của bên đó: file của nhân viên theo self rating (L1 hoặc người làm thay, Campus HR của campus, Corporate HR thấy từ lúc nhân viên Submit); file của L1 theo L1 rating (BR-36: Campus HR, Corporate HR thấy khi L1 Submit; nhân viên thấy ở Year-End sau publish, ở Mid-Year khi L1 Submit).
@@ -204,7 +206,7 @@ Tổng: 62 mục. Gate G4 của INC-8 cần mọi mục dưới đây có test x
 
 - `DR-13` Người bị tính 5B phần self có cờ 'Thiếu self-rating' trên Calibration Board.
 - `DR-23` Normalization Record sang Confirmed khi Corporate HR publish pool; không có nút riêng.
-- `DR-25` L1 đánh giá trễ khi pool đã có mức: người mới ở Pre-Normalized, không tự nhận mức; Corporate HR áp mức (có lý do) rồi mới publish được.
+- `DR-25` L1 đánh giá trễ khi pool đã có mức: người mới ở Pre-Normalized, không tự nhận mức; Corporate HR áp mức (có lý do) rồi mới publish được, làm được ngay trong hộp xác nhận Publish: nhân viên chưa áp mức nhận No Change 0% với lý do Corporate HR nhập (bản 27).
 - `DR-26` Báo Corporate HR bắt đầu chuẩn hóa một lần ngày 01/12; L1 Submit trễ sau ngày đó thì báo có người mới vào pool.
 - `DR-28` Mức gợi ý rơi đúng giữa hai bước 5% thì làm tròn ra xa 0 (-7.5% thành -10%).
 - `DR-31` Goal sheet đã Published giữ L1 lúc publish; L1 hiện tại vẫn xem D9 (lịch sử) của direct report hiện tại.

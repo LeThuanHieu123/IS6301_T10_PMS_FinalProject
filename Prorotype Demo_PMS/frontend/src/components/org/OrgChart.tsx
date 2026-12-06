@@ -21,7 +21,7 @@ export default function OrgChart({ chart, layout, selected, focus, dimmed, onPic
   const roots = useMemo(() => chart.roots.map(toItem), [chart])
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set())
   const toggle = (k: string) => setCollapsed((s) => { const n = new Set(s); if (n.has(k)) n.delete(k); else n.add(k); return n })
-  if (!roots.length) return <p className="text-sm text-muted-foreground">Không có người nào đang làm việc ở đây.</p>
+  if (!roots.length) return <p className="text-sm text-muted-foreground">Không có nhân viên nào đang làm việc ở đây.</p>
   const render = (n: TreeItem<ChartNode>, depth: number) => (
     <div className="pb-2">
       {depth === 0 && n.data.upline && <div className="mb-1 max-w-64 truncate text-xs text-muted-foreground" title={n.data.upline}>↑ {n.data.upline}</div>}

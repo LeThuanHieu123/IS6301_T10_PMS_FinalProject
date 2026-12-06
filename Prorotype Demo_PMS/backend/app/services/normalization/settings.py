@@ -1,6 +1,7 @@
-"""Settings of menu 4 (PM-36; BR-25.2, BR-27.1, BR-23.1): the guideline distribution (standard share and tolerance of each
-rating level, stored as fractions, typed as percents), the minimum people of a pool (default 5) and the level catalog
-(fixed −15% … +15%, shown only). Who / when last saved comes from the audit log (no stamp columns in the spec)."""
+"""Settings of menu 4 (PM-36; BR-25.2, BR-27.1, BR-23.1, BR-27.3): the guideline distribution (standard share and tolerance =
+mức lệch cho phép of each rating level, stored as fractions, typed as percents), the minimum people of a pool (default 5)
+and the level catalog (fixed −15% … +15%, shown only). Who / when last saved comes from the audit log (no stamp columns in
+the spec). A published cycle shows the snapshot kept at its publish instead (snapshot.py, CR-034)."""
 from decimal import Decimal
 
 from sqlalchemy import select
@@ -21,6 +22,13 @@ ENTITY, KEY = 'Normalization Setting', 'settings'
 def guideline(db: Session) -> list[dict]:
     rows = {g.level_code: g for g in db.scalars(select(GuidelineDistribution))}
     return [{'level_code': c, 'standard_share': rows[c].standard_share, 'tolerance': rows[c].tolerance} for c in ORDER]
+
+
+def from_kept(rows: list[dict]) -> list[dict]:
+    """The guideline kept in a snapshot (fraction strings) as Decimals, in the order 1A … 5B."""
+    by = {x['level_code']: x for x in rows}
+    return [{'level_code': c, 'standard_share': Decimal(by[c]['standard_share']), 'tolerance': Decimal(by[c]['tolerance'])}
+            for c in ORDER]
 
 
 def min_pool_size(db: Session) -> int:
@@ -52,15 +60,23 @@ def no_change(db: Session) -> NormalizationLevel:
     return row
 
 
-def view(db: Session) -> dict:
-    g = guideline(db)
-    last = db.scalar(select(AuditLog).where(AuditLog.entity == ENTITY).order_by(AuditLog.id.desc()).limit(1))
+def view(db: Session, kept=None) -> dict:
+    """The settings in force, or `kept` = the snapshot of a published cycle (BR-27.3, snapshot.py): then the guideline and the
+    minimum are the ones kept at publish and "last saved" is that moment (`snapshot_at`)."""
+    if kept is not None:
+        g = from_kept(kept.guideline)
+        minimum, who, at = kept.min_pool_size, display_name(db, kept.saved_by), kept.saved_at.isoformat()
+    else:
+        g = guideline(db)
+        last = db.scalar(select(AuditLog).where(AuditLog.entity == ENTITY).order_by(AuditLog.id.desc()).limit(1))
+        minimum = min_pool_size(db)
+        who = display_name(db, last.actor_emp) if last and last.actor_emp else None
+        at = last.biz_at.isoformat() if last else None
     return {'guideline': [{'level_code': x['level_code'], 'points': POINTS[x['level_code']],
                            'standard_share': f"{x['standard_share']:f}", 'tolerance': f"{x['tolerance']:f}"} for x in g],
-            'ideal_mean': f'{ideal_mean(g).quantize(Decimal("0.000001")):f}', 'min_pool_size': min_pool_size(db),
+            'ideal_mean': f'{ideal_mean(g).quantize(Decimal("0.000001")):f}', 'min_pool_size': minimum,
             'levels': [{'level_code': x.level_code, 'name': x.name, 'pct': f'{x.pct:f}'} for x in levels(db)],
-            'updated_by': display_name(db, last.actor_emp) if last and last.actor_emp else None,
-            'updated_at': last.biz_at.isoformat() if last else None}
+            'updated_by': who, 'updated_at': at, 'snapshot_at': at if kept is not None else None}
 
 
 def save(db: Session, actor: Actor, rows: list[dict], min_size: int | None) -> dict:
@@ -74,7 +90,7 @@ def save(db: Session, actor: Actor, rows: list[dict], min_size: int | None) -> d
         if not Decimal(0) <= share <= Decimal(1):
             fields[f'{code}.standard_share'] = 'Tỷ lệ chuẩn từ 0% tới 100%'
         if tol < 0 or tol > 1:
-            fields[f'{code}.tolerance'] = 'Dung sai từ 0% tới 100%'
+            fields[f'{code}.tolerance'] = 'Mức lệch cho phép từ 0% tới 100%'
         for key, v in (('standard_share', share), ('tolerance', tol)):     # column Numeric(5,4): 2 decimals of a percent
             if v != v.quantize(Decimal('0.0001')):
                 fields[f'{code}.{key}'] = 'Tối đa 2 chữ số lẻ ở % (ví dụ 12.35%)'
@@ -82,7 +98,7 @@ def save(db: Session, actor: Actor, rows: list[dict], min_size: int | None) -> d
     if total != Decimal(1):
         fields['total'] = f'Tổng tỷ lệ chuẩn phải là 100% (đang là {total * 100:g}%)'
     if min_size is None or min_size < 1:
-        fields['min_pool_size'] = 'Số người tối thiểu là số nguyên từ 1'
+        fields['min_pool_size'] = 'Số nhân viên tối thiểu là số nguyên từ 1'
     if fields:
         raise RuleError('BR-27.1', 'Cài đặt chưa hợp lệ', fields)
     for code in ORDER:

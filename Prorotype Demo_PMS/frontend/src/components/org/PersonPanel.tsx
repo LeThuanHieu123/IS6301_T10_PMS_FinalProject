@@ -17,12 +17,12 @@ export default function PersonPanel({ node, onClose }: { node: ChartNode | null;
   const p = panel.data
   return (
     <Sheet open={!!node} onOpenChange={(o) => !o && onClose()}>
-      <SheetContent className="sm:max-w-md">
-        <SheetHeader>
-          <SheetTitle>{node?.kind === 'vacancy' ? 'Vị trí trống' : p?.full_name ?? node?.full_name}</SheetTitle>
+      <SheetContent className="gap-0 p-0 sm:max-w-md">
+        <SheetHeader className="border-b px-6 py-5 pr-14">
+          <SheetTitle className="text-lg font-semibold">{node?.kind === 'vacancy' ? 'Vị trí trống' : p?.full_name ?? node?.full_name}</SheetTitle>
           <SheetDescription>Dữ liệu từ HRMS, PMS chỉ xem.</SheetDescription>
         </SheetHeader>
-        <div className="px-4 text-sm">
+        <div className="flex-1 overflow-y-auto px-6 py-5 text-sm">
           {node?.kind === 'vacancy' && (
             <FieldList narrow rows={[
               ['Vị trí', node.designation], ['Department', node.dept_name], ['Trạng thái', node.label ?? ''],

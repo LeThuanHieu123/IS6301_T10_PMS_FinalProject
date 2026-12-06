@@ -269,11 +269,11 @@
    "19",
    "SP8",
    "Goal Sheet theo calibration pool (campus)",
-   "Calibration Board",
-   "Bell curve Ideal / Actual, thẻ từng mức, mức gợi ý theo pool",
+   "Bảng chuẩn hóa (Calibration Board)",
+   "Bell curve Ideal (Standard), Actual (Pre Norm), Final (Post Norm), thẻ từng mức, mức gợi ý theo pool",
    "Review Rating Score Pre Normalization"
   ],
-  "hash": "643ae3ffd7370060"
+  "hash": "4010196f3cf3e891"
  },
  {
   "row": 24,

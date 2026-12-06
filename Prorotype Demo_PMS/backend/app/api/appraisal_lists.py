@@ -16,7 +16,7 @@ router = APIRouter(prefix='/api')
 def team_review(cycle: str | None = None, found: list[Granted] = Depends(require('PM-19', 'R')), db: Session = Depends(get_db)):
     actor = found[0].actor
     if not any(g.role == 'L1' for g in found):
-        raise Forbidden('PM-19', 'Menu 5 dành cho L1 Manager (và người làm thay L1 đã nghỉ việc)')
+        raise Forbidden('PM-19', 'Menu 5 dành cho L1 Manager (và backup làm thay L1 đã nghỉ việc)')
     return lists.team(db, actor, cycle)
 
 

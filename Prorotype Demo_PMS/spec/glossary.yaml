@@ -476,97 +476,104 @@ terms:
   example: 2A = 8 điểm
   source:
     docx_table: 10
-    hash: 6029d80b18cf606d
+    hash: 5510131c6a910cbc
 - term: Điểm KPI Year-End
   meaning: 30% × điểm mức nhân viên tự chọn + 70% × điểm mức L1 chọn
   example: 'ACA-01: 0.3 × 9 + 0.7 × 8 = 8.30'
   source:
     docx_table: 10
-    hash: 6029d80b18cf606d
+    hash: 5510131c6a910cbc
 - term: Điểm KRA
   meaning: Σ(điểm KPI × trọng số KPI trong KRA) ÷ 100
   example: 'Student Outcomes: 8.12 → 2A'
   source:
     docx_table: 10
-    hash: 6029d80b18cf606d
+    hash: 5510131c6a910cbc
 - term: Điểm Year-End (điểm tổng)
   meaning: Σ(điểm KRA × trọng số KRA) ÷ 100, từ 1 đến 10, tính từ số lẻ. Bằng 30% điểm self tổng + 70% điểm L1 tổng
   example: 'Cao Minh Quân: 7.76'
   source:
     docx_table: 10
-    hash: 6029d80b18cf606d
+    hash: 5510131c6a910cbc
 - term: Làm tròn
   meaning: Phần lẻ dưới .5 làm tròn xuống, từ .5 làm tròn lên. Giao diện hiển thị mức đã làm tròn; back-end giữ số lẻ
   example: 7.49 → 2B; 7.50 → 2A
   source:
     docx_table: 10
-    hash: 6029d80b18cf606d
+    hash: 5510131c6a910cbc
 - term: Pre-normalization score
   meaning: Điểm Year-End số lẻ (30% self + 70% L1) sau khi L1 đánh giá xong, trước khi chuẩn hóa
   example: 7.76 (hiển thị 2A)
   source:
     docx_table: 10
-    hash: 6029d80b18cf606d
+    hash: 5510131c6a910cbc
 - term: Calibration
   meaning: Bước rà soát để rating giữa các L1, các campus công bằng với nhau
   example: Corporate HR so C01 với C04
   source:
     docx_table: 10
-    hash: 6029d80b18cf606d
+    hash: 5510131c6a910cbc
 - term: Normalization (chuẩn hóa)
   meaning: 'Kết quả của calibration: nhân điểm tổng số lẻ của một nhóm / một người với (1 + mức %)'
   example: 7.76 × 0.85 = 6.59
   source:
     docx_table: 10
-    hash: 6029d80b18cf606d
+    hash: 5510131c6a910cbc
 - term: Calibration pool
   meaning: Nhóm người được so với nhau = toàn bộ nhân viên được đánh giá của một campus trong chu kỳ (Academic và Non-Academic chung một pool)
   example: 'Pool C01: 19 người được đánh giá của C01'
   source:
     docx_table: 10
-    hash: 6029d80b18cf606d
+    hash: 5510131c6a910cbc
 - term: Bell curve
   meaning: Đường thể hiện % số người ở mỗi mức. Bình thường đông ở giữa, ít ở hai đầu nên có hình chuông
   example: Hình 16
   source:
     docx_table: 10
-    hash: 6029d80b18cf606d
+    hash: 5510131c6a910cbc
 - term: Guideline distribution
-  meaning: Tỷ lệ người mong đợi ở mỗi mức, chính là đường Ideal / cột Standard. Không phải quota, chỉ để tham chiếu và cảnh báo
+  meaning: Tỷ lệ nhân viên mong đợi ở mỗi mức, chính là đường Ideal (Standard). Không phải quota, chỉ để tham chiếu và cảnh báo
   example: '3A: 23%, 1A: 2%'
   source:
     docx_table: 10
-    hash: 6029d80b18cf606d
+    hash: 5510131c6a910cbc
+- term: Mức lệch cho phép
+  meaning: Số điểm phần trăm tỷ lệ nhân viên thật ở một mức được lệch khỏi tỷ lệ chuẩn mà chưa bị cảnh báo; mặc định ±5
+  example: '3A chuẩn 23% ± 5%: từ 18% đến 28% là đạt'
+  source:
+    docx_table: 10
+    hash: 5510131c6a910cbc
 - term: Normalization level
   meaning: Mức -15%, -10%, -5%, 0 (No Change), +5%, +10%, +15%
   example: -15% = nhân 0.85
   source:
     docx_table: 10
-    hash: 6029d80b18cf606d
+    hash: 5510131c6a910cbc
 - term: Mức gợi ý / Recommended
   meaning: Mức hệ thống gợi ý cho từng pool, để đường Actual của pool tiến gần đường Ideal. Recommended = số người được gợi ý đổi
   example: 'Pool C01: gợi ý -15%'
   source:
     docx_table: 10
-    hash: 6029d80b18cf606d
-- term: Calibration Board
-  meaning: 'Màn hình chuẩn hóa của Corporate HR: bell curve, thẻ từng mức, bảng nhân viên'
+    hash: 5510131c6a910cbc
+- term: Bảng chuẩn hóa (Calibration Board)
+  meaning: 'Tab đầu của màn hình chuẩn hóa của Corporate HR: bell curve 3 đường Ideal (Standard), Actual (Pre Norm), Final (Post Norm), thẻ từng mức, bảng nhân viên. Hai tab còn lại: Cài đặt chuẩn hóa,
+    Lịch sử chuẩn hóa'
   example: Menu 4
   source:
     docx_table: 10
-    hash: 6029d80b18cf606d
+    hash: 5510131c6a910cbc
 - term: Re-calculate / Publish
   meaning: Hệ thống tính lại sau khi chọn mức / Corporate HR công bố rating cuối cùng rồi khóa
   example: Nhân viên thấy rating 2B
   source:
     docx_table: 10
-    hash: 6029d80b18cf606d
+    hash: 5510131c6a910cbc
 - term: Lương thưởng
   meaning: 'Ngoài phạm vi: Variable Pay, Incentive, Increment, cost summary, đề xuất thăng chức'
   example: Không làm
   source:
     docx_table: 10
-    hash: 6029d80b18cf606d
+    hash: 5510131c6a910cbc
 - term: Lane
   meaning: Một làn trong sơ đồ, ứng với một actor
   example: Lane "L1 MANAGER"

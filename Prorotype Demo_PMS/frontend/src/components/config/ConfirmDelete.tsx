@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 
 type Props = { open: boolean; title: string; text: string; confirm: string; onConfirm: () => void; onClose: () => void }
 
@@ -8,10 +8,8 @@ export default function ConfirmDelete({ open, title, text, confirm, onConfirm, o
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
       <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
-          <DialogDescription>{text}</DialogDescription>
-        </DialogHeader>
+        <DialogHeader><DialogTitle>{title}</DialogTitle></DialogHeader>
+        <DialogBody><DialogDescription className="text-foreground">{text}</DialogDescription></DialogBody>
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>Hủy</Button>
           <Button variant="destructive" onClick={onConfirm}>{confirm}</Button>

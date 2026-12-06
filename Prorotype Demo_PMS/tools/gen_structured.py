@@ -30,7 +30,8 @@ TABLE = {'Org Unit': 'org_unit', 'Department': 'department', 'Designation': 'des
          'Rubric line': 'rubric_line', 'Template rubric line': 'template_rubric_line','Appraisal Cycle': 'appraisal_cycle', 'Appraisal Policy': 'appraisal_policy',
          'Campus Template': 'campus_template', 'Campus Request': 'campus_request', 'Goal Sheet': 'goal_sheet',
          'Goal Line': 'goal_line', 'Feedback': 'feedback', 'Comment Reaction': 'comment_reaction', 'Comment Attachment': 'comment_attachment', 'Review Summary': 'review_summary', 'KPI Attachment': 'kpi_attachment', 'Notification Setting': 'notification_setting',
-         'Guideline Distribution': 'guideline_distribution', 'Normalization Record': 'normalization_record'}
+         'Guideline Distribution': 'guideline_distribution', 'Normalization Record': 'normalization_record',
+         'Normalization Setting Snapshot': 'normalization_setting_snapshot'}
 
 
 def split_fields(name):
