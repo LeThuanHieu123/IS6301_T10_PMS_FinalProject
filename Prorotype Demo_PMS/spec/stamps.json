@@ -1,6 +1,6 @@
 {
  "docx_section::(đầu tài liệu)": {
-  "src": "bdf55c2d0fff1018",
+  "src": "0aeb9fae2bf5442b",
   "yaml": null
  },
  "docx_section::1. Bối cảnh và phạm vi": {
@@ -100,7 +100,7 @@
   "yaml": null
  },
  "docx_section::4.4. SP2. Mở chu kỳ và cấu hình cấp đơn vị cho template (Campus HR và Corporate HR)": {
-  "src": "33e8214ef3e51e5d",
+  "src": "12ac63aa90596f56",
   "yaml": null
  },
  "docx_section::4.5. SP3. Giao mục tiêu và kiểm tra kết quả giao (Campus HR, System)": {
@@ -148,7 +148,7 @@
   "yaml": null
  },
  "docx_section::5.2. Template Library dùng chung: cấu hình cấp trung ương và cấu hình cấp đơn vị": {
-  "src": "34d3fec40a32e48c",
+  "src": "0236a9d0577c52a2",
   "yaml": null
  },
  "docx_section::6. Rubric, cách tính điểm và chuẩn hóa": {
@@ -220,7 +220,7 @@
   "yaml": null
  },
  "docx_table::01": {
-  "src": "7b2c091d55c013f7",
+  "src": "7e4057c84761c9df",
   "yaml": null
  },
  "docx_table::02": {
@@ -392,7 +392,7 @@
   "yaml": null
  },
  "docx_table::44": {
-  "src": "f81665656d5ee477",
+  "src": "078ac191da31d052",
   "yaml": null
  },
  "docx_table::45": {
@@ -564,8 +564,8 @@
   "yaml": "ac83ce523a7a8227"
  },
  "row::Business_Rules::BR-41#BR-41": {
-  "src": "33439e3d50a4bec6",
-  "yaml": "71d0b23be04096ba"
+  "src": "334853d5e2d180ae",
+  "yaml": "8ded488404031ed4"
  },
  "row::Business_Rules::BR-42#BR-42": {
   "src": "8e203426244fe8bf",
@@ -1180,7 +1180,7 @@
   "yaml": null
  },
  "sheet::Data_Flow": {
-  "src": "4eb96c1c9aaf7ec5",
+  "src": "44c8622c103ce80a",
   "yaml": null
  },
  "sheet::Department": {
@@ -1228,7 +1228,7 @@
   "yaml": null
  },
  "sheet::README": {
-  "src": "8f72afeb010ec6d6",
+  "src": "0479de56529cb287",
   "yaml": null
  },
  "sheet::Rating_Scale": {
@@ -1385,7 +1385,7 @@
  },
  "yaml::docx_rules.yaml::DR-33": {
   "src": null,
-  "yaml": "a5f85b7d04c6b4fb"
+  "yaml": "565a9032a03309f1"
  },
  "yaml::docx_rules.yaml::DR-34": {
   "src": null,

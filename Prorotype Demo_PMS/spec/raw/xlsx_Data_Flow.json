@@ -114,10 +114,10 @@
    "SP2",
    "Campus HR",
    "Campus Request → Corporate HR",
-   "Đề xuất chọn / bỏ / thêm KRA - KPI, trọng số, rubric cho campus (không có target, Auto Rating)",
+   "Đề xuất chọn / bỏ / thêm KRA - KPI, trọng số, rubric cho campus (không có target, Auto Rating); hệ thống báo Corporate HR phụ trách campus (thông báo Có yêu cầu sửa đổi mới, BR-41)",
    "Configure Template Library or its Rubric → Send for Approval"
   ],
-  "hash": "a1c17aba4a490170"
+  "hash": "7ee00730f0b545dd"
  },
  {
   "row": 12,
@@ -127,10 +127,10 @@
    "SP2",
    "Corporate HR",
    "Campus Template",
-   "Approved (bản campus có hiệu lực) hoặc Rejected (quay lại bước xem library)",
+   "Approved (chờ Campus HR bấm Apply) hoặc Rejected (quay lại bước xem library); hệ thống báo Campus HR (Yêu cầu được duyệt / Yêu cầu bị từ chối, BR-41)",
    "Approve / Reject Change Request"
   ],
-  "hash": "1b680c9e051ef86d"
+  "hash": "dbf940f6ef95a74e"
  },
  {
   "row": 13,

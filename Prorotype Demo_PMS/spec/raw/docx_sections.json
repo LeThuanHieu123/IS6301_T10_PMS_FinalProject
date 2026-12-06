@@ -6,9 +6,9 @@
    "ĐỒ ÁN CUỐI KỲ PTTK HTTT NÂNG CAO: TÀI LIỆU ĐỊNH HƯỚNG NGHIỆP VỤ PMS",
    "Môn: Phân tích thiết kế hệ thống thông tin nâng cao (IS6301). Giảng viên: Cô Nhạn. Nhóm 3.",
    "Thành viên: Lê Thuận Hiếu (BA lead), Hưng Nguyễn (BA, QC), Hưng Tăng (BA), Huy (Developer lead).",
-   "Phiên bản 28, ngày 06/12/2026: BPMN tổng thêm bước đầu tiên của Corporate HR Create and Activate Appraisal Policy (SP1, Hình 6); SP5 vẽ lại luồng lặp comment cho gọn; mục 4. Bản 27: màn hình chuẩn hóa có 3 tab, Publish qua hộp xác nhận, cảnh báo lệch tính trên Final (Post Norm), lưu cài đặt chuẩn hóa khi publish (BR-27, BR-44); mục 4.10, 5.1.2, 6.6, 6.7, 8. Tập đoàn giả lập: VietGrowth Group. Quy trình dùng file PMS_Đồ án cuối kỳ_Final_Ver.bpmn (bản rút gọn, không có group KPI và L2 Manager). Tài liệu chỉ giữ những gì nhóm đã chốt; các phương án không chọn đã được bỏ."
+   "Phiên bản 29, ngày 06/12/2026: Campus HR gửi yêu cầu sửa đổi template thì hệ thống báo Corporate HR phụ trách campus (thông báo Có yêu cầu sửa đổi mới); Corporate HR từ chối thì báo Campus HR (thông báo Yêu cầu bị từ chối); danh mục thông báo 23 loại (BR-41; mục 4.4, 5.2 C, 8). Bản 28: BPMN tổng thêm bước đầu tiên của Corporate HR Create and Activate Appraisal Policy (SP1, Hình 6); SP5 vẽ lại luồng lặp comment cho gọn; mục 4. Bản 27: màn hình chuẩn hóa có 3 tab, Publish qua hộp xác nhận, cảnh báo lệch tính trên Final (Post Norm), lưu cài đặt chuẩn hóa khi publish (BR-27, BR-44); mục 4.10, 5.1.2, 6.6, 6.7, 8. Tập đoàn giả lập: VietGrowth Group. Quy trình dùng file PMS_Đồ án cuối kỳ_Final_Ver.bpmn (bản rút gọn, không có group KPI và L2 Manager). Tài liệu chỉ giữ những gì nhóm đã chốt; các phương án không chọn đã được bỏ."
   ],
-  "hash": "bdf55c2d0fff1018"
+  "hash": "0aeb9fae2bf5442b"
  },
  {
   "heading": "1. Bối cảnh và phạm vi",
@@ -287,8 +287,8 @@
    "Diễn giải các bước",
    "Create / Clone new Appraisal Cycle: Campus HR tạo chu kỳ mới hoặc sao chép mốc thời gian của chu kỳ năm trước (Corporate HR cũng làm được cho mọi campus; mã chu kỳ do hệ thống sinh). Lúc kích hoạt chu kỳ (Draft → Active), hệ thống chốt Appraisal Policy đang Active của campus + năm vào chu kỳ; chưa có policy thì không kích hoạt được. Campus HR chỉ xem các tham số của policy (BR-35).",
    "View Published Designation Based Template Library: xem template Corporate HR đã publish, với status của campus mình trong chu kỳ đang chọn (New, Applied, Approved...). Kích hoạt chu kỳ thì mọi template Published áp cho campus về New trong chu kỳ đó, mang sẵn bản đang dùng của chu kỳ trước (mục 5.2 A).",
-   "Configure Template Library or its Rubric và Send for Approval: Campus HR chọn / bỏ / thêm KRA - KPI (KPI Active từ library), chỉnh trọng số KRA, trọng số KPI và rubric, rồi gửi duyệt. Không sửa được target, cách đo, cộng dồn trong năm, Auto Rating. Chỉ gửi được khi cả 2 tầng trọng số đúng 100% và rubric đúng quy tắc range (BR-02, BR-40).",
-   "Approve / Reject Change Request: Corporate HR duyệt hoặc từ chối (bắt buộc lý do), chỉ trước ngày khóa điều chỉnh mục tiêu. Duyệt thì template ở campus thành Approved và hệ thống báo Campus HR; bản đã duyệt chỉ có hiệu lực khi Campus HR bấm Apply.",
+   "Configure Template Library or its Rubric và Send for Approval: Campus HR chọn / bỏ / thêm KRA - KPI (KPI Active từ library), chỉnh trọng số KRA, trọng số KPI và rubric, rồi gửi duyệt. Không sửa được target, cách đo, cộng dồn trong năm, Auto Rating. Chỉ gửi được khi cả 2 tầng trọng số đúng 100% và rubric đúng quy tắc range (BR-02, BR-40). Gửi xong hệ thống báo Corporate HR có campus đó trong campus phụ trách (không ai phụ trách thì mọi Corporate HR) (thông báo Có yêu cầu sửa đổi mới, BR-41).",
+   "Approve / Reject Change Request: Corporate HR duyệt hoặc từ chối (bắt buộc lý do), chỉ trước ngày khóa điều chỉnh mục tiêu. Duyệt thì template ở campus thành Approved và hệ thống báo Campus HR (Yêu cầu được duyệt); từ chối thì hệ thống báo Campus HR kèm lý do (Yêu cầu bị từ chối, BR-41). Bản đã duyệt chỉ có hiệu lực khi Campus HR bấm Apply.",
    "Apply Template Library to Employee: Campus HR bấm Apply ở menu 2.2: nguyên bản gốc, theo hết version mới hoặc bản mang sang từ chu kỳ trước thì không cần duyệt; bản có phần riêng thì Apply sau khi được duyệt (Approved). Bản đó thành bản đang dùng của campus trong chu kỳ (Applied) và hệ thống tự giao mục tiêu cho nhân viên theo chức danh, chuyển sang SP3. Menu 3 không có nút Apply riêng. Nếu chu kỳ đã giao mục tiêu và còn trong cửa sổ điều chỉnh, bản đang dùng đổi thì mọi nhân viên của template đó ở campus Submit lại (mục 5.2 E).",
    "Rẽ nhánh và lặp",
    "Gateway \"Cần cấu hình riêng hoặc sửa sau khi bị từ chối?\": No thì đi thẳng tới bước Apply; Yes thì gửi duyệt, được duyệt (Approved) rồi mới bấm Apply.",
@@ -302,7 +302,7 @@
    "Campus HR chỉ thấy dữ liệu campus mình (BR-10). Corporate HR nào cũng duyệt được, không cần đúng người phụ trách campus (BR-12).",
    "Bản gốc và bản campus, status, version mới và cửa sổ điều chỉnh mục tiêu: xem mục 5.2."
   ],
-  "hash": "33e8214ef3e51e5d"
+  "hash": "12ac63aa90596f56"
  },
  {
   "heading": "4.5. SP3. Giao mục tiêu và kiểm tra kết quả giao (Campus HR, System)",
@@ -618,6 +618,7 @@
    "Withdrawn là status của yêu cầu, không phải của template ở campus: Campus HR rút, hoặc hệ thống rút khi Corporate HR revoke template.",
    "Apply nguyên bản gốc không cần duyệt, vì bản gốc đã được Corporate HR chốt; phần riêng cũ của campus (nếu có) thôi hiệu lực, lịch sử vẫn giữ.",
    "Mỗi lần bấm Apply (bản gốc, theo version mới, bản mang sang, bản đã duyệt), hệ thống tự giao mục tiêu cho cả campus trong chu kỳ; hộp xác nhận báo trước số người được giao, số người trùng template và số người phải Submit lại.",
+   "Thông báo cho yêu cầu: Campus HR gửi duyệt thì hệ thống báo Corporate HR có campus đó trong campus phụ trách (không ai phụ trách thì mọi Corporate HR) (thông báo Có yêu cầu sửa đổi mới); Corporate HR từ chối thì hệ thống báo Campus HR của campus kèm lý do (thông báo Yêu cầu bị từ chối); yêu cầu tự bị từ chối ở ngày khóa hoặc bị rút do revoke cũng báo Campus HR (BR-39, BR-41).",
    "Duyệt xong vẫn bấm Apply: Corporate HR duyệt thì template ở campus thành Approved và hệ thống báo Campus HR (thông báo Yêu cầu được duyệt); Campus HR bấm Apply thì bản đã duyệt mới thành bản đang dùng (Applied). Approved mà tới ngày khóa chưa Apply thì giữ Approved, chu kỳ đó không dùng; chu kỳ sau mang sang bản đang dùng.",
    "Từ ngày khóa điều chỉnh mục tiêu tới khi chu kỳ Closed, Campus HR không Apply, không gửi duyệt và Corporate HR không duyệt được (mục E). Riêng lần Apply đầu của template ở campus trong chu kỳ (chưa có bản đang dùng) vẫn bấm được tới hết ngày đóng Mid-Year (mục E).",
    "Campus HR không thấy status và yêu cầu của campus khác (phạm vi dữ liệu theo cây Org Unit, mục 3.2).",
@@ -662,7 +663,7 @@
    "Khớp với BPMN, không phải sửa luồng chính: View Published Designation Based Template Library → Configure Template Library or its Rubric → Send for Approval (Waiting Approval) → Approve Change Request (Approved, rồi Campus HR bấm Apply Template Library to Employee) hoặc Reject Change Request (Rejected, quay lại xem library). Revoke, Withdrawn, version mới và cửa sổ điều chỉnh là luồng ngoại lệ, xử lý bằng business rule (BR-38 đến BR-42).",
    "Màn hình chi tiết (danh sách, các tab Information, KRA & KPI, Rubric, Campus, History, cách hiện icon thay đổi) sẽ dựng trong prototype để BA lead góp ý tiếp."
   ],
-  "hash": "34d3fec40a32e48c"
+  "hash": "0236a9d0577c52a2"
  },
  {
   "heading": "6. Rubric, cách tính điểm và chuẩn hóa",

@@ -91,7 +91,7 @@
 
 ### Spec mà INC-4 sở hữu (sinh từ `spec/`; test phải gắn đúng ID)
 
-Tổng: 66 mục. Gate G4 của INC-4 cần mọi mục dưới đây có test xanh (`python tools/rtm.py --gate INC-4`).
+Tổng: 68 mục. Gate G4 của INC-4 cần mọi mục dưới đây có test xanh (`python tools/rtm.py --gate INC-4`).
 
 **Vế BR**
 
@@ -124,6 +124,8 @@ Tổng: 66 mục. Gate G4 của INC-4 cần mọi mục dưới đây có test x
 - `BR-41.4` Corporate HR revoke template: mọi campus áp dụng thành Revoked; yêu cầu đang chờ thành Withdrawn với lý do 'Corporate HR đã revoke template', báo Campus HR.
 - `BR-41.5` Publish lại thì mọi campus áp dụng về New.
 - `BR-41.6` Mỗi template ở mỗi campus chỉ có một yêu cầu đang chờ; campus khác vẫn gửi được cho cùng template. _(v18 (decision 0018 B3): đã đúng từ INC-4 (đang Waiting Approval thì không gửi thêm), nay ghi thành câu riêng.)_
+- `BR-41.7` Campus HR gửi yêu cầu sửa đổi (Send for Approval) thì hệ thống báo Corporate HR có campus đó trong campus phụ trách, không ai phụ trách thì mọi Corporate HR (thông báo Có yêu cầu sửa đổi mới). _(v29 (BA lead 06/12/2026: common logic). Người nhận theo cách của DR-43. Prototype chưa có: giao cho anh Hưng Tăng bổ sung.)_
+- `BR-41.8` Corporate HR từ chối yêu cầu thì hệ thống báo Campus HR của campus, kèm lý do (thông báo Yêu cầu bị từ chối). _(v29 (06/12/2026): cùng cặp với Yêu cầu được duyệt. Prototype chưa có: giao cho anh Hưng Tăng bổ sung.)_
 
 **Rule chỉ có trong docx**
 
