@@ -29,7 +29,7 @@ TZ = dt.timezone(dt.timedelta(hours=7))
 OWNER, NOTIFY_OWNER = 'EMP-011', 'EMP-004'           # Data_Dictionary examples (created_by, Notification updated_by)
 SEED_REASON = 'Nạp từ master data mẫu'
 LAST_SEED_DAY = dt.date(2025, 12, 15)                 # POL-2027 and POL-2027-C05 already exist on 01/01/2026
-EXPECTED_L1 = {'appraisal_policy': 4, 'appraisal_cycle': 5, 'notification_setting': 21}   # v19: 21 types (DR-33)
+EXPECTED_L1 = {'appraisal_policy': 4, 'appraisal_cycle': 5, 'notification_setting': 23}   # v29: 23 types (DR-33)
 
 
 def milestones_2026() -> dict[str, dt.date]:

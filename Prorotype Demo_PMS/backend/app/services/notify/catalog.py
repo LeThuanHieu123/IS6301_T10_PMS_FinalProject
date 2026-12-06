@@ -1,5 +1,6 @@
-"""The 21 notification types of menu 8.4 (docs/design/05, Q-19 approved 10/11/2026, DR-33; v19 adds GOAL_SUBMIT_REMINDER and
-REQUEST_APPROVED, decision 0022 B5, and TEMPLATE_APPLY_REMINDER, decision 0023 B2). Nothing outside this list.
+"""The 23 notification types of menu 8.4 (docs/design/05, Q-19 approved 10/11/2026, DR-33; v19 adds GOAL_SUBMIT_REMINDER and
+REQUEST_APPROVED, decision 0022 B5, and TEMPLATE_APPLY_REMINDER, decision 0023 B2; v29 adds REQUEST_SUBMITTED and
+REQUEST_REJECTED, BR-41.7, BR-41.8, decision 0037). Nothing outside this list.
 
 Group 'event' is sent when something happens; group 'reminder' follows offset_days around a due date
 (negative = before, positive = after). Recipients come from the BR of each type and are shown read-only in 8.4.
@@ -39,6 +40,11 @@ TYPES: tuple[NotificationType, ...] = (
     NotificationType('GOAL_REAPPLIED', 'event', GOAL, 'Goal sheet được áp lại', 'Goal sheet được áp lại trong cửa sổ điều chỉnh',
                      (EMP, L1), ('nhân viên', 'chu kỳ', 'hạn'),
                      'Goal sheet {chu kỳ} của {nhân viên} được áp lại theo bản template mới. Hạn Submit lại: {hạn}.', 'DR-08'),
+    NotificationType('REQUEST_SUBMITTED', 'event', SETUP, 'Có yêu cầu sửa đổi mới',
+                     'Campus HR gửi yêu cầu sửa đổi template (Send for Approval ở menu 2.2); Corporate HR phụ trách campus, '
+                     'không ai phụ trách thì mọi Corporate HR', (CHR,), ('mã yêu cầu', 'template', 'campus'),
+                     'Campus {campus} gửi yêu cầu {mã yêu cầu} ({template}) chờ duyệt ở menu 2.2, tab Yêu cầu sửa đổi.',
+                     'BR-41.7'),
     NotificationType('REQUEST_AUTO_REJECTED', 'event', SETUP, 'Yêu cầu bị hệ thống từ chối',
                      'Yêu cầu còn chờ duyệt tới ngày khóa điều chỉnh', (CAHR,), ('mã yêu cầu', 'template', 'ngày khóa'),
                      'Yêu cầu {mã yêu cầu} ({template}) bị hệ thống từ chối vì tới ngày khóa điều chỉnh {ngày khóa}.', 'BR-39.7'),
@@ -47,6 +53,9 @@ TYPES: tuple[NotificationType, ...] = (
                      ('mã yêu cầu', 'template'),
                      'Yêu cầu {mã yêu cầu} ({template}) đã được duyệt. Bấm Apply ở menu 2.2 để dùng bản đã duyệt và giao mục tiêu.',
                      'decision 0022 B5'),
+    NotificationType('REQUEST_REJECTED', 'event', SETUP, 'Yêu cầu bị từ chối', 'Corporate HR từ chối yêu cầu của campus (kèm lý do)',
+                     (CAHR,), ('mã yêu cầu', 'template', 'lý do'), 'Yêu cầu {mã yêu cầu} ({template}) bị từ chối: {lý do}.',
+                     'BR-41.8'),
     NotificationType('REQUEST_WITHDRAWN_BY_REVOKE', 'event', SETUP, 'Yêu cầu bị rút do revoke template',
                      'Corporate HR revoke template lúc campus đang chờ duyệt', (CAHR,), ('mã yêu cầu', 'template'),
                      'Yêu cầu {mã yêu cầu} ({template}) đã bị rút: Corporate HR đã revoke template.', 'BR-41.4'),
@@ -101,4 +110,4 @@ TYPES: tuple[NotificationType, ...] = (
 )
 
 BY_CODE = {t.code: t for t in TYPES}
-assert len(TYPES) == 21, 'design 05 has 21 types (DR-33, v19)'
+assert len(TYPES) == 23, 'design 05 has 23 types (DR-33, v29)'

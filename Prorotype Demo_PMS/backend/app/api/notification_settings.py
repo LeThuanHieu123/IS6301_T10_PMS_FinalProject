@@ -1,4 +1,4 @@
-"""Menu 8.4 Notification (PM-38): the 21 types of docs/design/05 (DR-33). Every role reads them (v21, CR-024);
+"""Menu 8.4 Notification (PM-38): the 23 types of docs/design/05 (DR-33, v29). Every role reads them (v21, CR-024);
 only Corporate HR switches, edits the content and the reminder days."""
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel

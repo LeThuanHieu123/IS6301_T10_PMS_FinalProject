@@ -7,7 +7,7 @@
 | INC-1 | 25 / 25 |
 | INC-2 | 40 / 40 |
 | INC-3 | 64 / 64 |
-| INC-4 | 66 / 66 |
+| INC-4 | 68 / 68 |
 | INC-5 | 58 / 58 |
 | INC-6 | 59 / 59 |
 | INC-7 | 94 / 94 |
@@ -43,7 +43,7 @@
 | BR-10.1 | INC-4 | Campus HR chỉ xem và đề xuất bản campus của campus mình, ở template áp cho campus mình (Cơ sở áp dụn | backend/tests/test_inc4_proposal.py, backend/tests/test_inc4_review_fixes.py, backend/tests/test_inc4_seed.py |
 | BR-10.2 | INC-4 | Campus HR không sửa target, cách đo, chiều tốt, Auto Rating. | backend/tests/test_inc4_proposal.py |
 | BR-10.3 | INC-4 | Mọi thay đổi của campus chỉ có hiệu lực khi Corporate HR duyệt. | backend/tests/test_inc4_proposal.py, backend/tests/test_inc4_review.py |
-| BR-11.1 | INC-4 | Từ chối yêu cầu bắt buộc có lý do (ghi được ở từng dòng); campus sửa rồi gửi lại. | backend/tests/test_inc4_review.py |
+| BR-11.1 | INC-4 | Từ chối yêu cầu bắt buộc có lý do (ghi được ở từng dòng); campus sửa rồi gửi lại. | backend/tests/test_inc4_br41_notify.py, backend/tests/test_inc4_review.py |
 | BR-11.2 | INC-4 | Không duyệt từng phần; Corporate HR không sửa trực tiếp yêu cầu của campus. | backend/tests/test_inc4_review.py |
 | BR-12.1 | INC-1 | Corporate HR xem và quản lý mọi campus; campus phụ trách chỉ để chia việc, không giới hạn quyền. | backend/tests/test_inc1_access.py, backend/tests/test_inc1_org_structure.py |
 | BR-13.1 | INC-5 | Hệ thống tự giao mục tiêu theo designation cho nhân viên Active có pms_eligible = Y và có tài khoản, | backend/tests/test_inc5_assign.py, backend/tests/test_inc5_cr020_apply_goals.py, backend/tests/test_inc5_g45_fixes.py, backend/tests/test_inc5_joiner.py |
@@ -180,6 +180,8 @@
 | BR-41.4 | INC-4 | Corporate HR revoke template: mọi campus áp dụng thành Revoked; yêu cầu đang chờ thành Withdrawn với | backend/tests/test_inc4_cr018_requests.py, backend/tests/test_inc4_cr020_review.py, backend/tests/test_inc4_version.py |
 | BR-41.5 | INC-4 | Publish lại thì mọi campus áp dụng về New. | backend/tests/test_inc4_cr018_applicable_campus.py, backend/tests/test_inc4_version.py |
 | BR-41.6 | INC-4 | Mỗi template ở mỗi campus chỉ có một yêu cầu đang chờ; campus khác vẫn gửi được cho cùng template. | backend/tests/test_inc4_cr018_requests.py |
+| BR-41.7 | INC-4 | Campus HR gửi yêu cầu sửa đổi (Send for Approval) thì hệ thống báo Corporate HR có campus đó trong c | backend/tests/test_inc4_br41_notify.py |
+| BR-41.8 | INC-4 | Corporate HR từ chối yêu cầu thì hệ thống báo Campus HR của campus, kèm lý do (thông báo Yêu cầu bị  | backend/tests/test_inc4_br41_notify.py |
 | BR-42.1 | INC-3 | Danh mục KRA - KPI và mọi thuộc tính KPI (đơn vị, cách đo, chiều tốt, cộng dồn trong năm, target, Au | backend/tests/test_inc3_kpi.py, backend/tests/test_inc3_kra.py, e2e/test_inc3_library.py |
 | BR-42.2 | INC-3 | KPI nằm trong template Published thì không Inactive được, không sửa target, cách đo, chiều tốt, cộng | backend/tests/test_inc3_kpi.py, backend/tests/test_inc3_kra.py |
 | BR-42.3 | INC-3 | Cộng dồn trong năm = Y chỉ đặt được với KPI cách đo Percentage; KPI Number luôn là N, lưu Y thì bị c | backend/tests/test_inc3_kpi.py |
@@ -334,7 +336,7 @@
 | DR-31 | INC-8 | Goal sheet đã Published giữ L1 lúc publish; L1 hiện tại vẫn xem D9 (lịch sử) của direct report hiện  | backend/tests/test_inc8_publish.py |
 | DR-31@INC-9 | INC-9 | Goal sheet đã Published giữ L1 lúc publish; L1 hiện tại vẫn xem D9 (lịch sử) của direct report hiện  | - |
 | DR-32 | INC-1 | Tài khoản chưa có role thấy 1.1 (ghi 'chưa có việc') và 7.1. | backend/tests/test_inc1_cr023_designations.py, backend/tests/test_inc1_seed_login.py |
-| DR-33 | INC-2 | Danh mục thông báo 8.4: 21 loại mẫu (v19 thêm Nhắc nộp mục tiêu GOAL_SUBMIT_REMINDER và Yêu cầu được | backend/tests/test_inc2_notification.py, e2e/test_inc2_config.py |
+| DR-33 | INC-2 | Danh mục thông báo 8.4: 23 loại mẫu (v19 thêm Nhắc nộp mục tiêu GOAL_SUBMIT_REMINDER và Yêu cầu được | backend/tests/test_inc2_notification.py, e2e/test_inc2_config.py |
 | DR-34 | INC-9 | Chu kỳ 2025 là chu kỳ đã Closed (POL-2025, tỷ lệ 20 : 80): cùng 43 người được đánh giá và bộ KRA - K | - |
 | DR-35 | INC-7 | KPI càng thấp càng tốt mà achievement = 0: gợi ý mức cao nhất đang bật của rubric; nhân viên và L1 v | backend/tests/test_inc7_l1_rating.py |
 | DR-36 | INC-5 | Người nhiều role: menu 3 là một danh sách gộp có bộ lọc 'Quan hệ' (Của tôi / Direct report / Campus  | backend/tests/test_inc5_cr022_list.py, backend/tests/test_inc5_g45_fixes.py, backend/tests/test_inc5_scope.py, e2e/test_inc5_goals.py |
