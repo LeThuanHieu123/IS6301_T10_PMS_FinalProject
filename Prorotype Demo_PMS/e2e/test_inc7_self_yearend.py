@@ -27,10 +27,23 @@ def draft_year_end(emp: str, gs: str, skip: tuple[str, ...] = ()) -> None:
     call('PUT', f'/api/goal-sheets/{gs}/year-end/self', tok, {'revision': b['revision'], 'lines': lines})
 
 
+SUMMARY_YE = {'achievements': 'Thành tích cả năm mẫu', 'strengths': 'Điểm mạnh mẫu', 'challenges': 'Khó khăn mẫu',
+              'improvements': 'Cần cải thiện mẫu', 'action_plan': 'Kế hoạch năm tới mẫu'}
+
+
+def fill_summary_ye(gs: str, emp: str, side: str) -> None:
+    """BR-47.5 (CR-030): the five nhận xét tổng kết of a side are required for its Year-End Submit; fill them through the API."""
+    tok = token(emp)
+    b = call('GET', f'/api/goal-sheets/{gs}/year-end', tok)
+    path = 'self' if side == 'Employee' else 'l1'
+    call('PUT', f'/api/goal-sheets/{gs}/year-end/{path}/summary', tok, {'revision': b['revision'], **SUMMARY_YE})
+
+
 @pytest.mark.ts('TS-10.1')
 def test_ts10_1_employee_self_rates_year_end(page: Page, login):
     scenario('S-YE2026')                                         # 15/10/2026: COM-03 of EMP-022 = 36 giờ from the LMS
     draft_year_end('EMP-022', GS, skip=('COM-02',))
+    fill_summary_ye(GS, 'EMP-022', 'Employee')
     login('EMP-022', '/my-review')
     expect(page.get_by_role('tab', name='Year-End')).to_have_attribute('data-state', 'active')     # Year-End opens first
     expect(page.locator('main')).to_contain_text('Tỷ lệ tính điểm Year-End: Tự đánh giá 30% · L1 70%')

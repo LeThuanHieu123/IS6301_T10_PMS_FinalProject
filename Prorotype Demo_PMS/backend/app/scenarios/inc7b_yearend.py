@@ -58,6 +58,7 @@ def rate_022(db: Session, side: str) -> None:
     who = gs.emp_code if side == 'self' else 'EMP-020'
     me = actor_of(db, who)
     with stamps.acting(db, me):
+        steps.fill_summary(db, me, gs, 'Employee' if side == 'self' else 'L1')        # BR-47.5
         (rating if side == 'self' else l1_rating).submit(db, me, gs, gs.revision, _lines(db, gs, side))
 
 

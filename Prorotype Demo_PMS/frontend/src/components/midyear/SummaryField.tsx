@@ -9,7 +9,7 @@ export const BOX_LABEL: Record<Box, string> = {
   achievements: 'Thành tích nổi bật', strengths: 'Điểm mạnh', challenges: 'Khó khăn gặp phải', improvements: 'Cần cải thiện',
   action_plan: 'Kế hoạch nửa cuối năm',
 }
-const LABEL_YE: Record<Box, string> = { ...BOX_LABEL, action_plan: 'Kế hoạch năm tới' }     // BR-47.1: the 5th box at Year-End
+const LABEL_YE: Record<Box, string> = { ...BOX_LABEL, action_plan: 'Kế hoạch năm tới' }     // BR-47.5: the 5th box at Year-End
 const ICON: Record<Box, LucideIcon> = {
   achievements: Trophy, strengths: BicepsFlexed, challenges: Mountain, improvements: TrendingUp, action_plan: CalendarCheck,
 }
@@ -20,7 +20,7 @@ type Props = {
   /** Given = the box is typed now (a required text area, decision 0031 B2); left out = it is only read. */
   onChange?: (text: string) => void
   error?: string
-  /** Year-End (PR #3): the 5th box is "Kế hoạch năm tới" and no box is marked required (BR-47.5 not built yet). */
+  /** Year-End: the 5th box is "Kế hoạch năm tới"; required for the Submit as at Mid-Year (BR-47.5, CR-030). */
   yearEnd?: boolean
 }
 
@@ -35,8 +35,8 @@ export default function SummaryField({ id, box, value, onChange, error, yearEnd 
       <span aria-hidden className="mt-0.5 flex size-9 items-center justify-center rounded-lg bg-tertiary/10 text-tertiary"><Icon className="size-[18px]" /></span>
       {onChange
         ? (
-          <FormField id={id} label={label} required={!yearEnd} error={error}>
-            <CountedTextarea id={id} max={1000} rows={3} value={value} onChange={(e) => onChange(e.target.value)} required={!yearEnd}
+          <FormField id={id} label={label} required error={error}>
+            <CountedTextarea id={id} max={1000} rows={3} value={value} onChange={(e) => onChange(e.target.value)} required
               aria-invalid={!!error} aria-describedby={`${id}-msg`} />
           </FormField>
         )

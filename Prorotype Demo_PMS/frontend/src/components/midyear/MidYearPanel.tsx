@@ -8,7 +8,6 @@ import { useKpiSave } from '@/data/useKpiSave'
 import { useSideDraft } from '@/data/useSideDraft'
 import { useSummaryDraft } from '@/data/useSummaryDraft'
 import { type Phase, useYearEnd } from '@/data/yearend'
-import FinalResultCard from '@/components/yearend/FinalResultCard'
 import TalkDrawer from '@/components/yearend/TalkDrawer'
 import ConfirmBox from '@/components/ds/ConfirmBox'
 import EmptyState from '@/components/ds/EmptyState'
@@ -38,7 +37,7 @@ const SUBMIT_TEXT: Record<Side, [string, string]> = {
 }
 
 /** The Mid-Year block of a goal sheet, or with phase="YE" its Year-End block (INC-7a / 7b: both sides, no comments; the talk
- *  L1 ↔ HR and the score for who may see them; no `slots` yet, so its Submit stays inside the block)
+ *  L1 ↔ HR and the score for who may see them; same `slots` as Mid-Year since CR-030)
  *  (brief INC-06 screen 4; docx 4.7, 4.8; decision 0027, CR-025): the top (steps, dates,
  *  the card "Tiến độ đánh giá"; Comment and Submit in the page title row when the page gives `slots`, decision 0031 F3),
  *  then the secondary tab row "KPI" / "Tổng kết" (the row of menu 3, `StatusTabs`, decision 0031 F1): KRA table → KPI
@@ -63,6 +62,7 @@ export default function MidYearPanel({ gsId, place, slots, phase = 'MY' }: Props
   const [drawer, setDrawer] = useState<{ code: string | null; tab: DrawerTab }>({ code: null, tab: 'review' })
   const [comments, setComments] = useState(false)
   const [talk, setTalk] = useState(false)
+  const [jump, setJump] = useState(false)                    // the step "Công bố" asked for "Kết quả Year-End" (CR-031)
   // stable for memo'd parts (CR-028 mục 6): a key typed in the KPI drawer no longer re-renders the tables behind it
   const done = useCallback((x: MidYear) => refresh(qc, x), [qc])
   const openKpi = useCallback((code: string, t: DrawerTab) => { setComments(false); setDrawer({ code, tab: t }) }, [])
@@ -71,6 +71,8 @@ export default function MidYearPanel({ gsId, place, slots, phase = 'MY' }: Props
   const openKpiComments = useCallback((code: string) => openKpi(code, 'comment'), [openKpi])
   const askSubmit = useCallback(() => setConfirm(true), [])
   const openTalk = useCallback(() => setTalk(true), [])
+  const showResults = useCallback(() => { setTab('summary'); setJump(true) }, [])
+  const jumped = useCallback(() => setJump(false), [])
   const kpi = useKpiSave(b, editing, d, done, setErrors)
   if (q.isLoading) return <Skeleton className="h-96 w-full" />
   const round = phase === 'YE' ? 'Year-End' : 'Mid-Year'
@@ -78,6 +80,7 @@ export default function MidYearPanel({ gsId, place, slots, phase = 'MY' }: Props
   if (q.isError || !b) return <p className="text-sm text-destructive">Không mở được {round} của {gsId}: {errorText(q.error)}</p>
   if (b.status === 'Exception') return <EmptyState icon={SearchX} title="Goal sheet chưa có mục tiêu" text={b.banner ?? `Goal sheet Exception không có ${round}.`} />
   const saveSummary = async () => {
+    if (!summary.dirty) return                               // Lưu is never off (0033 B3); nothing changed: nothing to do
     const saved = await summary.save(b.revision)
     if (saved) { done(saved); toast.success('Đã lưu Tổng kết') }
   }
@@ -110,18 +113,17 @@ export default function MidYearPanel({ gsId, place, slots, phase = 'MY' }: Props
   return (
     <div className="space-y-5">
       <ReviewHeader b={b} wanted={wanted} editing={editing} busy={busy} submitText={wanted ? words(wanted)[0] : ''}
-        slots={slots} onComment={openComments} onTalk={openTalk} onSubmit={askSubmit} />
-      {phase === 'YE' && <FinalResultCard b={b} />}
+        slots={slots} onComment={openComments} onTalk={openTalk} onSubmit={askSubmit} onResults={showResults} />
       <div className="space-y-4">
         <StatusTabs label={`Nội dung ${round}`} value={tab} onChange={setTab} className="px-0" items={[
           { value: 'kpi', label: 'KPI', count: b.counts.kpis },
           { value: 'summary', label: 'Tổng kết', mark: Object.keys(summary.errors).length > 0 && (
-            <span className="size-2 rounded-full bg-destructive"><span className="sr-only">: còn ô bắt buộc chưa điền</span></span>) },
+            <span className="size-2 rounded-full bg-destructive"><span className="sr-only">: còn nhận xét bắt buộc chưa điền</span></span>) },
         ]} />
         <div role="tabpanel" aria-label={tab === 'kpi' ? 'KPI' : 'Tổng kết'}>
           {tab === 'kpi'
             ? <KraTable b={b} editing={editing} errors={errors} onOpen={openKpi} />
-            : <SummaryTab b={b} editing={editing} draft={summary} onSave={saveSummary} onDone={done} />}
+            : <SummaryTab b={b} editing={editing} draft={summary} onSave={saveSummary} onDone={done} jump={jump} onJumped={jumped} />}
         </div>
       </div>
       <KpiDrawer b={b} code={drawer.code} tab={drawer.tab} editing={editing} draft={d} errors={errors} busy={kpi.busy}

@@ -17,10 +17,10 @@ def test_submit_stops_on_an_empty_box_and_says_which(page: Page, login):
     login('EMP-022', '/my-review')
     card = page.get_by_role('region', name='Tiến độ đánh giá')                                     # B1: in the row of Submit
     expect(card).to_contain_text('11 / 11')
-    expect(card).to_contain_text('Còn 5 ô bắt buộc chưa điền')
+    expect(card).to_contain_text('Còn 5 nhận xét bắt buộc chưa điền')
     page.get_by_role('button', name='Submit tự đánh giá', exact=True).click()
     page.get_by_role('dialog', name=re.compile('^Submit tự đánh giá')).get_by_role('button', name='Submit', exact=True).click()
-    expect(page.get_by_text('Chưa Submit được: 5 ô Tổng kết cần bổ sung')).to_be_visible()
+    expect(page.get_by_text('Chưa Submit được: 5 nhận xét tổng kết cần bổ sung')).to_be_visible()
     expect(page.get_by_role('tab', name=re.compile('^Tổng kết'))).to_have_attribute('aria-selected', 'true')   # the page goes to the boxes
     expect(page.get_by_text('Nhập "Điểm mạnh" trước khi Submit')).to_be_visible()
     boxes = page.get_by_role('region', name='Tự đánh giá', exact=True).locator('textarea')
@@ -34,7 +34,7 @@ def test_submit_stops_on_an_empty_box_and_says_which(page: Page, login):
     page.get_by_role('button', name='Submit tự đánh giá', exact=True).click()                       # what is typed is saved first
     page.get_by_role('dialog', name=re.compile('^Submit tự đánh giá')).get_by_role('button', name='Submit', exact=True).click()
     expect(page.locator('main').get_by_text('Self Rated', exact=True).first).to_be_visible()
-    expect(page.get_by_role('region', name='Tự đánh giá', exact=True)).to_contain_text('Đã điền 5 / 5 ô')
+    expect(page.get_by_role('region', name='Tự đánh giá', exact=True)).to_contain_text('Đã điền 5 / 5 nhận xét')
 
 
 @pytest.mark.ts('TS-36.1')

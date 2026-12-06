@@ -12,6 +12,7 @@ from inc7a_helpers import (
     L1_020,
     block,
     feed,
+    fill_summary,
     go,
     kpis,
     lines,
@@ -46,6 +47,7 @@ def test_ts10_1_employee_self_rates_year_end_with_the_lms_number(client, db):
     bad = put_self(client, me, GS_022, rows, b['revision'], submit=True)
     assert bad.status_code == 409 and bad.json()['code'] == 'DR-18' and 'COM-02' in bad.json()['fields']
     rows = rows_from(client, me, block(client, me), typed={'COM-02': 95})
+    fill_summary(client, me, GS_022, 'Employee')                                 # BR-47.5
     out = put_self(client, me, GS_022, rows, block(client, me)['revision'], submit=True)
     assert out.status_code == 200, out.text
     out = out.json()
@@ -131,7 +133,7 @@ def test_submit_needs_an_achievement_and_a_level_on_every_kpi(client, db):
     """BR-19.1 (vế nhân viên): a KPI without a level or a number blocks the Submit, named in `fields` (G4.7a F2)."""
     open_year_end(db)
     me = login(client, EMP_022)
-    b = block(client, me)
+    b = fill_summary(client, me, GS_022, 'Employee')                             # BR-47.5: only the KPI gaps are left
     rows = rows_from(client, me, b)
     gap = [dict(r, level=None) if r['kpi_code'] == 'ACA-01' else dict(r, achievement=None) if r['kpi_code'] == 'VB-01' else r for r in rows]
     r = put_self(client, me, GS_022, gap, b['revision'], submit=True)

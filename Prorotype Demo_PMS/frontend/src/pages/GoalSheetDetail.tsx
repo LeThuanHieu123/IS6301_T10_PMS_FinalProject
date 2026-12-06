@@ -43,10 +43,12 @@ function Notice({ g }: { g: GoalDetail }) {
 
 /** Menu 3, one goal sheet (layout T, brief INC-05 screen 2): ← , name, status badge, meta (code | chu kỳ | bản lúc giao |
  *  cập nhật), buttons from the backend: Submit mục tiêu for the employee himself (off with the reason until every rubric
- *  was opened, BR-15.1), Giao lại template for a goal sheet "trùng template" (PM-16). Tabs Mục tiêu, Thông tin, History;
+ *  was opened, BR-15.1), Giao lại template for a goal sheet "trùng template" (PM-16). Tabs in this order for every role
+ *  (CR-032 B2): Mục tiêu → Thông tin → Mid-Year → Year-End → History; the page opens on Mục tiêu, except a link with
+ *  ?tab=mid-year / ?tab=year-end (menu 4 opens Year-End, CR-032 B3). An Exception has no Mid-Year, no Year-End.
  *  Tab Mid-Year (INC-6): ratings read only here, comments for everybody in scope (Campus HR, Corporate HR comment here,
- *  PM-20); the employee rates in menu 6, the person rating in menu 5. Opened with ?tab=mid-year. Tab Year-End (INC-7a): the
- *  employee's Year-End self rating read only (from his Submit for others); button Gia hạn tự đánh giá (PM-23). */
+ *  PM-20); the employee rates in menu 6, the person rating in menu 5. Tab Year-End (INC-7a): the employee's Year-End
+ *  self rating read only (from his Submit for others); button Gia hạn tự đánh giá (PM-23). */
 export default function GoalSheetDetail() {
   const { id = '' } = useParams()
   const [params] = useSearchParams()
@@ -87,12 +89,27 @@ export default function GoalSheetDetail() {
       <Tabs defaultValue={['mid-year', 'year-end'].includes(params.get('tab') ?? '') && g.status !== 'Exception' ? params.get('tab')! : 'goals'}>
         <TabsList>
           <TabsTrigger value="goals">Mục tiêu</TabsTrigger>
+          <TabsTrigger value="info">Thông tin</TabsTrigger>
           {g.status !== 'Exception' && <TabsTrigger value="mid-year">Mid-Year</TabsTrigger>}
           {g.status !== 'Exception' && <TabsTrigger value="year-end">Year-End</TabsTrigger>}
-          <TabsTrigger value="info">Thông tin</TabsTrigger>
           <TabsTrigger value="history">History</TabsTrigger>
         </TabsList>
         <TabsContent value="goals" className="pt-3"><GoalLines g={g} /></TabsContent>
+        <TabsContent value="info" className="pt-3">
+          <Card><CardContent>
+            <FieldList rows={[
+              ['Mã goal sheet', <span className="font-mono">{g.goal_sheet_id}</span>],
+              ['Nhân viên', `${g.emp_code} · ${g.full_name}`], ['Chức danh', g.designation], ['Campus (pool)', g.org_code],
+              ['Chu kỳ', `${g.cycle_code} · ${g.cycle_name} (${g.cycle_status})`], ['L1', g.l1],
+              ['Template', g.template_code], ['Bản lúc giao', g.source_version],
+              ['Kết quả giao', <ResultBadge result={g.assign_result} note={g.exception_note} />],
+              ['Hạn nộp mục tiêu', g.goal_due ? fmt(g.goal_due) : null], ['Ngày Submit', g.submitted_at ? fmt(g.submitted_at) : null],
+              ['Người Submit', g.submitted_by], ['Ngày áp lại', g.reapplied_at ? fmt(g.reapplied_at) : null],
+              ['Hạn Submit lại', g.resubmit_due ? fmt(g.resubmit_due) : null],
+              ['Tạo', stampText(g.created)], ['Cập nhật lần cuối', stampText(g.updated)],
+            ]} />
+          </CardContent></Card>
+        </TabsContent>
         {g.status !== 'Exception' && (
           <TabsContent value="mid-year" className="space-y-3 pt-3">
             {(g.owner || g.relation === 'Direct report') && (
@@ -112,21 +129,6 @@ export default function GoalSheetDetail() {
             <MidYearPanel gsId={g.goal_sheet_id} place="view" phase="YE" />
           </TabsContent>
         )}
-        <TabsContent value="info" className="pt-3">
-          <Card><CardContent>
-            <FieldList rows={[
-              ['Mã goal sheet', <span className="font-mono">{g.goal_sheet_id}</span>],
-              ['Nhân viên', `${g.emp_code} · ${g.full_name}`], ['Chức danh', g.designation], ['Campus (pool)', g.org_code],
-              ['Chu kỳ', `${g.cycle_code} · ${g.cycle_name} (${g.cycle_status})`], ['L1', g.l1],
-              ['Template', g.template_code], ['Bản lúc giao', g.source_version],
-              ['Kết quả giao', <ResultBadge result={g.assign_result} note={g.exception_note} />],
-              ['Hạn nộp mục tiêu', g.goal_due ? fmt(g.goal_due) : null], ['Ngày Submit', g.submitted_at ? fmt(g.submitted_at) : null],
-              ['Người Submit', g.submitted_by], ['Ngày áp lại', g.reapplied_at ? fmt(g.reapplied_at) : null],
-              ['Hạn Submit lại', g.resubmit_due ? fmt(g.resubmit_due) : null],
-              ['Tạo', stampText(g.created)], ['Cập nhật lần cuối', stampText(g.updated)],
-            ]} />
-          </CardContent></Card>
-        </TabsContent>
         <TabsContent value="history" className="pt-3"><GoalHistory id={g.goal_sheet_id} /></TabsContent>
       </Tabs>
       <ConfirmBox open={confirm} onClose={() => setConfirm(false)} onConfirm={submit} confirm={g.reapplied_at ? 'Submit lại' : 'Submit'}

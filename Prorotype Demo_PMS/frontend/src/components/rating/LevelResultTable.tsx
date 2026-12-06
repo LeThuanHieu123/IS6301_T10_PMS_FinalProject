@@ -17,7 +17,7 @@ const COLUMNS: Column<KraLevels>[] = [
 /** One row per KRA: weight, then one level chip per column: Tự đánh giá, L1 đánh giá, Kết quả (decision 0032, CR-029), in
  *  the list table of the tab KPI (`#` and the KRA stay in view when a phone scrolls the frame). Every level comes from the
  *  backend (services/rating/score.py); a level the viewer may not see yet, or not complete yet, is "—". Shared by the
- *  Mid-Year result now and the Year-End final rating later (decision 0032 B3). */
+ *  Mid-Year and the Year-End result (decision 0032 B3, CR-030). */
 export default function LevelResultTable({ r, caption }: { r: LevelResult; caption: string }) {
   return (
     <ListPanel>

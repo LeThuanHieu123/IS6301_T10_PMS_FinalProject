@@ -94,6 +94,8 @@ def notice(c: AppraisalCycle, gs: GoalSheet, day: dt.date) -> tuple[str, str]:
     if c.status == OPEN and day <= due(c, gs):
         extra = f' (đã gia hạn từ {d(c.ye_self_due)})' if due(c, gs) != c.ye_self_due else ''
         return 'deadlines', f'Hạn tự đánh giá Year-End {d(due(c, gs))}{extra}; L1 đánh giá trước {d(c.ye_l1_due)}'
+    if gs.status == 'Published':                    # CR-031 (decision 0034 A1): a published goal sheet no longer "waits"
+        return 'closed', f'Đã công bố kết quả Year-End{f" ngày {d(gs.published_date)}" if gs.published_date else ""}'
     if gs.status in YE_AFTER_L1:
         return 'closed', 'Đã đánh giá Year-End (tự đánh giá và L1) · chờ chuẩn hóa và công bố'
     if gs.status == 'YE Manager-Missing':

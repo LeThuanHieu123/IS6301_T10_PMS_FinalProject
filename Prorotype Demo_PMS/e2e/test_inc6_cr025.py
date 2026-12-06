@@ -55,7 +55,7 @@ def test_ts42_1_summary_tab_then_submit(page: Page, login):
     page.get_by_role('button', name='Lưu', exact=True).click()                                    # a draft with empty boxes saves
     expect(page.get_by_text('Đã lưu Tổng kết')).to_be_visible()
     submit(page, 'Submit tự đánh giá')                                            # bản 24: the first Submit stops on the 3 empty boxes
-    expect(page.get_by_text('Chưa Submit được: 3 ô Tổng kết cần bổ sung')).to_be_visible()
+    expect(page.get_by_text('Chưa Submit được: 3 nhận xét tổng kết cần bổ sung')).to_be_visible()
     for box in ('Điểm mạnh', 'Khó khăn gặp phải', 'Cần cải thiện'):                     # each one named (BR-47.1)
         expect(page.get_by_text(f'Nhập "{box}" trước khi Submit')).to_be_visible()
     login('EMP-020', '/team-review/GS-2026-022')                                                  # before Submit: hidden from the L1

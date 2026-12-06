@@ -20,13 +20,14 @@ type Props = {
 }
 
 /** One side of the tab Tổng kết (BR-47; decision 0031 B2 - B4). Head: a colour bar (like the sample UI), the avatar, the title
- *  and the person, on the right the state ("Nháp" / "Đã Submit dd/mm/yyyy") and "Đã điền n / 5 ô". Body: the five boxes, each
+ *  and the person, on the right the state ("Nháp" / "Đã Submit dd/mm/yyyy") and "Đã điền n / 5 nhận xét". Body: the five boxes, each
  *  on its own line (`SummaryField`), required for the Submit, then the files and who saved last ("làm thay cho …" for a
- *  backup, BR-45.2), and "Lưu" (a draft) for the side being rated. A side the reader may not see yet shows why. */
+ *  backup, BR-45.2), and "Lưu" (a draft, never off: decision 0033 B3) for the side being rated. A side the reader may not see
+ *  yet shows why. */
 export default function SummarySideCard({ b, side, title, person, data, hidden, draft, canFile, onSave, onDone }: Props) {
   const id = useId()
   const values = draft ? draft.v : data
-  const ye = phaseOf(b) === 'YE'                           // Year-End (PR #3): boxes not required yet (BR-47.5)
+  const ye = phaseOf(b) === 'YE'                           // Year-End: the 5th is Kế hoạch năm tới, all five required (BR-47.5)
   const filled = values ? SUMMARY_BOXES.filter((k) => values[k].trim() !== '').length : 0
   return (
     <section aria-label={title} className="overflow-hidden rounded-xl border bg-card">
@@ -40,7 +41,7 @@ export default function SummarySideCard({ b, side, title, person, data, hidden, 
         {data && (
           <div className="text-right text-sm">
             <p className="font-medium">{sideState(b, side)}</p>
-            <p className={filled < SUMMARY_BOXES.length && draft && !ye ? 'text-destructive' : 'text-muted-foreground'}>Đã điền {filled} / {SUMMARY_BOXES.length} ô</p>
+            <p className={filled < SUMMARY_BOXES.length && draft ? 'text-destructive' : 'text-muted-foreground'}>Đã điền {filled} / {SUMMARY_BOXES.length} nhận xét</p>
           </div>
         )}
       </header>
@@ -61,7 +62,7 @@ export default function SummarySideCard({ b, side, title, person, data, hidden, 
                 <p className="text-sm text-muted-foreground">
                   {data.saved_at ? `Lưu lần cuối ${fmtAt(data.saved_at)} bởi ${data.saved_by}${data.on_behalf_of ? ` (làm thay cho ${data.on_behalf_of})` : ''}` : 'Chưa lưu lần nào'}
                 </p>
-                {draft && <Button type="button" disabled={draft.busy || !draft.dirty} onClick={onSave}><Save className="size-4" />Lưu</Button>}
+                {draft && <Button type="button" disabled={draft.busy} onClick={onSave}><Save className="size-4" />Lưu</Button>}
               </div>
             </>
           )}

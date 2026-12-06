@@ -5,7 +5,8 @@ weights, 5B flag), `score` and `talk`. Filtered by core/visibility.py:
   others, never the draft (BR-34.2);
 - L1 side: the person rating always (draft too); Campus HR / Corporate HR once the L1 submitted; the employee after publish
   (until then his L1 column says "Hiện sau khi công bố", BR-36.1, BR-36.7);
-- score: once the L1 submitted, never to the employee (VIS-4); talk L1 ↔ HR: never to the employee (VIS-6).
+- score: once the L1 submitted, never to the employee (VIS-4); talk L1 ↔ HR: never to the employee (VIS-6);
+- result: the levels by KRA and the total level of the sides shown (yearend/result.py; CR-030, decision 0033 C3).
 No comments with the employee at Year-End (BR-37.1)."""
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -21,13 +22,11 @@ from app.services.midyear import attachments, my_actions, notes, rater, summary
 from app.services.midyear.view_parts import at, bar, file_view, kpi_head, num, side_view
 from app.services.normalization.final_view import final
 from app.services.org.people import display_name
-from app.services.yearend import l1_rating, rating, scoring, talk, window, ye_actions
+from app.services.rating import notice_lines, steps
+from app.services.yearend import l1_rating, rating, result, scoring, talk, window, ye_actions
 from app.services.yearend.sides import L1, SELF
 
 PHASE = 'YE'
-# The block keeps the Mid-Year shape, which has `result` since CR-029. Year-End has no level result of that kind yet: the
-# reuse with score.compute (decision 0032 B3) is the INC-7 alignment after the merge of PR #3, so no level is sent.
-NO_RESULT = {'self_weight': None, 'l1_weight': None, 'kras': [], 'self_level': None, 'l1_level': None, 'level': None, 'label': None}
 
 
 def _files(db: Session, gs: GoalSheet, kind: str, allowed: list[str]) -> dict[tuple[str | None, str], list[dict]]:
@@ -82,12 +81,16 @@ def block(db: Session, actor: Actor, gs: GoalSheet, kind: str) -> dict:
     sent = rating.submitted_at(db, gs) if shown and gs.status in visibility.YE_AFTER_SELF and gs.self_missing != 'Y' else None
     l1_sent = l1_rating.submitted_at(db, gs) if see_l1 and gs.status in visibility.YE_AFTER_L1 else None
     talk_rows = talk.view(db, gs, actor.emp_code) if visibility.can_see(kind, visibility.YE_TALK, gs) else None
+    fin = final(db, kind, gs)
+    bar_lines = notice_lines.year_end(c, gs, today, last)
     return {
         'goal_sheet_id': gs.goal_sheet_id, 'emp_code': gs.emp_code, 'full_name': emp.full_name,
         'designation': d.name_en if d else emp.designation_code, 'org_code': gs.calibration_pool, 'cycle_code': gs.cycle_code,
         'cycle_name': c.cycle_name, 'cycle_status': c.status, 'status': gs.status, 'my_incomplete': gs.my_incomplete == 'Y',
         'l1': display_name(db, gs.l1_emp_code) if gs.l1_emp_code else None, 'rater': rater.rater_view(db, gs), 'viewer': kind,
         'dates': window.dates(c, gs), 'banner': words, 'banner_kind': line_kind,
+        'steps': steps.year_end(c, gs, window.due(c, gs), last, sent, l1_sent),
+        'notice_lines': bar_lines, 'notice_tone': notice_lines.tone(bar_lines),
         'self_side': {'visible': shown, 'submitted_at': at(sent)},
         'l1_side': {'visible': see_l1, 'submitted_at': at(l1_sent),
                     'submitted_by': display_name(db, gs.ye_l1_submitted_by) if gs.ye_l1_submitted_by and see_l1 else None},
@@ -100,4 +103,4 @@ def block(db: Session, actor: Actor, gs: GoalSheet, kind: str) -> dict:
         'phase': PHASE, 'ye': {**window.info(db, c, gs), 'l1_due': c.ye_l1_due.isoformat(), 'l1_last': last.isoformat(),
                'l1_missing': gs.l1_missing == 'Y'},
         'score': scoring.view(db, gs) if visibility.can_see(kind, visibility.YE_SCORE, gs) else None,
-        'talk': talk_rows, 'final': final(db, kind, gs), 'result': NO_RESULT}
+        'talk': talk_rows, 'final': fin, 'result': result.view(db, gs, lines, shown, see_l1, fin)}

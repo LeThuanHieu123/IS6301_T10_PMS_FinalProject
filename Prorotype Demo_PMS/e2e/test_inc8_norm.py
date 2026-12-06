@@ -2,6 +2,8 @@
 pools of S-YELATE2026 (16/12/2026): pool C01 shows its suggestion −15% (TS-13.1), the bell curve and the level cards; the pool
 level −15% with a reason (TS-14.1 first round) puts EMP-022 at 2B; publish C01; then EMP-022 reads his result at menu 6
 (TS-28.2): 2B with the note, never 7.758 nor −15%. Other branches are API tests in backend/tests/test_inc8_*.py."""
+import re
+
 import pytest
 from playwright.sync_api import Page, expect
 from test_inc6_midyear import scenario
@@ -51,7 +53,8 @@ def test_corporate_hr_normalizes_and_publishes_c01_then_the_employee_reads_2b(pa
 
     login('EMP-022', '/my-review')
     expect(page.get_by_role('tab', name='Year-End')).to_have_attribute('data-state', 'active')
-    result = page.get_by_role('region', name='Kết quả cuối cùng')
+    page.get_by_role('tab', name=re.compile('^Tổng kết')).click()                                     # CR-031: the result is in Tổng kết
+    result = page.get_by_role('region', name='Final rating')
     expect(result).to_contain_text('2B')
     expect(result).to_contain_text('Đã điều chỉnh khi chuẩn hóa')
     expect(result).not_to_contain_text('−15%')

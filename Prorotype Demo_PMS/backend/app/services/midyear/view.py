@@ -16,6 +16,7 @@ from app.services.midyear import attachments, comment_files, comments, my_action
 from app.services.midyear.sides import L1, SELF
 from app.services.midyear.view_parts import at, bar, comment_tree, file_view, kpi_head, num, side_view
 from app.services.org.people import display_name
+from app.services.rating import notice_lines, steps
 
 
 def _files(db: Session, gs: GoalSheet, kind: str, allowed: list[str]) -> dict[tuple[str, str], list[dict]]:
@@ -58,13 +59,16 @@ def block(db: Session, actor: Actor, gs: GoalSheet, kind: str) -> dict:
     emp = db.get(Employee, gs.emp_code)
     d = db.get(Designation, emp.designation_code)
     total = sum(len(k['kpis']) for k in kras)
-    line_kind, words = window.notice(c, gs, clock.today(db))
+    today = clock.today(db)
+    line_kind, words = window.notice(c, gs, today)
+    bar_lines = notice_lines.mid_year(c, gs, today)
     return {
         'goal_sheet_id': gs.goal_sheet_id, 'emp_code': gs.emp_code, 'full_name': emp.full_name,
         'designation': d.name_en if d else emp.designation_code, 'org_code': gs.calibration_pool, 'cycle_code': gs.cycle_code,
         'cycle_name': c.cycle_name, 'cycle_status': c.status, 'status': gs.status, 'my_incomplete': gs.my_incomplete == 'Y',
         'l1': display_name(db, gs.l1_emp_code) if gs.l1_emp_code else None, 'rater': rater.rater_view(db, gs), 'viewer': kind,
         'dates': window.dates(c), 'banner': words, 'banner_kind': line_kind,
+        'steps': steps.mid_year(c, gs, today), 'notice_lines': bar_lines, 'notice_tone': notice_lines.tone(bar_lines),
         'self_side': {'visible': see_self, 'submitted_at': at(gs.my_self_submitted_at)},
         'l1_side': {'visible': see_l1, 'submitted_at': at(gs.my_l1_submitted_at),
                     'submitted_by': display_name(db, gs.my_l1_submitted_by) if gs.my_l1_submitted_by and see_l1 else None},

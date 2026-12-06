@@ -2689,8 +2689,16 @@ export interface components {
             missing: boolean;
             /** Note */
             note: string | null;
+            /** Own Pct */
+            own_pct?: number | null;
+            /** Own Reason */
+            own_reason?: string | null;
             /** Pct */
             pct: number | null;
+            /** Pool Pct */
+            pool_pct?: number | null;
+            /** Pre Score */
+            pre_score?: number | null;
             /** Published Date */
             published_date: string | null;
             /** Score */
@@ -3581,6 +3589,13 @@ export interface components {
             l1_side: components["schemas"]["SideState"];
             /** My Incomplete */
             my_incomplete: boolean;
+            /** Notice Lines */
+            notice_lines: components["schemas"]["NoticeLine"][];
+            /**
+             * Notice Tone
+             * @enum {string}
+             */
+            notice_tone: "info" | "warning";
             /** Org Code */
             org_code: string;
             rater: components["schemas"]["Rater"] | null;
@@ -3590,6 +3605,8 @@ export interface components {
             self_side: components["schemas"]["SideState"];
             /** Status */
             status: string;
+            /** Steps */
+            steps: components["schemas"]["ReviewStep"][];
             summary: components["schemas"]["Summary"];
             /** Viewer */
             viewer: string;
@@ -3697,6 +3714,16 @@ export interface components {
             reason?: string | null;
             /** Revision */
             revision?: number | null;
+        };
+        /** NoticeLine */
+        NoticeLine: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "open" | "lock" | "action";
+            /** Text */
+            text: string;
         };
         /** NotificationOut */
         NotificationOut: {
@@ -4368,6 +4395,26 @@ export interface components {
             due: string | null;
             /** Text */
             text: string | null;
+        };
+        /** ReviewStep */
+        ReviewStep: {
+            /** Chip */
+            chip: string | null;
+            /** Key */
+            key: string;
+            /** Link */
+            link: "results" | null;
+            /** Note */
+            note: string;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "done" | "current" | "upcoming" | "missed" | "skipped";
+            /** Title */
+            title: string;
+            /** Warn */
+            warn: boolean;
         };
         /** RevisionIn */
         RevisionIn: {
@@ -5045,6 +5092,13 @@ export interface components {
             l1_side: components["schemas"]["SideState"];
             /** My Incomplete */
             my_incomplete: boolean;
+            /** Notice Lines */
+            notice_lines: components["schemas"]["NoticeLine"][];
+            /**
+             * Notice Tone
+             * @enum {string}
+             */
+            notice_tone: "info" | "warning";
             /** Org Code */
             org_code: string;
             /** Phase */
@@ -5057,6 +5111,8 @@ export interface components {
             self_side: components["schemas"]["SideState"];
             /** Status */
             status: string;
+            /** Steps */
+            steps: components["schemas"]["ReviewStep"][];
             summary: components["schemas"]["Summary"];
             /** Talk */
             talk: components["schemas"]["TalkOut"][] | null;

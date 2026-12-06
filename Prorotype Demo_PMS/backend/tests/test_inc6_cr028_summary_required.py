@@ -35,7 +35,7 @@ def test_the_employee_submit_needs_the_five_boxes(client, db):
     rows = rows_from(client, me, b, 'Employee')
     empty = put_side(client, me, GS, 'Employee', rows, b['revision'], submit=True)
     assert (empty.status_code, empty.json()['code']) == (409, 'BR-47.1')
-    assert sorted(empty.json()['fields']) == ALL and empty.json()['message'] == 'Chưa Submit được: 5 ô Tổng kết cần bổ sung'
+    assert sorted(empty.json()['fields']) == ALL and empty.json()['message'] == 'Chưa Submit được: 5 nhận xét tổng kết cần bổ sung'
     assert empty.json()['fields']['summary.strengths'] == 'Nhập "Điểm mạnh" trước khi Submit'
     assert block(client, me, GS)['status'] == 'Goal Submitted'                    # nothing moved
     spaces = save_summary(client, me, GS, 'Employee', block(client, me, GS)['revision'], achievements='Xong việc học kỳ 1.',
@@ -61,7 +61,7 @@ def test_the_l1_submit_needs_them_too_and_every_gap_is_told_at_once(client, db):
     assert both.status_code == 409 and body['code'] == 'BR-19.1'                   # a KPI gap keeps its own code
     kpi = [k for k in body['fields'] if not k.startswith('summary.')]
     assert kpi and sorted(k for k in body['fields'] if k.startswith('summary.')) == ALL
-    assert body['message'] == f'Chưa Submit được: {len(kpi)} KPI và 5 ô Tổng kết cần bổ sung'
+    assert body['message'] == f'Chưa Submit được: {len(kpi)} KPI và 5 nhận xét tổng kết cần bổ sung'
     fill_summary(client, l1, GS, 'L1')
     out = rate(client, l1, GS, 'L1')
     assert out['status'] == 'MY Manager-Rated' and all(out['summary']['l1'][k] for k in ('achievements', 'action_plan'))

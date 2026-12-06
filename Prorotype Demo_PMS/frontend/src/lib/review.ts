@@ -45,25 +45,23 @@ export function sideState(b: MidYear, side: Side): string {
   return at ? `Đã Submit ${fmtAt(at).slice(0, 10)}` : 'Nháp'
 }
 
-/** The three deadline lines of the notice bar "Hạn đánh giá Mid-Year" (CR-026 mục G). The dates come from the backend
- *  (`dates`); this only words them. */
+/** The dates of the deadline bar, one thing per line (CR-026 mục G; decision 0033 B1, B2): the deadlines of the phase shown,
+ *  in every case (a cycle of an earlier year keeps its dates, no count down, 0033 C1). Year-End ends with the Self : L1
+ *  weights of the policy fixed into the cycle (BR-33.1). Dates and weights come from the backend; this only words them. */
 export function deadlineLines(b: MidYear): string[] {
   const d = (iso: string) => fmtAt(iso)
   const ye = yeOf(b)
+  const weights = ye && ye.self_weight !== null
+    ? [`Tỷ lệ tính điểm Year-End: Tự đánh giá ${ye.self_weight}% · L1 ${ye.l1_weight}% (Appraisal Policy của chu kỳ)`] : []
   if (ye && b.viewer === 'L1') {                     // Year-End, the person rating (INC-7b): 30/11 reminds, 15/12 locks (BR-44.1)
     return [`L1 đánh giá: trước ${fmt(ye.l1_due)} (hạn để nhắc)`, `Submit được tới hết ${fmt(ye.l1_last)}`,
-      `Quá hạn tối đa mà chưa Submit: goal sheet thiếu L1 rating, không vào chuẩn hóa (BR-44.3)`]
+      `Quá hạn tối đa mà chưa Submit: goal sheet thiếu L1 rating, không vào chuẩn hóa (BR-44.3)`, ...weights]
   }
   if (ye) {                                          // Year-End (INC-7a): the person's own due date, extended or not (BR-34.1)
     return [`Tự đánh giá: Submit được tới hết ${fmt(ye.self_due)}${ye.extended ? ` (đã gia hạn từ ${fmt(ye.base_due)})` : ''}`,
       `L1 đánh giá: trước ${fmt(b.dates.l1_due)}`,
-      `Quá hạn mà chưa Submit: phần tự đánh giá tính 5B (BR-34.2)`]
+      `Quá hạn mà chưa Submit: phần tự đánh giá tính 5B (BR-34.2)`, ...weights]
   }
   return [`Tự đánh giá: trước ${d(b.dates.self_due)} (hạn để nhắc)`, `L1 đánh giá: trước ${d(b.dates.l1_due)} (hạn để nhắc)`,
     `Submit được tới hết ${d(b.dates.close)}`]
 }
-
-/** Whether the line the backend writes above the block is the one about the deadlines (window open, goal sheet submitted):
- *  then the bar of the three deadlines shows in its place. The backend says which kind of line it is (`banner_kind`); the
- *  other kinds (not open, goal first, closed, exception) stay a plain line until the last clean-up (PROGRESS). */
-export const isDeadlineBanner = (b: MidYear) => b.banner_kind === 'deadlines'

@@ -3,21 +3,23 @@ the levels each side picks so that a person of sheet Calibration_Pool gets exact
 0009 B1, services/rating/sample_targets.py), the self rating and the L1 rating with those levels, and the Demo tools button
 "Sinh đánh giá Year-End cho người còn lại" (CR-001 row 4). People not in the sheet get sample levels (fixed seed, key YE-2026).
 A number is the sample number of its level (services/rating/sample.py); when rounding moves its suggestion elsewhere the side
-writes a short nhận xét, as DR-18 asks."""
+writes a short nhận xét, as DR-18 asks. Every Submit carries the five nhận xét tổng kết of its side (BR-47.5, `fill_summary`)."""
 from decimal import Decimal
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core import clock, stamps
+from app.core.context import Actor
 from app.data.config_tables import AppraisalCycle
 from app.data.goal_tables import GoalSheet
+from app.data.seed import summary_text
 from app.data.seed.loader import rows as sheet_rows
 from app.scenarios.inc4_campus import actor_of
 from app.services.goal import build
-from app.services.midyear import rater
+from app.services.midyear import rater, summary
 from app.services.rating import progress, sample, sample_targets
-from app.services.yearend import l1_rating, rating, scoring, window
+from app.services.yearend import l1_rating, rating, scoring, sides, window
 
 YEAR_KEY = 'YE-2026'
 NOTE = 'Chọn theo minh chứng cả năm của KPI này.'
@@ -57,9 +59,15 @@ def self_rows(db: Session, gs: GoalSheet, typed: dict[str, Decimal] | None = Non
     return out
 
 
+def fill_summary(db: Session, me: Actor, gs: GoalSheet, side: str, given: dict[str, str] | None = None) -> None:
+    """The five nhận xét tổng kết of one side at Year-End ('Employee' / 'L1'): `given`, the sample text for the rest."""
+    summary.save(db, me, gs, sides.BY_NAME[side], gs.revision, summary_text.boxes(gs.emp_code, side, given, 'YE'))
+
+
 def rate_self(db: Session, gs: GoalSheet) -> None:
     me = actor_of(db, gs.emp_code)
     with stamps.acting(db, me):
+        fill_summary(db, me, gs, 'Employee')
         rating.submit(db, me, gs, gs.revision, self_rows(db, gs))
 
 
@@ -86,6 +94,8 @@ def rate_l1(db: Session, gs: GoalSheet, save_only: bool = False) -> bool:
         return False
     me = actor_of(db, who)
     with stamps.acting(db, me):
+        if not save_only:                                  # a draft (EMP-021) keeps its Tổng kết empty, as half done
+            fill_summary(db, me, gs, 'L1')
         (l1_rating.save if save_only else l1_rating.submit)(db, me, gs, gs.revision, l1_rows(db, gs))
     return True
 

@@ -8,6 +8,7 @@ from inc7b_helpers import (
     CHR_007,
     L1_036,
     block,
+    fill_summary,
     go,
     hrms,
     kpis,
@@ -69,6 +70,7 @@ def test_ts32_1_late_l1_reminders_then_the_lock(client, db):
     for gs_id in ('GS-2026-057', 'GS-2026-058'):
         b = block(client, oanh, gs_id)
         assert b['cycle_status'] == 'Normalization' and 'save_l1' in b['allowed_actions']                # tab still open after 01/12
+        b = fill_summary(client, oanh, gs_id, 'L1')                                                         # BR-47.5
         assert put_l1(client, oanh, gs_id, l1_rows(client, oanh, b), b['revision'], submit=True).status_code == 200
     new = told(db, 'NORMALIZATION_START')[before:]
     assert new and {n.recipient_emp for n in new} == set(corporate_hr_for_campus(db, 'C04'))             # new people in the pool

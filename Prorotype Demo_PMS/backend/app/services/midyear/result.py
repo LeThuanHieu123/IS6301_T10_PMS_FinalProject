@@ -44,21 +44,23 @@ def _one_side(lines: list[GoalLine], side: Side) -> tuple[dict[str, str], str | 
     return kras, score.level_of(r['self_total']) if len(full) == len(lines) else None
 
 
-def _both(lines: list[GoalLine], w: tuple[Decimal, Decimal] | None) -> tuple[dict[str, str], str | None]:
-    if w is None or not lines or not all(x.my_self_level and x.my_l1_level for x in lines):
+def _both(lines: list[GoalLine], w: tuple[Decimal, Decimal] | None, s: Side, l1: Side) -> tuple[dict[str, str], str | None]:
+    if w is None or not lines or not all(getattr(x, s.level) and getattr(x, l1.level) for x in lines):
         return {}, None
-    r = score.compute([_row(x, x.my_self_level, x.my_l1_level) for x in lines], *w)
+    r = score.compute([_row(x, getattr(x, s.level), getattr(x, l1.level)) for x in lines], *w)
     return {k['kra_code']: k['level'] for k in r['kras']}, r['level']
 
 
-def view(db: Session, gs: GoalSheet, lines: list[GoalLine], see_self: bool, see_l1: bool) -> dict:
+def view(db: Session, gs: GoalSheet, lines: list[GoalLine], see_self: bool, see_l1: bool,
+         sides: tuple[Side, Side] = (SELF, L1)) -> dict:
     """The part `result` of the Mid-Year block: weights, one row per KRA (self, l1, level), the totals and the Vietnamese
-    name of the level of both sides ("Đạt kỳ vọng")."""
+    name of the level of both sides ("Đạt kỳ vọng"). Year-End passes its own two sides (services/yearend/result.py)."""
     lines = [x for x in lines if x.kra_weight > 0 and x.weight_in_kra > 0]          # no 0% line since v26 (DR-10, CHECK): safety net
     w = weights(db, gs)
-    s_kras, s_total = _one_side(lines, SELF) if see_self else ({}, None)
-    l_kras, l_total = _one_side(lines, L1) if see_l1 else ({}, None)
-    b_kras, b_total = _both(lines, w) if see_self and see_l1 else ({}, None)
+    s_side, l_side = sides
+    s_kras, s_total = _one_side(lines, s_side) if see_self else ({}, None)
+    l_kras, l_total = _one_side(lines, l_side) if see_l1 else ({}, None)
+    b_kras, b_total = _both(lines, w, s_side, l_side) if see_self and see_l1 else ({}, None)
     kras: list[dict] = []
     for x in lines:
         if not kras or kras[-1]['kra_code'] != x.kra_code:

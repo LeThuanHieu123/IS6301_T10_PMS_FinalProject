@@ -6,8 +6,8 @@ rating of the KPIs.
   save_l1), so there is no new button to guard.
 - Boxes: Thành tích nổi bật, Điểm mạnh, Khó khăn gặp phải, Cần cải thiện, Kế hoạch nửa cuối năm; plain text, up to 1.000
   letters each. A draft may be saved with empty boxes; the Submit of a side needs all five (BR-47.1 from docx / xlsx bản 24;
-  BA lead 03/12/2026, decision 0031 B2, E1; CR-028), see `gaps`. Year-End (INC-7) reuses the rows with phase YE (`side.phase`);
-  the same Submit rule there (BR-47.5) is not built yet.
+  BA lead 03/12/2026, decision 0031 B2, E1; CR-028), see `gaps`. Year-End (INC-7) reuses the rows with phase YE (`side.phase`)
+  and the same Submit rule (BR-47.5, decision 0031 E4; CR-030); its 5th box is Kế hoạch năm tới.
 - A save is checked against the revision of the goal sheet and adds one (DR-05); a refused save changes nothing.
 - Who sees a side = who sees the rating of that side (core/visibility.py, BR-47.3); the files of the tab are the files of the
   side with no KPI (attachments.py, BR-47.2)."""
@@ -29,6 +29,7 @@ PHASE = 'MY'
 BOXES = ('achievements', 'strengths', 'challenges', 'improvements', 'action_plan')
 LABELS = {'achievements': 'Thành tích nổi bật', 'strengths': 'Điểm mạnh', 'challenges': 'Khó khăn gặp phải',
           'improvements': 'Cần cải thiện', 'action_plan': 'Kế hoạch nửa cuối năm'}
+LABELS_YE = {**LABELS, 'action_plan': 'Kế hoạch năm tới'}                  # BR-47.5
 MAX_LEN = 1000
 
 
@@ -43,7 +44,7 @@ def save(db: Session, actor: Actor, gs: GoalSheet, side: Side, rev: int | None, 
     text = {k: (boxes.get(k) or '').strip() for k in BOXES}
     errors = {k: 'Tối đa 1.000 chữ' for k, v in text.items() if len(v) > MAX_LEN}
     if errors:
-        raise RuleError('VALIDATION', 'Có ô quá 1.000 chữ: rút gọn các ô báo đỏ', errors)
+        raise RuleError('VALIDATION', 'Có nhận xét tổng kết quá 1.000 chữ: rút gọn các nhận xét báo đỏ', errors)
     acting = rater.acting_for(db, gs, actor.emp_code) if side.name == 'L1' else None
     row = row_of(db, gs, side.name, side.phase)
     now = clock.now(db)                                   # before a new row exists (clock reads the DB)
@@ -59,9 +60,10 @@ def save(db: Session, actor: Actor, gs: GoalSheet, side: Side, rev: int | None, 
 
 def gaps(db: Session, gs: GoalSheet, side: str, phase: str = PHASE) -> dict[str, str]:
     """The boxes of this side still empty, as {'summary.<box>': message}: the Submit of the side is refused while any is
-    (decision 0031 B2). Text made of spaces only counts as empty."""
+    (decision 0031 B2; Year-End BR-47.5). Text made of spaces only counts as empty."""
     row = row_of(db, gs, side, phase)
-    return {f'summary.{k}': f'Nhập "{LABELS[k]}" trước khi Submit' for k in BOXES if not (row and (getattr(row, k) or '').strip())}
+    names = LABELS_YE if phase == 'YE' else LABELS
+    return {f'summary.{k}': f'Nhập "{names[k]}" trước khi Submit' for k in BOXES if not (row and (getattr(row, k) or '').strip())}
 
 
 def side_view(db: Session, gs: GoalSheet, side: str, files: list[dict], phase: str = PHASE) -> dict:

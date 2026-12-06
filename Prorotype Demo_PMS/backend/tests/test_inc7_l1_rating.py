@@ -11,6 +11,7 @@ from inc7b_helpers import (
     GS_022,
     L1_020,
     block,
+    fill_summary,
     go,
     kpis,
     l1_rows,
@@ -83,7 +84,7 @@ def test_submit_scores_cao_minh_quan_7758_and_locks(client, db):
     self_022(db)
     go(db, dt.date(2026, 11, 20))
     l1 = login(client, L1_020)
-    b = block(client, l1)
+    b = fill_summary(client, l1, GS_022, 'L1')                                   # BR-47.5: only the KPI gap is left
     gap = put_l1(client, l1, GS_022, sample_l1_rows()[:-1], b['revision'], submit=True)
     assert gap.status_code == 409 and gap.json()['code'] == 'BR-19.1' and set(gap.json()['fields']) == {'VB-04'}
     out = rate_l1(client, l1, rows=sample_l1_rows())

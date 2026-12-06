@@ -11,6 +11,7 @@ from inc8_helpers import (
     EMP_022,
     GS_022,
     L1_020,
+    apply_person,
     apply_pool,
     late,
     login,
@@ -113,3 +114,23 @@ def test_campus_hr_never_opens_a_campus_hr_goal_sheet_corporate_hr_does(client, 
     ok(publish(client, h, 'C01'))
     assert client.get('/api/goal-sheets/GS-2026-075/year-end', headers=cahr).status_code == 403
     assert year_end(client, h, 'GS-2026-075')['final']['level'] == '2B'            # 8.1 × 0.85 = 6.885 → 2B
+
+
+@pytest.mark.br('BR-24.2')
+@pytest.mark.req('PM-35')
+def test_cr031_details_of_the_normalization_only_for_l1_and_hr(client, db):
+    """CR-031 (decision 0034 C5): after publish the L1 and HR read, for "Xem chi tiết chuẩn hóa", the score before
+    normalization, the level of the pool and the level of his own with its reason; the employee gets none of them."""
+    late(db)
+    h = login(client, CHR_004)
+    ok(apply_pool(client, h, 'C01', 'NL-M15'))
+    ok(apply_person(client, h, GS_022, 'NL-M05'))
+    ok(publish(client, h, 'C01'))
+    for who in (L1_020, CAHR_C01):
+        f = year_end(client, login(client, who))['final']
+        assert (D(str(f['pre_score'])), D(str(f['pool_pct'])), D(str(f['own_pct']))) == (D('7.758'), D('-0.15'), D('-0.05'))
+        assert f['own_reason'] == 'Giữ điểm theo minh chứng riêng' and D(str(f['pct'])) == D('-0.05')
+    other = year_end(client, login(client, CHR_004), 'GS-2026-021')['final']
+    assert D(str(other['pool_pct'])) == D('-0.15') and other['own_pct'] is None and other['own_reason'] is None
+    f = year_end(client, login(client, EMP_022))['final']
+    assert (f['pre_score'], f['pool_pct'], f['own_pct'], f['own_reason']) == (None, None, None, None)

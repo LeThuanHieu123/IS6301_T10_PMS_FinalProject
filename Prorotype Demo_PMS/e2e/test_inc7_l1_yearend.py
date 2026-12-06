@@ -8,6 +8,7 @@ import pytest
 from conftest import token
 from playwright.sync_api import Page, expect
 from test_inc6_midyear import call, drawer, open_kpi, pick_level, scenario, submit
+from test_inc7_self_yearend import fill_summary_ye
 
 GS = 'GS-2026-022'
 SAMPLE_L1 = {'ACA-01': (86, '2A'), 'ACA-02': (95, '3A'), 'ACA-03': (0.9, '2A'), 'ACA-04': (33, '2A'), 'COM-01': (4.5, '2A'),
@@ -32,6 +33,7 @@ def draft_l1(skip: str = 'COM-02') -> None:
 def test_ts10_2_l1_rates_year_end_and_gets_the_score(page: Page, login):
     scenario('S-YE2026L1')                                       # 05/11/2026: EMP-022 self-rated with Sample_Calculation
     draft_l1()
+    fill_summary_ye(GS, 'EMP-020', 'L1')                         # BR-47.5
     login('EMP-020', f'/team-review/{GS}')
     expect(page.get_by_role('tab', name='Year-End')).to_have_attribute('data-state', 'active')
     expect(page.locator('main')).to_contain_text('Submit được tới hết 15/12/2026')
@@ -49,7 +51,7 @@ def test_ts10_2_l1_rates_year_end_and_gets_the_score(page: Page, login):
     expect(page.locator('main').get_by_text('Pre-Normalized', exact=True).first).to_be_visible()
     expect(page.get_by_role('button', name='Submit đánh giá Year-End')).to_have_count(0)            # locked (BR-37.3)
     page.get_by_role('tab', name='Tổng kết').click()
-    score = page.get_by_role('region', name='Điểm Year-End trước chuẩn hóa')
+    score = page.get_by_role('region', name='Kết quả Year-End').get_by_role('group', name='Điểm tổng')   # CR-031 B4
     expect(score).to_contain_text('7.7580')
     expect(score).to_contain_text('8.0800')
     expect(score).to_contain_text('7.6200')
@@ -59,6 +61,7 @@ def test_ts10_2_l1_rates_year_end_and_gets_the_score(page: Page, login):
 def test_ts28_1_campus_hr_and_l1_talk_at_menu_3(page: Page, login):
     scenario('S-YE2026L1')
     draft_l1(skip='')
+    fill_summary_ye(GS, 'EMP-020', 'L1')
     tok = token('EMP-020')
     b = call('GET', f'/api/goal-sheets/{GS}/year-end', tok)
     call('POST', f'/api/goal-sheets/{GS}/year-end/l1/submit', tok, {'revision': b['revision'], 'lines': []})

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Info } from 'lucide-react'
 import type { LevelResult } from '@/data/levelResult'
 
@@ -6,6 +7,8 @@ type Props = {
   title: string                      // "Mức tổng Mid-Year"
   note?: string                      // "Chỉ để tham khảo, không tính vào final rating"
   waiting?: string                   // the line while the level of both sides is not there yet
+  sides?: boolean                    // false: no line with each side (Year-End: the total cards above say it, CR-031)
+  children?: ReactNode               // more inside the block, at its end (Year-End: "Xem chi tiết chuẩn hóa", CR-031)
 }
 
 /** "30" / "33.5": a weight of the policy as the backend keeps it (Numeric 5,2). */
@@ -33,8 +36,9 @@ function SidesLine({ r }: { r: LevelResult }) {
  *  in Indigo (36 px) with the Vietnamese name of the scale ("Đạt kỳ vọng") on a white chip with an Indigo frame, a line
  *  with each side and the ratio in the text colour, and the note in Indigo (every text ≥ 4.5 : 1 on the tint). Without the
  *  level of both sides it reads `waiting` and keeps only the sides shown. Levels and names come from the backend; nothing
- *  is computed here. Shared with the Year-End final rating later. */
-export default function LevelResultCard({ r, title, note, waiting = 'Có kết quả khi cả hai bên đã Submit' }: Props) {
+ *  is computed here. Shared by Mid-Year and Year-End (CR-030; the final rating of CR-031 with `sides={false}` and its
+ *  normalization details as `children`). */
+export default function LevelResultCard({ r, title, note, waiting = 'Có kết quả khi cả hai bên đã Submit', sides = true, children }: Props) {
   return (
     <section aria-label={title} className="space-y-3 rounded-xl border-2 border-tertiary bg-tertiary/10 px-5 py-6 text-center">
       <h4 className="text-base font-bold text-tertiary">{title}</h4>
@@ -46,8 +50,9 @@ export default function LevelResultCard({ r, title, note, waiting = 'Có kết q
       ) : (
         <p className="text-value font-semibold text-foreground">{waiting}</p>
       )}
-      <SidesLine r={r} />
+      {sides && <SidesLine r={r} />}
       {note && <p className="flex items-center justify-center gap-1.5 text-sm text-tertiary"><Info aria-hidden className="size-4 shrink-0" />{note}</p>}
+      {children}
     </section>
   )
 }

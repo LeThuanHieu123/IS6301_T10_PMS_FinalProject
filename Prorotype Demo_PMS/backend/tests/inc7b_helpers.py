@@ -14,6 +14,7 @@ from inc7a_helpers import (  # noqa: F401  (re-exported)
     GS_022,
     L1_020,
     block,
+    fill_summary,
     go,
     kpis,
     lines,
@@ -70,6 +71,8 @@ def put_l1(client, h, gs_id: str, rows: list[dict], revision: int | None, submit
 
 
 def rate_l1(client, h, gs_id: str = GS_022, rows: list[dict] | None = None) -> dict:
+    """Fill the five nhận xét tổng kết of the L1 (BR-47.5), then Submit the L1 rating; returns the block after."""
+    fill_summary(client, h, gs_id, 'L1')
     b = block(client, h, gs_id)
     r = put_l1(client, h, gs_id, rows if rows is not None else l1_rows(client, h, b), b['revision'], submit=True)
     assert r.status_code == 200, r.text

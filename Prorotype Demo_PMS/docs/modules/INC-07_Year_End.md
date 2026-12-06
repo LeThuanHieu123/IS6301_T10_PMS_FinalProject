@@ -179,6 +179,18 @@ Gắn ở 7a thì gate INC-7 xanh mà vế L1 chưa ai kiểm, nên các mã dư
 - Sheet Calibration_Pool khác trạng thái do các TS tạo ra (EMP-027, EMP-074 bị 5B ở TS-18.1; EMP-023 bị 5B ở `S-YE2026L1`; EMP-059 thiếu L1 rating ở TS-32.1, không vào pool): giữ TS như cũ; sheet chỉ là nguồn điểm đích cho người tự đánh giá đủ; golden của INC-8 tính từ pool thật của scenario (số người, điểm trung bình). Chờ BA lead xác nhận (review G4.7b, PROGRESS "Câu hỏi mở chờ BA lead").
 - Số người trong nhắc `YE_L1_LATE_REMINDER` gửi Campus HR không tính goal sheet của Campus HR (BR-36.9, DR-29; review G4.7b F1).
 
+## CR-030: căn chỉnh INC-7 theo INC-6 (05/12/2026, decision 0033, `docs/change_requests/CR-030.md`)
+- Tab Year-End của menu 5, 6 dựng trong `ReviewPhases` với cùng `HeaderSlots` như Mid-Year: "Trao đổi với HR" và Submit ở dòng tiêu đề trang, nút "Xem hạn Year-End" cạnh nút chuyển; hàng KPI / Tổng kết là `StatusTabs`.
+- Thanh hạn có ở mọi trường hợp (chu kỳ đang chạy, chu kỳ cũ, tab Mid-Year khi chu kỳ đã sang Year-End), mỗi ý một dòng; thanh Year-End có dòng "Tỷ lệ tính điểm Year-End: Tự đánh giá 30% · L1 70% (Appraisal Policy của chu kỳ)" (số của policy chu kỳ, 2025 là 20% · 80%), bỏ dòng riêng cũ. Các dòng báo khác giữ nguyên, dưới thanh.
+- Tab Tổng kết: bảng "Kết quả Year-End theo KRA" + khối mức tổng dùng chung với Mid-Year (`LevelResultTable`, `LevelResultCard`; backend `services/yearend/result.py`). Trước publish L1 / HR thấy "Mức tổng Year-End (chưa chuẩn hóa)" (= `pre_norm_level` sau L1 Submit), nhân viên thấy "Final rating" chờ công bố; sau publish mọi người thấy "Final rating" sau chuẩn hóa. Bảng "Điểm Year-End trước chuẩn hóa" (số, chỉ L1 / HR) ở dưới.
+- BR-47.5: Submit Year-End (tự đánh giá và L1) cần đủ 5 nhận xét tổng kết, ô 5 "Kế hoạch năm tới"; báo một lần cùng KPI thiếu, mã BR-47.5. Seed 2025 và scenario 2026 điền đủ trước khi Submit; bản nháp L1 của EMP-021 (S-YE2026L1) để trống.
+- Drawer KPI: "Lưu" không bao giờ mờ; ô Mức luôn đúng bản nháp; KPI chưa có mức mà có mức gợi ý thì hiện sẵn mức gợi ý, chỉ "Lưu" lưu nó (decision 0033 D1).
+
+## CR-031: khung các bước đủ bước, dòng khóa vào thanh hạn, kết quả đọc theo thứ tự tính (06/12/2026, decision 0034, `docs/change_requests/CR-031.md`)
+- Khung các bước Year-End 4 bước (Tự đánh giá → L1 đánh giá → Chuẩn hóa → Công bố), dựng ở backend (`services/rating/steps.py`): Published = cả 4 xong, bước Công bố "Đã công bố 12/12/2025" + "Xem kết quả"; Pre-Normalized / Normalized = "Corporate HR đang chuẩn hóa" (PM-33); 5B = bước 1 thiếu "Quá hạn … · tính 5B mọi KPI"; YE Manager-Missing = bước 2 "Thiếu L1 rating", bước 3 - 4 "Không vào chuẩn hóa". Bỏ dải xám ("… chờ chuẩn hóa và công bố" sai cả khi đã Published) và chip "Thiếu self-rating" / "Thiếu L1 rating"; cờ "Mid-Year chưa hoàn tất" không hiện ở tab Year-End nữa (0034 C4).
+- Thanh hạn: sau các mốc ngày là `notice_lines` của backend (`services/rating/notice_lines.py`): "Tự đánh giá Year-End đã đóng ngày …", "Đánh giá Year-End của L1 đã đóng sau …" (icon ổ khóa), "Tự đánh giá Year-End mở từ …"; goal sheet Exception làm thanh hổ phách.
+- Tab Tổng kết: khối "Kết quả Year-End" = bảng KRA gộp điểm + mức → thẻ điểm tổng nối mũi tên → thẻ Final rating cuối có "Xem chi tiết chuẩn hóa" (chỉ L1 / HR: mức pool, chỉnh riêng + lý do, phép tính). `FinalResult` thêm `pre_score`, `pool_pct`, `own_pct`, `own_reason` (null cho nhân viên). Bỏ thẻ "Kết quả cuối cùng", `FinalResultCard.tsx`, `ScoreSummary.tsx`.
+
 <!-- AUTO:START (tools/gen_briefs.py, không sửa tay) -->
 
 ### Spec mà INC-7 sở hữu (sinh từ `spec/`; test phải gắn đúng ID)

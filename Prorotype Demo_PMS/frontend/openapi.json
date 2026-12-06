@@ -2946,6 +2946,28 @@
       ],
       "title": "Note"
      },
+     "own_pct": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Own Pct"
+     },
+     "own_reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Own Reason"
+     },
      "pct": {
       "anyOf": [
        {
@@ -2956,6 +2978,28 @@
        }
       ],
       "title": "Pct"
+     },
+     "pool_pct": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pool Pct"
+     },
+     "pre_score": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pre Score"
      },
      "published_date": {
       "anyOf": [
@@ -6034,6 +6078,21 @@
       "title": "My Incomplete",
       "type": "boolean"
      },
+     "notice_lines": {
+      "items": {
+       "$ref": "#/components/schemas/NoticeLine"
+      },
+      "title": "Notice Lines",
+      "type": "array"
+     },
+     "notice_tone": {
+      "enum": [
+       "info",
+       "warning"
+      ],
+      "title": "Notice Tone",
+      "type": "string"
+     },
      "org_code": {
       "title": "Org Code",
       "type": "string"
@@ -6062,6 +6121,13 @@
       "title": "Status",
       "type": "string"
      },
+     "steps": {
+      "items": {
+       "$ref": "#/components/schemas/ReviewStep"
+      },
+      "title": "Steps",
+      "type": "array"
+     },
      "summary": {
       "$ref": "#/components/schemas/Summary"
      },
@@ -6087,6 +6153,9 @@
      "dates",
      "banner",
      "banner_kind",
+     "steps",
+     "notice_lines",
+     "notice_tone",
      "self_side",
      "l1_side",
      "kras",
@@ -6462,6 +6531,29 @@
      }
     },
     "title": "NormLevelIn",
+    "type": "object"
+   },
+   "NoticeLine": {
+    "properties": {
+     "kind": {
+      "enum": [
+       "open",
+       "lock",
+       "action"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "text": {
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "kind"
+    ],
+    "title": "NoticeLine",
     "type": "object"
    },
    "NotificationOut": {
@@ -8606,6 +8698,71 @@
      "text"
     ],
     "title": "Resubmit",
+    "type": "object"
+   },
+   "ReviewStep": {
+    "properties": {
+     "chip": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Chip"
+     },
+     "key": {
+      "title": "Key",
+      "type": "string"
+     },
+     "link": {
+      "anyOf": [
+       {
+        "const": "results",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Link"
+     },
+     "note": {
+      "title": "Note",
+      "type": "string"
+     },
+     "state": {
+      "enum": [
+       "done",
+       "current",
+       "upcoming",
+       "missed",
+       "skipped"
+      ],
+      "title": "State",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "warn": {
+      "title": "Warn",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "key",
+     "title",
+     "state",
+     "warn",
+     "chip",
+     "note",
+     "link"
+    ],
+    "title": "ReviewStep",
     "type": "object"
    },
    "RevisionIn": {
@@ -10968,6 +11125,21 @@
       "title": "My Incomplete",
       "type": "boolean"
      },
+     "notice_lines": {
+      "items": {
+       "$ref": "#/components/schemas/NoticeLine"
+      },
+      "title": "Notice Lines",
+      "type": "array"
+     },
+     "notice_tone": {
+      "enum": [
+       "info",
+       "warning"
+      ],
+      "title": "Notice Tone",
+      "type": "string"
+     },
      "org_code": {
       "title": "Org Code",
       "type": "string"
@@ -11009,6 +11181,13 @@
      "status": {
       "title": "Status",
       "type": "string"
+     },
+     "steps": {
+      "items": {
+       "$ref": "#/components/schemas/ReviewStep"
+      },
+      "title": "Steps",
+      "type": "array"
      },
      "summary": {
       "$ref": "#/components/schemas/Summary"
@@ -11052,6 +11231,9 @@
      "dates",
      "banner",
      "banner_kind",
+     "steps",
+     "notice_lines",
+     "notice_tone",
      "self_side",
      "l1_side",
      "kras",

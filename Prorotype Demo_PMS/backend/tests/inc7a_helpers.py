@@ -67,8 +67,25 @@ def put_self(client, h, gs_id: str, rows: list[dict], revision: int | None, subm
     return client.post(url, json=body, headers=h) if submit else client.put(url, json=body, headers=h)
 
 
+BOXES_YE = {'achievements': 'Thành tích cả năm mẫu', 'strengths': 'Điểm mạnh mẫu', 'challenges': 'Khó khăn mẫu',
+            'improvements': 'Cần cải thiện mẫu', 'action_plan': 'Kế hoạch năm tới mẫu'}
+
+
+def fill_summary(client, h, gs_id: str, side: str = 'Employee', boxes: dict | None = None) -> dict:
+    """BR-47.5 (CR-030): the five nhận xét tổng kết of one side are required for its Year-End Submit. Those already written
+    keep their text; the empty ones get the sample text (or `boxes`). Returns the block after."""
+    b = block(client, h, gs_id)
+    had = b['summary']['self' if side == 'Employee' else 'l1'] or {}
+    text = {k: had.get(k) or v for k, v in {**BOXES_YE, **(boxes or {})}.items()}
+    path = 'self' if side == 'Employee' else 'l1'
+    r = client.put(f'/api/goal-sheets/{gs_id}/year-end/{path}/summary', json={'revision': b['revision'], **text}, headers=h)
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
 def rate_self(client, h, gs_id: str = GS_022, typed: dict | None = None, picks: dict | None = None) -> dict:
-    """Fill every KPI with the suggestion and Submit the Year-End self rating; returns the block after."""
+    """Fill every KPI with the suggestion and the five nhận xét tổng kết, Submit the Year-End self rating; returns the block."""
+    fill_summary(client, h, gs_id, 'Employee')
     b = block(client, h, gs_id)
     r = put_self(client, h, gs_id, rows_from(client, h, b, typed, picks), b['revision'], submit=True)
     assert r.status_code == 200, r.text

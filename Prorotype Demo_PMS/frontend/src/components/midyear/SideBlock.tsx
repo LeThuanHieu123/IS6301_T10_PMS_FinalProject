@@ -72,7 +72,9 @@ type EditProps = {
 
 /** The side being rated: the select of the level (only levels still on in the rubric, DR-27) and, right under it, the suggested
  *  level as one group ("Mức gợi ý: 3B · Meets Expectations", DR-18); then the nhận xét (required when the level is not the
- *  suggested one; plain text up to 1.000 letters) and the files (BR-46). The numbers are in the grid above, not here. */
+ *  suggested one; plain text up to 1.000 letters) and the files (BR-46). The numbers are in the grid above, not here.
+ *  `edit.level` is what the form shows (the suggestion when the KPI has no level yet, decision 0033 D1). The select is always
+ *  controlled ('' = "Chọn mức"): left uncontrolled it kept showing the level picked on the KPI before (CR-030, B3). */
 export function SideEditor({ b, k, side, edit, error, canFile, onLevel, onNote, onDone }: EditProps) {
   const id = useId()
   const suggested = edit.hint?.suggested
@@ -81,7 +83,7 @@ export function SideEditor({ b, k, side, edit, error, canFile, onLevel, onNote, 
     <SideFrame side={side} title={`${TITLE[side]}${side === 'Employee' ? ' của bạn' : ''}`} state={sideState(b, side)} invalid={!!error}>
       <div className="space-y-2">
         <FormField id={`${id}-l`} label="Mức" required error={error && !edit.level ? error : undefined} note={suggested ? undefined : 'Nhập achievement để có mức gợi ý'}>
-          <Select value={edit.level || undefined} onValueChange={onLevel}>
+          <Select value={edit.level} onValueChange={onLevel}>
             <SelectTrigger id={`${id}-l`} className="w-full" aria-invalid={!!error && !edit.level}><SelectValue placeholder="Chọn mức" /></SelectTrigger>
             <SelectContent>{k.levels.map((c) => <SelectItem key={c} value={c}>{levelLabel(k, c)}</SelectItem>)}</SelectContent>
           </Select>

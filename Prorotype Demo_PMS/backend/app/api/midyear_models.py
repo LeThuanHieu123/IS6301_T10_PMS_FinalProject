@@ -1,9 +1,12 @@
 """Request / response shapes of the Mid-Year block, menu 5 and menu 6 (INC-6, brief INC-06). Inputs forbid unknown fields."""
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict
 
 from app.api.option_models import Option
 from app.api.result_models import LevelResult
 from app.api.stamp_models import Stamps
+from app.api.step_models import NoticeLine, ReviewStep
 from app.api.template_models import Level
 
 
@@ -231,6 +234,9 @@ class MidYear(BaseModel):
     dates: MyDates
     banner: str | None
     banner_kind: str | None                     # exception / not_open / goal_first / deadlines / closed (services/midyear/window.py)
+    steps: list[ReviewStep]                     # the frame of the steps (CR-031)
+    notice_lines: list[NoticeLine]              # lines of the deadline bar after the dates (CR-031)
+    notice_tone: Literal['info', 'warning']
     self_side: SideState
     l1_side: SideState
     kras: list[MyKra]

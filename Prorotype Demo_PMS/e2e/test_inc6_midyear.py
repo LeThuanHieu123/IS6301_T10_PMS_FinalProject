@@ -175,8 +175,12 @@ def test_ts09_1_comments_between_l1_employee_and_campus_hr(page: Page, login):
 def test_ts31_1_mid_year_closed_by_the_system(page: Page, login):
     scenario('S-TS31')                                          # 01/08/2026, the close job ran
     login('EMP-038', '/my-review')
-    expect(page.get_by_text('Mid-Year chưa hoàn tất').first).to_be_visible()
-    expect(page.get_by_role('status').first).to_contain_text('Mid-Year đã đóng ngày 31/07/2026 · Comment mở tới hết 30/09/2026')
+    end = page.get_by_role('list', name='Các bước Mid-Year').get_by_role('listitem').nth(2)       # CR-031: the flag is in the step
+    expect(end).to_contain_text('Đã đóng 31/07/2026 · chưa hoàn tất')
+    bar = page.get_by_role('status').filter(has_text='Hạn đánh giá Mid-Year')
+    expect(bar).to_be_visible()                                                                     # CR-030 B1: the bar stays once closed
+    expect(bar.locator('p[data-kind=lock]')).to_have_text('Mid-Year đã đóng ngày 31/07/2026: đánh giá đã khóa')   # CR-031 B3
+    expect(bar.locator('p[data-kind=open]')).to_have_text('Comment mở tới hết 30/09/2026')
     expect(page.get_by_role('button', name='Submit tự đánh giá')).to_be_disabled()                  # rating locked, reason shown
     expect(page.get_by_text('Mid-Year đã đóng ngày 31/07/2026: rating Mid-Year đã khóa')).to_be_visible()
     login('EMP-037', '/team-review')

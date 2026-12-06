@@ -23,8 +23,10 @@ type Props = {
 /** The drawer of one KPI (decision 0027 B6, decision 0028 B2; sample UI 3 - 6): 896 px wide, slides in from the right, tabs "Đánh giá" (✓ when the side being
  *  rated has the number, the level and the nhận xét it needs) and "Comment" (with its number). Foot: "‹ Trước", "KPI 2 / 10",
  *  "Sau ›" in the order of the table, so the next KPI is one click away without closing; Hủy and Lưu when the reader rates, only
- *  Đóng otherwise. Moving on with a change not saved saves it first (and stays on the KPI, showing the reason, if refused);
- *  closing with a change asks "Bỏ thay đổi chưa lưu?". The frames KRA (closed) and KPI (open) of the tab Đánh giá keep their state while
+ *  Đóng otherwise. Lưu is never off (decision 0033 B3): it saves the draft as shown, a suggested level not saved yet too (D1);
+ *  with nothing to save (an empty draft, C4, or nothing changed) it does nothing. Moving on with a change not saved saves it first (and stays on the KPI, showing the
+ *  reason, if refused); a suggested level alone does not move with Trước / Sau (D1). Closing with a change asks "Bỏ thay đổi
+ *  chưa lưu?". The frames KRA (closed) and KPI (open) of the tab Đánh giá keep their state while
  *  Trước / Sau move on, and start again as at first when the drawer is opened again. The backend decides what may be saved (allowed_actions). */
 export default function KpiDrawer({ b, code, tab, editing, draft, errors, busy, onTab, onGo, onClose, onDone, onSave, onRubric }: Props) {
   const [ask, setAsk] = useState(false)
@@ -32,9 +34,13 @@ export default function KpiDrawer({ b, code, tab, editing, draft, errors, busy, 
   const flat = flatKpis(b)
   const at = flat.findIndex((x) => x.kpi.kpi_code === code)
   const item = at >= 0 ? flat[at] : null
-  const edit = editing && item ? draft.draft[item.kpi.kpi_code] ?? null : null
-  const dirty = !!item && !!editing && draft.isDirty(item.kpi.kpi_code)
-  const complete = !!edit && edit.achievement.trim() !== '' && !!edit.level && (edit.level === edit.hint?.suggested || !!edit.note.trim())
+  const code0 = item?.kpi.kpi_code ?? ''
+  const raw = editing && item ? draft.draft[code0] ?? null : null
+  const edit = raw && { ...raw, level: draft.levelOf(code0) }            // what the form shows: the suggestion when no level (D1)
+  const dirty = !!item && !!editing && draft.isDirty(code0)
+  const prefilled = !!item && !!editing && draft.isPrefilled(code0)
+  const kept = dirty ? edit : raw                                         // what stays when Trước / Sau move on: ✓ on the tab
+  const complete = !!kept && kept.achievement.trim() !== '' && !!kept.level && (kept.level === kept.hint?.suggested || !!kept.note.trim())
   const canFile = !!editing && b.allowed_actions.includes(editing === 'Employee' ? 'file_self' : 'file_l1')
   useEffect(() => { if (!code) setFrames({ kra: false, kpi: true }) }, [code])   // a drawer opened again starts as at first
   const close = () => (dirty ? setAsk(true) : onClose())
@@ -42,6 +48,10 @@ export default function KpiDrawer({ b, code, tab, editing, draft, errors, busy, 
     if (!item || !flat[to]) return
     if (dirty && !(await onSave(item.kpi.kpi_code))) return
     onGo(flat[to].kpi.kpi_code)
+  }
+  const saveNow = async () => {
+    if (!item) return
+    if (dirty || prefilled) await onSave(item.kpi.kpi_code)                 // nothing typed nor suggested: nothing to do (C4)
   }
   const discard = async () => {
     if (item) draft.reset(item.kpi.kpi_code)
@@ -88,7 +98,7 @@ export default function KpiDrawer({ b, code, tab, editing, draft, errors, busy, 
               <div className="flex gap-2">
                 {editing
                   ? <><Button type="button" variant="outline" onClick={close}>Hủy</Button>
-                      <Button type="button" disabled={busy || !dirty} onClick={() => onSave(item.kpi.kpi_code)}>Lưu</Button></>
+                      <Button type="button" disabled={busy} onClick={saveNow}>Lưu</Button></>
                   : <Button type="button" variant="outline" onClick={onClose}>Đóng</Button>}
               </div>
             </div>

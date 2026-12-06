@@ -75,6 +75,10 @@ class FinalResult(BaseModel):
     note: str | None                            # "Đã điều chỉnh khi chuẩn hóa" for the employee
     pct: float | None                           # level applied (-0.15); null for the employee
     score: float | None                         # score after normalization; null for the employee
+    pre_score: float | None = None              # score before normalization (CR-031 C5); null for the employee
+    pool_pct: float | None = None               # level of the pool (menu 4); null for the employee
+    own_pct: float | None = None                # level of his own when menu 4 gave one; null otherwise / for the employee
+    own_reason: str | None = None               # reason of that level of his own (BR-24.2)
     published_date: str | None
 
 

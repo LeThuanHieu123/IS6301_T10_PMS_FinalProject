@@ -7,7 +7,8 @@ Numbers come from the sample generator (services/rating/sample.py, fixed seed: s
 progress / suggestion code as the screens, so each level equals the suggestion of its box (no nhận xét needed). The L1 box of
 an Automation KPI keeps the synced number (BR-18.1); a Manual KPI starts from the employee's number and the L1 picks the same
 level most of the time (BR-18.2). The employee submits between 01/10 and 25/10/2025, the L1 (Reports To at load) between 03/11
-and 27/11/2025; History rows carry those dates. No talk L1 ↔ HR for 2025."""
+and 27/11/2025; History rows carry those dates. Each side has its five nhận xét tổng kết, as its Submit needs (BR-47.5;
+data/seed/summary_text.py). No talk L1 ↔ HR for 2025."""
 import datetime as dt
 from zoneinfo import ZoneInfo
 
@@ -15,7 +16,9 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.data.config_tables import AppraisalCycle
+from app.data.feedback_tables import ReviewSummary
 from app.data.goal_tables import GoalLine, GoalSheet
+from app.data.seed import summary_text
 from app.data.system_tables import AuditLog
 from app.services.rating import sample
 from app.services.yearend import scoring
@@ -54,6 +57,9 @@ def seed_l5(db: Session) -> dict[str, int]:
             x.ye_kpi_score = r['kpis'][x.kpi_code]['score']
         gs.ye_self_score, gs.ye_l1_score, gs.pre_norm_score, gs.pre_norm_level = r['self_total'], r['l1_total'], r['total'], r['level']
         gs.ye_l1_submitted_by = gs.l1_emp_code
+        for side, who, at in (('Employee', gs.emp_code, self_at), ('L1', gs.l1_emp_code, l1_at)):
+            db.add(ReviewSummary(goal_sheet_id=gs.goal_sheet_id, phase='YE', side=side, saved_by=who, saved_at=at,
+                                 **summary_text.boxes(gs.emp_code, side, phase='YE')))
         _audit(db, gs, 'submit_ye_self', 'MY Completed', 'YE Self-Rated', gs.emp_code, 'EMP', self_at)
         _audit(db, gs, 'submit_ye_l1', 'YE Self-Rated', 'YE Manager-Rated', gs.l1_emp_code, 'L1', l1_at)
         _audit(db, gs, 'calculate_score_pre_normalization', 'YE Manager-Rated', 'Pre-Normalized', None, 'SYS', l1_at)

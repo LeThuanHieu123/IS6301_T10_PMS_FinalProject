@@ -13,10 +13,9 @@ from app.data.goal_tables import GoalSheet
 from app.scenarios import yearend_l1_steps as l1_steps
 from app.scenarios.inc4_campus import actor_of
 from app.services.goal import build
-from app.services.midyear import summary, sync
+from app.services.midyear import sync
 from app.services.rating import sample
 from app.services.yearend import extend, rating
-from app.services.yearend.sides import SELF
 
 YEAR_KEY = 'YE-2026'
 
@@ -40,11 +39,11 @@ def rows_for(db: Session, gs: GoalSheet, typed: dict[str, Decimal] | None = None
 
 
 def rate_self(db: Session, gs: GoalSheet, typed: dict[str, Decimal] | None = None, boxes: dict[str, str] | None = None) -> None:
-    """The employee keeps the synced numbers, types the others, picks the suggested level, fills Tổng kết (`boxes`), Submits."""
+    """The employee keeps the synced numbers, types the others, picks the suggested level, fills the five nhận xét tổng kết
+    (`boxes`, the sample text for the rest: required for the Submit, BR-47.5), Submits."""
     me = actor_of(db, gs.emp_code)
     with stamps.acting(db, me):
-        if boxes:
-            summary.save(db, me, gs, SELF, gs.revision, boxes)
+        l1_steps.fill_summary(db, me, gs, 'Employee', boxes)
         rating.submit(db, me, gs, gs.revision, rows_for(db, gs, typed))
 
 

@@ -5,7 +5,6 @@ import { useMyAppraisal, useMidYear } from '@/data/midyear'
 import { useCycleParam } from '@/lib/useCycleParam'
 import CycleSelect from '@/components/ds/CycleSelect'
 import EmptyState from '@/components/ds/EmptyState'
-import MidYearPanel from '@/components/midyear/MidYearPanel'
 import ReviewPhases from '@/components/midyear/ReviewPhases'
 import PageHeader from '@/components/PageHeader'
 import StatusBadge from '@/components/StatusBadge'
@@ -16,8 +15,8 @@ const YEAR_END_STAGES = ['Year-End', 'Normalization', 'Published', 'Closed']
 /** Menu 6 My Appraisal Rating & Review (brief INC-06 screen 1, brief INC-07 "INC-7a"; Menu_Structure dòng 6): the reader's own
  *  goal sheet of the chosen cycle (top right, on the URL), tabs Mid-Year (self rating, the L1 rating once submitted, comments)
  *  and Year-End (INC-7a: self rating Year-End, files, Tổng kết; the L1 part shows after publish). The tab Year-End opens first
- *  once the cycle reached Year-End. A cycle of an earlier year is read only. Comment and Submit of the Mid-Year block sit in the title
- *  row, after the cycle picker (decision 0031 F3). */
+ *  once the cycle reached Year-End. A cycle of an earlier year is read only. Comment (Mid-Year) or "Trao đổi với HR" (Year-End)
+ *  and Submit of the open block sit in the title row, after the cycle picker (decision 0031 F3, decision 0033 B0). */
 export default function MyReview() {
   const [cycle, setCycle] = useCycleParam()
   const list = useMyAppraisal(cycle)
@@ -40,8 +39,7 @@ export default function MyReview() {
       {list.isError && <p className="text-sm text-destructive">Không tải được: {errorText(list.error)}</p>}
       {list.isSuccess && !id && <EmptyState icon={SearchX} title="Bạn chưa có goal sheet trong chu kỳ này" text="Goal sheet được giao khi Campus HR bấm Apply template ở menu 2.2." />}
       {id && (
-        <ReviewPhases gsId={id} place="self" actions={actions} value={shown} onValueChange={setTab}
-          yearEnd={<MidYearPanel gsId={id} place="self" phase="YE" />} />
+        <ReviewPhases gsId={id} place="self" actions={actions} value={shown} onValueChange={setTab} />
       )}
     </div>
   )
