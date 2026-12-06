@@ -1,0 +1,158 @@
+erDiagram
+    org_unit {
+        varchar(12) org_code PK
+        varchar(100) org_name
+        varchar(20) org_type
+        varchar(12) parent_org_code FK
+        varchar(10) status
+    }
+    designation {
+        varchar(12) designation_code PK
+        varchar(60) name_vn
+        varchar(15) employee_category
+        varchar(1) pms_eligible
+    }
+    employee {
+        varchar(10) emp_code PK
+        varchar(100) full_name
+        varchar(12) org_code FK
+        varchar(12) designation_code FK
+        varchar(10) reports_to FK
+        varchar(10) backup_resource FK
+        varchar(10) status
+    }
+    kra {
+        varchar(10) kra_code PK
+        varchar(100) kra_name
+        varchar(10) status
+    }
+    kpi {
+        varchar(10) kpi_code PK
+        varchar(10) kra_code FK
+        varchar(100) kpi_name
+        varchar(20) unit
+        varchar(12) progress_type
+        numeric(14_4) target
+        varchar(12) achievement_input
+        varchar(10) status
+    }
+    template {
+        varchar(10) template_code PK
+        varchar(60) template_name
+        integer version
+        varchar(10) status
+    }
+    template_kra_line {
+        integer id PK
+        varchar(10) template_code FK
+        varchar(10) kra_code FK
+        numeric(5_2) kra_weight
+    }
+    template_kpi_line {
+        integer id PK
+        varchar(10) template_code FK
+        varchar(10) kpi_code FK
+        varchar(10) kra_code FK
+        numeric(5_2) weight_in_kra
+        numeric(7_4) effective_weight
+    }
+    rubric_line {
+        integer id PK
+        varchar(10) template_code FK
+        varchar(10) kpi_code FK
+        varchar(12) scope
+        varchar(2) level_code
+        varchar(1) enabled
+        numeric(14_4) range_from
+        numeric(14_4) range_to
+    }
+    campus_template {
+        integer id PK
+        varchar(10) template_code FK
+        varchar(12) org_code FK
+        integer cycle_id FK
+        integer base_version
+        varchar(20) status
+    }
+    appraisal_policy {
+        varchar(12) policy_code PK
+        integer appraisal_year
+        numeric(5_2) self_weight
+        numeric(5_2) l1_weight
+        integer self_ext_max_days
+        date l1_late_last_date
+        varchar(1) is_active
+    }
+    appraisal_cycle {
+        integer id PK
+        varchar(12) cycle_code
+        varchar(12) org_code FK
+        integer appraisal_year
+        varchar(12) policy_code FK
+        date goal_lock_date
+        date ye_start_date
+        date ye_self_due
+        varchar(20) status
+    }
+    goal_sheet {
+        varchar(20) goal_sheet_id PK
+        integer cycle_id FK
+        varchar(10) emp_code FK
+        varchar(10) template_code FK
+        varchar(10) l1_emp_code FK
+        varchar(20) status
+        varchar(1) self_missing
+        varchar(1) l1_missing
+        numeric(12_6) pre_norm_score
+        numeric(6_4) norm_pct
+        numeric(12_6) final_score
+        varchar(2) final_level
+        date published_date
+    }
+    goal_line {
+        varchar(20) goal_sheet_id FK
+        varchar(10) kpi_code FK
+        varchar(10) kra_code FK
+        numeric(5_2) kra_weight
+        numeric(5_2) weight_in_kra
+        numeric(14_4) target
+        varchar(2) ye_self_level
+        varchar(2) ye_l1_level
+        numeric(12_6) ye_kpi_score
+    }
+    normalization_record {
+        integer norm_id PK
+        integer cycle_id FK
+        varchar(10) scope_type
+        varchar(8) level_code
+        varchar(500) reason
+        varchar(10) applied_by FK
+        varchar(10) status
+    }
+    org_unit |o--o{ org_unit : "parent_org_code"
+    employee |o--o{ employee : "reports_to"
+    designation ||--o{ employee : "designation_code"
+    employee |o--o{ employee : "backup_resource"
+    org_unit ||--o{ employee : "org_code"
+    kra ||--o{ kpi : "kra_code"
+    kra ||--o{ template_kra_line : "kra_code"
+    template ||--o{ template_kra_line : "template_code"
+    template ||--o{ template_kpi_line : "template_code"
+    template_kra_line ||--o{ template_kpi_line : "template_code, kra_code"
+    kpi ||--o{ template_kpi_line : "kpi_code"
+    template ||--o{ rubric_line : "template_code"
+    kpi ||--o{ rubric_line : "kpi_code"
+    template ||--o{ campus_template : "template_code"
+    appraisal_cycle ||--o{ campus_template : "cycle_id"
+    org_unit ||--o{ campus_template : "org_code"
+    appraisal_policy |o--o{ appraisal_cycle : "policy_code"
+    org_unit ||--o{ appraisal_cycle : "org_code"
+    template |o--o{ goal_sheet : "template_code"
+    employee ||--o{ goal_sheet : "emp_code"
+    appraisal_cycle ||--o{ goal_sheet : "cycle_id"
+    employee |o--o{ goal_sheet : "l1_emp_code"
+    kpi |o--o{ goal_line : "kpi_code"
+    kra ||--o{ goal_line : "kra_code"
+    goal_sheet |o--o{ goal_line : "goal_sheet_id"
+    appraisal_cycle ||--o{ normalization_record : "cycle_id"
+    employee ||--o{ normalization_record : "applied_by"

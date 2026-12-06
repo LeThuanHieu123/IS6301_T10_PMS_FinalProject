@@ -1036,7 +1036,7 @@ File: `dfd/DFD-1.8_SP8.drawio`, `.png`.
 - Nhóm đánh giá: goal_sheet (một nhân viên, một chu kỳ) và goal_line (mỗi KPI, mức Self Rated / Manager Rated, điểm KPI) (BR-39.1, BR-20.2).
 - Nhóm chuẩn hóa: normalization_record giữ mức, lý do, vòng chuẩn hóa của campus hoặc từng nhân viên (BR-23, BR-24.2).
 
-File: `erd/PMS_core.dbml` (dán vào dbdiagram.io để xuất PNG).
+File: `erd/PMS_core.dbml`; `erd/PMS_core.png` là bản tạm (Mermaid, sinh từ DBML bằng `_build/dbml2mmd.py`), bản xếp bảng theo nhóm màu chờ xuất ở dbdiagram.io.
 
 ### Hình ERD-02. Sơ đồ ERD đầy đủ của PMS
 
@@ -1046,7 +1046,7 @@ File: `erd/PMS_core.dbml` (dán vào dbdiagram.io để xuất PNG).
 - Ngoài bảng lõi, hình có thêm: tài khoản và role, version template và policy, yêu cầu sửa của campus, comment - cảm xúc - file, Tổng kết, cài đặt chuẩn hóa và bản lưu theo chu kỳ, thông báo, nhật ký, thay đổi từ HRMS (BR-16, BR-27.3, BR-30, BR-32.1, BR-35.9, BR-41, BR-46, BR-47).
 - Note của cột lấy từ `spec/data_dictionary.yaml`; Note của bảng liệt kê status theo `spec/statuses.yaml`; Note chỉ hiện khi rê chuột, không in lên ảnh.
 
-File: `erd/PMS_full.dbml`.
+File: `erd/PMS_full.dbml`; `erd/PMS_full.png` là bản tạm (Mermaid, sinh từ DBML bằng `_build/dbml2mmd.py`), bản xếp bảng theo nhóm màu chờ xuất ở dbdiagram.io.
 
 Quy ước ERD: tên bảng, tên cột giữ đúng tên vật lý trong code (tiếng Anh, snake_case). Riêng ba cột mà code đặt tên cũ được hiển thị bằng chữ "campus": `calibration_campus`, `campus_or_emp`, `min_campus_size`; tên vật lý ghi ở Note của cột. Trong Note, các status Mid-Year ghi đầy đủ: Mid-Year Self Rated, Mid-Year Manager Rated, Mid-Year Completed. Bản lõi bỏ các cột có chữ `my_` (Mid-Year).
 Sinh lại khi model đổi (chạy trong `Prorotype Demo_PMS/backend`): `PYTHONPATH=. .venv/Scripts/python.exe "../../Buiness Docs/Report Diagrams/_build/gen_dbml.py" "../../Buiness Docs/Report Diagrams/erd"`.
@@ -1063,5 +1063,25 @@ Sinh lại khi model đổi (chạy trong `Prorotype Demo_PMS/backend`): `PYTHON
 - `ucm.py`: nguồn của 9 hình use case theo menu UC-M1 .. UC-M8 (`python ucm.py ../use-case`), dùng lại `incl`, `lab_mid`, `gen_route` của `uc.py`.
 - `render_all.py [lọc] [scale]`: `.drawio` → PNG, gọi `_build/render.py` (Playwright + Edge + thư viện draw.io từ CDN, không cần draw.io desktop, không phụ thuộc đường dẫn máy cá nhân; cần `pip install playwright`). `render_mmd.py [lọc] [scale]`: `.mmd` → PNG (Playwright + Edge + mermaid 10.9.1).
 - `gen_dbml.py`: sinh DBML từ model SQLAlchemy.
+- `dbml2mmd.py`: chuyển `erd/*.dbml` sang Mermaid erDiagram (`python dbml2mmd.py ../erd`, rồi `python render_mmd.py PMS_ 1.5`); giữ đúng bảng, cột, khóa, quan hệ; kiểu `numeric(p,s)` ghi thành `numeric(p_s)` vì Mermaid không nhận dấu phẩy trong kiểu. Đây là đường xuất PNG tạm khi chưa xuất ở dbdiagram.io.
 - Sửa tay `.drawio` trong draw.io cũng được, nhưng chạy lại `uc.py` / `ad.py` sẽ ghi đè.
 - `montage.py out.png a.png b.png ...`: ghép nhiều PNG thành một ảnh để soát nhanh (không phải hình nộp).
+
+---
+
+## 8. Sơ đồ giao diện
+
+Chờ đăng nhập Whimsical: connector Whimsical chưa được BA lead đăng nhập (`/mcp`) nên chưa vẽ được. Danh sách màn cần vẽ theo HANDOVER mục 6.6; thư mục `ui/` chưa tạo.
+
+---
+
+## 9. Câu hỏi cho BA lead
+
+1. ST-05, ST-09: tên các khung trạng thái ghép ("Template đang Published", "Không có yêu cầu đang chờ", "Chưa đóng Mid-Year", "Chờ L1 đánh giá Year-End") là tên tôi tự đặt, tài liệu không có; BA lead xác nhận giữ tên này hay đổi.
+2. State: tôi thêm nút kết thúc sau Goal Sheet Published và sau Cycle Closed; BA lead xác nhận hai trạng thái này là trạng thái cuối.
+3. BR-41.7, BR-41.8: hình vẽ theo tài liệu v29 (quyết định 0037), nhưng prototype chưa có hai thông báo này (code có 21 loại, tài liệu có 23 loại; SD-06, SD-07, SD-25). Cần báo dev bổ sung hay ghi chú trong báo cáo?
+4. SD-22 Dashboard: prototype chưa có Dashboard (INC-9), hình vẽ theo RTM; BA lead xác nhận dùng hình này trong báo cáo.
+5. SD-21: việc Campus HR Apply lại được sau khi chu kỳ Closed lấy từ comment trong code, tài liệu chưa ghi; cần xác nhận.
+6. DFD mức 0: 8.3 tài khoản và 8.4 cấu hình thông báo gộp vào tiến trình 1; HRMS gộp vào tiến trình 3; Dashboard không đưa vào DFD. BA lead xác nhận cách gộp.
+7. DFD-1.7: không vẽ nhánh Corporate HR thao tác trên goal sheet của Campus HR (để hình gọn); có cần thêm không?
+8. ERD: PNG hiện là bản tạm Mermaid (đường nối tự xếp, có chỗ cắt nhau); bản nộp nên xuất ở dbdiagram.io. Bản đầy đủ in tên cột vật lý có tiền tố `my_` (Mid-Year) đúng như code; BA lead xác nhận giữ tên vật lý.
