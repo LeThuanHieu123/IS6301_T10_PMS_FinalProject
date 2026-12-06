@@ -295,6 +295,96 @@ File: `activity/AD-04_Chuan_hoa_Publish.drawio`, `.png`.
 
 Ghi chú bộ hình: AD-02 trong đề xuất ban đầu được tách thành AD-02a và AD-02b để mỗi hình vừa một slide.
 
+### Hình AD-SP1. Sơ đồ hoạt động SP1: thiết lập master data và Publish template
+
+**Tóm tắt:** Corporate HR tạo policy, KRA - KPI, template và rubric; hệ thống kiểm điều kiện rồi Publish template cho các campus.
+
+- Bám đúng bước của `Buiness Docs/drawio/SP1.drawio`; lane SYSTEM thêm các bước hệ thống tự chạy (SP1).
+- Luồng thứ hai bắt đầu khi hệ thống báo Corporate HR có nhân viên chưa có template (từ SP3) và nhập vào bước tạo KRA - KPI (BR-14.2; SP1, SP3).
+- Tạo template thì hệ thống sinh rubric chung và default rubric 10 mức cho từng KPI (BR-04.1).
+- Corporate HR chọn customize range / mô tả rubric từng KPI hoặc giữ default rubric (BR-05.1, BR-06.1).
+- Bấm Publish thì hệ thống kiểm Cơ sở áp dụng, 2 tầng trọng số 100%, mọi KPI Active và rubric; chưa đủ thì quay lại sửa template (BR-02.2, BR-38.6).
+- Publish xong, template thành Published và mọi campus áp dụng về New (BR-41.5, BR-40.7).
+- AD-02a là bản rút gọn của cùng luồng; AD-SP1 thêm luồng từ SP3 và hai nhánh xem rubric.
+
+File: `activity/AD-SP1_Master_data.drawio`, `.png`.
+
+### Hình AD-SP2. Sơ đồ hoạt động SP2: mở chu kỳ, cấu hình template cấp campus, đề xuất và duyệt
+
+**Tóm tắt:** Campus HR kích hoạt chu kỳ, xem template của campus, Apply ngay hoặc đề xuất sửa; mọi lối ra của yêu cầu sửa đổi đều có thông báo.
+
+- Kích hoạt chu kỳ khi chưa có policy Active cho campus + năm thì bị chặn và hệ thống báo Corporate HR "Chưa có Appraisal Policy để kích hoạt chu kỳ" (BR-35.5, DR-43).
+- Kích hoạt được thì chu kỳ chốt mã policy và mọi template Published áp cho campus về New (BR-35.5, BR-40.7).
+- Theo bản gốc, theo hết version mới hoặc dùng bản đã duyệt thì Apply ngay, không cần duyệt; giữ giá trị cũ hoặc sửa thêm thì phải gửi duyệt (BR-40.3, BR-40.4, BR-40.5, BR-40.6).
+- Send for Approval thì hệ thống báo Corporate HR "Có yêu cầu sửa đổi mới" (BR-41.7).
+- Yêu cầu đang chờ kết thúc theo một trong ba lối: Corporate HR xử lý, Campus HR Withdraw, hoặc tới ngày khóa thì hệ thống tự Rejected và báo Campus HR (BR-41.3, BR-39.7).
+- Corporate HR từ chối phải ghi lý do; hệ thống báo Campus HR "Yêu cầu bị từ chối" kèm lý do và Campus HR sửa rồi gửi lại (BR-11.1, BR-41.8).
+- Corporate HR duyệt thì hệ thống báo Campus HR "Yêu cầu được duyệt"; bản đã duyệt chỉ dùng khi Campus HR bấm Apply (BR-10.3, DR-33).
+- Withdraw đưa template ở campus về status ngay trước khi gửi (BR-41.3).
+- Apply thì hệ thống tự giao mục tiêu ngay, sang SP3 (BR-39.10).
+
+File: `activity/AD-SP2_Chu_ky_cau_hinh_campus.drawio`, `.png`.
+
+### Hình AD-SP3. Sơ đồ hoạt động SP3: giao mục tiêu và kiểm tra kết quả giao
+
+**Tóm tắt:** Hệ thống giao mục tiêu khi campus Apply template hoặc khi HRMS đưa nhân viên mới vào; kết quả giao rẽ ba nhánh.
+
+- Bám đúng bước của `Buiness Docs/drawio/SP3.drawio`; lane SYSTEM chứa các task ⚙ của SP3 (BR-32.2).
+- Còn nhân viên chưa được giao vì template chưa Apply thì hệ thống nhắc Campus HR Apply template theo lịch ở 8.4 (BR-39.12).
+- Nhân viên mới HRMS đưa vào tới hết ngày đóng Mid-Year (31/07) được tự giao goal sheet; sau 31/07 thì không có goal sheet của chu kỳ (BR-13.2, BR-13.3).
+- Hệ thống giao cho nhân viên Active có pms_eligible = Y và có tài khoản (BR-13.1).
+- Nhân viên khớp hơn một template thì Campus HR giao lại thủ công (Manually Re-Assign Goal) (BR-14.1).
+- Nhân viên chưa có template thì hệ thống báo Corporate HR và Campus HR, quay lại SP1 (BR-14.2).
+- Giao xong thì báo nhân viên "Đã giao mục tiêu", sang SP4 (BR-32.2).
+
+File: `activity/AD-SP3_Giao_muc_tieu.drawio`, `.png`.
+
+### Hình AD-SP4. Sơ đồ hoạt động SP4: nhân viên xem và nộp mục tiêu
+
+**Tóm tắt:** Nhân viên xem mục tiêu và rubric rồi Submit; goal sheet được áp lại trong cửa sổ điều chỉnh thì phải Submit lại.
+
+- Bám đúng bước của `Buiness Docs/drawio/SP4.drawio`: chọn chu kỳ, xem mục tiêu, xem rubric từng KPI, Submit (SP4).
+- Nút Submit chỉ bật khi đã mở rubric của mọi KPI; hạn nộp mục tiêu 28/02 (BR-15.1).
+- Chưa Submit thì hệ thống nhắc nộp mục tiêu; quá hạn Submit lại thì nhắc cả nhân viên và Campus HR (DR-33, BR-39.8).
+- Trong cửa sổ điều chỉnh, Campus HR Apply bản mới thì mọi goal sheet Assigned hoặc Goal Submitted của template đó được áp lại và hệ thống báo nhân viên, L1; nhân viên Submit lại theo hạn (BR-39.3, BR-39.4, BR-15.2).
+- Goal sheet không bị áp lại thì sang SP5.
+
+File: `activity/AD-SP4_Nop_muc_tieu.drawio`, `.png`.
+
+### Hình AD-SP5. Sơ đồ hoạt động SP5: Mid-Year, nhân viên tự đánh giá và trao đổi comment với L1
+
+**Tóm tắt:** Nhân viên tự đánh giá Mid-Year và Submit; L1 và nhân viên trao đổi comment nhiều lượt, mỗi lượt có thông báo.
+
+- Bám đúng bước của `Buiness Docs/drawio/SP5.drawio`; vòng trao đổi lặp không giới hạn số lượt (SP5).
+- Nhân viên tự đánh giá từng KPI và điền Tổng kết rồi mới Submit (BR-19.1, BR-47.1).
+- Hạn tự đánh giá Mid-Year 20/06 là hạn để nhắc; nhân viên vẫn Submit trễ được tới khi đóng Mid-Year (BR-43.1).
+- Submit thì hệ thống báo L1 (BR-32.5).
+- Comment chung hoặc trên từng KPI, trả lời nhiều tầng, thả cảm xúc, đính kèm file; có comment mới thì hệ thống báo những người còn lại (BR-16.1, BR-16.3, BR-16.5, BR-16.6, BR-16.7).
+- Comment không làm đổi status và không có nút chốt; mỗi bên dừng khi không comment thêm (BR-16.2).
+
+File: `activity/AD-SP5_Mid-Year_tu_danh_gia.drawio`, `.png`.
+
+### Hình AD-SP6. Sơ đồ hoạt động SP6: Mid-Year, L1 đánh giá, trao đổi comment và đóng Mid-Year
+
+**Tóm tắt:** L1 đánh giá Mid-Year và Submit, hai bên trao đổi comment; hết 31/07 hệ thống đóng Mid-Year.
+
+- Bám đúng bước của `Buiness Docs/drawio/SP6.drawio`; thêm luồng hệ thống đóng Mid-Year (SP6).
+- L1 đánh giá sau khi nhân viên đã Submit tự đánh giá; hạn 15/07 là hạn để nhắc (BR-43.1, BR-43.2).
+- L1 nhập Achievement, chọn mức theo rubric và điền Tổng kết rồi Submit; hệ thống báo nhân viên "L1 đã đánh giá Mid-Year" (BR-47.1, BR-32.5).
+- Nhân viên xem đánh giá của L1 và bảng Kết quả Mid-Year (BR-47.4).
+- Vòng comment giống SP5 (BR-16.1, BR-16.3).
+- Hết 31/07 hệ thống đóng Mid-Year và khóa rating (BR-43.3).
+- Goal sheet còn Assigned thì hệ thống nộp mục tiêu thay nhân viên bằng mục tiêu đang giao (BR-43.6).
+- Thiếu self rating hoặc L1 rating thì gắn cờ "Mid-Year chưa hoàn tất"; cờ này không chặn Year-End (BR-43.4, BR-43.5).
+- Goal sheet sang Mid-Year Completed, rồi sang SP7 (BR-43.3).
+
+File: `activity/AD-SP6_Mid-Year_L1_dong.drawio`, `.png`.
+
+### Hình AD-SP7, AD-SP8: đã có
+
+- SP7 (Year-End) đã có ở AD-03, gồm cả nhánh Auto Rating On / Off qua gateway "Rating Data?" (Manual Input / Automation Input) (BR-18.1, BR-18.2).
+- SP8 (tính điểm, chuẩn hóa, publish) đã có ở AD-04; bước tính điểm trước chuẩn hóa nằm cuối AD-03 và bước báo bắt đầu chuẩn hóa 01/12 nằm ở AD-01 (BR-32.3, BR-32.7).
+
 ---
 
 ## 3. Sơ đồ tuần tự (sequence)
@@ -569,6 +659,7 @@ Sinh lại khi model đổi (chạy trong `Prorotype Demo_PMS/backend`): `PYTHON
 - `dio.py`: dựng draw.io bằng tọa độ tuyệt đối; tự soát đường cắt hình, hai đường cắt / chồng nhau, nhãn đè hình / đè nhau, chữ tràn, đường chạy dọc biên lane, chữ đè biên lane.
 - `uc.py`, `ad.py`: nguồn của các hình use case, activity. Chạy `python uc.py ../use-case`, `python ad.py ../activity`; phải in "0 lỗi soát".
 - `st.py`: nguồn của 11 hình state (`python st.py ../state`).
+- `ad_sp.py`: nguồn của 6 hình activity AD-SP1 .. AD-SP6 (`python ad_sp.py ../activity`), dùng lại lớp `G` của `ad.py`.
 - `ucm.py`: nguồn của 9 hình use case theo menu UC-M1 .. UC-M8 (`python ucm.py ../use-case`), dùng lại `incl`, `lab_mid`, `gen_route` của `uc.py`.
 - `render_all.py [lọc] [scale]`: `.drawio` → PNG, gọi `_build/render.py` (Playwright + Edge + thư viện draw.io từ CDN, không cần draw.io desktop, không phụ thuộc đường dẫn máy cá nhân; cần `pip install playwright`). `render_mmd.py [lọc] [scale]`: `.mmd` → PNG (Playwright + Edge + mermaid 10.9.1).
 - `gen_dbml.py`: sinh DBML từ model SQLAlchemy.
