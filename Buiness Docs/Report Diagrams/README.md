@@ -84,6 +84,7 @@ File: `use-case/UC-03_Chuan_hoa_cong_bo_dashboard.drawio`, `.png`.
 - Sơ đồ có năm lane: Corporate HR, Campus HR, Employee, L1 Manager và System (BPMN tổng).
 - Corporate HR tạo và kích hoạt Appraisal Policy, rồi tạo KRA - KPI Library và Publish template (BPMN tổng; SP1; BR-35, BR-38.6).
 - Campus HR kích hoạt Appraisal Cycle; chu kỳ chỉ kích hoạt được khi đã có policy Active cho campus và năm đó (BR-35.5; SP2).
+- Corporate HR cũng kích hoạt được chu kỳ cho mọi campus; hình chỉ vẽ ở lane Campus HR (BR-12.1; statuses Appraisal Cycle `activate_cycle`).
 - Campus HR Apply template, hệ thống tự giao mục tiêu, nhân viên Submit mục tiêu trước 28/02 (BR-39.10, BR-15.1; SP3, SP4).
 - Ở Mid-Year, nhân viên tự đánh giá (01/06 - 20/06), L1 Manager đánh giá (hạn 15/07), hệ thống đóng Mid-Year hết 31/07; Mid-Year không tính vào điểm (BR-43.1, BR-43.3, BR-33.2; SP5, SP6).
 - Ở Year-End, nhân viên tự đánh giá (01/10 - 31/10), L1 Manager đánh giá (hạn 30/11), hệ thống tính điểm khi L1 Manager Submit (BR-34.1, BR-44.1, BR-32.3; SP7).
@@ -114,6 +115,7 @@ File: `activity/AD-02a_Template_Publish.drawio`, `.png`.
 
 - Sơ đồ có bốn lane: Corporate HR, Campus HR, Employee và System (SP2, SP3, SP4).
 - Campus HR kích hoạt Appraisal Cycle; mọi template Published áp cho campus về status New trong chu kỳ (BR-35.5, BR-40.7).
+- Corporate HR cũng kích hoạt được chu kỳ cho mọi campus; hình chỉ vẽ ở lane Campus HR (BR-12.1; statuses Appraisal Cycle `activate_cycle`).
 - Campus HR xem template ở menu 2.2; tại gateway "Cần sửa?", nếu No thì đi thẳng tới bước Apply (BR-40.6).
 - Nếu Yes, Campus HR đề xuất sửa KRA - KPI, trọng số, rubric rồi Send for Approval; mỗi template ở một campus chỉ có một yêu cầu đang chờ (BR-10.1, BR-40.5, BR-41.6).
 - Corporate HR duyệt: nếu Approve thì Campus HR Apply bản đã duyệt; nếu Reject thì bắt buộc ghi lý do và Campus HR xem lại template (BR-10.3, BR-11.1, BR-11.2).
@@ -132,8 +134,11 @@ File: `activity/AD-02b_Campus_Apply_giao_muc_tieu.drawio`, `.png`.
 - Tại gateway "Submit đúng hạn?" (31/10 hoặc hạn đã gia hạn), nếu Yes thì nhân viên Submit và hệ thống báo L1 Manager (BR-19.1, BR-32.6).
 - Nếu No, Campus HR quyết định "Gia hạn?": nếu gia hạn thì tối đa số ngày làm việc của policy (POL-2026: 5 ngày), bắt buộc lý do, và nhân viên tự đánh giá tiếp (BR-34.1).
 - Nếu không gia hạn, hệ thống khóa, tính phần self là 5B ở mọi KPI, gắn cờ "Thiếu self-rating"; L1 Manager vẫn đánh giá bình thường (BR-34.2).
-- Tại gateway "L1 đã nghỉ việc?" (chưa có nhân viên thay), nếu No thì L1 Manager đánh giá; nếu Yes thì backup resource đánh giá thay, có nhãn "Làm thay cho …" (BR-45.3, BR-45.4).
+- Tại gateway "L1 đã nghỉ việc?" (chưa có nhân viên thay), nếu No thì L1 Manager xem tự đánh giá và làm các bước tiếp theo; nếu Yes thì backup resource làm thay, có nhãn "Làm thay cho …" (BR-45.3, BR-45.4).
 - Khi HRMS đổi Reports To, L1 mới làm tiếp các bước còn lại (BR-29.3, BR-45.6).
+- Tại gateway "Nhận xét?", nếu Yes thì L1 Manager nhận xét tự đánh giá của nhân viên trên từng KPI; đây là nhận xét một chiều, nhân viên không trả lời ở Year-End (BPMN tổng "Provide feedback on Employee's Self Rating"; SP7; BR-37.1).
+- L1 Manager đánh giá Year-End từng KPI; tại gateway "Rating Data?", nhánh Automation Input lấy achievement đồng bộ từ hệ thống ngoài, nhánh Manual Input thì L1 Manager nhập Achievement (Manager) (BPMN tổng "Rating Data ?"; SP7; BR-18.1, BR-18.2).
+- L1 Manager chọn mức theo rubric; mức gợi ý tính từ progress so với range (BPMN tổng "Rate score based on associated Rubric"; BR-17.2, BR-08.3).
 - Tại gateway "Trước 15/12?": hạn 30/11 chỉ để nhắc, L1 Manager vẫn Submit được tới hạn tối đa của policy (BR-44.1, BR-44.2).
 - Nếu Yes, L1 Manager Submit, rating khóa, hệ thống tính điểm Year-End theo tỷ lệ Self : L1 của policy (BR-37.3, BR-32.3, BR-20.2, BR-33.1).
 - Nếu No, hệ thống khóa phần đánh giá, gắn cờ "Thiếu L1 rating"; nhân viên này không vào chuẩn hóa và không có final rating (BR-44.3).
@@ -152,7 +157,7 @@ File: `activity/AD-03_Danh_gia_Year-End.drawio`, `.png`.
 - Hệ thống tính lại điểm: điểm sau chuẩn hóa = MIN(10, MAX(1, điểm Year-End × (1 + mức %))), luôn tính từ điểm trước chuẩn hóa, không cộng dồn (BR-22.1, BR-23.1, BR-32.4).
 - Tại gateway "Hài lòng?", nếu No thì Corporate HR chuẩn hóa lại; nếu Yes thì Publish và xác nhận trong popup (BPMN SP8 "Satisfied?").
 - Trong popup, nhân viên chưa có mức nhận No Change 0% với lý do Corporate HR nhập; chỉ Publish được khi mọi nhân viên đã có L1 rating hoặc đã qua hạn tối đa (BR-44.4, BR-44.5).
-- Hệ thống khóa kết quả: goal sheet và chu kỳ của campus chuyển sang Published (statuses `publish_pool`).
+- Hệ thống khóa kết quả: goal sheet và chu kỳ của campus chuyển sang Published (statuses Goal Sheet, Appraisal Cycle).
 - Hệ thống lưu bản cài đặt chuẩn hóa đang dùng của chu kỳ, để sửa cài đặt sau này không làm đổi kết quả đã Publish (BR-27.3).
 - Hệ thống gửi thông báo kết quả; nhân viên xem final rating và nhận xét của L1 Manager (BR-36.5).
 
@@ -189,7 +194,9 @@ File: `sequence/SD-01_Campus_Apply_giao_muc_tieu.mmd`, `.png`.
 - Khi nhân viên Submit, hệ thống kiểm quyền, revision, hạn và kiểm đủ mức ở mọi KPI cùng 5 ô Tổng kết; thiếu thì chặn (BR-19.1, BR-47.5).
 - Nếu đủ, goal sheet sang YE Self-Rated; với KPI nhập tay, ô Achievement (Manager) được điền sẵn bằng số của nhân viên (BR-18.2).
 - Hệ thống báo L1 Manager hoặc backup (BR-32.6, BR-45.3). Trước khi Publish, nhân viên không thấy mức và điểm của L1 Manager (BR-36.1).
-- L1 Manager nhập Achievement (Manager), chọn mức, nhận xét từng KPI, lưu nháp rồi Submit (BR-17.3, BR-18.3).
+- L1 Manager mở direct report ở menu 5 và xem tự đánh giá; nếu muốn, L1 Manager nhận xét tự đánh giá của nhân viên trên từng KPI, một chiều (SP7; BR-37.1).
+- Với KPI Auto Rating On (Automation Input), Achievement (Manager) đã đồng bộ sẵn từ hệ thống ngoài và L1 Manager sửa được; với Manual Input, L1 Manager tự nhập (BR-18.1, BR-18.2).
+- L1 Manager chọn mức theo rubric, điền Tổng kết, lưu nháp rồi Submit (BR-17.3, BR-18.3, BR-47.5).
 - Hệ thống kiểm quyền (L1 hiện tại hoặc backup), đủ KPI và hạn tối đa 15/12, rồi chuyển goal sheet sang YE Manager-Rated và lưu ai đã Submit (BR-44.1, BR-45.3).
 - Hệ thống tính điểm: điểm KPI = tỷ lệ self × điểm mức Self Rated + tỷ lệ L1 × điểm mức Manager Rated (POL-2026: 30 : 70), gộp theo trọng số KPI và KRA, rồi lưu và chuyển goal sheet sang Pre-Normalized (BR-20.1, BR-20.2, BR-21.1, BR-33.1, BR-32.3).
 - Nếu L1 Manager Submit sau 01/12, hệ thống báo Corporate HR có nhân viên mới vào chuẩn hóa (BR-32.7, BR-44.4).
@@ -208,7 +215,7 @@ File: `sequence/SD-02_Danh_gia_Year-End_tinh_diem.mmd`, `.png`.
 - Corporate HR áp mức cho cả campus hoặc cho một nhân viên, kèm lý do; hệ thống kiểm quyền, revision và lý do (BR-23.2, BR-24.2).
 - Hệ thống ghi bản ghi chuẩn hóa ở Draft, tính lại điểm, chuyển goal sheet sang Normalized và bản ghi sang Applied (BR-22.1, BR-32.4; statuses Normalization Record).
 - Corporate HR bấm Publish; popup báo số nhân viên, số nhân viên chưa có mức sẽ nhận No Change 0% và số nhân viên chờ L1 (BR-44.4, BR-44.5).
-- Trong một giao dịch, hệ thống kiểm điều kiện, áp No Change 0% cho nhân viên chưa có mức, chuyển goal sheet sang Published, bản ghi sang Confirmed và chu kỳ của campus sang Published (statuses `publish_pool`).
+- Trong một giao dịch, hệ thống kiểm điều kiện, áp No Change 0% cho nhân viên chưa có mức, chuyển goal sheet sang Published, bản ghi sang Confirmed và chu kỳ của campus sang Published (statuses Goal Sheet, Appraisal Cycle).
 - Hệ thống đóng trao đổi L1 với HR, gửi thông báo kết quả và lưu bản cài đặt chuẩn hóa của chu kỳ (BR-37.4, BR-27.3).
 
 Nguồn code: `api/normalization.py`, `services/normalization/board.py`, `apply.py`, `publish.py`, `snapshot.py`.
@@ -259,7 +266,7 @@ File: `erd/PMS_core.dbml` (dán vào dbdiagram.io để xuất PNG).
 
 File: `erd/PMS_full.dbml`.
 
-Quy ước ERD: tên bảng, tên cột giữ đúng tên vật lý trong code (tiếng Anh, snake_case). Bản lõi bỏ các cột có chữ `my_` (Mid-Year) và `calibration_pool` để hợp văn phong.
+Quy ước ERD: tên bảng, tên cột giữ đúng tên vật lý trong code (tiếng Anh, snake_case). Riêng ba cột mà code đặt tên cũ được hiển thị bằng chữ "campus": `calibration_campus`, `campus_or_emp`, `min_campus_size`; tên vật lý ghi ở Note của cột. Trong Note, các status Mid-Year ghi đầy đủ: Mid-Year Self Rated, Mid-Year Manager Rated, Mid-Year Completed. Bản lõi bỏ các cột có chữ `my_` (Mid-Year).
 Sinh lại khi model đổi (chạy trong `Prorotype Demo_PMS/backend`): `PYTHONPATH=. .venv/Scripts/python.exe "../../Buiness Docs/Report Diagrams/_build/gen_dbml.py" "../../Buiness Docs/Report Diagrams/erd"`.
 
 ---

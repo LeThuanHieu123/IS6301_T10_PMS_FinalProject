@@ -2,6 +2,7 @@
 // Sinh từ model SQLAlchemy thật (Prorotype Demo_PMS/backend/app/data/*_tables.py), ghi chú theo spec/data_dictionary.yaml
 // và status theo spec/statuses.yaml. Dán toàn bộ file vào https://dbdiagram.io/d rồi Export PNG / PDF.
 // Tên bảng / cột là tên vật lý trong code (tiếng Anh, snake_case); tên nghiệp vụ ở Note.
+// Cột có chữ "pool" trong code được hiển thị bằng chữ "campus"; tên vật lý ghi ở Note của cột.
 
 Project PMS_core {
   database_type: 'PostgreSQL'
@@ -172,31 +173,31 @@ Table normalization_record [headercolor: #b85450] {
 
 Ref: org_unit.parent_org_code > org_unit.org_code
 Ref: employee.reports_to > employee.emp_code
-Ref: employee.org_code > org_unit.org_code
-Ref: employee.backup_resource > employee.emp_code
 Ref: employee.designation_code > designation.designation_code
+Ref: employee.backup_resource > employee.emp_code
+Ref: employee.org_code > org_unit.org_code
 Ref: kpi.kra_code > kra.kra_code
-Ref: template_kra_line.template_code > template.template_code
 Ref: template_kra_line.kra_code > kra.kra_code
+Ref: template_kra_line.template_code > template.template_code
 Ref: template_kpi_line.template_code > template.template_code
 Ref: template_kpi_line.(template_code, kra_code) > template_kra_line.(template_code, kra_code)
 Ref: template_kpi_line.kpi_code > kpi.kpi_code
-Ref: rubric_line.kpi_code > kpi.kpi_code
 Ref: rubric_line.template_code > template.template_code
-Ref: campus_template.org_code > org_unit.org_code
+Ref: rubric_line.kpi_code > kpi.kpi_code
 Ref: campus_template.template_code > template.template_code
 Ref: campus_template.cycle_id > appraisal_cycle.id
+Ref: campus_template.org_code > org_unit.org_code
 Ref: appraisal_cycle.policy_code > appraisal_policy.policy_code
 Ref: appraisal_cycle.org_code > org_unit.org_code
-Ref: goal_sheet.l1_emp_code > employee.emp_code
 Ref: goal_sheet.template_code > template.template_code
 Ref: goal_sheet.emp_code > employee.emp_code
 Ref: goal_sheet.cycle_id > appraisal_cycle.id
-Ref: goal_line.goal_sheet_id > goal_sheet.goal_sheet_id
+Ref: goal_sheet.l1_emp_code > employee.emp_code
 Ref: goal_line.kpi_code > kpi.kpi_code
 Ref: goal_line.kra_code > kra.kra_code
-Ref: normalization_record.applied_by > employee.emp_code
+Ref: goal_line.goal_sheet_id > goal_sheet.goal_sheet_id
 Ref: normalization_record.cycle_id > appraisal_cycle.id
+Ref: normalization_record.applied_by > employee.emp_code
 
 TableGroup "Tổ chức & tài khoản" [color: #6c8ebf] {
   org_unit

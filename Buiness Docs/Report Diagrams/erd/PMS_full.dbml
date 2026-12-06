@@ -2,6 +2,7 @@
 // Sinh từ model SQLAlchemy thật (Prorotype Demo_PMS/backend/app/data/*_tables.py), ghi chú theo spec/data_dictionary.yaml
 // và status theo spec/statuses.yaml. Dán toàn bộ file vào https://dbdiagram.io/d rồi Export PNG / PDF.
 // Tên bảng / cột là tên vật lý trong code (tiếng Anh, snake_case); tên nghiệp vụ ở Note.
+// Cột có chữ "pool" trong code được hiển thị bằng chữ "campus"; tên vật lý ghi ở Note của cột.
 
 Project PMS {
   database_type: 'PostgreSQL'
@@ -364,7 +365,7 @@ Table goal_sheet [headercolor: #6c8ebf] {
   emp_code varchar(10) [not null]
   template_code varchar(10) [note: 'Sao chép lúc giao']
   l1_emp_code varchar(10) [note: 'Giữ Reports To hiện tại của nhân viên (L1 theo org chart, kể cả L1 đã nghỉ việc mà chưa có người thay); đổi khi HRMS đổi Reports To (BR-29), trừ khi goal sheet đã Published: giữ L1 lúc publish. Người làm thay suy ra từ backup_resource của L1; người thực sự Submit ghi ở *_submitted_by (BR-45)']
-  calibration_pool varchar(12) [not null, note: 'Org Unit (campus) của nhân viên: mỗi campus trong chu kỳ là một pool (BR-25)']
+  calibration_campus varchar(12) [not null, note: 'Campus chuẩn hóa của nhân viên trong chu kỳ (BR-25.1). Tên vật lý trong code: calibration_pool']
   status varchar(20) [not null]
   source_version varchar(30) [note: 'Bản đang dùng của campus lúc giao (snapshot)']
   source_snapshot_id integer
@@ -398,7 +399,7 @@ Table goal_sheet [headercolor: #6c8ebf] {
   created_at timestamp [not null]
   updated_by varchar(10) [not null]
   updated_at timestamp [not null]
-  Note: 'Data_Dictionary: Goal Sheet | Status: Exception / Assigned / Goal Submitted / MY Self-Rated / MY Manager-Rated / MY Completed / YE Self-Rated / YE Self-Missing / YE Manager-Rated / YE Manager-Missing / Pre-Normalized / Normalized / Published'
+  Note: 'Data_Dictionary: Goal Sheet | Status: Exception / Assigned / Goal Submitted / Mid-Year Self Rated / Mid-Year Manager Rated / Mid-Year Completed / YE Self-Rated / YE Self-Missing / YE Manager-Rated / YE Manager-Missing / Pre-Normalized / Normalized / Published'
 }
 
 Table goal_line [headercolor: #6c8ebf] {
@@ -442,7 +443,7 @@ Table feedback [headercolor: #6c8ebf] {
   feedback_id integer [pk, increment]
   goal_sheet_id varchar(20) [not null]
   kpi_code varchar(10) [note: 'Rỗng = nhận xét chung']
-  phase varchar(8) [not null, note: 'MY (comment Mid-Year giữa Employee, L1, Campus HR, Corporate HR; khóa khi mở Year-End, BR-16); MY-SELF, MY-L1 (nhận xét khi chọn khác mức gợi ý ở Mid-Year, của nhân viên / của L1; Mid-Year làm giống Year-End, DR-18); YE-L1 (nhận xét của L1, Employee thấy sau publish); YE-HR (trao đổi nội bộ L1 ↔ Campus HR / Corporate HR, Employee không thấy) (BR-37)']
+  phase varchar(8) [not null, note: 'Mid-Year (comment Mid-Year giữa Employee, L1, Campus HR, Corporate HR; khóa khi mở Year-End, BR-16); Mid-Year-SELF, Mid-Year-L1 (nhận xét khi chọn khác mức gợi ý ở Mid-Year, của nhân viên / của L1; Mid-Year làm giống Year-End, DR-18); YE-L1 (nhận xét của L1, Employee thấy sau publish); YE-HR (trao đổi nội bộ L1 ↔ Campus HR / Corporate HR, Employee không thấy) (BR-37)']
   from_emp_code varchar(10) [not null]
   from_role varchar(20) [not null]
   on_behalf_of varchar(10)
@@ -478,7 +479,7 @@ Table kpi_attachment [headercolor: #6c8ebf] {
   attachment_id integer [pk, increment]
   goal_sheet_id varchar(20) [not null, note: 'File gắn với một goal sheet']
   kpi_code varchar(10) [note: 'KPI của file; để trống = file của phần Tổng kết (BR-47)']
-  phase varchar(4) [not null, note: 'MY / YE: mỗi đợt một bộ file riêng']
+  phase varchar(4) [not null, note: 'Mid-Year / YE: mỗi đợt một bộ file riêng']
   side varchar(10) [not null, note: 'Employee (tải khi tự đánh giá) / L1 (tải khi đánh giá)']
   file_name varchar(200) [not null]
   file_type varchar(10) [not null]
@@ -492,7 +493,7 @@ Table kpi_attachment [headercolor: #6c8ebf] {
 Table review_summary [headercolor: #6c8ebf] {
   id integer [pk, increment]
   goal_sheet_id varchar(20) [not null]
-  phase varchar(4) [not null, note: 'MY / YE: mỗi đợt một phần Tổng kết riêng']
+  phase varchar(4) [not null, note: 'Mid-Year / YE: mỗi đợt một phần Tổng kết riêng']
   side varchar(10) [not null, note: 'Employee (nhân viên điền khi tự đánh giá) / L1 (L1 hoặc người làm thay điền khi đánh giá)']
   achievements text [not null]
   strengths text [not null]
@@ -527,7 +528,7 @@ Table normalization_level [headercolor: #b85450] {
 
 Table normalization_setting [headercolor: #b85450] {
   id integer [pk, increment]
-  min_pool_size integer [not null]
+  min_campus_size integer [not null, note: 'Tên vật lý trong code: min_pool_size']
   Note: 'Cài đặt chuẩn hóa đang dùng (số nhân viên tối thiểu, BR-25.2).'
 }
 
@@ -542,8 +543,8 @@ Table normalization_record [headercolor: #b85450] {
   norm_id integer [pk, increment]
   cycle_id integer [not null]
   cycle_code varchar(12) [not null]
-  scope_type varchar(10) [not null, note: 'Pool / Employee']
-  pool_or_emp varchar(12) [not null]
+  scope_type varchar(10) [not null, note: 'campus / Employee']
+  campus_or_emp varchar(12) [not null, note: 'Tên vật lý trong code: pool_or_emp']
   level_code varchar(8) [not null]
   suggested_level varchar(8) [note: 'Hệ thống gợi ý']
   reason varchar(500) [not null, note: 'Bắt buộc']
@@ -556,7 +557,7 @@ Table normalization_record [headercolor: #b85450] {
 Table normalization_setting_snapshot [headercolor: #b85450] {
   cycle_id integer [pk, increment]
   guideline json [not null, note: 'Tỷ lệ chuẩn và mức lệch cho phép của 10 mức lúc publish']
-  min_pool_size integer [not null, note: 'Số nhân viên tối thiểu của campus lúc publish (BR-25)']
+  min_campus_size integer [not null, note: 'Số nhân viên tối thiểu của campus lúc publish (BR-25). Tên vật lý trong code: min_pool_size']
   saved_at timestamp [not null, note: 'Lúc publish; chu kỳ đã publish chỉ xem cài đặt này, không sửa (BR-27)']
   saved_by varchar(10) [not null, note: 'Corporate HR bấm Publish']
   Note: 'Data_Dictionary: Normalization Setting Snapshot'
@@ -632,45 +633,45 @@ Table hrms_change [headercolor: #999999] {
 
 Ref: org_unit.parent_org_code > org_unit.org_code
 Ref: designation.dept_code > department.dept_code
-Ref: employee.dept_code > department.dept_code
 Ref: employee.reports_to > employee.emp_code
-Ref: employee.org_code > org_unit.org_code
-Ref: employee.backup_resource > employee.emp_code
 Ref: employee.functional_manager > employee.emp_code
+Ref: employee.dept_code > department.dept_code
 Ref: employee.designation_code > designation.designation_code
+Ref: employee.backup_resource > employee.emp_code
+Ref: employee.org_code > org_unit.org_code
 Ref: user_account.emp_code > employee.emp_code
-Ref: user_account_role.role_code > role.role_code
 Ref: user_account_role.username > user_account.username
+Ref: user_account_role.role_code > role.role_code
 Ref: user_account_campus.username > user_account.username
 Ref: user_account_campus.org_code > org_unit.org_code
 Ref: kpi.kra_code > kra.kra_code
-Ref: template.published_by > employee.emp_code
 Ref: template.revoked_by > employee.emp_code
-Ref: template_version.template_code > template.template_code
+Ref: template.published_by > employee.emp_code
 Ref: template_version.published_by > employee.emp_code
+Ref: template_version.template_code > template.template_code
 Ref: template_designation.template_code > template.template_code
 Ref: template_designation.designation_code > designation.designation_code
-Ref: template_applicable_campus.org_code > org_unit.org_code
 Ref: template_applicable_campus.template_code > template.template_code
-Ref: template_kra_line.template_code > template.template_code
+Ref: template_applicable_campus.org_code > org_unit.org_code
 Ref: template_kra_line.kra_code > kra.kra_code
+Ref: template_kra_line.template_code > template.template_code
 Ref: template_kpi_line.template_code > template.template_code
 Ref: template_kpi_line.(template_code, kra_code) > template_kra_line.(template_code, kra_code)
 Ref: template_kpi_line.kpi_code > kpi.kpi_code
 Ref: template_rubric_line.template_code > template.template_code
 Ref: template_rubric_line.level_code > rating_scale.level_code
 Ref: rubric_line.level_code > rating_scale.level_code
-Ref: rubric_line.kpi_code > kpi.kpi_code
 Ref: rubric_line.template_code > template.template_code
+Ref: rubric_line.kpi_code > kpi.kpi_code
+Ref: campus_template.template_code > template.template_code
 Ref: campus_template.carried_snapshot_id > campus_snapshot.id
+Ref: campus_template.cycle_id > appraisal_cycle.id
 Ref: campus_template.org_code > org_unit.org_code
 Ref: campus_template.current_snapshot_id > campus_snapshot.id
-Ref: campus_template.template_code > template.template_code
-Ref: campus_template.cycle_id > appraisal_cycle.id
+Ref: campus_request.org_code > org_unit.org_code
+Ref: campus_request.cycle_id > appraisal_cycle.id
 Ref: campus_request.requested_by > employee.emp_code
 Ref: campus_request.template_code > template.template_code
-Ref: campus_request.cycle_id > appraisal_cycle.id
-Ref: campus_request.org_code > org_unit.org_code
 Ref: campus_snapshot.org_code > org_unit.org_code
 Ref: campus_snapshot.template_code > template.template_code
 Ref: appraisal_policy.updated_by > employee.emp_code
@@ -679,40 +680,40 @@ Ref: appraisal_policy_version.policy_code > appraisal_policy.policy_code
 Ref: appraisal_policy_campus.policy_code > appraisal_policy.policy_code
 Ref: appraisal_policy_campus.org_code > org_unit.org_code
 Ref: appraisal_cycle.policy_code > appraisal_policy.policy_code
-Ref: appraisal_cycle.cloned_from_id > appraisal_cycle.id
 Ref: appraisal_cycle.org_code > org_unit.org_code
-Ref: goal_sheet.source_snapshot_id > campus_snapshot.id
-Ref: goal_sheet.l1_emp_code > employee.emp_code
+Ref: appraisal_cycle.cloned_from_id > appraisal_cycle.id
 Ref: goal_sheet.template_code > template.template_code
 Ref: goal_sheet.previous_snapshot_id > campus_snapshot.id
 Ref: goal_sheet.emp_code > employee.emp_code
-Ref: goal_sheet.calibration_pool > org_unit.org_code
+Ref: goal_sheet.calibration_campus > org_unit.org_code
 Ref: goal_sheet.cycle_id > appraisal_cycle.id
-Ref: goal_line.goal_sheet_id > goal_sheet.goal_sheet_id
+Ref: goal_sheet.source_snapshot_id > campus_snapshot.id
+Ref: goal_sheet.l1_emp_code > employee.emp_code
 Ref: goal_line.kpi_code > kpi.kpi_code
 Ref: goal_line.kra_code > kra.kra_code
-Ref: feedback.goal_sheet_id > goal_sheet.goal_sheet_id
-Ref: feedback.from_emp_code > employee.emp_code
+Ref: goal_line.goal_sheet_id > goal_sheet.goal_sheet_id
 Ref: feedback.kpi_code > kpi.kpi_code
 Ref: feedback.on_behalf_of > employee.emp_code
 Ref: feedback.reply_to_id > feedback.feedback_id
 Ref: feedback.parent_id > feedback.feedback_id
+Ref: feedback.goal_sheet_id > goal_sheet.goal_sheet_id
+Ref: feedback.from_emp_code > employee.emp_code
 Ref: comment_reaction.feedback_id > feedback.feedback_id
 Ref: comment_reaction.emp_code > employee.emp_code
 Ref: comment_attachment.uploaded_by > employee.emp_code
 Ref: comment_attachment.feedback_id > feedback.feedback_id
-Ref: kpi_attachment.kpi_code > kpi.kpi_code
 Ref: kpi_attachment.goal_sheet_id > goal_sheet.goal_sheet_id
 Ref: kpi_attachment.uploaded_by > employee.emp_code
+Ref: kpi_attachment.kpi_code > kpi.kpi_code
 Ref: review_summary.goal_sheet_id > goal_sheet.goal_sheet_id
 Ref: review_summary.saved_by > employee.emp_code
 Ref: review_summary.on_behalf_of > employee.emp_code
 Ref: guideline_distribution.level_code > rating_scale.level_code
-Ref: normalization_record.applied_by > employee.emp_code
 Ref: normalization_record.cycle_id > appraisal_cycle.id
+Ref: normalization_record.applied_by > employee.emp_code
 Ref: normalization_record.level_code > normalization_level.level_code
-Ref: normalization_setting_snapshot.saved_by > employee.emp_code
 Ref: normalization_setting_snapshot.cycle_id > appraisal_cycle.id
+Ref: normalization_setting_snapshot.saved_by > employee.emp_code
 Ref: notification_setting.updated_by > employee.emp_code
 
 TableGroup "Tổ chức & tài khoản" [color: #6c8ebf] {

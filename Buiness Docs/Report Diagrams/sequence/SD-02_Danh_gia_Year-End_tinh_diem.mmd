@@ -28,7 +28,15 @@ sequenceDiagram
         YE-->>UI: Self rating khóa
     end
     L1->>UI: Mở direct report ở menu 5, xem tự đánh giá
-    L1->>UI: Nhập Achievement (Manager), chọn mức, nhận xét từng KPI, Tổng kết
+    opt L1 có nhận xét
+        L1->>UI: Nhận xét tự đánh giá của nhân viên trên từng KPI (một chiều)
+    end
+    alt KPI Auto Rating On (Automation Input)
+        UI-->>L1: Achievement (Manager) đồng bộ sẵn từ hệ thống ngoài, L1 sửa được
+    else Manual Input
+        L1->>UI: Nhập Achievement (Manager)
+    end
+    L1->>UI: Chọn mức theo rubric, điền Tổng kết
     UI->>API: PUT .../year-end/l1 (Lưu nháp)
     L1->>UI: Submit L1 rating
     UI->>API: POST .../year-end/l1/submit

@@ -38,6 +38,12 @@ Không sửa gì trong `Prorotype Demo_PMS/`, `Buiness Docs/drawio/`, `Buiness D
 - Không dữ liệu thật, không tên khách hàng, không nhắc môn học khác. Không bịa chức năng: bước nào cũng phải có gốc BR / SP / mục docx (ghi ở README).
 
 ### 3.3 Chất lượng hình
+BA lead nhấn mạnh ba luật, soát lại ở mọi hình:
+(1) Không đường nối nào chồng lên nhau (overlapping line).
+(2) Không đường nào chạy trùng lên biên lane hay system boundary.
+(3) Mũi tên vào hình phải rõ: đầu mũi tên chạm đúng cạnh hình, không đè lên chữ, không bị che, không lọt vào trong khung. Đường lặp đi vòng ngoài, vào cạnh trái hoặc cạnh trên ở chỗ trống, có đoạn thẳng ít nhất khoảng 20 px trước đầu mũi tên (bộ soát `dio.py` báo lỗi khi đoạn cuối ngắn hơn 22 px).
+
+Các luật khác:
 - Không đường nào chồng nhau, cắt qua hình, đè lên chữ, đè hay chạy dọc biên lane; không hai đường trùng nhau; nhãn đường không đè nhau, không đè biên lane.
 - Căn lưới đều, khoảng cách rộng; chữ đọc được khi chiếu slide 16:9 (task 14 px, nhãn 12 px trở lên).
 - Đường gấp khúc vuông góc trong activity / state / DFD; use case dùng đường thẳng.
@@ -141,7 +147,7 @@ Một hình cho mỗi SP1 .. SP8 (AD-SP1 .. AD-SP8), bám đúng bước của `
 ### 6.4 State diagram cho mọi entity trong `spec/statuses.yaml` (`state/`)
 KPI, KRA, Template, Rubric, Campus Template, Campus Request, Appraisal Cycle, Appraisal Policy, Goal Sheet, Normalization Record, User Account (11 hình, ST-01 .. ST-11).
 Mỗi chuyển ghi tên sự kiện ngắn (vd "Publish", "Revoke", "Submit tự đánh giá"); guard, actor, BR ghi ở README. Goal Sheet có 3 cờ (Mid-Year chưa hoàn tất, Thiếu self-rating, Thiếu L1 rating): ghi ở README, không vẽ thành trạng thái.
-Tên status giữ đúng `statuses.yaml`; riêng 3 status có chữ "MY" xem mục 9.
+Tên status giữ đúng `statuses.yaml`, riêng 3 status Mid-Year ghi đầy đủ trên hình và README: "Mid-Year Self Rated", "Mid-Year Manager Rated", "Mid-Year Completed" (BA lead đã chốt, mục 9).
 
 ### 6.5 DFD (`dfd/`)
 - DFD-0 ngữ cảnh: PMS ở giữa; external entity Corporate HR, Campus HR, L1 Manager, Employee, HRMS (hồ sơ nhân viên), hệ thống nguồn achievement (Auto Rating, giả lập).
@@ -188,11 +194,14 @@ Trước khi báo xong, mỗi hình:
 - [ ] Mỗi bước, nhánh, trạng thái có gốc trong README.
 - [ ] Chữ đọc được khi thu hình vừa slide 16:9.
 
-## 9. Nguồn mâu thuẫn / chưa rõ (hỏi BA lead, không tự chọn)
+## 9. Nguồn mâu thuẫn / chưa rõ
 
-1. BPMN tổng vẫn có vòng phản hồi Employee ↔ L1 ở Year-End ("View Manager Rating", "Respond / Feedback?", "Review Employee's Feedback / Respond"); BR-37.1 nói Year-End không có trao đổi Employee ↔ L1. Bộ slide theo BR-37.1.
-2. "Notify Corp HR to start Normalization": SP8 / BPMN đặt ngay sau Calculate Score (ở lane L1); `statuses.yaml` và code chạy theo ngày 01/12 (một lần), thêm một lần mỗi khi L1 Submit sau 01/12. AD-01 vẽ theo ngày 01/12.
-3. Tên status "MY Self-Rated", "MY Manager-Rated", "MY Completed" trong `statuses.yaml` có chữ "MY", trái luật văn phong. State diagram Goal Sheet cần BA lead chọn: giữ nguyên tên hệ thống hay ghi "Mid-Year Self Rated…".
-4. Tên vật lý có "pool" (`calibration_pool`, `normalization_record.pool_or_emp`, API `/pools/...`). Hình không dùng; ERD full giữ tên vật lý. Cần BA lead xác nhận.
-5. Campus HR gửi đề xuất sửa template: code không gửi thông báo cho Corporate HR (chỉ báo Campus HR khi duyệt). Chưa rõ có cần loại thông báo này không; SD-04 không vẽ.
-6. Ai kích hoạt chu kỳ: `statuses.yaml` ghi Campus HR và Corporate HR; AD-01, AD-02b vẽ ở lane Campus HR.
+### 9.1 BA lead đã chốt
+1. Year-End trong BPMN tổng không có vòng phản hồi Employee ↔ L1. Các task "View Manager Rating", "Respond / Feedback ?", "Review Employee's Feedback / Respond" thuộc vòng Mid-Year (SP6), nối vào gateway "[Individual Rating] Merge to start the feedback process again" rồi mới sang "Conduct Self-rating" Year-End. Year-End ở BPMN: L1 "View Employee's Self Rating" → "Feedback ?" → (Yes) "Provide feedback on Employee's Self Rating" (một chiều, không vòng) → "Rate Employee Goal" → "Rating Data ?" (Automation Input / Manual Input → "Input Achievement"). AD-03 và SD-02 đã vẽ đúng như vậy.
+2. Ba status Mid-Year ghi đầy đủ trên hình và README: "Mid-Year Self Rated", "Mid-Year Manager Rated", "Mid-Year Completed"; không viết tắt.
+3. Mọi hình, kể cả ERD, dùng "campus", không "pool". DBML hiển thị cột `calibration_campus`, `campus_or_emp`, `min_campus_size`; tên vật lý ghi ở Note của cột.
+4. Kích hoạt chu kỳ vẽ ở lane Campus HR; README ghi thêm "Corporate HR cũng kích hoạt được cho mọi campus (BR-12.1)", không vẽ thêm.
+
+### 9.2 Còn chờ BA lead (tạm giữ như đang vẽ, không sửa)
+1. Mốc báo Corporate HR bắt đầu chuẩn hóa ("Notify Corp HR to start Normalization"): SP8 / BPMN đặt ngay sau Calculate Score (lane L1); `statuses.yaml` và code chạy theo ngày 01/12, thêm một lần mỗi khi L1 Submit sau 01/12. AD-01 đang vẽ theo ngày 01/12.
+2. Thông báo cho Corporate HR khi Campus HR gửi đề xuất sửa template: code chưa gửi (chỉ báo Campus HR khi duyệt); SD-04 không vẽ.

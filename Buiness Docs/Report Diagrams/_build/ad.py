@@ -95,7 +95,7 @@ def ad01():
     f('f19', 'gw', 'cls', label='Yes', lpos=(g.x(CH) + 8, g.y(11) + 24), lcolor=GREEN, lw=32)
     f('f20', 'cls', 'e1')
     xl = g.left(CH) + 22
-    f('lp', 'gw', 'nor', Lf, Lf, via=[(xl, g.y(11)), (xl, g.y(8))], style=LOOP,
+    f('lp', 'gw', 'nor', Lf, T, via=[(xl, g.y(11)), (xl, g.y(8) - 64), (g.x(CH), g.y(8) - 64)], style=LOOP,
       label='No', lpos=(xl + 8, g.y(11) - 24), lcolor=ORANGE, lw=26)
     f('f21', 'rn', 'view', B, R, via=[(g.x(SY), g.y(12))])
     f('f22', 'view', 'e2')
@@ -196,7 +196,7 @@ def ad03():
     d = D('AD-03 Đánh giá Year-End')
     d.title(20, 10, 1300, 'AD-03. Đánh giá Year-End: tự đánh giá, L1 đánh giá, tính điểm (SP7)')
     L = ['EMPLOYEE', 'CAMPUS HR', 'SYSTEM', 'L1 MANAGER']
-    g = G(d, L, [270, 270, 270, 460], 13)
+    g = G(d, L, [270, 270, 270, 470], 21)
     EM, CA, SY, LM = L
     g.start('s', EM, 0)
     g.gw('m0', EM, 1, mark='')
@@ -209,15 +209,23 @@ def ad03():
     g.task('nm', SY, 4, 'Notify to Manager', sys=True)
     g.gw('m1', LM, 5, mark='')
     g.gw('g3', LM, 6)
-    g.task('rate', LM, 7, 'L1 đánh giá', w=180, dx=-105)
-    g.task('bk', LM, 7, 'Backup đánh giá thay', w=180, dx=105)
+    g.task('rate', LM, 7, 'L1 xem tự đánh giá', w=180, dx=-110)
+    g.task('bk', LM, 7, 'Backup xem tự đánh giá', w=180, dx=110)
     g.gw('m2', LM, 8, mark='')
-    g.gw('g4', LM, 9)
-    g.task('ls', LM, 10, 'Submit L1 rating', w=190)
-    g.task('lk2', SY, 9, 'Khóa, thiếu L1 rating', sys=True)
-    g.end('e2', SY, 10)
-    g.task('calc', SY, 11, 'Tính điểm Year-End', sys=True)
-    g.end('e1x', SY, 12)
+    g.gw('gn', LM, 9)
+    g.task('nx', LM, 10, 'Nhận xét tự đánh giá của nhân viên')
+    g.gw('mn', LM, 11, mark='')
+    g.task('rg', LM, 12, 'Đánh giá Year-End từng KPI')
+    g.gw('gr', LM, 13)
+    g.task('ia', LM, 14, 'Nhập Achievement (Manager)')
+    g.gw('mr', LM, 15, mark='')
+    g.task('sel', LM, 16, 'Chọn mức theo rubric')
+    g.gw('g4', LM, 17)
+    g.task('ls', LM, 18, 'Submit L1 rating', w=190)
+    g.task('lk2', SY, 17, 'Khóa, thiếu L1 rating', sys=True)
+    g.end('e2', SY, 18)
+    g.task('calc', SY, 19, 'Tính điểm Year-End', sys=True)
+    g.end('e1x', SY, 20)
     f = d.flow
     f('f1', 's', 'm0'); f('f2', 'm0', 'e1'); f('f3', 'e1', 'g1')
     f('f4', 'g1', 'es', label='Yes', lpos=(g.x(EM) + 8, g.y(3) + 24), lcolor=GREEN, lw=32)
@@ -229,21 +237,32 @@ def ad03():
     f('f10', 'lk1', 'm1', R, T, via=[(g.x(LM), g.y(3))])
     f('f11', 'nm', 'm1', B, Lf, via=[(g.x(SY), g.y(5))])
     f('f12', 'm1', 'g3')
-    f('f13', 'g3', 'rate', Lf, T, via=[(g.x(LM, -105), g.y(6))], label='No', lpos=(g.x(LM) - 70, g.y(6) - 22),
+    f('f13', 'g3', 'rate', Lf, T, via=[(g.x(LM, -110), g.y(6))], label='No', lpos=(g.x(LM) - 70, g.y(6) - 22),
       lcolor=RED, lw=26)
-    f('f14', 'g3', 'bk', R, T, via=[(g.x(LM, 105), g.y(6))], label='Yes', lpos=(g.x(LM) + 40, g.y(6) - 22),
+    f('f14', 'g3', 'bk', R, T, via=[(g.x(LM, 110), g.y(6))], label='Yes', lpos=(g.x(LM) + 40, g.y(6) - 22),
       lcolor=GREEN, lw=32)
-    f('f15', 'rate', 'm2', B, Lf, via=[(g.x(LM, -105), g.y(8))])
-    f('f16', 'bk', 'm2', B, R, via=[(g.x(LM, 105), g.y(8))])
-    f('f17', 'm2', 'g4')
-    f('f18', 'g4', 'ls', label='Yes', lpos=(g.x(LM) + 8, g.y(9) + 24), lcolor=GREEN, lw=32)
-    f('f19', 'g4', 'lk2', Lf, R, label='No', lpos=(g.x(LM) - 70, g.y(9) - 22), lcolor=RED, lw=26)
-    f('f20', 'lk2', 'e2')
-    f('f21', 'ls', 'calc', B, R, via=[(g.x(LM), g.y(11))]); f('f22', 'calc', 'e1x')
+    f('f15', 'rate', 'm2', B, Lf, via=[(g.x(LM, -110), g.y(8))])
+    f('f16', 'bk', 'm2', B, R, via=[(g.x(LM, 110), g.y(8))])
+    f('f17', 'm2', 'gn')
+    xr = g.x(LM) + 160
+    f('f18', 'gn', 'nx', label='Yes', lpos=(g.x(LM) + 8, g.y(9) + 24), lcolor=GREEN, lw=32)
+    f('f19', 'gn', 'mn', R, R, via=[(xr, g.y(9)), (xr, g.y(11))], label='No', lpos=(g.x(LM) + 34, g.y(9) - 22),
+      lcolor=RED, lw=26)
+    f('f20', 'nx', 'mn'); f('f21', 'mn', 'rg'); f('f22', 'rg', 'gr')
+    f('f23', 'gr', 'ia', label='Manual Input', lpos=(g.x(LM) + 8, g.y(13) + 24), lcolor='#333333', lw=86)
+    f('f24', 'gr', 'mr', R, R, via=[(xr, g.y(13)), (xr, g.y(15))], label='Automation Input',
+      lpos=(g.x(LM) + 34, g.y(13) - 22), lcolor='#333333', lw=110)
+    f('f25', 'ia', 'mr'); f('f26', 'mr', 'sel'); f('f27', 'sel', 'g4')
+    f('f28', 'g4', 'ls', label='Yes', lpos=(g.x(LM) + 8, g.y(17) + 24), lcolor=GREEN, lw=32)
+    f('f29', 'g4', 'lk2', Lf, R, label='No', lpos=(g.x(LM) - 70, g.y(17) - 22), lcolor=RED, lw=26)
+    f('f30', 'lk2', 'e2')
+    f('f31', 'ls', 'calc', B, R, via=[(g.x(LM), g.y(19))]); f('f32', 'calc', 'e1x')
     g.q('q1', EM, 3, 'Submit đúng hạn?', dx=-125, w=110)
     g.q('q2', CA, 3, 'Gia hạn?', dx=-100, w=70)
     g.q('q3', LM, 6, 'L1 đã nghỉ việc?', dx=-200, w=120)
-    g.q('q4', LM, 9, 'Trước 15/12?', w=100)
+    g.q('qn', LM, 9, 'Nhận xét?', dx=-110, w=80)
+    g.q('qr', LM, 13, 'Rating Data?', dx=-120, w=95)
+    g.q('q4', LM, 17, 'Trước 15/12?', dx=-120, w=95)
     legend(d, 30, g.bottom + 20, LEG)
     return d
 

@@ -200,6 +200,12 @@ class D:
                 need = lines * v.fs * 1.25 + (8 if v.kind == 'rect' else v.h * 0.18)
                 if need > v.h:
                     errs.append(f'chữ tràn: {v.id} cần {need:.0f}px cao, có {v.h}')
+        # đầu mũi tên: đoạn cuối phải đủ dài để mũi tên nằm ngoài hình đích, rõ hướng vào cạnh
+        for e in self.es:
+            if not e['straight'] and 'endArrow=none' not in e['style']:
+                a, b = e['pts'][-2], e['pts'][-1]
+                if math.dist(a, b) < 22:
+                    errs.append(f'đoạn cuối trước mũi tên quá ngắn: {e["id"]} ({math.dist(a, b):.0f}px)')
         # đường cắt hình
         for e in self.es:
             for (a, b) in self._segs(e):

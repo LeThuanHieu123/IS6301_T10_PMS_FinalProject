@@ -74,8 +74,21 @@ STATUS_OF = {'kpi': 'KPI', 'kra': 'KRA', 'template': 'Template', 'campus_templat
              'goal_sheet': 'Goal Sheet', 'normalization_record': 'Normalization Record', 'user_account': 'User Account'}
 
 
+import re
+# Luật văn phong của BA lead: hiển thị "campus" thay cho "pool", "Mid-Year" thay cho "MY". Tên vật lý ghi ở Note.
+SHOW = {'calibration_pool': 'calibration_campus', 'pool_or_emp': 'campus_or_emp', 'min_pool_size': 'min_campus_size'}
+MY = {'MY Self-Rated': 'Mid-Year Self Rated', 'MY Manager-Rated': 'Mid-Year Manager Rated', 'MY Completed': 'Mid-Year Completed'}
+
+
+def words(t):
+    for a, b in MY.items():
+        t = t.replace(a, b)
+    t = re.sub(r'\bMY\b', 'Mid-Year', t)
+    return re.sub(r'\b[Pp]ools?\b', 'campus', t)
+
+
 def q(s):
-    return s.replace("'", "\\'").replace('\n', ' ')
+    return words(s).replace("'", "\\'").replace('\n', ' ')
 
 
 def col_note(tname, cname):
@@ -129,7 +142,14 @@ def emit(tables, core=False):
             if n and not core:
                 attrs.append(f"note: '{q(n)}'")
             a = f' [{", ".join(attrs)}]' if attrs else ''
-            nm = f'"{c.name}"' if c.name.lower() in ('note', 'indexes', 'ref', 'enum', 'table') else c.name
+            if c.name in SHOW:
+                if c.name == 'calibration_pool':
+                    n = 'Campus chuẩn hóa của nhân viên trong chu kỳ (BR-25.1)'
+                attrs =[x for x in attrs if not x.startswith('note:')]
+                attrs.append(f"note: '{q(n) + '. ' if n else ''}Tên vật lý trong code: {c.name}'")
+                a = f' [{", ".join(attrs)}]'
+            nm = SHOW.get(c.name, c.name)
+            nm = f'"{nm}"' if nm.lower() in ('note', 'indexes', 'ref', 'enum', 'table') else nm
             lines.append(f'  {nm} {dtype(c)}{a}')
         if len(pk) > 1:
             lines.append('  indexes {')
@@ -160,9 +180,9 @@ def refs(tables, core=False):
                 continue
             seen.add(key)
             if len(src) == 1:
-                out.append(f'Ref: {t.name}.{src[0]} > {tgt}.{dst[0]}')
+                out.append(f'Ref: {t.name}.{SHOW.get(src[0], src[0])} > {tgt}.{dst[0]}')
             else:
-                out.append(f'Ref: {t.name}.({", ".join(src)}) > {tgt}.({", ".join(dst)})')
+                out.append(f'Ref: {t.name}.({", ".join(SHOW.get(x, x) for x in src)}) > {tgt}.({", ".join(dst)})')
     return out
 
 
@@ -182,6 +202,7 @@ HEAD = """// PMS (Performance Management System), Nhóm 3. {title}
 // Sinh từ model SQLAlchemy thật (Prorotype Demo_PMS/backend/app/data/*_tables.py), ghi chú theo spec/data_dictionary.yaml
 // và status theo spec/statuses.yaml. Dán toàn bộ file vào https://dbdiagram.io/d rồi Export PNG / PDF.
 // Tên bảng / cột là tên vật lý trong code (tiếng Anh, snake_case); tên nghiệp vụ ở Note.
+// Cột có chữ "pool" trong code được hiển thị bằng chữ "campus"; tên vật lý ghi ở Note của cột.
 """
 all_t = list(Base.metadata.sorted_tables)
 grouped = [t for g in GROUPS.values() for t in g[1]]
