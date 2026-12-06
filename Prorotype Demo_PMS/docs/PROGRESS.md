@@ -509,7 +509,19 @@ unlogs\cr033_check_all.log`): số dòng ≤ 300, doctor, drift OK 353 ref / 0 c
 - **Backend:** cảnh báo lệch tính trên Final (Post Norm) (`alert` mỗi mức; campus đã publish thì không cảnh báo, vẫn ghi độ lệch); bảng mới `normalization_setting_snapshot` (BR-27.3): publish lưu cài đặt đang dùng (guideline, mức lệch cho phép, số nhân viên tối thiểu, lúc / ai), chu kỳ đã publish đọc bản lưu cho board và tab Cài đặt (chỉ xem), lưu cài đặt từ chu kỳ đã publish bị chặn BR-27.3; seed 5 chu kỳ 2025 có bản lưu mặc định; migration `m0340a1b2c3d` (bù bản lưu cho DB đã có chu kỳ publish); preview đếm mức lệch trước / sau; lời người dùng thấy "nhân viên", "mức lệch cho phép".
 - **Frontend:** tab Bảng chuẩn hóa chip hổ phách có icon, không số; tab Cài đặt theo chu kỳ (Sửa mờ + "Chu kỳ đã publish: cài đặt chỉ xem (bản lưu lúc publish dd/mm/yyyy)"), cột "Mức lệch cho phép" + câu ví dụ, danh mục 7 mức trong khung đóng sẵn; drawer cài đặt: số nhân viên tối thiểu đầu tiên; mọi popup cùng khuôn đầu drawer (`DialogHeader` / `DialogBody` / `DialogFooter`); hàng nút mọi `FormDrawer` luôn ở đáy; bell curve có lại animation; cột "Thiếu Self Rating" Có / Không; khối Xem trước mới (`LevelPreview`); "người" → "nhân viên" toàn hệ thống (chỗ cố ý giữ: CR-034 D4); logo PMS tô màu Primary ở menu và trang đăng nhập, favicon bo góc (ảnh ở `frontend/src/assets/brand/`).
 - **Test:** backend mới `test_inc8_cr034_settings.py` (4), E2E mới `test_inc8_cr034_ui.py` (4); sửa 3 file test backend + 4 file E2E (lý do: CR-034 mục 3.3). Toàn bộ backend 495 test xanh trước check_all; 16 E2E liên quan xanh (`cr034_e2e_1.log`). Kiểm trên server riêng (pms_test, 8001 / 5174) bằng đọc chữ / JS; server đã tắt, Postgres 5432 giữ, `pms_proto` không đụng. Chỗ tự diễn giải D1 - D14: CR-034 mục 3.6.
-- **check_all --gate INC-8:** đang chạy lúc phiên sửa dừng vì hết hạn mức (log `D:DevToolsunlogs034_check_all.log`); kết quả chưa kiểm, cần đọc dòng `CHECK_ALL:` cuối log.
+- **check_all --gate INC-8:** OK 06/12/2026: backend OK, lint, typecheck, E2E 111 passed (28 phút), RTM INC-8 63/63, drift OK 353 ref; log `D:\DevTools\runlogs\cr034_check_all_main.log`.
+
+## Ngày 03/12/2026 · INC-9 Dashboard (nhánh `inc-9/dashboard` tách từ `quochung`)
+- Chi tiết hóa brief và AC; Dashboard Overview theo vai trò, tab cá nhân, D1–D10, bộ lọc theo chu kỳ và phạm vi, xuất Excel từ cùng dữ liệu báo cáo. D7 đối chiếu 2025 và 2026; D9 giữ L1 tại thời điểm publish và đọc lịch sử theo direct report hiện tại.
+- Overview và D7 tính cảnh báo trên cả chu kỳ trong phạm vi người xem được phép (decision 0029, CR-027). Corporate HR thấy toàn chu kỳ. Campus HR và L1 chỉ thấy trong phạm vi campus hoặc team, theo quyền và giai đoạn.
+- Tài liệu chạy demo: `docs/demo/INC-9/demo_script.md`. Review G4.9 độc lập và BA lead xem demo còn mở.
+- Kiểm giao diện bằng nội dung trang ở khổ 1280 px với Corporate HR EMP-004 (cả 10 báo cáo), Campus HR EMP-041, L1 EMP-020 và Employee EMP-022. Các trang đã mở không cuộn ngang toàn trang.
+- Kiểm trên Ubuntu: Tổng 464 test backend qua (457 test hồi quy chạy theo nhóm trên database mẫu riêng và 7 test INC-9). Cả bộ Playwright 75/75 qua trên Chrome headless. Bài Employee Directory từng lỗi ở lượt chạy đầu đã qua ở lượt chạy lại. RTM INC-9 có 28/28 mục gắn test. Drift 353 ref, 0 chờ duyệt.
+- **Việc còn lại theo PR #4 (anh Huy viết 03/12, giữ nguyên ý; mục về nhánh `quochung` bỏ vì PR #3, PR #4 đã gộp):**
+  1. Soát G4.9 và xem demo INC-7b, INC-8, INC-9, gồm Q1–Q4 của INC-8 và câu hỏi về dữ liệu Calibration_Pool. BA lead đồng bộ cách diễn đạt về phạm vi cảnh báo trong docx và xlsx theo CR-027.
+  2. P5/G5 hồi quy trọn chu kỳ. RTM còn hai kịch bản chưa có test E2E xuyên SP1–SP8: Cao Minh Quân (EMP-022) và La Thị Xuân (EMP-029). Kiểm lại độ ổn định TS-33 khi chạy cả bộ.
+  3. Thực hiện lượt dọn giao diện đã chốt ở decision 0028 B8: thống nhất chữ “Progress”/“Tiến độ” và chuyển các dải ghi chú còn lại sang `NoticeBanner`.
+  4. P6/UAT với BA lead, P7 diễn tập và chuẩn bị bản demo bàn giao. Nếu dùng bản xem web, còn việc ghi file đính kèm để bản xem có ảnh bình luận và cập nhật bản đã xuất.
 
 ## Việc tiếp theo (theo thứ tự)
 1. INC-3: reviewer G4.3 xong, recheck PASS; Q1 thành CR-011 (xong, đã stamp bản 15); Q2 và góp ý 2.1 thành CR-012 (xong); góp ý giao diện thành CR-013 (xong); ý #8 và form template thành CR-014 (xong, docx / xlsx về bản 16); 6 ý tiếp theo thành CR-015 (xong, xlsx bản 16.1); 4 ý về bảng thành CR-016 (xong). Reviewer CR-015 + CR-016 (session mới): PASS có điều kiện, F1 Major đã sửa và recheck đóng; đã stamp 19 ref drift từng ref (decision 0016 A5), DRIFT OK. Q1, Q2 của review bro đã chốt (decision 0017) → CR-017. Chờ bro: xem demo (bản web hoặc `docs/demo/INC-3/demo_script.md`). Bro cho phép thì mới mở INC-4 ở session mới; snapshot `G4.3` khi đóng gate.
@@ -535,6 +547,7 @@ Lịch từng ngày tới 22/11: plan 0.5 mục 6.1.
 - Đã chốt: F1 - F3 (decision 0009 mục G); Q-01 - Q-24 (decision 0007).
 
 ## Mâu thuẫn nguồn
+- **INC-9, đã chốt (decision 0029, CR-027):** BR-27.2 tính trên cả chu kỳ trong phạm vi BR-36.9. Ví dụ C01 có 19 goal sheet, Campus HR Quách Thị Phương (EMP-027) tính cảnh báo từ tập 16 người được xem. Áp vào code và test; BA lead cập nhật docx và xlsx.
 - **Đã chốt (G4.3 Q1, decision 0011 A1):** Rubric_Custom (4 KPI) đúng; TS-05.1, BR-06, docx 6.3 viết lại theo rubric chung ở bản 15 (CR-011).
 - Đã giải hết ở v9.3 (Q-04, Q-06, Q-09, Q-16, Calibration_Pool EMP-022).
 - INC-1: `docs/design/03_Screens_API.md` còn ghi "Corporate HR tạo / sửa department" và `POST/PATCH /departments`, `/designations` (trước Q-11). Đã sửa theo decision 0007 (thứ bậc cao hơn); không phải quyết định nghiệp vụ mới.

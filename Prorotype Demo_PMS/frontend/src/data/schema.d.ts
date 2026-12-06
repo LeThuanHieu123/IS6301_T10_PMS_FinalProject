@@ -358,6 +358,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/dashboard/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Overview */
+        get: operations["get_overview_api_dashboard_overview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dashboard/reports/{report_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Report */
+        get: operations["get_report_api_dashboard_reports__report_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dashboard/reports/{report_id}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export Report */
+        get: operations["export_report_api_dashboard_reports__report_id__export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/demo/accounts": {
         parameters: {
             query?: never;
@@ -2485,6 +2536,77 @@ export interface components {
             status: string;
             updated?: components["schemas"]["Stamp"] | null;
         };
+        /** DashboardMetric */
+        DashboardMetric: {
+            /** Label */
+            label: string;
+            /** Note */
+            note: string | null;
+            /** Report */
+            report: ("D1" | "D2" | "D3" | "D4" | "D5" | "D6" | "D7" | "D8" | "D9" | "D10") | null;
+            /** Value */
+            value: string | number | boolean | null;
+        };
+        /** DashboardOverview */
+        DashboardOverview: {
+            /** Reports */
+            reports: components["schemas"]["ReportLink"][];
+            /** Tabs */
+            tabs: components["schemas"]["DashboardTab"][];
+            /** Year */
+            year: number;
+            /** Years */
+            years: number[];
+        };
+        /** DashboardReport */
+        DashboardReport: {
+            /** Filters */
+            filters: components["schemas"]["ReportFilter"][];
+            /**
+             * Id
+             * @enum {string}
+             */
+            id: "D1" | "D2" | "D3" | "D4" | "D5" | "D6" | "D7" | "D8" | "D9" | "D10";
+            /** Tables */
+            tables: components["schemas"]["DashboardTable"][];
+            /** Title */
+            title: string;
+            /** Year */
+            year: number;
+        };
+        /** DashboardTab */
+        DashboardTab: {
+            /** Label */
+            label: string;
+            /** Metrics */
+            metrics: components["schemas"]["DashboardMetric"][];
+            /** Reports */
+            reports: components["schemas"]["ReportLink"][];
+            /** Role */
+            role: string;
+            /** Tables */
+            tables: components["schemas"]["DashboardTable"][];
+            /** Tasks */
+            tasks: components["schemas"]["DashboardTask"][];
+        };
+        /** DashboardTable */
+        DashboardTable: {
+            /** Columns */
+            columns: string[];
+            /** Rows */
+            rows: (string | number | boolean | null)[][];
+            /** Title */
+            title: string;
+        };
+        /** DashboardTask */
+        DashboardTask: {
+            /** Count */
+            count: number;
+            /** Label */
+            label: string;
+            /** Path */
+            path: string;
+        };
         /** DepartmentOut */
         DepartmentOut: {
             /** Dept Code */
@@ -2691,6 +2813,13 @@ export interface components {
             size: number;
             /** Type */
             type: string;
+        };
+        /** FilterOption */
+        FilterOption: {
+            /** Label */
+            label: string;
+            /** Value */
+            value: string;
         };
         /**
          * FinalResult
@@ -4262,6 +4391,28 @@ export interface components {
             kra_name: string;
             /** Kra Weight */
             kra_weight: number;
+        };
+        /** ReportFilter */
+        ReportFilter: {
+            /**
+             * Key
+             * @enum {string}
+             */
+            key: "org" | "department" | "l1" | "category" | "employee";
+            /** Label */
+            label: string;
+            /** Options */
+            options: components["schemas"]["FilterOption"][];
+        };
+        /** ReportLink */
+        ReportLink: {
+            /**
+             * Id
+             * @enum {string}
+             */
+            id: "D1" | "D2" | "D3" | "D4" | "D5" | "D6" | "D7" | "D8" | "D9" | "D10";
+            /** Title */
+            title: string;
         };
         /** RequestDetail */
         RequestDetail: {
@@ -6132,6 +6283,121 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CycleEvent"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_overview_api_dashboard_overview_get: {
+        parameters: {
+            query?: {
+                year?: number | null;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DashboardOverview"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_report_api_dashboard_reports__report_id__get: {
+        parameters: {
+            query?: {
+                year?: number | null;
+                compare_year?: number | null;
+                org?: string | null;
+                department?: string | null;
+                l1?: string | null;
+                category?: string | null;
+                employee?: string | null;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                report_id: "D1" | "D2" | "D3" | "D4" | "D5" | "D6" | "D7" | "D8" | "D9" | "D10";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DashboardReport"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_report_api_dashboard_reports__report_id__export_get: {
+        parameters: {
+            query?: {
+                year?: number | null;
+                compare_year?: number | null;
+                org?: string | null;
+                department?: string | null;
+                l1?: string | null;
+                category?: string | null;
+                employee?: string | null;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                report_id: "D1" | "D2" | "D3" | "D4" | "D5" | "D6" | "D7" | "D8" | "D9" | "D10";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": unknown;
                 };
             };
             /** @description Validation Error */
