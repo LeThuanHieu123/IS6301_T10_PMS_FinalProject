@@ -144,16 +144,19 @@ def ad02a():
 def ad02b():
     d = D('AD-02b Campus Apply và giao mục tiêu')
     d.title(20, 10, 1200, 'AD-02b. Campus Apply template và giao mục tiêu (SP2 - SP4)')
-    L = ['CORPORATE HR', 'CAMPUS HR', 'EMPLOYEE', 'SYSTEM']
-    g = G(d, L, [260, 330, 260, 330], 14)
-    CH, CA, EM, SY = L
+    L = ['CORPORATE HR', 'SYSTEM', 'CAMPUS HR', 'EMPLOYEE']
+    g = G(d, L, [250, 330, 340, 250], 14)
+    CH, SY, CA, EM = L
     g.start('s', CA, 0)
     g.task('cyc', CA, 1, 'Kích hoạt Appraisal Cycle')
     g.gw('mr', CA, 2, mark='')
     g.task('rv', CA, 3, 'Xem template (status New)')
     g.gw('g4', CA, 4)
     g.task('prop', CA, 5, 'Đề xuất sửa, Send for Approval')
+    g.task('nn', SY, 5, 'Báo Corporate HR: Có yêu cầu sửa đổi mới', sys=True, w=210)
     g.gw('g6', CH, 5)
+    g.task('nrj', SY, 3, 'Báo Campus HR: Yêu cầu bị từ chối', sys=True, w=210)
+    g.task('nap', SY, 6, 'Báo Campus HR: Yêu cầu được duyệt', sys=True, w=210)
     g.gw('g5', CA, 7, mark='')
     g.task('app', CA, 8, 'Apply template cho campus')
     g.task('asg', SY, 8, 'Automatically Assign Goal', sys=True)
@@ -169,22 +172,24 @@ def ad02b():
     f = d.flow
     f('f1', 's', 'cyc'); f('f2', 'cyc', 'mr'); f('f3', 'mr', 'rv'); f('f4', 'rv', 'g4')
     f('f5', 'g4', 'prop', label='Yes', lpos=(g.x(CA) + 8, g.y(4) + 24), lcolor=GREEN, lw=32)
-    xr = g.x(CA) + 140
+    xr = g.x(CA) + 145
     f('f6', 'g4', 'g5', R, R, via=[(xr, g.y(4)), (xr, g.y(7))], label='No', lpos=(g.x(CA) + 34, g.y(4) - 22),
       lcolor=RED, lw=26)
-    f('f7', 'prop', 'g6', Lf, R)
-    f('f8', 'g6', 'g5', B, Lf, via=[(g.x(CH), g.y(7))], label='Approve', lpos=(g.x(CH) + 8, g.y(5) + 26),
+    f('f7', 'prop', 'nn', Lf, R); f('f7b', 'nn', 'g6', Lf, R)
+    f('f8', 'g6', 'nap', B, Lf, via=[(g.x(CH), g.y(6))], label='Approve', lpos=(g.x(CH) + 8, g.y(5) + 26),
       lcolor=GREEN, lw=60)
-    f('f9', 'g6', 'mr', T, Lf, via=[(g.x(CH), g.y(2))], style=LOOP, label='Reject', lpos=(g.x(CH) + 8, g.y(5) - 46),
+    f('f8b', 'nap', 'g5', B, Lf, via=[(g.x(SY), g.y(7))])
+    f('f9', 'g6', 'nrj', T, Lf, via=[(g.x(CH), g.y(3))], style=LOOP, label='Reject', lpos=(g.x(CH) + 8, g.y(5) - 46),
       lcolor=ORANGE, lw=50)
-    f('f10', 'g5', 'app'); f('f11', 'app', 'asg', R, Lf); f('f12', 'asg', 'g7')
-    f('f13', 'g7', 'rea', Lf, R, label='Trùng', lpos=(g.x(EM) - 20, g.y(9) - 22), lcolor=RED, lw=44)
+    f('f9b', 'nrj', 'mr', T, Lf, via=[(g.x(SY), g.y(2))], style=LOOP)
+    f('f10', 'g5', 'app'); f('f11', 'app', 'asg', Lf, R); f('f12', 'asg', 'g7')
+    f('f13', 'g7', 'rea', R, Lf, label='Trùng', lpos=(g.x(SY) + 30, g.y(9) - 22), lcolor=RED, lw=44)
     f('f14', 'g7', 'mg', label='Đủ', lpos=(g.x(SY) + 8, g.y(9) + 24), lcolor=GREEN, lw=26)
-    f('f15', 'rea', 'mg', B, Lf, via=[(g.x(CA), g.y(10))])
-    f('f16', 'mg', 'ne'); f('f17', 'ne', 'view', Lf, R); f('f18', 'view', 'sub'); f('f19', 'sub', 'e2')
-    xs = g.x(SY) + 135
-    f('f20', 'g7', 'ntf', R, R, via=[(xs, g.y(9)), (xs, g.y(12))], label='Chưa có template',
-      lpos=(g.x(SY) + 26, g.y(9) - 22), lcolor=RED, lw=110)
+    f('f15', 'rea', 'mg', B, R, via=[(g.x(CA), g.y(10))])
+    f('f16', 'mg', 'ne'); f('f17', 'ne', 'view', R, Lf); f('f18', 'view', 'sub'); f('f19', 'sub', 'e2')
+    xs = g.x(SY) - 135
+    f('f20', 'g7', 'ntf', Lf, Lf, via=[(xs, g.y(9)), (xs, g.y(12))], label='Chưa có template',
+      lpos=(g.x(SY) - 140, g.y(9) - 22), lcolor=RED, lw=110)
     f('f21', 'ntf', 'e1')
     g.q('q4', CA, 4, 'Cần sửa?', dx=-130, w=80)
     g.q('q6', CH, 5, 'Duyệt?', dx=-90, w=60)

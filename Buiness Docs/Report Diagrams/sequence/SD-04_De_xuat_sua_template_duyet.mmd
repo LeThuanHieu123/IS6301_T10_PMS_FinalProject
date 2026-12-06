@@ -1,6 +1,7 @@
 %% SD-04. Campus HR đề xuất sửa template → Corporate HR duyệt / từ chối → Campus HR Apply (SP2)
 %% Nguồn: api/campus.py propose, approve, reject, withdraw; services/campus/send.py, proposal.py, review.py
-%% BR-10.1, BR-10.2, BR-10.3, BR-02.3, BR-11.1, BR-11.2, BR-41.1, BR-41.3, BR-41.6, BR-39.6
+%% BR-10.1, BR-10.2, BR-10.3, BR-02.3, BR-11.1, BR-11.2, BR-41.1, BR-41.3, BR-41.6, BR-41.7, BR-41.8, BR-39.6; DR-33
+%% Hai thông báo BR-41.7, BR-41.8 vẽ theo tài liệu bản 29 (decision 0037); prototype chưa có, sẽ bổ sung code riêng.
 sequenceDiagram
     title SD-04. Campus HR đề xuất sửa template → Corporate HR duyệt / từ chối → Campus HR Apply (SP2)
     autonumber
@@ -23,17 +24,22 @@ sequenceDiagram
         UI->>API: POST .../campus/{org}/proposal
         API->>CS: Tạo yêu cầu REQ-xxx
         CS->>DB: Yêu cầu → Waiting Approval, template ở campus → Waiting Approval
+        CS->>NT: Báo Corporate HR phụ trách campus: Có yêu cầu sửa đổi mới
+        NT-->>CHR: Thông báo Có yêu cầu sửa đổi mới
     end
     CHR->>UI: Mở tab Yêu cầu sửa đổi, xem từng dòng New / Old
     alt Duyệt
         UI->>API: POST /campus-requests/{req}/approve
         API->>CS: Kiểm quyền, trước ngày khóa
         CS->>DB: Yêu cầu → Approved, template ở campus → Approved (chờ Apply)
-        CS->>NT: Báo Campus HR yêu cầu đã duyệt
+        CS->>NT: Báo Campus HR: Yêu cầu được duyệt
+        NT-->>CAHR: Thông báo Yêu cầu được duyệt
         CAHR->>UI: Bấm Apply bản đã duyệt (xem SD-01)
     else Từ chối (bắt buộc lý do, ghi được ở từng dòng)
         UI->>API: POST /campus-requests/{req}/reject
         API->>CS: Kiểm lý do
         CS->>DB: Yêu cầu → Rejected, template ở campus → Rejected, lưu lý do từng dòng
+        CS->>NT: Báo Campus HR: Yêu cầu bị từ chối, kèm lý do
+        NT-->>CAHR: Thông báo Yêu cầu bị từ chối (kèm lý do)
         CAHR->>UI: Sửa rồi gửi lại
     end

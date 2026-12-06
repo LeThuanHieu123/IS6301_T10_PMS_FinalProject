@@ -88,7 +88,8 @@ File: `use-case/UC-03_Chuan_hoa_cong_bo_dashboard.drawio`, `.png`.
 - Campus HR Apply template, hệ thống tự giao mục tiêu, nhân viên Submit mục tiêu trước 28/02 (BR-39.10, BR-15.1; SP3, SP4).
 - Ở Mid-Year, nhân viên tự đánh giá (01/06 - 20/06), L1 Manager đánh giá (hạn 15/07), hệ thống đóng Mid-Year hết 31/07; Mid-Year không tính vào điểm (BR-43.1, BR-43.3, BR-33.2; SP5, SP6).
 - Ở Year-End, nhân viên tự đánh giá (01/10 - 31/10), L1 Manager đánh giá (hạn 30/11), hệ thống tính điểm khi L1 Manager Submit (BR-34.1, BR-44.1, BR-32.3; SP7).
-- Ngày 01/12 hệ thống báo Corporate HR bắt đầu chuẩn hóa; Corporate HR chuẩn hóa và Publish kết quả từng campus (statuses `date_norm_start`; BR-24.1; SP8).
+- Hệ thống báo Corporate HR bắt đầu chuẩn hóa một lần vào ngày 01/12, và báo thêm mỗi khi L1 Manager Submit trễ (tới hạn tối đa 15/12) (DR-26, BR-32.7).
+- Corporate HR chuẩn hóa và Publish kết quả từng campus (BR-24.1; SP8).
 - Sau Publish, luồng chia song song: hệ thống gửi thông báo để nhân viên xem kết quả cuối, còn Corporate HR làm tiếp campus khác (BR-36.5).
 - Tại gateway "Đã Publish hết?", nếu còn campus chưa Publish thì quay lại bước chuẩn hóa; nếu đã hết thì Corporate HR đóng chu kỳ (statuses `close_cycle`).
 
@@ -113,12 +114,14 @@ File: `activity/AD-02a_Template_Publish.drawio`, `.png`.
 
 **Tóm tắt:** Campus HR Apply template, có thể qua bước đề xuất và duyệt; hệ thống giao mục tiêu và xử lý trường hợp trùng hoặc chưa có template.
 
-- Sơ đồ có bốn lane: Corporate HR, Campus HR, Employee và System (SP2, SP3, SP4).
+- Sơ đồ có bốn lane: Corporate HR, System, Campus HR và Employee; lane System nằm giữa để các thông báo đi thẳng giữa Corporate HR và Campus HR (SP2, SP3, SP4).
 - Campus HR kích hoạt Appraisal Cycle; mọi template Published áp cho campus về status New trong chu kỳ (BR-35.5, BR-40.7).
 - Corporate HR cũng kích hoạt được chu kỳ cho mọi campus; hình chỉ vẽ ở lane Campus HR (BR-12.1; statuses Appraisal Cycle `activate_cycle`).
 - Campus HR xem template ở menu 2.2; tại gateway "Cần sửa?", nếu No thì đi thẳng tới bước Apply (BR-40.6).
 - Nếu Yes, Campus HR đề xuất sửa KRA - KPI, trọng số, rubric rồi Send for Approval; mỗi template ở một campus chỉ có một yêu cầu đang chờ (BR-10.1, BR-40.5, BR-41.6).
-- Corporate HR duyệt: nếu Approve thì Campus HR Apply bản đã duyệt; nếu Reject thì bắt buộc ghi lý do và Campus HR xem lại template (BR-10.3, BR-11.1, BR-11.2).
+- Khi Campus HR gửi yêu cầu, hệ thống báo "Có yêu cầu sửa đổi mới" cho Corporate HR có campus đó trong campus phụ trách; nếu không ai phụ trách thì báo mọi Corporate HR (BR-41.7).
+- Tại gateway "Duyệt?", nếu Approve thì hệ thống báo Campus HR "Yêu cầu được duyệt" và Campus HR Apply bản đã duyệt (BR-10.3).
+- Nếu Reject, Corporate HR bắt buộc ghi lý do; hệ thống báo Campus HR "Yêu cầu bị từ chối" kèm lý do, và Campus HR xem lại template (BR-11.1, BR-11.2, BR-41.8).
 - Trước khi Apply, hệ thống báo số nhân viên được giao, số nhân viên trùng template và số nhân viên phải Submit lại; từ ngày khóa thì không Apply được, trừ lần Apply đầu (BR-39.5, BR-39.6, BR-39.11).
 - Hệ thống tự giao mục tiêu cho nhân viên Active, có pms_eligible = Y và có tài khoản (BR-13.1, BR-39.10).
 - Tại gateway kết quả giao: nhánh "Đủ" thì hệ thống báo nhân viên, nhân viên xem mục tiêu và rubric rồi Submit (BR-15.1); nhánh "Trùng" thì goal sheet vào Exception và Campus HR giao lại thủ công (BR-14.1); nhánh "Chưa có template" thì hệ thống báo Corporate HR và Campus HR, Corporate HR bổ sung template ở AD-02a (BR-14.2).
@@ -228,10 +231,12 @@ File: `sequence/SD-03_Chuan_hoa_Publish.mmd`, `.png`.
 - Campus HR mở drawer Đề xuất thay đổi: chọn, bỏ, thêm KRA - KPI, sửa trọng số và rubric trong phạm vi campus mình (BR-10.1, BR-10.2).
 - Hệ thống kiểm quyền, hạn, trọng số hai tầng 100% và quy tắc range; sai thì chặn và báo chỗ chưa đúng (BR-02.3, BR-08.2, BR-39.6).
 - Nếu hợp lệ, hệ thống hiện các dòng New / Old; Campus HR Send for Approval và hệ thống tạo yêu cầu REQ-xxx (BR-41.1).
+- Hệ thống báo "Có yêu cầu sửa đổi mới" cho Corporate HR có campus đó trong campus phụ trách, không ai phụ trách thì báo mọi Corporate HR (BR-41.7; DR-33).
 - Yêu cầu và template ở campus chuyển sang Waiting Approval; bản đang dùng vẫn giữ hiệu lực tới khi Apply bản mới (BR-40.3, BR-41.6).
 - Corporate HR mở tab Yêu cầu sửa đổi và xem từng dòng New / Old; Corporate HR không sửa trực tiếp yêu cầu (BR-11.2).
-- Nếu duyệt, yêu cầu và template ở campus sang Approved, hệ thống báo Campus HR, rồi Campus HR Apply bản đã duyệt như SD-01 (BR-10.3, BR-39.2).
-- Nếu từ chối, Corporate HR bắt buộc ghi lý do, có thể ghi ở từng dòng; yêu cầu và template ở campus sang Rejected, Campus HR sửa rồi gửi lại (BR-11.1).
+- Nếu duyệt, yêu cầu và template ở campus sang Approved, hệ thống báo Campus HR "Yêu cầu được duyệt", rồi Campus HR Apply bản đã duyệt như SD-01 (BR-10.3, BR-39.2).
+- Nếu từ chối, Corporate HR bắt buộc ghi lý do, có thể ghi ở từng dòng; yêu cầu và template ở campus sang Rejected, hệ thống báo Campus HR "Yêu cầu bị từ chối" kèm lý do, Campus HR sửa rồi gửi lại (BR-11.1, BR-41.8).
+- Hai thông báo "Có yêu cầu sửa đổi mới" và "Yêu cầu bị từ chối" vẽ theo tài liệu bản 29 (decision 0037); prototype sẽ bổ sung sau (DR-33, danh mục 23 loại thông báo).
 
 Nguồn code: `api/campus.py` (propose, approve, reject), `services/campus/send.py`, `proposal.py`, `review.py`.
 File: `sequence/SD-04_De_xuat_sua_template_duyet.mmd`, `.png`.

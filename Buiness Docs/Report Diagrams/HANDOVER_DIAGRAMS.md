@@ -194,14 +194,17 @@ Trước khi báo xong, mỗi hình:
 - [ ] Mỗi bước, nhánh, trạng thái có gốc trong README.
 - [ ] Chữ đọc được khi thu hình vừa slide 16:9.
 
-## 9. Nguồn mâu thuẫn / chưa rõ
+## 9. Nguồn mâu thuẫn đã chốt (BA lead, tài liệu bản 29, decision 0037)
 
-### 9.1 BA lead đã chốt
-1. Year-End trong BPMN tổng không có vòng phản hồi Employee ↔ L1. Các task "View Manager Rating", "Respond / Feedback ?", "Review Employee's Feedback / Respond" thuộc vòng Mid-Year (SP6), nối vào gateway "[Individual Rating] Merge to start the feedback process again" rồi mới sang "Conduct Self-rating" Year-End. Year-End ở BPMN: L1 "View Employee's Self Rating" → "Feedback ?" → (Yes) "Provide feedback on Employee's Self Rating" (một chiều, không vòng) → "Rate Employee Goal" → "Rating Data ?" (Automation Input / Manual Input → "Input Achievement"). AD-03 và SD-02 đã vẽ đúng như vậy.
-2. Ba status Mid-Year ghi đầy đủ trên hình và README: "Mid-Year Self Rated", "Mid-Year Manager Rated", "Mid-Year Completed"; không viết tắt.
-3. Mọi hình, kể cả ERD, dùng "campus", không "pool". DBML hiển thị cột `calibration_campus`, `campus_or_emp`, `min_campus_size`; tên vật lý ghi ở Note của cột.
-4. Kích hoạt chu kỳ vẽ ở lane Campus HR; README ghi thêm "Corporate HR cũng kích hoạt được cho mọi campus (BR-12.1)", không vẽ thêm.
+Cả 6 điểm đã chốt, không còn điểm chờ:
+1. Year-End trong BPMN tổng không có vòng phản hồi Employee ↔ L1. Các task "View Manager Rating", "Respond / Feedback ?", "Review Employee's Feedback / Respond" thuộc vòng Mid-Year (SP6), nối vào gateway "[Individual Rating] Merge to start the feedback process again" rồi mới sang "Conduct Self-rating" Year-End. Year-End ở BPMN: L1 "View Employee's Self Rating" → "Feedback ?" → (Yes) "Provide feedback on Employee's Self Rating" (một chiều, không vòng) → "Rate Employee Goal" → "Rating Data ?" (Automation Input / Manual Input → "Input Achievement"). AD-03, SD-02 vẽ đúng như vậy.
+2. Báo Corporate HR bắt đầu chuẩn hóa: một lần ngày 01/12, báo thêm mỗi khi L1 Manager Submit trễ (tới hạn tối đa 15/12) (DR-26, BR-32.7). AD-01 và README ghi như vậy.
+3. Ba status Mid-Year ghi đầy đủ trên hình và README: "Mid-Year Self Rated", "Mid-Year Manager Rated", "Mid-Year Completed"; không viết tắt.
+4. Mọi hình, kể cả ERD, dùng "campus", không "pool". DBML hiển thị cột `calibration_campus`, `campus_or_emp`, `min_campus_size`; tên vật lý ghi ở Note của cột.
+5. Luật mới BR-41.7: Campus HR Send for Approval thì hệ thống báo "Có yêu cầu sửa đổi mới" cho Corporate HR có campus đó trong campus phụ trách (không ai phụ trách thì mọi Corporate HR). BR-41.8: Corporate HR từ chối thì hệ thống báo Campus HR "Yêu cầu bị từ chối" kèm lý do. Danh mục thông báo nay có 23 loại (DR-33). AD-02b và SD-04 đã vẽ hai thông báo này cùng thông báo "Yêu cầu được duyệt".
+6. Kích hoạt chu kỳ vẽ ở lane Campus HR; README ghi thêm "Corporate HR cũng kích hoạt được cho mọi campus (BR-12.1)", không vẽ thêm.
 
-### 9.2 Còn chờ BA lead (tạm giữ như đang vẽ, không sửa)
-1. Mốc báo Corporate HR bắt đầu chuẩn hóa ("Notify Corp HR to start Normalization"): SP8 / BPMN đặt ngay sau Calculate Score (lane L1); `statuses.yaml` và code chạy theo ngày 01/12, thêm một lần mỗi khi L1 Submit sau 01/12. AD-01 đang vẽ theo ngày 01/12.
-2. Thông báo cho Corporate HR khi Campus HR gửi đề xuất sửa template: code chưa gửi (chỉ báo Campus HR khi duyệt); SD-04 không vẽ.
+Nhắc anh Hưng:
+- Mọi sequence / use case / activity / state / DFD có bước gửi duyệt hoặc từ chối yêu cầu của campus (SD-06 Version mới, SD-07 withdraw / tự Rejected, UC-M2.2, AD-SP2, ST-06 Campus Request, DFD process 2) phải có hai thông báo BR-41.7, BR-41.8.
+- SD-25 (thông báo) dùng danh mục 23 loại theo DR-33.
+- Prototype chưa có hai thông báo này (bổ sung code riêng); hình vẽ theo tài liệu, không theo code ở điểm này.
