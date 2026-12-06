@@ -2217,6 +2217,287 @@
     "title": "CycleRow",
     "type": "object"
    },
+   "DashboardMetric": {
+    "properties": {
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "report": {
+      "anyOf": [
+       {
+        "enum": [
+         "D1",
+         "D2",
+         "D3",
+         "D4",
+         "D5",
+         "D6",
+         "D7",
+         "D8",
+         "D9",
+         "D10"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Report"
+     },
+     "value": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "type": "boolean"
+       },
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Value"
+     }
+    },
+    "required": [
+     "label",
+     "value",
+     "report",
+     "note"
+    ],
+    "title": "DashboardMetric",
+    "type": "object"
+   },
+   "DashboardOverview": {
+    "properties": {
+     "reports": {
+      "items": {
+       "$ref": "#/components/schemas/ReportLink"
+      },
+      "title": "Reports",
+      "type": "array"
+     },
+     "tabs": {
+      "items": {
+       "$ref": "#/components/schemas/DashboardTab"
+      },
+      "title": "Tabs",
+      "type": "array"
+     },
+     "year": {
+      "title": "Year",
+      "type": "integer"
+     },
+     "years": {
+      "items": {
+       "type": "integer"
+      },
+      "title": "Years",
+      "type": "array"
+     }
+    },
+    "required": [
+     "year",
+     "years",
+     "tabs",
+     "reports"
+    ],
+    "title": "DashboardOverview",
+    "type": "object"
+   },
+   "DashboardReport": {
+    "properties": {
+     "filters": {
+      "items": {
+       "$ref": "#/components/schemas/ReportFilter"
+      },
+      "title": "Filters",
+      "type": "array"
+     },
+     "id": {
+      "enum": [
+       "D1",
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6",
+       "D7",
+       "D8",
+       "D9",
+       "D10"
+      ],
+      "title": "Id",
+      "type": "string"
+     },
+     "tables": {
+      "items": {
+       "$ref": "#/components/schemas/DashboardTable"
+      },
+      "title": "Tables",
+      "type": "array"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "year": {
+      "title": "Year",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "id",
+     "title",
+     "year",
+     "filters",
+     "tables"
+    ],
+    "title": "DashboardReport",
+    "type": "object"
+   },
+   "DashboardTab": {
+    "properties": {
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "metrics": {
+      "items": {
+       "$ref": "#/components/schemas/DashboardMetric"
+      },
+      "title": "Metrics",
+      "type": "array"
+     },
+     "reports": {
+      "items": {
+       "$ref": "#/components/schemas/ReportLink"
+      },
+      "title": "Reports",
+      "type": "array"
+     },
+     "role": {
+      "title": "Role",
+      "type": "string"
+     },
+     "tables": {
+      "items": {
+       "$ref": "#/components/schemas/DashboardTable"
+      },
+      "title": "Tables",
+      "type": "array"
+     },
+     "tasks": {
+      "items": {
+       "$ref": "#/components/schemas/DashboardTask"
+      },
+      "title": "Tasks",
+      "type": "array"
+     }
+    },
+    "required": [
+     "role",
+     "label",
+     "metrics",
+     "tasks",
+     "tables",
+     "reports"
+    ],
+    "title": "DashboardTab",
+    "type": "object"
+   },
+   "DashboardTable": {
+    "properties": {
+     "columns": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Columns",
+      "type": "array"
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "integer"
+         },
+         {
+          "type": "boolean"
+         },
+         {
+          "format": "date",
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "type": "array"
+      },
+      "title": "Rows",
+      "type": "array"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "title",
+     "columns",
+     "rows"
+    ],
+    "title": "DashboardTable",
+    "type": "object"
+   },
+   "DashboardTask": {
+    "properties": {
+     "count": {
+      "title": "Count",
+      "type": "integer"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "path": {
+      "title": "Path",
+      "type": "string"
+     }
+    },
+    "required": [
+     "label",
+     "count",
+     "path"
+    ],
+    "title": "DashboardTask",
+    "type": "object"
+   },
    "DepartmentOut": {
     "properties": {
      "dept_code": {
@@ -2882,6 +3163,24 @@
      "can_remove"
     ],
     "title": "FileOut",
+    "type": "object"
+   },
+   "FilterOption": {
+    "properties": {
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "value": {
+      "title": "Value",
+      "type": "string"
+     }
+    },
+    "required": [
+     "value",
+     "label"
+    ],
+    "title": "FilterOption",
     "type": "object"
    },
    "FinalResult": {
@@ -8144,6 +8443,69 @@
     "title": "RemovedKra",
     "type": "object"
    },
+   "ReportFilter": {
+    "properties": {
+     "key": {
+      "enum": [
+       "org",
+       "department",
+       "l1",
+       "category",
+       "employee"
+      ],
+      "title": "Key",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "options": {
+      "items": {
+       "$ref": "#/components/schemas/FilterOption"
+      },
+      "title": "Options",
+      "type": "array"
+     }
+    },
+    "required": [
+     "key",
+     "label",
+     "options"
+    ],
+    "title": "ReportFilter",
+    "type": "object"
+   },
+   "ReportLink": {
+    "properties": {
+     "id": {
+      "enum": [
+       "D1",
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6",
+       "D7",
+       "D8",
+       "D9",
+       "D10"
+      ],
+      "title": "Id",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "title"
+    ],
+    "title": "ReportLink",
+    "type": "object"
+   },
    "RequestDetail": {
     "properties": {
      "allowed_actions": {
@@ -13149,6 +13511,432 @@
      }
     },
     "summary": "Get History"
+   }
+  },
+  "/api/dashboard/overview": {
+   "get": {
+    "operationId": "get_overview_api_dashboard_overview_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "year",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maximum": 9999,
+         "minimum": 1900,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Year"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DashboardOverview"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Overview"
+   }
+  },
+  "/api/dashboard/reports/{report_id}": {
+   "get": {
+    "operationId": "get_report_api_dashboard_reports__report_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "report_id",
+      "required": true,
+      "schema": {
+       "enum": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8",
+        "D9",
+        "D10"
+       ],
+       "title": "Report Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "year",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maximum": 9999,
+         "minimum": 1900,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Year"
+      }
+     },
+     {
+      "in": "query",
+      "name": "compare_year",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maximum": 9999,
+         "minimum": 1900,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Compare Year"
+      }
+     },
+     {
+      "in": "query",
+      "name": "org",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Org"
+      }
+     },
+     {
+      "in": "query",
+      "name": "department",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Department"
+      }
+     },
+     {
+      "in": "query",
+      "name": "l1",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "L1"
+      }
+     },
+     {
+      "in": "query",
+      "name": "category",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Category"
+      }
+     },
+     {
+      "in": "query",
+      "name": "employee",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Employee"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DashboardReport"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Report"
+   }
+  },
+  "/api/dashboard/reports/{report_id}/export": {
+   "get": {
+    "operationId": "export_report_api_dashboard_reports__report_id__export_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "report_id",
+      "required": true,
+      "schema": {
+       "enum": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8",
+        "D9",
+        "D10"
+       ],
+       "title": "Report Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "year",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maximum": 9999,
+         "minimum": 1900,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Year"
+      }
+     },
+     {
+      "in": "query",
+      "name": "compare_year",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maximum": 9999,
+         "minimum": 1900,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Compare Year"
+      }
+     },
+     {
+      "in": "query",
+      "name": "org",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Org"
+      }
+     },
+     {
+      "in": "query",
+      "name": "department",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Department"
+      }
+     },
+     {
+      "in": "query",
+      "name": "l1",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "L1"
+      }
+     },
+     {
+      "in": "query",
+      "name": "category",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Category"
+      }
+     },
+     {
+      "in": "query",
+      "name": "employee",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Employee"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {}
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Export Report"
    }
   },
   "/api/demo/accounts": {

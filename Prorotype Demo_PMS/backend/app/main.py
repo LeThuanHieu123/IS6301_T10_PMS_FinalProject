@@ -8,6 +8,7 @@ from app.api import (
     auth,
     campus,
     cycles,
+    dashboard,
     demo_accounts,
     demo_achievements,
     demo_clock,
@@ -62,7 +63,7 @@ errors.install(app)
 app.add_middleware(CORSMiddleware, allow_origins=['http://localhost:5173'], allow_methods=['*'], allow_headers=['*'])
 for module in (auth, notifications, org_structure, employees, accounts, library, templates, campus, goal_sheets, midyear,
                appraisal_lists, policies, cycles, notification_settings, demo_accounts, demo_clock, demo_scenarios, demo_hrms,
-               demo_achievements, demo_yearend, yearend, normalization):
+               demo_achievements, demo_yearend, yearend, normalization, dashboard):
     app.include_router(module.router)
 
 
