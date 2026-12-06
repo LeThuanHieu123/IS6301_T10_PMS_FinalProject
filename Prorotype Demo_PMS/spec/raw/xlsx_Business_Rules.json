@@ -510,10 +510,10 @@
    "BR-41",
    "SP2",
    "Rule",
-   "Mỗi template ở mỗi campus trong mỗi chu kỳ có một status: New, Applied (đang dùng bản đã Apply), Waiting Approval, Approved (đã duyệt, chờ Apply), Rejected, Revoked. Mỗi yêu cầu có status riêng: Waiting Approval, Approved, Rejected, Withdrawn; mỗi template ở mỗi campus chỉ có một yêu cầu đang chờ (campus khác vẫn gửi được cho cùng template). Campus HR không có bản nháp: sửa xong thì gửi duyệt hoặc hủy. Campus HR Withdraw yêu cầu đang chờ thì yêu cầu thành Withdrawn, template ở campus quay về status ngay trước khi gửi. Yêu cầu còn chờ tới ngày khóa điều chỉnh mục tiêu thì hệ thống tự Rejected (BR-39). Corporate HR revoke template: mọi campus áp dụng thành Revoked; yêu cầu đang chờ thành Withdrawn với lý do hệ thống điền \"Corporate HR đã revoke template\" và hệ thống báo Campus HR. Publish lại thì mọi campus áp dụng về New.",
+   "Mỗi template ở mỗi campus trong mỗi chu kỳ có một status: New, Applied (đang dùng bản đã Apply), Waiting Approval, Approved (đã duyệt, chờ Apply), Rejected, Revoked. Mỗi yêu cầu có status riêng: Waiting Approval, Approved, Rejected, Withdrawn; mỗi template ở mỗi campus chỉ có một yêu cầu đang chờ (campus khác vẫn gửi được cho cùng template). Campus HR không có bản nháp: sửa xong thì gửi duyệt hoặc hủy. Campus HR Withdraw yêu cầu đang chờ thì yêu cầu thành Withdrawn, template ở campus quay về status ngay trước khi gửi. Yêu cầu còn chờ tới ngày khóa điều chỉnh mục tiêu thì hệ thống tự Rejected (BR-39). Corporate HR revoke template: mọi campus áp dụng thành Revoked; yêu cầu đang chờ thành Withdrawn với lý do hệ thống điền \"Corporate HR đã revoke template\" và hệ thống báo Campus HR. Publish lại thì mọi campus áp dụng về New. Campus HR gửi yêu cầu thì hệ thống báo Corporate HR có campus đó trong campus phụ trách (không ai phụ trách thì mọi Corporate HR) (thông báo Có yêu cầu sửa đổi mới). Corporate HR từ chối yêu cầu thì hệ thống báo Campus HR của campus kèm lý do (thông báo Yêu cầu bị từ chối).",
    "REQ-004 (C05, TPL-NAS) Campus HR tự rút: REQ-004 Withdrawn, TPL-NAS ở C05 về Applied. Nếu Corporate HR revoke TPL-TCH lúc REQ-005 của C03 còn chờ (trước 02/05): C01 - C05 đều Revoked, REQ-005 Withdrawn."
   ],
-  "hash": "33439e3d50a4bec6"
+  "hash": "334853d5e2d180ae"
  },
  {
   "row": 46,

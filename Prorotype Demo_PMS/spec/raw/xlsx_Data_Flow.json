@@ -114,10 +114,10 @@
    "SP2",
    "Campus HR",
    "Campus Request → Corporate HR",
-   "Đề xuất chọn / bỏ / thêm KRA - KPI, trọng số, rubric cho campus (không có target, Auto Rating)",
+   "Đề xuất chọn / bỏ / thêm KRA - KPI, trọng số, rubric cho campus (không có target, Auto Rating); hệ thống báo Corporate HR phụ trách campus (thông báo Có yêu cầu sửa đổi mới, BR-41)",
    "Configure Template Library or its Rubric → Send for Approval"
   ],
-  "hash": "a1c17aba4a490170"
+  "hash": "7ee00730f0b545dd"
  },
  {
   "row": 12,
@@ -127,10 +127,10 @@
    "SP2",
    "Corporate HR",
    "Campus Template",
-   "Approved (bản campus có hiệu lực) hoặc Rejected (quay lại bước xem library)",
+   "Approved (chờ Campus HR bấm Apply) hoặc Rejected (quay lại bước xem library); hệ thống báo Campus HR (Yêu cầu được duyệt / Yêu cầu bị từ chối, BR-41)",
    "Approve / Reject Change Request"
   ],
-  "hash": "1b680c9e051ef86d"
+  "hash": "dbf940f6ef95a74e"
  },
  {
   "row": 13,
@@ -332,13 +332,13 @@
   "key": "24",
   "cells": [
    "24",
-   "SP2 → SP8",
+   "SP1 → SP2 → SP8",
    "Corporate HR → Appraisal Policy",
    "Appraisal Cycle.policy_code → Goal Sheet",
    "Chu kỳ chốt policy Active theo campus + năm lúc kích hoạt; hệ thống đọc số ngày khóa và số ngày Submit lại khi áp lại mục tiêu, số ngày gia hạn khi Campus HR gia hạn, hạn đánh giá tối đa của L1 khi khóa phần đánh giá của L1, tỷ lệ Self : L1 khi tính điểm Year-End",
-   "Create / Clone new Appraisal Cycle; Apply Template Library to Employee; Calculate Score pre Normalization (BR-35)"
+   "Create and Activate Appraisal Policy; Create / Clone new Appraisal Cycle; Apply Template Library to Employee; Calculate Score pre Normalization (BR-35)"
   ],
-  "hash": "5fc44142c8fe59db"
+  "hash": "8bc806cc9e86765d"
  },
  {
   "row": 29,

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="sid-38422fae-e03e-43a3-bef4-bd33b32041b2" targetNamespace="http://bpmn.io/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.31.1">
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="sid-38422fae-e03e-43a3-bef4-bd33b32041b2" targetNamespace="http://bpmn.io/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.33.1">
   <collaboration id="Collaboration_1tdbp4n">
     <participant id="Participant_0nf5iot" name="OVERALL RATING PROCESS OF PMS" processRef="Process_1" />
     <textAnnotation id="TextAnnotation_1wnlcny">
@@ -94,13 +94,10 @@
         <flowNodeRef>Activity_1uakphc</flowNodeRef>
         <flowNodeRef>Gateway_01fnm8s</flowNodeRef>
         <flowNodeRef>Activity_1vyds18</flowNodeRef>
-        <flowNodeRef>Gateway_0rhpfn7</flowNodeRef>
-        <flowNodeRef>Activity_0bnucj2</flowNodeRef>
         <flowNodeRef>Event_1ooxcox</flowNodeRef>
         <flowNodeRef>Gateway_0taoydb</flowNodeRef>
         <flowNodeRef>Activity_0o42453</flowNodeRef>
         <flowNodeRef>Activity_0lbbssq</flowNodeRef>
-        <flowNodeRef>Activity_0ncf5yw</flowNodeRef>
         <flowNodeRef>Activity_0rq72q6</flowNodeRef>
         <flowNodeRef>Gateway_0a55y07</flowNodeRef>
         <flowNodeRef>Activity_07nnoe1</flowNodeRef>
@@ -112,6 +109,10 @@
         <flowNodeRef>Activity_12c5mcr</flowNodeRef>
         <flowNodeRef>Gateway_0rlzxfl</flowNodeRef>
         <flowNodeRef>Activity_11mn5uh</flowNodeRef>
+        <flowNodeRef>Activity_0ncf5yw</flowNodeRef>
+        <flowNodeRef>Activity_0bnucj2</flowNodeRef>
+        <flowNodeRef>Activity_0g51vmo</flowNodeRef>
+        <flowNodeRef>Gateway_0rhpfn7</flowNodeRef>
       </lane>
     </laneSet>
     <exclusiveGateway id="Gateway_0ruqb61" name="Check Template Rubric">
@@ -146,20 +147,6 @@
       <incoming>Flow_1ohajk2</incoming>
       <outgoing>Flow_0x7tret</outgoing>
       <property id="Property_17s13px" name="__targetRef_placeholder" />
-    </task>
-    <exclusiveGateway id="Gateway_0rhpfn7" name="Merge to start the master data creation process again">
-      <incoming>Flow_0sjg9eq</incoming>
-      <incoming>Flow_067dxua</incoming>
-      <outgoing>Flow_0x0gvkb</outgoing>
-    </exclusiveGateway>
-    <task id="Activity_0bnucj2" name="Create&#10;Designation Based&#10;Template Library">
-      <incoming>Flow_05v2ul4</incoming>
-      <outgoing>Flow_1mtuzwi</outgoing>
-      <property id="Property_0piu346" name="__targetRef_placeholder" />
-      <dataInputAssociation id="DataInputAssociation_121yupw">
-        <sourceRef>DataStoreReference_1s4t7ot</sourceRef>
-        <targetRef>Property_0piu346</targetRef>
-      </dataInputAssociation>
     </task>
     <task id="Activity_0spq6mc" name="Create/Clone new Appraisal Cycle">
       <incoming>Flow_0x7tret</incoming>
@@ -246,7 +233,7 @@
       <outgoing>Flow_0iw8mg2</outgoing>
     </serviceTask>
     <startEvent id="Event_1ooxcox" name="START">
-      <outgoing>Flow_0sjg9eq</outgoing>
+      <outgoing>Flow_03y04ak</outgoing>
     </startEvent>
     <task id="Activity_0o834q6" name="View Manager Rating">
       <incoming>Flow_0vnzzcj</incoming>
@@ -394,10 +381,6 @@
       <outgoing>Flow_0i01pim</outgoing>
     </task>
     <dataStoreReference id="DataStoreReference_13j2lup" name="Extract&#10;Default Global Rubric Data" />
-    <task id="Activity_0ncf5yw" name="Create KPI parameter library&#10;(KRA - KPI)">
-      <incoming>Flow_0x0gvkb</incoming>
-      <outgoing>Flow_05v2ul4</outgoing>
-    </task>
     <sequenceFlow id="Flow_1mtuzwi" sourceRef="Activity_0bnucj2" targetRef="Gateway_0ruqb61" />
     <sequenceFlow id="Flow_13w35nq" name="Required Range Configuration OR Description Configuration for each Range" sourceRef="Gateway_0ruqb61" targetRef="Activity_0180jgy" />
     <sequenceFlow id="Flow_1k8yf1a" name="No Rubric Configuration Required" sourceRef="Gateway_0ruqb61" targetRef="Activity_0yliwah" />
@@ -406,9 +389,7 @@
     <sequenceFlow id="Flow_0qhkcdf" sourceRef="Activity_1uakphc" targetRef="Gateway_01fnm8s" />
     <sequenceFlow id="Flow_1ohajk2" sourceRef="Gateway_01fnm8s" targetRef="Activity_1vyds18" />
     <sequenceFlow id="Flow_0x7tret" sourceRef="Activity_1vyds18" targetRef="Activity_0spq6mc" />
-    <sequenceFlow id="Flow_0sjg9eq" sourceRef="Event_1ooxcox" targetRef="Gateway_0rhpfn7" />
     <sequenceFlow id="Flow_067dxua" name="[LOOP BACK]&#10;1. Corporate HR need to add unmapped Designation(s) to the respective Designation Based Template to ensure full employee rating goal coverage" sourceRef="Activity_1h1vl8p" targetRef="Gateway_0rhpfn7" />
-    <sequenceFlow id="Flow_0x0gvkb" sourceRef="Gateway_0rhpfn7" targetRef="Activity_0ncf5yw" />
     <sequenceFlow id="Flow_05v2ul4" sourceRef="Activity_0ncf5yw" targetRef="Activity_0bnucj2" />
     <sequenceFlow id="Flow_1w57s49" sourceRef="Activity_0spq6mc" targetRef="Gateway_1hvw1m1" />
     <sequenceFlow id="Flow_05dxvo7" sourceRef="Gateway_0c6iud2" targetRef="Activity_11j692f" />
@@ -593,6 +574,31 @@
       <outgoing>Flow_1odkp9p</outgoing>
     </serviceTask>
     <sequenceFlow id="Flow_1odkp9p" name="[LOOP BACK]&#10;Feedback and respond between Manager and Employee until both parties are satisfied" sourceRef="Activity_01rs11x" targetRef="Gateway_0c6iud2" />
+    <sequenceFlow id="Flow_0x0gvkb" sourceRef="Gateway_0rhpfn7" targetRef="Activity_0ncf5yw" />
+    <sequenceFlow id="Flow_03y04ak" sourceRef="Event_1ooxcox" targetRef="Activity_0g51vmo" />
+    <sequenceFlow id="Flow_1gbn04k" sourceRef="Activity_0g51vmo" targetRef="Gateway_0rhpfn7" />
+    <task id="Activity_0ncf5yw" name="Create KPI parameter library&#10;(KRA - KPI)">
+      <incoming>Flow_0x0gvkb</incoming>
+      <outgoing>Flow_05v2ul4</outgoing>
+    </task>
+    <task id="Activity_0bnucj2" name="Create&#10;Designation Based&#10;Template Library">
+      <incoming>Flow_05v2ul4</incoming>
+      <outgoing>Flow_1mtuzwi</outgoing>
+      <property id="Property_0piu346" name="__targetRef_placeholder" />
+      <dataInputAssociation id="DataInputAssociation_121yupw">
+        <sourceRef>DataStoreReference_1s4t7ot</sourceRef>
+        <targetRef>Property_0piu346</targetRef>
+      </dataInputAssociation>
+    </task>
+    <task id="Activity_0g51vmo" name="Create and Activate Appraisal Policy">
+      <incoming>Flow_03y04ak</incoming>
+      <outgoing>Flow_1gbn04k</outgoing>
+    </task>
+    <exclusiveGateway id="Gateway_0rhpfn7" name="Merge to start the master data creation process again">
+      <incoming>Flow_067dxua</incoming>
+      <incoming>Flow_1gbn04k</incoming>
+      <outgoing>Flow_0x0gvkb</outgoing>
+    </exclusiveGateway>
     <association id="Association_1wqtfzt" associationDirection="None" sourceRef="Activity_0z3r871" targetRef="TextAnnotation_05050hs" />
   </process>
   <bpmndi:BPMNDiagram id="BpmnDiagram_1">
@@ -620,7 +626,7 @@
       <bpmndi:BPMNShape id="BPMNShape_1m6xd2n" bpmnElement="Gateway_0ruqb61" isMarkerVisible="true">
         <omgdc:Bounds x="1065" y="435" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <omgdc:Bounds x="970" y="429" width="79" height="27" />
+          <omgdc:Bounds x="965" y="429" width="79" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_1mbisld" bpmnElement="Activity_0yliwah">
@@ -643,16 +649,6 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_1hxvw3v" bpmnElement="Activity_1vyds18">
         <omgdc:Bounds x="1790" y="420" width="100" height="80" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="BPMNShape_0uniw7p" bpmnElement="Gateway_0rhpfn7" isMarkerVisible="true">
-        <omgdc:Bounds x="395" y="435" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <omgdc:Bounds x="333" y="492" width="167" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="BPMNShape_18hbvu5" bpmnElement="Activity_0bnucj2">
-        <omgdc:Bounds x="850" y="420" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_0n0homx" bpmnElement="Activity_0spq6mc">
@@ -902,14 +898,10 @@
           <omgdc:Bounds x="1471" y="229" width="70" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="BPMNShape_0wijps1" bpmnElement="Activity_0ncf5yw">
-        <omgdc:Bounds x="596" y="420" width="100" height="80" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_0se62tg" bpmnElement="DataStoreReference_1s4t7ot">
         <omgdc:Bounds x="935" y="225" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <omgdc:Bounds x="898" y="282" width="124" height="27" />
+          <omgdc:Bounds x="998" y="236" width="124" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_1kmk0y9" bpmnElement="Activity_0z3r871">
@@ -1008,6 +1000,24 @@
         <omgdc:Bounds x="2080" y="1330" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_0wijps1" bpmnElement="Activity_0ncf5yw">
+        <omgdc:Bounds x="670" y="420" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_18hbvu5" bpmnElement="Activity_0bnucj2">
+        <omgdc:Bounds x="850" y="420" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_0u7uoct" bpmnElement="Activity_0g51vmo">
+        <omgdc:Bounds x="355" y="420" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_0uniw7p" bpmnElement="Gateway_0rhpfn7" isMarkerVisible="true">
+        <omgdc:Bounds x="544" y="435" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="482" y="492" width="167" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="BPMNEdge_0bplaea" bpmnElement="Flow_1mtuzwi">
         <omgdi:waypoint x="950" y="460" />
         <omgdi:waypoint x="1065" y="460" />
@@ -1052,25 +1062,21 @@
         <omgdi:waypoint x="350" y="720" />
         <omgdi:waypoint x="350" y="930" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_0xezbqi" bpmnElement="Flow_0sjg9eq">
-        <omgdi:waypoint x="278" y="460" />
-        <omgdi:waypoint x="395" y="460" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_0uv6iik" bpmnElement="Flow_067dxua">
         <omgdi:waypoint x="2601" y="800" />
         <omgdi:waypoint x="2601" y="160" />
-        <omgdi:waypoint x="420" y="160" />
-        <omgdi:waypoint x="420" y="435" />
+        <omgdi:waypoint x="569" y="160" />
+        <omgdi:waypoint x="569" y="435" />
         <bpmndi:BPMNLabel>
-          <omgdc:Bounds x="1308" y="128" width="802" height="27" />
+          <omgdc:Bounds x="1370" y="128" width="802" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0x0gvkb_di" bpmnElement="Flow_0x0gvkb">
-        <omgdi:waypoint x="445" y="460" />
-        <omgdi:waypoint x="596" y="460" />
+        <omgdi:waypoint x="594" y="460" />
+        <omgdi:waypoint x="670" y="460" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_163aobf" bpmnElement="Flow_05v2ul4">
-        <omgdi:waypoint x="696" y="460" />
+        <omgdi:waypoint x="770" y="460" />
         <omgdi:waypoint x="850" y="460" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1w57s49_di" bpmnElement="Flow_1w57s49">
@@ -1515,10 +1521,6 @@
         <omgdi:waypoint x="6165" y="460" />
         <omgdi:waypoint x="6240" y="460" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_1uwt3p4" bpmnElement="Association_1wqtfzt">
-        <omgdi:waypoint x="4003" y="2000" />
-        <omgdi:waypoint x="4021" y="2050" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_18mjkcg_di" bpmnElement="Flow_18mjkcg">
         <omgdi:waypoint x="6290" y="500" />
         <omgdi:waypoint x="6290" y="1360" />
@@ -1537,6 +1539,18 @@
         <bpmndi:BPMNLabel>
           <omgdc:Bounds x="703" y="1726" width="493" height="27" />
         </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_1uwt3p4" bpmnElement="Association_1wqtfzt">
+        <omgdi:waypoint x="4003" y="2000" />
+        <omgdi:waypoint x="4021" y="2050" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_03y04ak_di" bpmnElement="Flow_03y04ak">
+        <omgdi:waypoint x="278" y="460" />
+        <omgdi:waypoint x="355" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1gbn04k_di" bpmnElement="Flow_1gbn04k">
+        <omgdi:waypoint x="455" y="460" />
+        <omgdi:waypoint x="544" y="460" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="BPMNShape_1rr5v6b" bpmnElement="TextAnnotation_1wnlcny">
         <omgdc:Bounds x="1950" y="1810" width="102" height="43" />
@@ -1559,8 +1573,8 @@
         <omgdi:waypoint x="1413" y="330" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_1enjbk1" bpmnElement="DataInputAssociation_121yupw">
-        <omgdi:waypoint x="944" y="275" />
-        <omgdi:waypoint x="923" y="420" />
+        <omgdi:waypoint x="960" y="280" />
+        <omgdi:waypoint x="900" y="420" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_1jgu7cf" bpmnElement="Association_05e6dic">
         <omgdi:waypoint x="1960" y="1920" />

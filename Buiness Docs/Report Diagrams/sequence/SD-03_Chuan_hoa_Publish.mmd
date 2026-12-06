@@ -1,0 +1,44 @@
+%% SD-03. Corporate HR áp mức chuẩn hóa (xem trước → áp) → Publish (SP8)
+%% Nguồn: api/normalization.py board, preview, level, norm-level, publish; services/normalization/board.py, apply.py,
+%% publish.py, snapshot.py. BR-22.1, BR-23.1, BR-23.2, BR-24.1, BR-24.2, BR-27.3, BR-28.1, BR-32.4, BR-37.4, BR-44.5
+sequenceDiagram
+    title SD-03. Corporate HR áp mức chuẩn hóa (xem trước → áp) → Publish (SP8)
+    autonumber
+    actor CHR as Corporate HR
+    participant UI as Giao diện menu 4
+    participant API as API chuẩn hóa
+    participant NS as Dịch vụ chuẩn hóa
+    participant PB as Dịch vụ Publish
+    participant NT as Dịch vụ thông báo
+    participant DB as CSDL
+
+    CHR->>UI: Chọn chu kỳ và campus
+    UI->>API: GET board chuẩn hóa của campus
+    API->>NS: Lập Calibration Board
+    NS->>DB: Đọc goal sheet đã có L1 rating, cài đặt chuẩn hóa
+    NS-->>UI: Bảng điểm, bell curve Ideal (Standard) · Actual (Pre Norm) · Final (Post Norm), mức gợi ý
+    CHR->>UI: Chọn mức (cả campus hoặc một nhân viên)
+    UI->>API: POST preview (xem trước)
+    API->>NS: Tính thử Post Norm, không lưu
+    NS-->>UI: Điểm và phân bố sau chuẩn hóa (xem trước)
+    CHR->>UI: Áp mức, ghi lý do
+    alt Mức cho cả campus
+        UI->>API: POST level (mức của campus)
+    else Mức riêng một nhân viên (ghi đè mức campus)
+        UI->>API: POST norm-level (mức của nhân viên)
+    end
+    API->>NS: Kiểm quyền, revision, lý do bắt buộc
+    NS->>DB: Bản ghi chuẩn hóa → Draft (áp lại thì thêm vòng mới)
+    NS->>DB: Re-Calculate Rating Score, goal sheet → Normalized, bản ghi → Applied
+    NS-->>UI: Calibration Board mới
+    CHR->>UI: Bấm Publish
+    UI-->>CHR: Popup xác nhận: số nhân viên, nhân viên chưa có mức nhận No Change 0%, nhân viên chờ L1
+    CHR->>UI: Xác nhận (ghi lý do nếu còn nhân viên chưa có mức)
+    UI->>API: POST publish (campus)
+    API->>PB: Publish campus: kiểm quyền, revision, điều kiện publish
+    PB->>NS: Nhân viên chưa có mức: áp No Change 0% với lý do đã nhập
+    PB->>DB: Goal sheet → Published (ngày publish), bản ghi chuẩn hóa → Confirmed
+    PB->>DB: Chu kỳ của campus → Published, đóng trao đổi L1 với HR
+    PB->>NT: Gửi thông báo kết quả cho nhân viên của campus
+    PB->>DB: Lưu bản cài đặt chuẩn hóa đang dùng của chu kỳ
+    PB-->>UI: Board chỉ xem, nhân viên thấy kết quả ở menu 6

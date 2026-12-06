@@ -6,9 +6,9 @@
    "ĐỒ ÁN CUỐI KỲ PTTK HTTT NÂNG CAO: TÀI LIỆU ĐỊNH HƯỚNG NGHIỆP VỤ PMS",
    "Môn: Phân tích thiết kế hệ thống thông tin nâng cao (IS6301). Giảng viên: Cô Nhạn. Nhóm 3.",
    "Thành viên: Lê Thuận Hiếu (BA lead), Hưng Nguyễn (BA, QC), Hưng Tăng (BA), Huy (Developer lead).",
-   "Phiên bản 27, ngày 06/12/2026: màn hình chuẩn hóa có 3 tab, Publish qua hộp xác nhận (No Change 0% cho nhân viên chưa áp mức), cảnh báo lệch tính trên Final (Post Norm), lưu cài đặt chuẩn hóa khi publish (BR-27, BR-44); mục 4.10, 5.1.2, 6.6, 6.7, 8. Tập đoàn giả lập: VietGrowth Group. Quy trình dùng file PMS_Đồ án cuối kỳ_Final_Ver.bpmn (bản rút gọn, không có group KPI và L2 Manager). Tài liệu chỉ giữ những gì nhóm đã chốt; các phương án không chọn đã được bỏ."
+   "Phiên bản 29, ngày 06/12/2026: Campus HR gửi yêu cầu sửa đổi template thì hệ thống báo Corporate HR phụ trách campus (thông báo Có yêu cầu sửa đổi mới); Corporate HR từ chối thì báo Campus HR (thông báo Yêu cầu bị từ chối); danh mục thông báo 23 loại (BR-41; mục 4.4, 5.2 C, 8). Bản 28: BPMN tổng thêm bước đầu tiên của Corporate HR Create and Activate Appraisal Policy (SP1, Hình 6); SP5 vẽ lại luồng lặp comment cho gọn; mục 4. Bản 27: màn hình chuẩn hóa có 3 tab, Publish qua hộp xác nhận, cảnh báo lệch tính trên Final (Post Norm), lưu cài đặt chuẩn hóa khi publish (BR-27, BR-44); mục 4.10, 5.1.2, 6.6, 6.7, 8. Tập đoàn giả lập: VietGrowth Group. Quy trình dùng file PMS_Đồ án cuối kỳ_Final_Ver.bpmn (bản rút gọn, không có group KPI và L2 Manager). Tài liệu chỉ giữ những gì nhóm đã chốt; các phương án không chọn đã được bỏ."
   ],
-  "hash": "0cf626863b5ea5d9"
+  "hash": "0aeb9fae2bf5442b"
  },
  {
   "heading": "1. Bối cảnh và phạm vi",
@@ -47,7 +47,8 @@
    "Thêm task Keep Rating Score (No Change) giữa gateway \"Normalize Rating Score Option\" và gateway gộp; đặt tên ba nhánh Scale Up / No Change (0%) / Scale Down.",
    "Đổi 12 task có ghi chú \"Service / Automation Task\" thành service task (system task, biểu tượng bánh răng) và bỏ 12 ghi chú đó.",
    "BA lead đổi thêm task Notify to Manager (Mid-Year, sau khi nhân viên phản hồi L1) thành system task, chỉnh lại bố cục để không chồng sequence flow và xuất SVG (Hình 6).",
-   "Hiện có 85 node: 45 user task, 13 system task, 25 gateway, 1 start, 1 end; 98 sequence flow.",
+   "Bản 28: BA lead thêm task đầu tiên của Corporate HR Create and Activate Appraisal Policy (Start → policy → gateway gộp → Create KPI parameter library).",
+   "Hiện có 86 node: 46 user task, 13 system task, 25 gateway, 1 start, 1 end; 99 sequence flow.",
    "Hệ quả của việc bỏ Group KPI:",
    "Điểm cuối cùng chỉ còn Individual KPI, chiếm 100%; chuẩn hóa chỉ tác động lên rating cá nhân.",
    "Trọng số KRA và KPI là cấu hình trong template: Corporate HR đặt ở bản gốc, campus đề xuất chỉnh và Corporate HR duyệt. Mọi tỷ lệ trong file Excel chỉ là dữ liệu giả định.",
@@ -58,7 +59,7 @@
    "Gateway \"Feedback / Respond?\" ở Mid-Year là sự hài lòng của con người; trên hệ thống là tính năng comment, không có nút Yes / No (BR-16). Hệ thống tự đóng Mid-Year hết 31/07 (BR-43).",
    "L1 đánh giá Year-End trễ tới hạn tối đa của Appraisal Policy (BR-44); backup resource làm thay L1 đã nghỉ việc (BR-45)."
   ],
-  "hash": "ca2a11b86db6019b"
+  "hash": "5a74698eb930f747"
  },
  {
   "heading": "1.4. Phân công theo sub-process",
@@ -224,13 +225,13 @@
   "heading": "4.1. Quy trình tổng thể (BPMN Final_Ver)",
   "level": 2,
   "text": [
-   "Hình 6. BPMN tổng thể (4 lane, 85 node, 98 sequence flow), bản BA lead đã chỉnh bố cục và xuất SVG. File gốc: PMS_Đồ án cuối kỳ_Final_Ver.bpmn, mở bằng demo.bpmn.io.",
+   "Hình 6. BPMN tổng thể (4 lane, 86 node, 99 sequence flow), bản BA lead đã chỉnh bố cục và xuất SVG. File gốc: PMS_Đồ án cuối kỳ_Final_Ver.bpmn, mở bằng demo.bpmn.io.",
    "Đọc từ trái sang phải. Lane trên cùng là Corporate HR, tiếp theo là Campus HR, Employee và L1 Manager.",
    "Quy trình chạy trọn một năm: thiết lập đầu năm, đặt mục tiêu, đánh giá giữa năm, đánh giá cuối năm, chuẩn hóa và công bố.",
    "Task có biểu tượng bánh răng là system task (service task): hệ thống tự chạy, không cần người thao tác.",
    "Vì hình tổng rất dài, nhóm làm việc trên 8 sub-process ở các mục dưới. Mỗi sub-process giữ đúng tên task trong BPMN để dễ đối chiếu (Phụ lục A)."
   ],
-  "hash": "eeda29792b6ac140"
+  "hash": "bf928d5fed5f3580"
  },
  {
   "heading": "4.2. Bản đồ 8 sub-process",
@@ -253,8 +254,9 @@
   "text": [
    "Hình 8. SP1. File gốc: Buiness Docs/drawio/SP1.drawio.",
    "Mục đích",
-   "Chuẩn bị bộ \"luật chơi\" chung cho cả tập đoàn: đánh giá KPI nào, nặng nhẹ ra sao, đánh giá theo tiêu chí gì.",
+   "Chuẩn bị bộ \"luật chơi\" chung cho cả tập đoàn: tham số đánh giá của năm, đánh giá KPI nào, nặng nhẹ ra sao, đánh giá theo tiêu chí gì.",
    "Diễn giải các bước",
+   "Create and Activate Appraisal Policy: bước đầu tiên của năm. Corporate HR tạo (hoặc clone) Appraisal Policy cho một năm và các campus áp dụng: tỷ lệ Self : L1 của điểm Year-End, số ngày gia hạn tự đánh giá tối đa, hạn đánh giá tối đa của L1, số ngày khóa điều chỉnh mục tiêu, số ngày Submit lại (mã policy do hệ thống sinh, vd POL-2026). Policy mới ở status Inactive; Corporate HR bật Active khi dùng được, một campus chỉ thuộc một policy Active trong cùng năm. Chu kỳ của campus chỉ kích hoạt được khi campus + năm đã có policy Active và chốt policy lúc kích hoạt (SP2, BR-35; menu 8.1).",
    "Create KPI parameter library (KRA - KPI): Corporate HR tạo KRA và KPI với đủ thuộc tính: đơn vị, cách đo (Percentage hoặc Number), chiều tốt (Higher: càng cao càng tốt; Lower: càng thấp càng tốt, chỉ KPI Percentage), cộng dồn trong năm (Y / N, chỉ KPI Percentage: achievement cộng dồn qua các tháng, ví dụ số giờ đào tạo), target, nguồn achievement (Auto Rating). KPI mới ở status Draft, chuyển Active khi dùng được. KRA - KPI trong library không có trọng số.",
    "Create Designation Based Template Library: thêm KRA - KPI Active từ library (hoặc tạo KPI mới ngay trong template, KPI đó cũng được lưu vào library), bắt buộc nhập trọng số KRA và trọng số KPI trong KRA (lớn hơn 0 tới 100%, không được 0%). Target và Auto Rating lấy từ library, không sửa ở template. Được lưu khi tổng chưa đủ 100%. Khi lưu, hệ thống tự sinh rubric chung của template (thang 10 mức) và default rubric 10 mức cho từng KPI lấy từ rubric chung (KRA không có rubric).",
    "Check Template Rubric: với từng KPI, giữ default rubric hay sửa.",
@@ -262,10 +264,10 @@
    "Publish Library for Campus Level: hệ thống kiểm tra đủ điều kiện (2 tầng trọng số đúng 100%, rubric đúng quy tắc range, mọi KPI đang Active) rồi mới cho publish; mọi campus trong Cơ sở áp dụng nhận status New; chuyển sang SP2.",
    "Rẽ nhánh và lặp",
    "Gateway \"Check Template Rubric\" có 2 nhánh: không cần cấu hình, hoặc cần cấu hình range / mô tả.",
-   "Gateway gộp đầu tiên nhận luồng quay lại từ SP3 khi có chức danh chưa có template.",
+   "Gateway gộp đầu tiên (sau Create and Activate Appraisal Policy) nhận luồng quay lại từ SP3 khi có chức danh chưa có template; quay lại không phải tạo lại policy.",
    "Dữ liệu và status",
    "Đọc data store \"KRA - KPI (Status = Active)\" và \"Default Global Rubric Data\" (thang 10 mức hard-code).",
-   "Status: KPI Draft → Active → Inactive; Template Draft → Published → Revoked → Published (version mới); Rubric Default → Customized.",
+   "Status: Appraisal Policy Inactive ↔ Active (toggle); KPI Draft → Active → Inactive; Template Draft → Published → Revoked → Published (version mới); Rubric Default → Customized.",
    "Lưu ý khi thiết kế",
    "Cho lưu khi tổng trọng số khác 100%, nhưng khóa nút Publish; hiện tổng của template và tổng của từng KRA, tô đỏ chỗ chưa đủ (BR-02).",
    "Template đã Published không sửa trực tiếp: Corporate HR bấm Revoke rồi mới sửa; publish lại thì lên version mới (BR-38, mục 5.2 B).",
@@ -273,7 +275,7 @@
    "Một màn hình sửa rubric chung cho range và description; Reset To Default chọn được phần cần reset (BR-07).",
    "Danh sách chọn KPI chỉ hiện KPI Active (BR-01). Rubric sinh theo template (rubric chung và rubric từng KPI), không sinh lúc tạo KRA / KPI (BR-04)."
   ],
-  "hash": "f1e7be732297862f"
+  "hash": "144d12bca1f6435a"
  },
  {
   "heading": "4.4. SP2. Mở chu kỳ và cấu hình cấp đơn vị cho template (Campus HR và Corporate HR)",
@@ -285,8 +287,8 @@
    "Diễn giải các bước",
    "Create / Clone new Appraisal Cycle: Campus HR tạo chu kỳ mới hoặc sao chép mốc thời gian của chu kỳ năm trước (Corporate HR cũng làm được cho mọi campus; mã chu kỳ do hệ thống sinh). Lúc kích hoạt chu kỳ (Draft → Active), hệ thống chốt Appraisal Policy đang Active của campus + năm vào chu kỳ; chưa có policy thì không kích hoạt được. Campus HR chỉ xem các tham số của policy (BR-35).",
    "View Published Designation Based Template Library: xem template Corporate HR đã publish, với status của campus mình trong chu kỳ đang chọn (New, Applied, Approved...). Kích hoạt chu kỳ thì mọi template Published áp cho campus về New trong chu kỳ đó, mang sẵn bản đang dùng của chu kỳ trước (mục 5.2 A).",
-   "Configure Template Library or its Rubric và Send for Approval: Campus HR chọn / bỏ / thêm KRA - KPI (KPI Active từ library), chỉnh trọng số KRA, trọng số KPI và rubric, rồi gửi duyệt. Không sửa được target, cách đo, cộng dồn trong năm, Auto Rating. Chỉ gửi được khi cả 2 tầng trọng số đúng 100% và rubric đúng quy tắc range (BR-02, BR-40).",
-   "Approve / Reject Change Request: Corporate HR duyệt hoặc từ chối (bắt buộc lý do), chỉ trước ngày khóa điều chỉnh mục tiêu. Duyệt thì template ở campus thành Approved và hệ thống báo Campus HR; bản đã duyệt chỉ có hiệu lực khi Campus HR bấm Apply.",
+   "Configure Template Library or its Rubric và Send for Approval: Campus HR chọn / bỏ / thêm KRA - KPI (KPI Active từ library), chỉnh trọng số KRA, trọng số KPI và rubric, rồi gửi duyệt. Không sửa được target, cách đo, cộng dồn trong năm, Auto Rating. Chỉ gửi được khi cả 2 tầng trọng số đúng 100% và rubric đúng quy tắc range (BR-02, BR-40). Gửi xong hệ thống báo Corporate HR có campus đó trong campus phụ trách (không ai phụ trách thì mọi Corporate HR) (thông báo Có yêu cầu sửa đổi mới, BR-41).",
+   "Approve / Reject Change Request: Corporate HR duyệt hoặc từ chối (bắt buộc lý do), chỉ trước ngày khóa điều chỉnh mục tiêu. Duyệt thì template ở campus thành Approved và hệ thống báo Campus HR (Yêu cầu được duyệt); từ chối thì hệ thống báo Campus HR kèm lý do (Yêu cầu bị từ chối, BR-41). Bản đã duyệt chỉ có hiệu lực khi Campus HR bấm Apply.",
    "Apply Template Library to Employee: Campus HR bấm Apply ở menu 2.2: nguyên bản gốc, theo hết version mới hoặc bản mang sang từ chu kỳ trước thì không cần duyệt; bản có phần riêng thì Apply sau khi được duyệt (Approved). Bản đó thành bản đang dùng của campus trong chu kỳ (Applied) và hệ thống tự giao mục tiêu cho nhân viên theo chức danh, chuyển sang SP3. Menu 3 không có nút Apply riêng. Nếu chu kỳ đã giao mục tiêu và còn trong cửa sổ điều chỉnh, bản đang dùng đổi thì mọi nhân viên của template đó ở campus Submit lại (mục 5.2 E).",
    "Rẽ nhánh và lặp",
    "Gateway \"Cần cấu hình riêng hoặc sửa sau khi bị từ chối?\": No thì đi thẳng tới bước Apply; Yes thì gửi duyệt, được duyệt (Approved) rồi mới bấm Apply.",
@@ -300,7 +302,7 @@
    "Campus HR chỉ thấy dữ liệu campus mình (BR-10). Corporate HR nào cũng duyệt được, không cần đúng người phụ trách campus (BR-12).",
    "Bản gốc và bản campus, status, version mới và cửa sổ điều chỉnh mục tiêu: xem mục 5.2."
   ],
-  "hash": "33e8214ef3e51e5d"
+  "hash": "12ac63aa90596f56"
  },
  {
   "heading": "4.5. SP3. Giao mục tiêu và kiểm tra kết quả giao (Campus HR, System)",
@@ -616,6 +618,7 @@
    "Withdrawn là status của yêu cầu, không phải của template ở campus: Campus HR rút, hoặc hệ thống rút khi Corporate HR revoke template.",
    "Apply nguyên bản gốc không cần duyệt, vì bản gốc đã được Corporate HR chốt; phần riêng cũ của campus (nếu có) thôi hiệu lực, lịch sử vẫn giữ.",
    "Mỗi lần bấm Apply (bản gốc, theo version mới, bản mang sang, bản đã duyệt), hệ thống tự giao mục tiêu cho cả campus trong chu kỳ; hộp xác nhận báo trước số người được giao, số người trùng template và số người phải Submit lại.",
+   "Thông báo cho yêu cầu: Campus HR gửi duyệt thì hệ thống báo Corporate HR có campus đó trong campus phụ trách (không ai phụ trách thì mọi Corporate HR) (thông báo Có yêu cầu sửa đổi mới); Corporate HR từ chối thì hệ thống báo Campus HR của campus kèm lý do (thông báo Yêu cầu bị từ chối); yêu cầu tự bị từ chối ở ngày khóa hoặc bị rút do revoke cũng báo Campus HR (BR-39, BR-41).",
    "Duyệt xong vẫn bấm Apply: Corporate HR duyệt thì template ở campus thành Approved và hệ thống báo Campus HR (thông báo Yêu cầu được duyệt); Campus HR bấm Apply thì bản đã duyệt mới thành bản đang dùng (Applied). Approved mà tới ngày khóa chưa Apply thì giữ Approved, chu kỳ đó không dùng; chu kỳ sau mang sang bản đang dùng.",
    "Từ ngày khóa điều chỉnh mục tiêu tới khi chu kỳ Closed, Campus HR không Apply, không gửi duyệt và Corporate HR không duyệt được (mục E). Riêng lần Apply đầu của template ở campus trong chu kỳ (chưa có bản đang dùng) vẫn bấm được tới hết ngày đóng Mid-Year (mục E).",
    "Campus HR không thấy status và yêu cầu của campus khác (phạm vi dữ liệu theo cây Org Unit, mục 3.2).",
@@ -660,7 +663,7 @@
    "Khớp với BPMN, không phải sửa luồng chính: View Published Designation Based Template Library → Configure Template Library or its Rubric → Send for Approval (Waiting Approval) → Approve Change Request (Approved, rồi Campus HR bấm Apply Template Library to Employee) hoặc Reject Change Request (Rejected, quay lại xem library). Revoke, Withdrawn, version mới và cửa sổ điều chỉnh là luồng ngoại lệ, xử lý bằng business rule (BR-38 đến BR-42).",
    "Màn hình chi tiết (danh sách, các tab Information, KRA & KPI, Rubric, Campus, History, cách hiện icon thay đổi) sẽ dựng trong prototype để BA lead góp ý tiếp."
   ],
-  "hash": "34d3fec40a32e48c"
+  "hash": "0236a9d0577c52a2"
  },
  {
   "heading": "6. Rubric, cách tính điểm và chuẩn hóa",
@@ -932,9 +935,9 @@
   "heading": "Phụ lục A. Đối chiếu task BPMN với sub-process",
   "level": 1,
   "text": [
-   "Liệt kê toàn bộ 58 task trong file BPMN Final_Ver (bản BA lead chỉnh bố cục), nhóm theo sub-process. Cột \"Loại\": System = service task trong BPMN (hệ thống tự chạy); User = người dùng thao tác."
+   "Liệt kê toàn bộ 59 task trong file BPMN Final_Ver (bản BA lead chỉnh bố cục), nhóm theo sub-process. Cột \"Loại\": System = service task trong BPMN (hệ thống tự chạy); User = người dùng thao tác."
   ],
-  "hash": "6fc41792efefb24a"
+  "hash": "9660ad395d7efbbf"
  },
  {
   "heading": "Phụ lục B. Các file trong thư mục đồ án",

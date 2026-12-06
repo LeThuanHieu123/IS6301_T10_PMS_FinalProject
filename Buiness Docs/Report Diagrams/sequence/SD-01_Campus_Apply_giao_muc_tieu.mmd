@@ -1,0 +1,43 @@
+%% SD-01. Campus HR Apply template, hệ thống tự giao mục tiêu (SP2 → SP3)
+%% Nguồn: api/campus.py apply_campus; services/campus/apply.py, current.py; services/goal/assign.py, reapply.py, match.py
+%% BR-39.2, BR-39.4, BR-39.5, BR-39.10, BR-13.1, BR-14.1, BR-14.2, BR-02.3, BR-39.6
+sequenceDiagram
+    title SD-01. Campus HR Apply template, hệ thống tự giao mục tiêu (SP2 → SP3)
+    autonumber
+    actor CAHR as Campus HR
+    participant UI as Giao diện menu 2.2
+    participant API as API Apply bản campus
+    participant AP as Dịch vụ bản campus
+    participant GA as Dịch vụ giao mục tiêu
+    participant NT as Dịch vụ thông báo
+    participant DB as CSDL
+
+    CAHR->>UI: Bấm Apply (theo version mới / bản đã duyệt / nguyên bản gốc)
+    UI->>API: POST .../campus/{org}/apply (chỉ xem trước)
+    API->>AP: Kiểm quyền, revision, còn trước ngày khóa
+    AP->>GA: Đếm số nhân viên được giao, trùng template, chưa có template, phải Submit lại
+    GA->>DB: Đọc nhân viên của campus trong chu kỳ, template khớp designation
+    AP-->>UI: Hộp xác nhận kèm các con số
+    CAHR->>UI: Xác nhận Apply
+    UI->>API: POST .../campus/{org}/apply
+    API->>AP: Apply
+    alt Theo version mới làm tổng trọng số khác 100%
+        AP-->>UI: Chặn, báo tổng nào chưa đủ
+    else Hợp lệ
+        AP->>DB: Template ở campus → Applied, lưu bản đang dùng
+        AP->>GA: Áp lại goal sheet đã giao của template (cửa sổ điều chỉnh)
+        GA->>DB: Mục tiêu đổi: goal sheet → Assigned, hạn Submit lại
+        AP->>GA: Automatically Assign Goal cho cả campus
+        loop Mỗi nhân viên Active, pms_eligible = Y, có tài khoản
+            alt Khớp đúng một template đã Apply
+                GA->>DB: Goal sheet → Assigned, chép KRA - KPI, trọng số, rubric
+                GA->>NT: Notify Employee (kèm hạn nộp mục tiêu)
+            else Trùng template hoặc chưa có template
+                GA->>DB: Goal sheet → Exception (ghi lý do)
+                opt Chưa có template
+                    GA->>NT: Báo Corporate HR và Campus HR của campus
+                end
+            end
+        end
+        AP-->>UI: Status Applied, số nhân viên được giao
+    end

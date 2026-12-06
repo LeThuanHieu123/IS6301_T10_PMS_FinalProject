@@ -1,0 +1,783 @@
+// PMS (Performance Management System), Nhóm 3. ERD đầy đủ: 45 bảng.
+// Sinh từ model SQLAlchemy thật (Prorotype Demo_PMS/backend/app/data/*_tables.py), ghi chú theo spec/data_dictionary.yaml
+// và status theo spec/statuses.yaml. Dán toàn bộ file vào https://dbdiagram.io/d rồi Export PNG / PDF.
+// Tên bảng / cột là tên vật lý trong code (tiếng Anh, snake_case); tên nghiệp vụ ở Note.
+// Cột có chữ "pool" trong code được hiển thị bằng chữ "campus"; tên vật lý ghi ở Note của cột.
+
+Project PMS {
+  database_type: 'PostgreSQL'
+}
+
+Table org_unit [headercolor: #6c8ebf] {
+  org_code varchar(12) [pk, note: 'Mã đơn vị']
+  org_name varchar(100) [not null]
+  org_type varchar(20) [not null, note: 'Company / Head Office / Campus']
+  parent_org_code varchar(12)
+  city varchar(50)
+  school_level varchar(40) [note: 'Chỉ campus']
+  status varchar(10) [not null]
+  Note: 'Data_Dictionary: Org Unit'
+}
+
+Table department [headercolor: #6c8ebf] {
+  dept_code varchar(10) [pk]
+  dept_name varchar(60) [not null]
+  used_at varchar(20) [not null, note: 'HQ / Campus / cả hai']
+  status varchar(10) [not null]
+  Note: 'Data_Dictionary: Department'
+}
+
+Table designation [headercolor: #6c8ebf] {
+  designation_code varchar(12) [pk]
+  name_en varchar(60) [not null]
+  name_vn varchar(60) [not null]
+  dept_code varchar(10) [not null]
+  employee_category varchar(15) [not null, note: 'Academic / Non-Academic']
+  pms_eligible varchar(1) [not null, note: 'CEO, 8 chức danh chỉ có ở HQ và cấp lãnh đạo (Principal, Vice Principal; Director, Vice Director) = N. Field duy nhất PMS sửa được: Corporate HR bật / tắt ở 7.1 (tab Designation); chỉ ảnh hưởng lần giao mục tiêu sau, goal sheet đã giao giữ nguyên']
+  Note: 'Data_Dictionary: Designation'
+}
+
+Table employee [headercolor: #6c8ebf] {
+  emp_code varchar(10) [pk]
+  full_name varchar(100) [not null]
+  work_email varchar(100) [not null]
+  org_code varchar(12) [not null, note: 'HQ hoặc campus']
+  dept_code varchar(10) [not null]
+  designation_code varchar(12) [not null, note: 'Quyết định template']
+  reports_to varchar(10) [note: 'Đường liền trên org chart; là L1 Manager hiện tại, từ HRMS (BR-29)']
+  functional_manager varchar(10) [note: 'Quan hệ chuyên môn; không phải L1']
+  team varchar(40) [note: 'Khối / tổ']
+  backup_resource varchar(10) [note: 'Từ HRMS, PMS chỉ đọc, không gán; hiện khi bấm vào người trên org chart; làm thay khi L1 nghỉ việc (BR-45)']
+  status varchar(10) [not null, note: 'Active / Inactive (đã nghỉ việc), từ HRMS (BR-30, BR-45)']
+  Note: 'Data_Dictionary: Employee'
+}
+
+Table user_account [headercolor: #6c8ebf] {
+  username varchar(100) [pk, note: 'Dùng email công việc']
+  emp_code varchar(10) [not null]
+  status varchar(10) [not null]
+  "note" text
+  created_by varchar(10) [not null]
+  created_at timestamp [not null]
+  updated_by varchar(10) [not null]
+  updated_at timestamp [not null]
+  Note: 'Data_Dictionary: User Account | Status: Active / Locked'
+}
+
+Table role [headercolor: #6c8ebf] {
+  role_code varchar(12) [pk]
+  role_name varchar(40) [not null]
+  short varchar(5) [not null]
+  Note: 'Role của PMS (Corporate HR, Campus HR, L1 Manager, Employee).'
+}
+
+Table user_account_role [headercolor: #6c8ebf] {
+  username varchar(100)
+  role_code varchar(12)
+  indexes {
+    (username, role_code) [pk]
+  }
+  Note: 'Role gán cho tài khoản (một tài khoản nhiều role).'
+}
+
+Table user_account_campus [headercolor: #6c8ebf] {
+  username varchar(100)
+  org_code varchar(12)
+  indexes {
+    (username, org_code) [pk]
+  }
+  Note: 'Campus phụ trách của tài khoản HR (chỉ chia việc, BR-12.1).'
+}
+
+Table kra [headercolor: #9673a6] {
+  kra_code varchar(10) [pk, note: 'Hệ thống sinh khi tạo (docx mục 7.1): KRA-<số tiếp theo>']
+  kra_name varchar(100) [not null]
+  description text [note: 'Mô tả KRA, có định dạng (đậm, nghiêng, danh sách); hiện ở form KRA và khung KRA khi đánh giá']
+  status varchar(10) [not null, note: 'Không có trọng số, không có rubric']
+  created_by varchar(10) [not null]
+  created_at timestamp [not null]
+  updated_by varchar(10) [not null]
+  updated_at timestamp [not null]
+  Note: 'Data_Dictionary: KRA | Status: Active / Inactive'
+}
+
+Table kpi [headercolor: #9673a6] {
+  kpi_code varchar(10) [pk, note: 'Hệ thống sinh khi tạo (docx mục 7.1): tiền tố của KPI có mã nhỏ nhất trong cùng KRA + số tiếp theo']
+  kra_code varchar(10) [not null]
+  kpi_name varchar(100) [not null]
+  description text [not null]
+  unit varchar(20)
+  progress_type varchar(12) [not null, note: 'Percentage = achievement ÷ target × 100; Number = achievement thuần']
+  direction varchar(8) [not null, note: 'Higher / Lower (càng thấp càng tốt: progress = target ÷ achievement × 100); Lower chỉ đặt được khi progress_type = Percentage, KPI Number luôn Higher (BR-42)']
+  cumulative varchar(1) [not null, note: 'Y / N = Cộng dồn trong năm: achievement cộng dồn qua các tháng (ví dụ COM-03 số giờ đào tạo); ở Mid-Year KPI này so với mốc giữa năm = 50% target (BR-17); chỉ Corporate HR đặt; chỉ đặt Y được khi progress_type = Percentage; khóa khi KPI nằm trong template Published (BR-42)']
+  target numeric(14,4) [not null, note: 'Thuộc tính của KPI, chỉ Corporate HR sửa; mọi template, mọi campus dùng chung; khóa khi KPI nằm trong template Published (BR-42)']
+  achievement_input varchar(12) [not null, note: 'Manual / Automation = Auto Rating; chỉ Corporate HR đặt, campus không sửa (BR-42)']
+  data_source varchar(60) [note: 'Bắt buộc khi Automation']
+  status varchar(10) [not null, note: 'Draft / Active / Inactive. KPI không có field trọng số']
+  created_by varchar(10) [not null]
+  created_at timestamp [not null]
+  updated_by varchar(10) [not null]
+  updated_at timestamp [not null]
+  Note: 'Data_Dictionary: KPI | Status: Draft / Active / Inactive'
+}
+
+Table rating_scale [headercolor: #9673a6] {
+  level_code varchar(2) [pk, note: '1A … 5B']
+  points integer [not null, note: '1A = 10 … 5B = 1']
+  label varchar(40) [not null]
+  default_from numeric(14,4)
+  default_to numeric(14,4)
+  default_description varchar(500) [not null]
+  Note: 'Data_Dictionary: Rating Scale (hard-code)'
+}
+
+Table template [headercolor: #9673a6] {
+  template_code varchar(10) [pk, note: 'Hệ thống sinh khi tạo (docx mục 7.1): TPL-<số tiếp theo>']
+  template_name varchar(60) [not null]
+  description text
+  version integer [note: 'Số lần bản gốc (global) được publish: có khi publish lần đầu (1), tăng 1 mỗi lần publish lại sau Revoke; Draft chưa publish thì trống']
+  status varchar(10) [not null, note: 'Draft / Published / Revoked (BR-38)']
+  published_by varchar(10)
+  published_date date
+  revoked_by varchar(10)
+  revoked_at timestamp
+  revoke_reason text
+  revision integer [not null]
+  rubric_status varchar(12) [not null, note: 'Status của rubric chung của template: Default / Customized (BR-04, BR-06)']
+  created_by varchar(10) [not null]
+  created_at timestamp [not null]
+  updated_by varchar(10) [not null]
+  updated_at timestamp [not null]
+  Note: 'Data_Dictionary: Template | Status: Draft / Published / Revoked'
+}
+
+Table template_version [headercolor: #9673a6] {
+  id integer [pk, increment]
+  template_code varchar(10) [not null]
+  version integer [not null]
+  content json [not null]
+  published_at timestamp [not null]
+  published_by varchar(10) [not null]
+  Note: 'Lịch sử version của template bản gốc (publish lại thì version + 1, BR-38.6).'
+}
+
+Table template_designation [headercolor: #9673a6] {
+  template_code varchar(10)
+  designation_code varchar(12)
+  indexes {
+    (template_code, designation_code) [pk]
+  }
+  Note: 'Chức danh áp template (designation based template).'
+}
+
+Table template_applicable_campus [headercolor: #9673a6] {
+  template_code varchar(10)
+  org_code varchar(12)
+  indexes {
+    (template_code, org_code) [pk]
+  }
+  Note: 'Cơ sở áp dụng của template (BR-38.9).'
+}
+
+Table template_kra_line [headercolor: #9673a6] {
+  id integer [pk, increment]
+  template_code varchar(10) [not null]
+  kra_code varchar(10) [not null]
+  kra_weight numeric(5,2) [not null, note: 'Bắt buộc nhập, lớn hơn 0 tới 100% (không được 0%); tổng các KRA của template = 100% mới publish / apply được (BR-02)']
+  sort_order integer [note: 'Thứ tự hiển thị']
+  Note: 'Data_Dictionary: Template KRA line'
+}
+
+Table template_kpi_line [headercolor: #9673a6] {
+  id integer [pk, increment]
+  template_code varchar(10) [not null]
+  kpi_code varchar(10) [not null]
+  kra_code varchar(10) [not null, note: 'KRA của KPI trong library']
+  weight_in_kra numeric(5,2) [not null, note: 'Bắt buộc nhập, lớn hơn 0 tới 100% (không được 0%); tổng các KPI của từng KRA = 100% (BR-02)']
+  effective_weight numeric(7,4) [not null, note: 'Tự tính = kra_weight × weight_in_kra; chỉ để xem']
+  target numeric(14,4) [not null]
+  auto_rating varchar(1) [not null]
+  rubric_status varchar(12) [not null, note: 'Default (theo rubric chung của template, đổi theo khi rubric chung đổi) / Customized (đã sửa riêng)']
+  Note: 'Data_Dictionary: Template KPI line'
+}
+
+Table template_rubric_line [headercolor: #9673a6] {
+  id integer [pk, increment]
+  template_code varchar(10) [not null, note: 'Rubric chung của template']
+  level_code varchar(2) [not null, note: '10 dòng / template']
+  enabled varchar(1) [not null, note: 'Toggle "Enable Rating"']
+  range_from numeric(14,4) [note: '% so với target; KPI Number lấy % × target; tính cả from; rỗng = không giới hạn dưới']
+  range_to numeric(14,4) [note: 'Không tính to; rỗng = không giới hạn trên; from = to: đúng giá trị đó']
+  description varchar(500) [not null]
+  is_default_range varchar(1) [not null]
+  is_default_desc varchar(1) [not null]
+  Note: 'Data_Dictionary: Template rubric line'
+}
+
+Table rubric_line [headercolor: #9673a6] {
+  id integer [pk, increment]
+  template_code varchar(10) [not null]
+  kpi_code varchar(10) [not null]
+  scope varchar(12) [not null, note: 'Global (cấu hình cấp trung ương) hoặc mã campus (cấu hình cấp đơn vị)']
+  level_code varchar(2) [not null, note: '10 dòng / rubric']
+  enabled varchar(1) [not null, note: 'Toggle "Enable Rating"']
+  range_from numeric(14,4) [note: 'Achievement range: tính cả from; rỗng = không giới hạn dưới']
+  range_to numeric(14,4) [note: 'Không tính to; rỗng = không giới hạn trên; from = to: đúng giá trị đó']
+  description varchar(500) [not null]
+  is_default_range varchar(1) [not null]
+  is_default_desc varchar(1) [not null]
+  Note: 'Data_Dictionary: Rubric line'
+}
+
+Table campus_template [headercolor: #d79b00] {
+  id integer [pk, increment]
+  template_code varchar(10) [not null]
+  org_code varchar(12) [not null]
+  cycle_id integer [not null]
+  carried_snapshot_id integer
+  base_version integer [not null, note: 'Global Version áp dụng: version bản gốc làm nền của bản đang dùng. Ví dụ TPL-TCH lên v2 nhưng C02 chưa xử lý thì C02 vẫn là 1']
+  status varchar(20) [not null, note: 'New / Applied (đang dùng bản đã Apply) / Waiting Approval / Approved (đã duyệt, chờ Apply) / Rejected / Revoked (BR-41), theo chu kỳ; yêu cầu có status riêng (Campus Request.status)']
+  status_before_request varchar(20) [note: 'Status trước khi gửi; Withdraw do Campus HR bấm thì quay về status này']
+  override_lines json [not null, note: 'Phần campus đổi đã duyệt: KRA - KPI bỏ / thêm, trọng số KRA, trọng số KPI, rubric (BR-40)']
+  current_snapshot_id integer
+  revision integer [not null]
+  created_by varchar(10) [not null]
+  created_at timestamp [not null]
+  updated_by varchar(10) [not null]
+  updated_at timestamp [not null]
+  Note: 'Data_Dictionary: Campus Template | Status: New / Applied / Waiting Approval / Approved / Rejected / Revoked'
+}
+
+Table campus_request [headercolor: #d79b00] {
+  req_code varchar(10) [pk, note: 'Mỗi lần gửi duyệt là một yêu cầu, hiện ở tab Yêu cầu sửa đổi. Hệ thống sinh khi tạo (docx mục 7.1): REQ-<số tiếp theo>']
+  template_code varchar(10) [not null]
+  org_code varchar(12) [not null]
+  cycle_id integer [not null]
+  base_version integer [not null, note: 'Global Version áp dụng lúc gửi: version bản gốc mà yêu cầu dựa vào. Ví dụ REQ-005 gửi lúc TPL-TCH còn v1 thì là 1']
+  change_lines json [not null, note: 'Từng dòng New / Old: KRA - KPI thêm / bỏ, trọng số, rubric. Không có target, cách đo, Auto Rating']
+  proposal json [not null]
+  "note" text
+  requested_by varchar(10) [not null]
+  requested_at timestamp [not null]
+  status_before varchar(20) [not null]
+  status varchar(20) [not null, note: 'Waiting Approval / Approved / Rejected / Withdrawn (BR-41); mỗi template ở mỗi campus chỉ có một yêu cầu Waiting Approval. Còn chờ tới goal_lock_date của chu kỳ thì hệ thống tự Rejected (BR-39); Corporate HR revoke template thì hệ thống chuyển Withdrawn']
+  reviewed_by varchar(10)
+  reviewed_at timestamp
+  review_comment text
+  created_by varchar(10) [not null]
+  created_at timestamp [not null]
+  updated_by varchar(10) [not null]
+  updated_at timestamp [not null]
+  Note: 'Data_Dictionary: Campus Request | Status: Waiting Approval / Approved / Rejected / Withdrawn'
+}
+
+Table campus_snapshot [headercolor: #d79b00] {
+  id integer [pk, increment]
+  template_code varchar(10) [not null]
+  org_code varchar(12) [not null]
+  base_version integer [not null]
+  content json [not null]
+  reason text [not null]
+  created_by varchar(10) [not null]
+  created_at timestamp [not null]
+  Note: 'Bản đang dùng / bản mang sang của template ở campus (BR-39.1, BR-40.2, BR-40.7).'
+}
+
+Table appraisal_policy [headercolor: #82b366] {
+  policy_code varchar(12) [pk, note: 'Hệ thống sinh khi tạo (docx mục 7.1): POL-<năm>, năm đã có thì POL-<năm>-02']
+  policy_name varchar(80) [not null]
+  description text
+  appraisal_year integer [not null, note: 'Năm đánh giá áp dụng']
+  self_weight numeric(5,2) [not null, note: 'Tỷ lệ self rating trong điểm Year-End, số nguyên 0 - 100% (BR-33); khóa khi chu kỳ đã chốt policy sang Year-End']
+  l1_weight numeric(5,2) [not null, note: 'Hệ thống tự tính bằng 100% trừ self_weight, không nhập']
+  self_ext_max_days integer [not null, note: 'Số ngày làm việc tối đa Campus HR được gia hạn tự đánh giá Year-End (BR-34); khóa khi chu kỳ đã chốt policy sang Year-End']
+  l1_late_last_date date [not null, note: 'Hạn đánh giá tối đa của L1 ở Year-End: tới hết ngày này L1 vẫn đánh giá và Submit được sau hạn ye_l1_due của chu kỳ, không ai phải bấm gia hạn; quá hạn thì khóa (BR-44). Tính tới hết ngày. Bắt buộc; khóa khi chu kỳ đã chốt policy sang Year-End']
+  goal_lock_days integer [not null, note: 'Số ngày lịch trước ngày mở Mid-Year thì khóa áp lại mục tiêu; ít nhất 1 và lớn hơn goal_resubmit_days; khóa khi chu kỳ đã chốt policy bắt đầu giao mục tiêu (BR-35, BR-39)']
+  goal_resubmit_days integer [not null, note: 'Số ngày lịch nhân viên có để Submit lại mục tiêu sau khi được áp lại; ít nhất 1 và nhỏ hơn goal_lock_days']
+  cloned_from varchar(12)
+  is_active varchar(1) [not null, note: 'Toggle Active / Inactive; tạo mới và clone luôn là N']
+  created_by varchar(10) [not null]
+  created_at timestamp [not null]
+  updated_by varchar(10) [not null]
+  updated_at timestamp [not null]
+  version integer [not null]
+  change_reason text [not null]
+  Note: 'Data_Dictionary: Appraisal Policy | Status: Inactive / Active'
+}
+
+Table appraisal_policy_version [headercolor: #82b366] {
+  id integer [pk, increment]
+  policy_code varchar(12) [not null]
+  version integer [not null]
+  values json [not null]
+  change_reason text [not null]
+  saved_by varchar(10) [not null]
+  biz_date date [not null]
+  biz_at timestamp [not null]
+  Note: 'Mỗi lần lưu policy tạo một version, bắt buộc lý do (BR-35.9).'
+}
+
+Table appraisal_policy_campus [headercolor: #82b366] {
+  policy_code varchar(12)
+  org_code varchar(12)
+  indexes {
+    (policy_code, org_code) [pk]
+  }
+  Note: 'Campus áp dụng của policy (BR-35.3).'
+}
+
+Table appraisal_cycle [headercolor: #82b366] {
+  id integer [pk, increment]
+  cycle_code varchar(12) [not null, note: 'Hệ thống sinh khi tạo (docx mục 7.1): CYC-<năm>, campus đã có thì CYC-<năm>-02']
+  cycle_name varchar(60) [not null]
+  description text
+  org_code varchar(12) [not null, note: 'Campus của chu kỳ; PK = cycle_code + org_code; Campus HR tạo / clone cho campus mình, Corporate HR cho mọi campus']
+  start_date date [not null]
+  end_date date [not null]
+  cloned_from varchar(12)
+  cloned_from_id integer
+  appraisal_year integer [not null, note: 'Năm đánh giá, lấy theo start_date']
+  policy_code varchar(12) [note: 'Hệ thống chốt lúc kích hoạt chu kỳ (Draft → Active): policy Active của campus + năm. Clone không chép policy năm cũ (BR-35)']
+  policy_fixed_at timestamp [note: 'Lúc kích hoạt chu kỳ']
+  goal_deadline date [not null]
+  my_start_date date [not null]
+  goal_lock_date date [note: 'Tự tính = my_start_date − goal_lock_days của policy; từ ngày này tới khi chu kỳ Closed, campus không đổi được bản đang dùng của template (BR-39)']
+  my_self_due date [not null]
+  my_l1_due date [not null]
+  my_close_date date [not null]
+  ye_start_date date [not null]
+  ye_self_due date [not null]
+  ye_l1_due date [not null]
+  norm_start date [not null]
+  publish_start date [not null]
+  status varchar(20) [not null]
+  created_by varchar(10) [not null]
+  created_at timestamp [not null]
+  updated_by varchar(10) [not null]
+  updated_at timestamp [not null]
+  Note: 'Data_Dictionary: Appraisal Cycle | Status: Draft / Active / Mid-Year / Year-End / Normalization / Published / Closed'
+}
+
+Table goal_sheet [headercolor: #6c8ebf] {
+  goal_sheet_id varchar(20) [pk, note: 'Hệ thống sinh khi tạo (docx mục 7.1): GS-<năm>-<số của mã nhân viên>']
+  cycle_id integer [not null]
+  cycle_code varchar(12) [not null]
+  emp_code varchar(10) [not null]
+  template_code varchar(10) [note: 'Sao chép lúc giao']
+  l1_emp_code varchar(10) [note: 'Giữ Reports To hiện tại của nhân viên (L1 theo org chart, kể cả L1 đã nghỉ việc mà chưa có người thay); đổi khi HRMS đổi Reports To (BR-29), trừ khi goal sheet đã Published: giữ L1 lúc publish. Người làm thay suy ra từ backup_resource của L1; người thực sự Submit ghi ở *_submitted_by (BR-45)']
+  calibration_campus varchar(12) [not null, note: 'Campus chuẩn hóa của nhân viên trong chu kỳ (BR-25.1). Tên vật lý trong code: calibration_pool']
+  status varchar(20) [not null]
+  source_version varchar(30) [note: 'Bản đang dùng của campus lúc giao (snapshot)']
+  source_snapshot_id integer
+  previous_snapshot_id integer
+  exception_reason varchar(20)
+  goal_due date
+  goal_submitted_at timestamp
+  goal_submitted_by varchar(10)
+  reapplied_at date
+  resubmit_due date
+  revision integer [not null]
+  self_due_date date [note: 'Hạn tự đánh giá Year-End sau gia hạn; rỗng = theo mốc chung 31/10']
+  self_ext_reason text
+  self_ext_by varchar(10)
+  self_missing varchar(1) [not null, note: 'Y khi quá hạn mà chưa Submit: phần self tính 5B (BR-34)']
+  my_incomplete varchar(1) [not null, note: 'Y khi hết 31/07 còn thiếu self rating hoặc L1 rating Mid-Year: cờ "Mid-Year chưa hoàn tất" (BR-43)']
+  l1_missing varchar(1) [not null, note: 'Y khi quá hạn đánh giá tối đa mà L1 chưa Submit: status YE Manager-Missing, không vào chuẩn hóa (BR-44)']
+  my_l1_submitted_by varchar(10)
+  my_self_submitted_at timestamp
+  my_l1_submitted_at timestamp
+  ye_l1_submitted_by varchar(10)
+  ye_self_score numeric(12,6) [note: 'Điểm self tổng (số lẻ)']
+  ye_l1_score numeric(12,6) [note: 'Điểm L1 tổng (số lẻ)']
+  pre_norm_score numeric(12,6) [note: 'Điểm Year-End = 30% ye_self_score + 70% ye_l1_score; số lẻ, không làm tròn']
+  pre_norm_level varchar(2) [note: 'Chỉ để hiển thị']
+  norm_pct numeric(6,4)
+  final_score numeric(12,6) [note: 'pre × (1 + norm_pct)']
+  final_level varchar(2) [note: 'Làm tròn để chốt']
+  published_date date
+  created_by varchar(10) [not null]
+  created_at timestamp [not null]
+  updated_by varchar(10) [not null]
+  updated_at timestamp [not null]
+  Note: 'Data_Dictionary: Goal Sheet | Status: Exception / Assigned / Goal Submitted / Mid-Year Self Rated / Mid-Year Manager Rated / Mid-Year Completed / YE Self-Rated / YE Self-Missing / YE Manager-Rated / YE Manager-Missing / Pre-Normalized / Normalized / Published'
+}
+
+Table goal_line [headercolor: #6c8ebf] {
+  goal_sheet_id varchar(20)
+  kpi_code varchar(10)
+  kra_code varchar(10) [not null]
+  kra_name varchar(100) [not null]
+  kpi_name varchar(100) [not null]
+  kra_order integer [not null]
+  kpi_order integer [not null]
+  kra_weight numeric(5,2) [not null]
+  weight_in_kra numeric(5,2) [not null]
+  target numeric(14,4) [not null]
+  unit varchar(20)
+  progress_type varchar(12) [not null]
+  direction varchar(8) [not null]
+  cumulative varchar(1) [not null]
+  auto_rating varchar(1) [not null]
+  rubric json [not null]
+  rubric_viewed_at timestamp
+  my_self_achievement numeric(14,4)
+  my_l1_achievement numeric(14,4)
+  ye_self_achievement numeric(14,4) [note: 'Achievement (Emp.): nhân viên nhập khi tự đánh giá Year-End ở menu 6; KPI Auto Rating = On thì hệ thống đồng bộ sẵn, nhân viên vẫn sửa được. Chỉ để gợi ý mức, không vào công thức điểm (BR-17, BR-18)']
+  ye_l1_achievement numeric(14,4) [note: 'Achievement (Manager): L1 nhập khi đánh giá Year-End ở menu 5; điền sẵn số của nhân viên (Auto Rating = On: số đồng bộ), L1 luôn sửa được; để trống khi nhân viên thiếu self-rating (BR-34). Nhân viên chỉ thấy số này khi được thấy rating của L1 (BR-36)']
+  my_self_ach_edited varchar(1) [not null]
+  my_l1_ach_edited varchar(1) [not null]
+  ye_self_ach_edited varchar(1) [not null]
+  ye_l1_ach_edited varchar(1) [not null]
+  my_self_level varchar(2)
+  my_l1_level varchar(2)
+  ye_self_level varchar(2) [note: 'Mức nhân viên tự chọn ở Year-End; 5B khi thiếu self-rating (BR-34)']
+  ye_l1_level varchar(2) [note: 'Mức L1 chọn ở Year-End; không đổi khi chuẩn hóa']
+  ye_kpi_score numeric(12,6) [note: 'Bằng 30% × điểm ye_self_level + 70% × điểm ye_l1_level (BR-33)']
+  indexes {
+    (goal_sheet_id, kpi_code) [pk]
+  }
+  Note: 'Data_Dictionary: Goal Line'
+}
+
+Table feedback [headercolor: #6c8ebf] {
+  feedback_id integer [pk, increment]
+  goal_sheet_id varchar(20) [not null]
+  kpi_code varchar(10) [note: 'Rỗng = nhận xét chung']
+  phase varchar(8) [not null, note: 'Mid-Year (comment Mid-Year giữa Employee, L1, Campus HR, Corporate HR; khóa khi mở Year-End, BR-16); Mid-Year-SELF, Mid-Year-L1 (nhận xét khi chọn khác mức gợi ý ở Mid-Year, của nhân viên / của L1; Mid-Year làm giống Year-End, DR-18); YE-L1 (nhận xét của L1, Employee thấy sau publish); YE-HR (trao đổi nội bộ L1 ↔ Campus HR / Corporate HR, Employee không thấy) (BR-37)']
+  from_emp_code varchar(10) [not null]
+  from_role varchar(20) [not null]
+  on_behalf_of varchar(10)
+  content text [not null]
+  created_at timestamp [not null]
+  parent_id integer [note: 'Rỗng = comment gốc; có giá trị = câu trả lời, trỏ về câu cha trực tiếp (tầng 1 - 3; dưới comment gốc có tối đa 3 tầng, BR-16). Comment cũ trỏ thẳng về gốc nên là tầng 1']
+  reply_to_id integer [note: 'Câu được bấm Trả lời. Rỗng với comment gốc; khác parent_id khi trả lời câu ở tầng 3 (câu mới nằm ở tầng 3, cùng câu cha với câu được trả lời, và ghi "trả lời <tên>", BR-16)']
+  Note: 'Data_Dictionary: Feedback'
+}
+
+Table comment_reaction [headercolor: #6c8ebf] {
+  id integer [pk, increment]
+  feedback_id integer [not null, note: 'Comment hoặc câu trả lời được thả cảm xúc']
+  emp_code varchar(10) [not null, note: 'Người thả; mỗi người một cảm xúc trên mỗi comment (bấm lại đúng loại thì bỏ, chọn loại khác thì đổi), BR-16']
+  reaction varchar(8) [not null, note: 'like (Thích) / love (Yêu thích) / clap (Hoan hô) / wow (Wow) / sad (Buồn)']
+  reacted_at timestamp [not null, note: 'Thời điểm thả hoặc đổi cảm xúc']
+  Note: 'Data_Dictionary: Comment Reaction'
+}
+
+Table comment_attachment [headercolor: #6c8ebf] {
+  id integer [pk, increment]
+  feedback_id integer [not null, note: 'Comment hoặc câu trả lời mà file kèm theo']
+  file_name varchar(200) [not null, note: 'Tên file; loại: PDF, Word, Excel, PowerPoint, JPG, PNG (BR-16, BR-46)']
+  mime_type varchar(100) [not null, note: 'Loại nội dung của file; ảnh JPG / PNG hiện ảnh nhỏ ngay trong comment']
+  size_bytes integer [not null, note: 'Dung lượng tính bằng byte; mỗi file tối đa 5 MB, mỗi comment tối đa 5 file (BR-16)']
+  uploaded_by varchar(10) [not null, note: 'Người gửi comment kèm file; ai xem được comment thì xem và tải được file']
+  uploaded_at timestamp [not null, note: 'Thời điểm gửi; file gửi cùng comment, sau đó không thêm / xóa']
+  content blob [not null]
+  Note: 'Data_Dictionary: Comment Attachment'
+}
+
+Table kpi_attachment [headercolor: #6c8ebf] {
+  attachment_id integer [pk, increment]
+  goal_sheet_id varchar(20) [not null, note: 'File gắn với một goal sheet']
+  kpi_code varchar(10) [note: 'KPI của file; để trống = file của phần Tổng kết (BR-47)']
+  phase varchar(4) [not null, note: 'Mid-Year / YE: mỗi đợt một bộ file riêng']
+  side varchar(10) [not null, note: 'Employee (tải khi tự đánh giá) / L1 (tải khi đánh giá)']
+  file_name varchar(200) [not null]
+  file_type varchar(10) [not null]
+  file_size integer [not null]
+  uploaded_by varchar(10) [not null]
+  uploaded_at timestamp [not null]
+  content blob [not null]
+  Note: 'Data_Dictionary: KPI Attachment'
+}
+
+Table review_summary [headercolor: #6c8ebf] {
+  id integer [pk, increment]
+  goal_sheet_id varchar(20) [not null]
+  phase varchar(4) [not null, note: 'Mid-Year / YE: mỗi đợt một phần Tổng kết riêng']
+  side varchar(10) [not null, note: 'Employee (nhân viên điền khi tự đánh giá) / L1 (L1 hoặc người làm thay điền khi đánh giá)']
+  achievements text [not null]
+  strengths text [not null]
+  challenges text [not null]
+  improvements text [not null]
+  action_plan text [not null]
+  saved_by varchar(10) [not null]
+  on_behalf_of varchar(10)
+  saved_at timestamp [not null, note: 'Thời điểm lưu lần cuối']
+  Note: 'Data_Dictionary: Review Summary'
+}
+
+Table achievement_feed [headercolor: #6c8ebf] {
+  id integer [pk, increment]
+  goal_sheet_id varchar(20) [not null]
+  kpi_code varchar(10) [not null]
+  phase varchar(4) [not null]
+  value numeric(14,4) [not null]
+  source varchar(60) [not null]
+  recorded_at timestamp [not null]
+  synced_at timestamp
+  Note: 'Số achievement đồng bộ từ hệ thống ngoài (giả lập) cho KPI Auto Rating On (BR-18.1).'
+}
+
+Table normalization_level [headercolor: #b85450] {
+  level_code varchar(8) [pk]
+  name varchar(40) [not null]
+  pct numeric(6,4) [not null]
+  sort integer [not null]
+  Note: 'Danh mục mức chuẩn hóa -15% .. +15%, bước 5%, có No Change 0% (BR-23.1).'
+}
+
+Table normalization_setting [headercolor: #b85450] {
+  id integer [pk, increment]
+  min_campus_size integer [not null, note: 'Tên vật lý trong code: min_pool_size']
+  Note: 'Cài đặt chuẩn hóa đang dùng (số nhân viên tối thiểu, BR-25.2).'
+}
+
+Table guideline_distribution [headercolor: #b85450] {
+  level_code varchar(2) [pk]
+  standard_share numeric(5,4) [not null, note: 'Tổng = 100%']
+  tolerance numeric(5,4) [not null, note: 'Mức lệch cho phép (điểm phần trăm so với tỷ lệ chuẩn); lệch quá thì cảnh báo (BR-27)']
+  Note: 'Data_Dictionary: Guideline Distribution'
+}
+
+Table normalization_record [headercolor: #b85450] {
+  norm_id integer [pk, increment]
+  cycle_id integer [not null]
+  cycle_code varchar(12) [not null]
+  scope_type varchar(10) [not null, note: 'campus / Employee']
+  campus_or_emp varchar(12) [not null, note: 'Tên vật lý trong code: pool_or_emp']
+  level_code varchar(8) [not null]
+  suggested_level varchar(8) [note: 'Hệ thống gợi ý']
+  reason varchar(500) [not null, note: 'Bắt buộc']
+  round_no integer [not null]
+  applied_by varchar(10) [not null]
+  status varchar(10) [not null]
+  Note: 'Data_Dictionary: Normalization Record | Status: Draft / Applied / Confirmed'
+}
+
+Table normalization_setting_snapshot [headercolor: #b85450] {
+  cycle_id integer [pk, increment]
+  guideline json [not null, note: 'Tỷ lệ chuẩn và mức lệch cho phép của 10 mức lúc publish']
+  min_campus_size integer [not null, note: 'Số nhân viên tối thiểu của campus lúc publish (BR-25). Tên vật lý trong code: min_pool_size']
+  saved_at timestamp [not null, note: 'Lúc publish; chu kỳ đã publish chỉ xem cài đặt này, không sửa (BR-27)']
+  saved_by varchar(10) [not null, note: 'Corporate HR bấm Publish']
+  Note: 'Data_Dictionary: Normalization Setting Snapshot'
+}
+
+Table notification [headercolor: #999999] {
+  id integer [pk, increment]
+  recipient_emp varchar(10) [not null]
+  event_code varchar(30) [not null]
+  title varchar(200) [not null]
+  body text [not null]
+  link varchar(200)
+  biz_date date [not null]
+  biz_at timestamp [not null]
+  read_at timestamp
+  Note: 'Thông báo trong hộp chuông và nhật ký gửi (BR-32.1).'
+}
+
+Table notification_setting [headercolor: #999999] {
+  event_code varchar(30) [pk, note: 'Loại thông báo: giao mục tiêu, nhắc hạn Mid-Year, nhắc tự đánh giá, nhắc L1 đánh giá, nhắc L1 đánh giá trễ, comment mới, publish…']
+  enabled varchar(1) [not null, note: 'Bật / tắt (menu 8.4)']
+  template varchar(1000) [not null, note: 'Mẫu nội dung']
+  offset_days json [note: 'Lịch nhắc tính từ hạn (âm = trước hạn, dương = sau hạn)']
+  recipients json [not null, note: 'Ai nhận']
+  updated_by varchar(10) [not null, note: 'Chỉ Corporate HR']
+  updated_at timestamp [not null]
+  Note: 'Data_Dictionary: Notification Setting'
+}
+
+Table audit_log [headercolor: #999999] {
+  id integer [pk, increment]
+  entity varchar(40) [not null]
+  entity_key varchar(80) [not null]
+  event varchar(60) [not null]
+  from_status varchar(40)
+  to_status varchar(40)
+  actor_emp varchar(10)
+  actor_role varchar(10) [not null]
+  on_behalf_of varchar(10)
+  reason text
+  biz_date date [not null]
+  biz_at timestamp [not null]
+  real_at timestamp [not null]
+  Note: 'Nhật ký mọi chuyển status và thao tác (actor, lý do, người làm thay).'
+}
+
+Table job_run [headercolor: #999999] {
+  id integer [pk, increment]
+  job_code varchar(60) [not null]
+  run_date date [not null]
+  affected integer [not null]
+  real_at timestamp [not null]
+  Note: 'Nhật ký system task / job theo lịch (BR-32.1).'
+}
+
+Table system_clock [headercolor: #999999] {
+  id integer [pk, increment]
+  today date [not null]
+  Note: 'Ngày hệ thống của bản demo (Demo tools).'
+}
+
+Table hrms_change [headercolor: #999999] {
+  id integer [pk, increment]
+  changeset varchar(60) [not null]
+  emp_code varchar(10) [not null]
+  field varchar(40) [not null]
+  old_value varchar(200)
+  new_value varchar(200)
+  biz_date date [not null]
+  biz_at timestamp [not null]
+  Note: 'Thay đổi hồ sơ từ HRMS (giả lập): người mới, nghỉ việc, đổi Reports To.'
+}
+
+Ref: org_unit.parent_org_code > org_unit.org_code
+Ref: designation.dept_code > department.dept_code
+Ref: employee.reports_to > employee.emp_code
+Ref: employee.functional_manager > employee.emp_code
+Ref: employee.dept_code > department.dept_code
+Ref: employee.designation_code > designation.designation_code
+Ref: employee.backup_resource > employee.emp_code
+Ref: employee.org_code > org_unit.org_code
+Ref: user_account.emp_code > employee.emp_code
+Ref: user_account_role.username > user_account.username
+Ref: user_account_role.role_code > role.role_code
+Ref: user_account_campus.username > user_account.username
+Ref: user_account_campus.org_code > org_unit.org_code
+Ref: kpi.kra_code > kra.kra_code
+Ref: template.revoked_by > employee.emp_code
+Ref: template.published_by > employee.emp_code
+Ref: template_version.published_by > employee.emp_code
+Ref: template_version.template_code > template.template_code
+Ref: template_designation.template_code > template.template_code
+Ref: template_designation.designation_code > designation.designation_code
+Ref: template_applicable_campus.template_code > template.template_code
+Ref: template_applicable_campus.org_code > org_unit.org_code
+Ref: template_kra_line.kra_code > kra.kra_code
+Ref: template_kra_line.template_code > template.template_code
+Ref: template_kpi_line.template_code > template.template_code
+Ref: template_kpi_line.(template_code, kra_code) > template_kra_line.(template_code, kra_code)
+Ref: template_kpi_line.kpi_code > kpi.kpi_code
+Ref: template_rubric_line.template_code > template.template_code
+Ref: template_rubric_line.level_code > rating_scale.level_code
+Ref: rubric_line.level_code > rating_scale.level_code
+Ref: rubric_line.template_code > template.template_code
+Ref: rubric_line.kpi_code > kpi.kpi_code
+Ref: campus_template.template_code > template.template_code
+Ref: campus_template.carried_snapshot_id > campus_snapshot.id
+Ref: campus_template.cycle_id > appraisal_cycle.id
+Ref: campus_template.org_code > org_unit.org_code
+Ref: campus_template.current_snapshot_id > campus_snapshot.id
+Ref: campus_request.org_code > org_unit.org_code
+Ref: campus_request.cycle_id > appraisal_cycle.id
+Ref: campus_request.requested_by > employee.emp_code
+Ref: campus_request.template_code > template.template_code
+Ref: campus_snapshot.org_code > org_unit.org_code
+Ref: campus_snapshot.template_code > template.template_code
+Ref: appraisal_policy.updated_by > employee.emp_code
+Ref: appraisal_policy.created_by > employee.emp_code
+Ref: appraisal_policy_version.policy_code > appraisal_policy.policy_code
+Ref: appraisal_policy_campus.policy_code > appraisal_policy.policy_code
+Ref: appraisal_policy_campus.org_code > org_unit.org_code
+Ref: appraisal_cycle.policy_code > appraisal_policy.policy_code
+Ref: appraisal_cycle.org_code > org_unit.org_code
+Ref: appraisal_cycle.cloned_from_id > appraisal_cycle.id
+Ref: goal_sheet.template_code > template.template_code
+Ref: goal_sheet.previous_snapshot_id > campus_snapshot.id
+Ref: goal_sheet.emp_code > employee.emp_code
+Ref: goal_sheet.calibration_campus > org_unit.org_code
+Ref: goal_sheet.cycle_id > appraisal_cycle.id
+Ref: goal_sheet.source_snapshot_id > campus_snapshot.id
+Ref: goal_sheet.l1_emp_code > employee.emp_code
+Ref: goal_line.kpi_code > kpi.kpi_code
+Ref: goal_line.kra_code > kra.kra_code
+Ref: goal_line.goal_sheet_id > goal_sheet.goal_sheet_id
+Ref: feedback.kpi_code > kpi.kpi_code
+Ref: feedback.on_behalf_of > employee.emp_code
+Ref: feedback.reply_to_id > feedback.feedback_id
+Ref: feedback.parent_id > feedback.feedback_id
+Ref: feedback.goal_sheet_id > goal_sheet.goal_sheet_id
+Ref: feedback.from_emp_code > employee.emp_code
+Ref: comment_reaction.feedback_id > feedback.feedback_id
+Ref: comment_reaction.emp_code > employee.emp_code
+Ref: comment_attachment.uploaded_by > employee.emp_code
+Ref: comment_attachment.feedback_id > feedback.feedback_id
+Ref: kpi_attachment.goal_sheet_id > goal_sheet.goal_sheet_id
+Ref: kpi_attachment.uploaded_by > employee.emp_code
+Ref: kpi_attachment.kpi_code > kpi.kpi_code
+Ref: review_summary.goal_sheet_id > goal_sheet.goal_sheet_id
+Ref: review_summary.saved_by > employee.emp_code
+Ref: review_summary.on_behalf_of > employee.emp_code
+Ref: guideline_distribution.level_code > rating_scale.level_code
+Ref: normalization_record.cycle_id > appraisal_cycle.id
+Ref: normalization_record.applied_by > employee.emp_code
+Ref: normalization_record.level_code > normalization_level.level_code
+Ref: normalization_setting_snapshot.cycle_id > appraisal_cycle.id
+Ref: normalization_setting_snapshot.saved_by > employee.emp_code
+Ref: notification_setting.updated_by > employee.emp_code
+
+TableGroup "Tổ chức & tài khoản" [color: #6c8ebf] {
+  org_unit
+  department
+  designation
+  employee
+  user_account
+  role
+  user_account_role
+  user_account_campus
+}
+
+TableGroup "Thư viện KRA - KPI & template" [color: #9673a6] {
+  kra
+  kpi
+  rating_scale
+  template
+  template_version
+  template_designation
+  template_applicable_campus
+  template_kra_line
+  template_kpi_line
+  template_rubric_line
+  rubric_line
+}
+
+TableGroup "Bản campus" [color: #d79b00] {
+  campus_template
+  campus_request
+  campus_snapshot
+}
+
+TableGroup "Policy & chu kỳ" [color: #82b366] {
+  appraisal_policy
+  appraisal_policy_version
+  appraisal_policy_campus
+  appraisal_cycle
+}
+
+TableGroup "Goal sheet & đánh giá" [color: #6c8ebf] {
+  goal_sheet
+  goal_line
+  feedback
+  comment_reaction
+  comment_attachment
+  kpi_attachment
+  review_summary
+  achievement_feed
+}
+
+TableGroup "Chuẩn hóa & công bố" [color: #b85450] {
+  normalization_level
+  normalization_setting
+  guideline_distribution
+  normalization_record
+  normalization_setting_snapshot
+}
+
+TableGroup "Hệ thống" [color: #999999] {
+  notification
+  notification_setting
+  audit_log
+  job_run
+  system_clock
+  hrms_change
+}
