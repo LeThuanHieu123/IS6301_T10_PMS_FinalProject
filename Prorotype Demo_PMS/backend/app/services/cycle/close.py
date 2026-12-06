@@ -11,7 +11,7 @@ from app.data.config_tables import AppraisalCycle
 
 def _guard(db: Session, actor: Actor, g, c: AppraisalCycle):
     if c.status != 'Published':
-        return 'PM-41', 'Chỉ đóng được chu kỳ đã publish pool (status Published)'
+        return 'PM-41', 'Chỉ đóng được chu kỳ khi campus đã publish (status Published)'
     return None
 
 

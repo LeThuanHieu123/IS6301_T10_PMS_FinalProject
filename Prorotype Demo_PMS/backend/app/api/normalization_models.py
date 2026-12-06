@@ -5,6 +5,12 @@ from pydantic import BaseModel
 from app.api.midyear_models import Strict
 
 
+class NormCycle(BaseModel):
+    code: str                           # CYC-2026
+    name: str                           # Appraisal Year 2026 (cycle_options, like menu 3)
+    year: int
+
+
 class PoolRow(BaseModel):
     cycle_id: int
     cycle_code: str
@@ -32,7 +38,8 @@ class LevelRow(BaseModel):
     points: int
     standard_share: str
     tolerance: str
-    expected: str
+    expected: str                       # standard share × people, exact
+    expected_people: int                # the same rounded half-up to a whole person: the one shown (CR-033 B4)
     count: int
     share: str
     deviation: str                      # share − standard (docx Bảng 41 "% lệch", review G4.8 lượt 0 F5)
@@ -69,9 +76,26 @@ class Person(BaseModel):
 
 
 class PublishBlock(BaseModel):
-    code: str
+    code: str                           # BR-44.5
     message: str
-    emp_codes: list[str]
+
+
+class LevelRef(BaseModel):
+    level_code: str
+    name: str
+    pct: str
+
+
+class PublishInfo(BaseModel):
+    """Numbers of the confirm box of Publish (CR-033, decision 0035 B5, C1): counts only, never who."""
+    people: int
+    normalized: int                     # people with a level (Normalized)
+    pending: int                        # people still without one (Pre-Normalized): No Change 0% when publishing
+    pool_level: LevelRef | None         # level of the campus (it never covers a late entry by itself, DR-25)
+    waiting: int                        # people waiting for the L1 (BR-44.5)
+    l1_last_date: str                   # latest date of the L1 (policy of the cycle)
+    no_change: LevelRef
+    block: PublishBlock | None
 
 
 class Board(BaseModel):
@@ -96,8 +120,8 @@ class Board(BaseModel):
     members: list[Member]
     waiting: list[Person]
     missing: list[Person]
-    allowed_actions: list[str]
-    publish_block: PublishBlock | None
+    allowed_actions: list[str]          # open_publish = the confirm box opens; publish = it can publish now
+    publish_info: PublishInfo
 
 
 class Preview(BaseModel):
@@ -119,6 +143,7 @@ class NormLevelIn(Strict):
 
 class PublishIn(Strict):
     revision: int | None = None
+    reason: str | None = None           # reason of No Change for people still without a level (BR-24.2, CR-033)
 
 
 class RecordRow(BaseModel):
@@ -154,6 +179,7 @@ class SettingsOut(BaseModel):
     levels: list[LevelItem]
     updated_by: str | None
     updated_at: str | None
+    allowed_actions: list[str]          # save_settings (PM-36 U)
 
 
 class GuidelineIn(Strict):

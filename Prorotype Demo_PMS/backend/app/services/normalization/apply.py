@@ -25,7 +25,8 @@ RECORD, SHEET = 'Normalization Record', 'Goal Sheet'
 MAX_REASON = 500
 
 
-def _reason(text: str | None) -> str:
+def check_reason(text: str | None) -> str:
+    """BR-24.2: a level always has its reason (≤ 500); also the reason of No Change typed when publishing (publish.py)."""
     r = (text or '').strip()
     if not r:
         raise RuleError('BR-24.2', 'Chuẩn hóa phải ghi lý do', {'reason': 'Nhập lý do'})
@@ -70,7 +71,7 @@ def _record(db: Session, actor: Actor, c: AppraisalCycle, scope: str, target: st
 def apply_pool(db: Session, actor: Actor, c: AppraisalCycle, code: str | None, reason: str | None, rev: int | None = None) -> None:
     actions.ensure(db, actor, APPLY_POOL, c, set())
     P.check_revision(db, c, rev)
-    lv, why = settings.level(db, code), _reason(reason)
+    lv, why = settings.level(db, code), check_reason(reason)
     s = B.numbers(db, c)['suggested']
     _record(db, actor, c, P.POOL, c.org_code, lv.level_code, why, calc.level_code_of(s) if s is not None else None)
     own = P.person_records(db, c)
@@ -86,8 +87,8 @@ def apply_person(db: Session, actor: Actor, gs: GoalSheet, code: str | None, rea
     actions.ensure(db, actor, APPLY_PERSON, c, set())
     P.check_revision(db, c, rev)
     if gs.goal_sheet_id not in {x.goal_sheet_id for x in P.members(db, c)} or gs.status not in P.IN_POOL:
-        raise RuleError('BR-19.2', f'{gs.emp_code} không ở trong pool {c.org_code}: chưa có L1 rating Submit hoặc đã nghỉ việc')
-    lv, why = settings.level(db, code), _reason(reason)
+        raise RuleError('BR-19.2', f'{gs.emp_code} không ở trong chuẩn hóa của campus {c.org_code}: chưa có L1 rating Submit hoặc đã nghỉ việc')
+    lv, why = settings.level(db, code), check_reason(reason)
     _record(db, actor, c, P.PERSON, gs.emp_code, lv.level_code, why, None)
     recalc(db, gs, lv.pct)
     db.flush()

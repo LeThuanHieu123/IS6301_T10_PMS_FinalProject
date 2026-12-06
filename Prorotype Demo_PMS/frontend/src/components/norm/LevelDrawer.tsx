@@ -19,9 +19,11 @@ const NAME: Record<string, string> = {
   'NL-P05': 'Scale Up 5%', 'NL-P10': 'Scale Up 10%', 'NL-P15': 'Scale Up 15%',
 }
 
-/** Áp mức (PM-33, BR-23, BR-24.2, BR-28.1): one of the 7 levels for the pool or for one person, a reason (≤ 500, required),
- *  and the preview of the result before saving (POST …/preview: nothing is written; the bell curve of the page shows the
- *  preview while the drawer is open). Saving runs choose_level / redo and the Re-Calculate at once in the backend. */
+/** Áp mức (PM-33, BR-23, BR-24.2, BR-28.1): one of the 7 levels for the campus or for one person, a reason (≤ 500,
+ *  required), and the preview of the result before saving (POST …/preview: nothing is written; the bell curve of the page
+ *  shows the preview while the drawer is open). Saving runs choose_level / redo and the Re-Calculate at once in the backend.
+ *  For one person the level applied and the preview say "tính từ điểm gốc 4.2000": every round starts again from the
+ *  score before normalization, never stacked (BR-23.1; CR-033, decision 0035 B3). */
 export default function LevelDrawer({ b, open, onClose, onPreview }: Props) {
   const qc = useQueryClient()
   const person = open?.kind === 'person' ? open.member : null
@@ -53,18 +55,20 @@ export default function LevelDrawer({ b, open, onClose, onPreview }: Props) {
     }
     await Promise.all(['board', 'pools', 'norm-records'].map((k) => qc.invalidateQueries({ queryKey: [k] })))
     toast.success(person ? `Đã áp ${pctText(String(LEVEL_CODES.indexOf(code) * 0.05 - 0.15))} cho ${person.full_name}`
-      : `Đã áp ${NAME[code]} cho pool ${b.org_code}`)
+      : `Đã áp ${NAME[code]} cho campus ${b.org_code}`)
     onClose()
   }
   const options = LEVEL_CODES.map((c) => ({ c, text: `${NAME[c]}${c === b.suggested_code && !person ? ' (gợi ý)' : ''}` }))
   return (
-    <FormDrawer open={!!open} onClose={onClose} title={person ? `Chỉnh mức riêng: ${person.full_name}` : `Áp mức cho pool ${b.org_code}`}
-      description={person ? 'Mức riêng thay cho mức của pool (BR-23.2). Luôn tính từ điểm trước chuẩn hóa.'
-        : 'Áp cho mọi người trong pool chưa có mức riêng. Luôn tính từ điểm trước chuẩn hóa, không cộng dồn.'}>
+    <FormDrawer open={!!open} onClose={onClose} title={person ? `Chỉnh mức riêng: ${person.full_name}` : `Áp mức cho campus ${b.org_code}`}
+      description={person ? 'Mức riêng thay cho mức của campus (BR-23.2). Luôn tính từ điểm trước chuẩn hóa.'
+        : 'Áp cho mọi người trong campus chưa có mức riêng. Luôn tính từ điểm trước chuẩn hóa, không cộng dồn.'}>
       <div className="space-y-5">
         {person && <FieldList rows={[
-          ['Điểm Year-End trước chuẩn hóa', `${score4(person.pre_norm_score)} (${person.pre_norm_level})`],
-          ['Mức pool đang áp', pctText(b.pool_level?.pct) ?? '—']]} />}
+          ['Điểm gốc (Year-End trước chuẩn hóa)', `${score4(person.pre_norm_score)} (${person.pre_norm_level})`],
+          ['Mức campus đang áp', pctText(b.pool_level?.pct) ?? '—'],
+          ['Mức đang áp cho người này', person.pct === null ? '—'
+            : `${pctText(person.pct)} (${person.own_pct !== null ? 'riêng' : 'theo campus'}), tính từ điểm gốc ${score4(person.pre_norm_score)}`]]} />}
         <FormField id="nl-level" label="Mức chuẩn hóa" required error={errors.level_code}>
           <Select value={code} onValueChange={setCode}>
             <SelectTrigger id="nl-level" aria-label="Mức chuẩn hóa"><SelectValue /></SelectTrigger>
@@ -79,10 +83,11 @@ export default function LevelDrawer({ b, open, onClose, onPreview }: Props) {
           <h3 className="text-sm font-semibold">Xem trước (chưa lưu)</h3>
           {!preview && <p className="text-sm text-muted-foreground">Đang tính…</p>}
           {preview && mine && <p className="text-sm">Điểm sau <b className="tabular-nums">{score4(mine.post_score) ?? '—'}</b> · Normalized Rating <b>{mine.post_level ?? '—'}</b>{mine.changed ? ' (đổi rating)' : ''}</p>}
+          {preview && mine && <p className="text-sm text-muted-foreground">Tính từ điểm gốc {score4(person?.pre_norm_score)}, không cộng dồn các vòng trước.</p>}
           {preview && !person && <p className="text-sm">{preview.changed_count} / {b.people} người đổi rating.</p>}
           {preview && (warns.length
             ? <ul className="space-y-0.5 text-sm text-muted-foreground">{warns.map((r) => (
-                <li key={r.level_code}>Lệch {r.level_code}: {r.post_count} người ({shareText(r.post_share)}), chuẩn {shareText(r.standard_share)} ± {shareText(r.tolerance)} ({Number(r.expected).toFixed(1)} người)</li>))}</ul>
+                <li key={r.level_code}>Lệch {r.level_code}: {r.post_count} người ({shareText(r.post_share)}), chuẩn {shareText(r.standard_share)} ± {shareText(r.tolerance)} ({r.expected_people} người)</li>))}</ul>
             : <p className="text-sm text-muted-foreground">Sau chuẩn hóa không mức nào lệch guideline.</p>)}
         </section>
       </div>

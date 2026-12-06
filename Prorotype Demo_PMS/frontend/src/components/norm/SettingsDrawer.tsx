@@ -14,7 +14,8 @@ type Row = { level_code: string; points: number; share: string; tol: string }
 const pct = (v: string) => String(Math.round(Number(v) * 10000) / 100)
 
 /** Settings of menu 4 (PM-36; BR-27.1, BR-25.2, BR-23.1): the guideline distribution typed as percents (stored as fractions),
- *  its total (must be 100%) and the ideal mean it gives, the minimum people of a pool, the 7 levels (shown only). */
+ *  its total (must be 100%) and the ideal mean it gives, the minimum people of a campus, the 7 levels (shown only). Opened by
+ *  "Sửa" of the tab Cài đặt chuẩn hóa (CR-033 B7). */
 export default function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   const qc = useQueryClient()
   const s = useNormSettings(open)
@@ -72,8 +73,8 @@ export default function SettingsDrawer({ open, onClose }: { open: boolean; onClo
               Tổng {Math.round(total * 100) / 100}% (phải là 100%) · Điểm TB bell curve chuẩn {ideal.toFixed(2)}{errors.total ? ` · ${errors.total}` : ''}
             </p>
           </section>
-          <FormField id="ns-min" label="Số người tối thiểu của pool" required error={errors.min_pool_size}
-            note="Pool ít người hơn thì không có mức gợi ý tự động (BR-25.2).">
+          <FormField id="ns-min" label="Số người tối thiểu của campus" required error={errors.min_pool_size}
+            note="Campus ít người hơn thì không có mức gợi ý tự động (BR-25.2).">
             <Input id="ns-min" inputMode="numeric" value={min} onChange={(e) => setMin(e.target.value.replace(/\D/g, ''))} className="max-w-32" />
           </FormField>
           <section aria-label="Danh mục mức chuẩn hóa" className="rounded-xl border p-5">

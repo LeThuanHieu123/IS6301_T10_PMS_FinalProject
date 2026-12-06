@@ -25,7 +25,7 @@ function Details({ f }: { f: FinalResult }) {
         Xem chi tiết chuẩn hóa<ChevronDown aria-hidden className={`transition-transform motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} />
       </Button>
       <div id={id} hidden={!open} className="mx-auto max-w-xl space-y-1 rounded-lg border bg-card px-4 py-3 text-left text-sm text-foreground">
-        {f.pool_pct != null && <p>Mức chuẩn hóa của pool: <b className="font-semibold tabular-nums">{pct(f.pool_pct)}</b></p>}
+        {f.pool_pct != null && <p>Mức chuẩn hóa của campus: <b className="font-semibold tabular-nums">{pct(f.pool_pct)}</b></p>}
         {f.own_pct != null && <p>Chỉnh riêng: <b className="font-semibold tabular-nums">{pct(f.own_pct)}</b>{f.own_reason && <> · Lý do: {f.own_reason}</>}</p>}
         {f.pre_score != null && f.score != null && (
           <p className="tabular-nums">Điểm sau chuẩn hóa: {f.pre_score.toFixed(4)} × (1 {applied < 0 ? '−' : '+'} {pctText(String(Math.abs(applied)), false)})

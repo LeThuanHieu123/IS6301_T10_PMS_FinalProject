@@ -44,6 +44,14 @@ def by_pct(db: Session, pct: Decimal | None) -> NormalizationLevel | None:
     return None if pct is None else db.scalar(select(NormalizationLevel).where(NormalizationLevel.pct == pct))
 
 
+def no_change(db: Session) -> NormalizationLevel:
+    """The level of 0% in the catalog (No Change, NL-000): what publish gives people still without a level (CR-033)."""
+    row = by_pct(db, Decimal(0))
+    if row is None:
+        raise RuleError('BR-23.1', 'Danh mục mức chuẩn hóa thiếu mức No Change 0%')
+    return row
+
+
 def view(db: Session) -> dict:
     g = guideline(db)
     last = db.scalar(select(AuditLog).where(AuditLog.entity == ENTITY).order_by(AuditLog.id.desc()).limit(1))

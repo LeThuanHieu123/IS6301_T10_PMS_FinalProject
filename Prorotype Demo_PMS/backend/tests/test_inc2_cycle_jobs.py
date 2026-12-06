@@ -48,7 +48,7 @@ def test_normalization_start_told_once_to_corporate_hr(client, db):
     go(db, dt.date(2026, 12, 10))
     bell = [n for n in client.get('/api/notifications', headers=login(client, CHR_C01)).json()
             if n['event_code'] == 'NORMALIZATION_START']
-    assert [n['biz_date'] for n in bell] == ['2026-12-01'] and 'pool C01' in bell[0]['body']
+    assert [n['biz_date'] for n in bell] == ['2026-12-01'] and 'campus C01' in bell[0]['body']      # CR-033 K2: "campus", not "pool"
     everyone = [n for n in client.get('/api/notifications', headers=login(client, CHR_ALL)).json()
                 if n['event_code'] == 'NORMALIZATION_START']
     assert len(everyone) == 5                                                  # in charge of every campus: one per cycle

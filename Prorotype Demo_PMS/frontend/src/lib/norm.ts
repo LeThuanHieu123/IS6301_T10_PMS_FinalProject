@@ -10,8 +10,18 @@ export function pctText(v: string | null | undefined, sign = true): string | nul
   return `${n < 0 ? '−' : sign ? '+' : ''}${s}%`
 }
 
-/** Share 0.166667 → "16.7%". */
-export const shareText = (v: string | null | undefined) => (v === null || v === undefined ? null : `${(Number(v) * 100).toFixed(1).replace(/\.0$/, '')}%`)
+/** Share 0.166667 → "16,7%" (one decimal, Vietnamese comma as in decision 0035: "47,4%", "12%"). */
+export const shareText = (v: string | null | undefined) =>
+  (v === null || v === undefined ? null : `${(Number(v) * 100).toFixed(1).replace(/\.0$/, '').replace('.', ',')}%`)
+
+/** Deviation in percentage points 0.354 → "+35,4%", −0.05 → "−5%" (corner of a level card, CR-033 B9). */
+export function devText(v: string): string {
+  const n = Math.round(Number(v) * 1000) / 10
+  return `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toFixed(1).replace(/\.0$/, '').replace('.', ',')}%`
+}
+
+/** The three lines of the bell curve, the level cards and the warning bar, one name each (decision 0035 B6). */
+export const LINE = { ideal: 'Ideal (Standard)', actual: 'Actual (Pre Norm)', final: 'Final (Post Norm)' } as const
 
 /** Score with 4 digits on screen (ADR-09); the 6 digits go in the tooltip. */
 export const score4 = (v: string | null | undefined) => (v === null || v === undefined ? null : Number(v).toFixed(4))

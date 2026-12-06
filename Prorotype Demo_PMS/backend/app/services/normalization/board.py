@@ -4,7 +4,7 @@ Numbers are Decimal strings (6 digits, a level percent 4 digits) so the screen n
 - the level of each member: his own record, else the pool record (BR-23.2), but none while he is still Pre-Normalized
   (a late entry never takes the pool level by itself, DR-25; review G4.8 lượt 0 F10);
 - distribution before (Year-End Rating) and after (Normalized Rating, or the rating before for nobody normalized yet), with
-  the deviation and the warning of each level (BR-27.1);
+  the deviation and the warning of each level (BR-27.1) and the people by the guideline as a whole number (CR-033 B4);
 - preview: the same with a level being tried, nothing saved (BR-28.1)."""
 from decimal import Decimal
 
@@ -81,7 +81,8 @@ def _short(rows) -> list[dict]:
             for gs, e in rows]
 
 
-def board(db: Session, c: AppraisalCycle, allowed: list[str], block: tuple[str, str, list[str]] | None) -> dict:
+def board(db: Session, c: AppraisalCycle, allowed: list[str], ask: dict) -> dict:
+    """`ask` = the numbers of the confirm box of Publish (publish.ask, CR-033)."""
     n = numbers(db, c)
     rows = _rows(db, c, _pcts(db, c))
     rec, parts = P.pool_record(db, c), P.split(db, c)
@@ -98,8 +99,7 @@ def board(db: Session, c: AppraisalCycle, allowed: list[str], block: tuple[str, 
             'normalized_for': sum(1 for m in rows if m['pct'] is not None and Decimal(m['pct']) != 0),
             'distribution': _dist(rows, n['guideline']), 'members': rows,
             'waiting': _short(parts['waiting']), 'missing': _short(parts['missing']),
-            'allowed_actions': allowed,
-            'publish_block': {'code': block[0], 'message': block[1], 'emp_codes': block[2]} if block else None}
+            'allowed_actions': allowed, 'publish_info': ask}
 
 
 def preview(db: Session, c: AppraisalCycle, try_pool: str | None, try_people: dict | None) -> dict:

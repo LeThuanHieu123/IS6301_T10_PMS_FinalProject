@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.api.normalization_models import (
     Board,
+    NormCycle,
     NormLevelIn,
     PoolRow,
     Preview,
@@ -23,6 +24,7 @@ from app.data.config_tables import AppraisalCycle
 from app.data.db import get_db
 from app.data.goal_tables import GoalSheet
 from app.data.org_tables import OrgUnit
+from app.services.cycle.options import cycle_options
 from app.services.normalization import actions, apply, board, history, publish, settings
 from app.services.normalization import pool as P
 
@@ -30,7 +32,15 @@ router = APIRouter(prefix='/api')
 
 
 def _board(db: Session, actor: Actor, c: AppraisalCycle) -> dict:
-    return board.board(db, c, A.allowed_actions(db, actor, actions.ALL, c, set()), actions.publish_block(db, c))
+    return board.board(db, c, A.allowed_actions(db, actor, actions.ALL, c, set()), publish.ask(db, c))
+
+
+@router.get('/pools/cycles', response_model=list[NormCycle])
+def pool_cycles(found: list[Granted] = Depends(require('PM-32', 'R')), db: Session = Depends(get_db)):
+    """Selector "Chu kỳ" of menu 4, the same as menu 3 (CR-033 B8): cycle name, newest first."""
+    years = P.cycle_years(db)
+    names = cycle_options(db, [code for code, _ in years], found[0].actor.org_code)
+    return [{**o, 'year': year} for o, (_, year) in zip(names, years, strict=True)]
 
 
 @router.get('/pools', response_model=list[PoolRow])
@@ -79,7 +89,7 @@ def level_person(gs_id: str, data: NormLevelIn, found: list[Granted] = Depends(r
 def publish_pool(cycle_id: int, data: PublishIn | None = None, found: list[Granted] = Depends(require('PM-34', 'X')),
                  db: Session = Depends(get_db)):
     c = P.cycle(db, cycle_id)
-    publish.publish(db, found[0].actor, c, data.revision if data else None)
+    publish.publish(db, found[0].actor, c, data.revision if data else None, data.reason if data else None)
     return _board(db, found[0].actor, c)
 
 
@@ -90,9 +100,10 @@ def records(cycle_id: int, found: list[Granted] = Depends(require('PM-32', 'R'))
 
 @router.get('/normalization/settings', response_model=SettingsOut)
 def get_settings(found: list[Granted] = Depends(require('PM-36', 'R')), db: Session = Depends(get_db)):
-    return settings.view(db)
+    return {**settings.view(db), 'allowed_actions': A.allowed_actions(db, found[0].actor, [actions.SAVE_SETTINGS], None, set())}
 
 
 @router.put('/normalization/settings', response_model=SettingsOut)
 def save_settings(data: SettingsIn, found: list[Granted] = Depends(require('PM-36', 'U')), db: Session = Depends(get_db)):
-    return settings.save(db, found[0].actor, [x.model_dump() for x in data.guideline], data.min_pool_size)
+    out = settings.save(db, found[0].actor, [x.model_dump() for x in data.guideline], data.min_pool_size)
+    return {**out, 'allowed_actions': A.allowed_actions(db, found[0].actor, [actions.SAVE_SETTINGS], None, set())}

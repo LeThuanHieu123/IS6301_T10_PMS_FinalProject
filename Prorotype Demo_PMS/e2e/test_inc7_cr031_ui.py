@@ -55,7 +55,7 @@ def test_published_steps_bar_and_result_for_the_l1(page: Page, login):
     more.click()
     expect(more).to_have_attribute('aria-expanded', 'true')
     expect(detail).to_be_visible()
-    expect(detail).to_contain_text('Mức chuẩn hóa của pool')
+    expect(detail).to_contain_text('Mức chuẩn hóa của campus')               # CR-033 B8: "campus"
     expect(detail).to_contain_text(re.compile(r'Điểm sau chuẩn hóa: \d\.\d{4} × \(1 [+−] \d+(\.\d)?%\) = \d+\.\d{4} → \d[AB]'))
 
 

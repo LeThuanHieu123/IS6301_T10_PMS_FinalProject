@@ -394,15 +394,8 @@
       ],
       "title": "Pool Mean"
      },
-     "publish_block": {
-      "anyOf": [
-       {
-        "$ref": "#/components/schemas/PublishBlock"
-       },
-       {
-        "type": "null"
-       }
-      ]
+     "publish_info": {
+      "$ref": "#/components/schemas/PublishInfo"
      },
      "recommended": {
       "title": "Recommended",
@@ -469,7 +462,7 @@
      "waiting",
      "missing",
      "allowed_actions",
-     "publish_block"
+     "publish_info"
     ],
     "title": "Board",
     "type": "object"
@@ -5268,6 +5261,29 @@
     "title": "LevelItem",
     "type": "object"
    },
+   "LevelRef": {
+    "properties": {
+     "level_code": {
+      "title": "Level Code",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "pct": {
+      "title": "Pct",
+      "type": "string"
+     }
+    },
+    "required": [
+     "level_code",
+     "name",
+     "pct"
+    ],
+    "title": "LevelRef",
+    "type": "object"
+   },
    "LevelResult": {
     "properties": {
      "kras": {
@@ -5370,6 +5386,10 @@
       "title": "Expected",
       "type": "string"
      },
+     "expected_people": {
+      "title": "Expected People",
+      "type": "integer"
+     },
      "level_code": {
       "title": "Level Code",
       "type": "string"
@@ -5417,6 +5437,7 @@
      "standard_share",
      "tolerance",
      "expected",
+     "expected_people",
      "count",
      "share",
      "deviation",
@@ -6493,6 +6514,29 @@
     "title": "MyKra",
     "type": "object"
    },
+   "NormCycle": {
+    "properties": {
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "year": {
+      "title": "Year",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "code",
+     "name",
+     "year"
+    ],
+    "title": "NormCycle",
+    "type": "object"
+   },
    "NormLevelIn": {
     "additionalProperties": false,
     "properties": {
@@ -7544,13 +7588,6 @@
       "title": "Code",
       "type": "string"
      },
-     "emp_codes": {
-      "items": {
-       "type": "string"
-      },
-      "title": "Emp Codes",
-      "type": "array"
-     },
      "message": {
       "title": "Message",
       "type": "string"
@@ -7558,8 +7595,7 @@
     },
     "required": [
      "code",
-     "message",
-     "emp_codes"
+     "message"
     ],
     "title": "PublishBlock",
     "type": "object"
@@ -7567,6 +7603,17 @@
    "PublishIn": {
     "additionalProperties": false,
     "properties": {
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
      "revision": {
       "anyOf": [
        {
@@ -7580,6 +7627,66 @@
      }
     },
     "title": "PublishIn",
+    "type": "object"
+   },
+   "PublishInfo": {
+    "description": "Numbers of the confirm box of Publish (CR-033, decision 0035 B5, C1): counts only, never who.",
+    "properties": {
+     "block": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/PublishBlock"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "l1_last_date": {
+      "title": "L1 Last Date",
+      "type": "string"
+     },
+     "no_change": {
+      "$ref": "#/components/schemas/LevelRef"
+     },
+     "normalized": {
+      "title": "Normalized",
+      "type": "integer"
+     },
+     "pending": {
+      "title": "Pending",
+      "type": "integer"
+     },
+     "people": {
+      "title": "People",
+      "type": "integer"
+     },
+     "pool_level": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/LevelRef"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "waiting": {
+      "title": "Waiting",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "people",
+     "normalized",
+     "pending",
+     "pool_level",
+     "waiting",
+     "l1_last_date",
+     "no_change",
+     "block"
+    ],
+    "title": "PublishInfo",
     "type": "object"
    },
    "Rater": {
@@ -9179,6 +9286,13 @@
    },
    "SettingsOut": {
     "properties": {
+     "allowed_actions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Allowed Actions",
+      "type": "array"
+     },
      "guideline": {
       "items": {
        "$ref": "#/components/schemas/GuidelineRow"
@@ -9230,7 +9344,8 @@
      "min_pool_size",
      "levels",
      "updated_by",
-     "updated_at"
+     "updated_at",
+     "allowed_actions"
     ],
     "title": "SettingsOut",
     "type": "object"
@@ -17160,6 +17275,57 @@
      }
     },
     "summary": "List Pools"
+   }
+  },
+  "/api/pools/cycles": {
+   "get": {
+    "description": "Selector \"Chu kỳ\" of menu 4, the same as menu 3 (CR-033 B8): cycle name, newest first.",
+    "operationId": "pool_cycles_api_pools_cycles_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/NormCycle"
+         },
+         "title": "Response Pool Cycles Api Pools Cycles Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Pool Cycles"
    }
   },
   "/api/pools/{cycle_id}/board": {

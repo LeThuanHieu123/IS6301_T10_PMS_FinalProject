@@ -105,7 +105,7 @@ def test_a_pool_with_nobody_in_it_can_be_published(client, db):
     db.flush()
     h = login(client, CHR_004)
     b = board(client, h, 'C02')
-    assert b['people'] == 0 and b['suggested_pct'] is None and b['publish_block'] is None
+    assert b['people'] == 0 and b['suggested_pct'] is None and b['publish_info']['block'] is None
     assert ok(publish(client, h, 'C02'))['cycle_status'] == 'Published'
 
 

@@ -16,26 +16,32 @@ import { Button } from '@/components/ui/button'
 
 type Props = {
   b: Board; level: string; onPerson: (m: Member, code: string | null) => void; onPool: () => void; onOpen: (m: Member) => void
+  applied: string; onApplied: (v: string) => void          // filter "Áp mức": '' | 'done' | 'pending' (Pre-Normalized)
 }
 
 const ALL = { value: '', label: 'Tất cả' }
 const chip = 'inline-flex h-6 items-center rounded-full bg-secondary px-2.5 text-xs font-medium text-secondary-foreground'
+const APPLIED = [ALL, { value: 'done', label: 'Đã áp mức' }, { value: 'pending', label: 'Chưa áp mức' }]
+const pending = (m: Member) => m.status === 'Pre-Normalized'
 
-/** People of the pool (sample UI table; docx Bảng 41 "Final Rating có nút ↑ ↓"): # · person · category · Year-End score and
+/** People of the campus (sample UI table; docx Bảng 41 "Final Rating có nút ↑ ↓"): # · person · category · Year-End score and
  *  rating · Final Rating with ↑ ↓ (one step of the 7 levels for this person, then the drawer asks the reason, BR-24.2) ·
- *  level applied (pool / own) · score after · Normalized Rating · changed · flags · status · ⋮. Category and the level
- *  cards only filter this table (BR-25.1); the numbers above stay those of the whole pool. */
-export default function MemberTable({ b, level, onPerson, onPool, onOpen }: Props) {
+ *  level applied (campus / own, its tooltip names the base score: always from the score before normalization, CR-033 B3) ·
+ *  score after · Normalized Rating · changed · flags · status · ⋮. Category, "Áp mức" (Chưa áp mức = Pre-Normalized, set by
+ *  "Xem trong bảng" of the confirm box of Publish, CR-033 B5) and the level cards only filter this table (BR-25.1); the
+ *  numbers above stay those of the whole campus. */
+export default function MemberTable({ b, level, applied, onApplied, onPerson, onPool, onOpen }: Props) {
   const [q, setQ] = useState('')
   const [cat, setCat] = useState('')
   const can = b.allowed_actions.includes('apply_person')
   const rows = useMemo(() => {
     const s = fold(q.trim())
     return b.members.filter((m) => (!s || fold(`${m.full_name} ${m.emp_code}`).includes(s)) && (!cat || m.category === cat)
-      && (!level || (m.post_level ?? m.pre_norm_level) === level))
-  }, [b.members, q, cat, level])
+      && (!level || (m.post_level ?? m.pre_norm_level) === level) && (!applied || (applied === 'pending') === pending(m)))
+  }, [b.members, q, cat, level, applied])
   const fields: FilterField[] = [{ key: 'cat', label: 'Category', value: cat, onChange: setCat,
-    options: [ALL, { value: 'Academic', label: 'Academic' }, { value: 'Non-Academic', label: 'Non-Academic' }] }]
+    options: [ALL, { value: 'Academic', label: 'Academic' }, { value: 'Non-Academic', label: 'Non-Academic' }] },
+  { key: 'applied', label: 'Áp mức', value: applied, onChange: onApplied, options: APPLIED }]
   const arrow = (m: Member, dir: 1 | -1) => {
     const next = stepLevel(m.own_pct !== null ? codeOfPct(m.own_pct) : codeOfPct(m.pct), dir, LEVEL_CODES)
     const Icon = dir > 0 ? ArrowUp : ArrowDown
@@ -59,25 +65,26 @@ export default function MemberTable({ b, level, onPerson, onPool, onOpen }: Prop
         <span className="min-w-7 font-semibold">{m.post_level ?? '—'}</span>{arrow(m, 1)}{arrow(m, -1)}
       </span>) },
     { key: 'pct', header: 'Mức áp', width: '9rem', cell: (m) => (m.pct === null ? '—'
-      : <span className="inline-flex items-center gap-1.5 tabular-nums">{pctText(m.pct)}<span className={chip}>{m.own_pct !== null ? 'Riêng' : 'Theo pool'}</span></span>) },
+      : <span title={`Tính từ điểm gốc ${score4(m.pre_norm_score)}`} className="inline-flex items-center gap-1.5 tabular-nums">
+          {pctText(m.pct)}<span className={chip}>{m.own_pct !== null ? 'Riêng' : 'Theo campus'}</span></span>) },
     { key: 'post', header: 'Điểm sau', width: '6rem', align: 'center',
       cell: (m) => <span title={m.post_score ?? undefined} className="tabular-nums">{score4(m.post_score) ?? '—'}</span> },
     { key: 'norm', header: 'Normalized Rating', width: '8rem', align: 'center', cell: (m) => m.post_level ?? '—' },
     { key: 'changed', header: 'Đổi rating', width: '6rem', align: 'center', cell: (m) => (m.changed ? 'Có' : '—') },
     { key: 'flags', header: 'Cờ', width: '10rem', cell: (m) => (m.self_missing || m.late_entry
-      ? <span className="flex flex-wrap gap-1">{m.self_missing && <span className={chip}>Thiếu self-rating</span>}{m.late_entry && <span className={chip}>Mới vào pool</span>}</span>
+      ? <span className="flex flex-wrap gap-1">{m.self_missing && <span className={chip}>Thiếu self-rating</span>}{m.late_entry && <span className={chip}>Mới vào chuẩn hóa</span>}</span>
       : '—') },
     { key: 'status', header: 'Status', width: '8rem', cell: (m) => <StatusBadge entity="Goal Sheet" status={m.status} /> },
   ]
   return (
     <ListPanel
-      toolbar={<FilterBar fields={fields} onReset={() => setCat('')}
+      toolbar={<FilterBar fields={fields} onReset={() => { setCat(''); onApplied('') }}
         search={<SearchBox value={q} onChange={setQ} label="Tìm nhân viên" placeholder="Tìm tên hoặc mã nhân viên…" />}
-        aside={b.allowed_actions.includes('apply_pool') && <Button onClick={onPool}><SlidersHorizontal className="size-4" />Áp mức cho pool</Button>} />}>
+        aside={b.allowed_actions.includes('apply_pool') && <Button onClick={onPool}><SlidersHorizontal className="size-4" />Áp mức cho campus</Button>} />}>
       {rows.length === 0
         ? <EmptyState bare icon={SearchX} title="Không có người nào khớp" text="Thử bỏ bớt bộ lọc, bỏ chọn thẻ mức hoặc đổi từ khóa tìm." />
-        : <DataTable label="Người trong pool" rows={rows} columns={cols} rowKey={(m) => m.goal_sheet_id} lock={1}
-            resetKey={`${q}|${cat}|${level}`} onOpen={onOpen}
+        : <DataTable label="Người trong campus" rows={rows} columns={cols} rowKey={(m) => m.goal_sheet_id} lock={1}
+            resetKey={`${q}|${cat}|${level}|${applied}`} onOpen={onOpen}
             actions={(m) => <RowActions label={m.full_name} detail={`/goal-setting/${m.goal_sheet_id}?tab=year-end`}
               actions={can ? [{ key: 'edit', label: 'Chỉnh mức riêng', icon: SlidersHorizontal, onClick: () => onPerson(m, null) }] : []} />} />}
     </ListPanel>

@@ -13,11 +13,18 @@ export type Preview = S['Preview']
 export type RecordRow = S['RecordRow']
 export type NormSettings = S['SettingsOut']
 export type GuidelineIn = S['GuidelineIn']
+export type NormCycle = S['NormCycle']
+export type PublishInfo = S['PublishInfo']
 
 const path = (cycle_id: number) => ({ params: { path: { cycle_id } } })
 
-export const usePools = (year: number) => useQuery({
-  queryKey: ['pools', year], queryFn: () => unwrap(api.GET('/api/pools', { params: { query: { year } } })),
+// Selector "Chu kỳ" of menu 4, the same as menu 3 (CR-033): cycle names from the backend, newest first.
+export const usePoolCycles = () => useQuery({
+  queryKey: ['pool-cycles'], queryFn: () => unwrap(api.GET('/api/pools/cycles')),
+})
+
+export const usePools = (year: number | undefined) => useQuery({
+  queryKey: ['pools', year], enabled: !!year, queryFn: () => unwrap(api.GET('/api/pools', { params: { query: { year: year! } } })),
 })
 
 export const useBoard = (id: number | undefined) => useQuery({
@@ -44,7 +51,9 @@ export const applyPool = (id: number, level_code: string, reason: string, revisi
 export const applyPerson = (gs_id: string, level_code: string, reason: string, revision: number) =>
   api.POST('/api/goal-sheets/{gs_id}/norm-level', { params: { path: { gs_id } }, body: { level_code, reason, revision } })
 
-export const publishPool = (id: number, revision: number) => api.POST('/api/pools/{cycle_id}/publish', { ...path(id), body: { revision } })
+// `reason` = why the people still without a level keep their score (No Change 0%, BR-24.2, CR-033); null when there is nobody.
+export const publishPool = (id: number, revision: number, reason: string | null) =>
+  api.POST('/api/pools/{cycle_id}/publish', { ...path(id), body: { revision, reason } })
 
 export const saveNormSettings = (guideline: GuidelineIn[], min_pool_size: number | null) =>
   api.PUT('/api/normalization/settings', { body: { guideline, min_pool_size } })

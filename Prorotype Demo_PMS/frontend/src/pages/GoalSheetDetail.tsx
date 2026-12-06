@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { useQueryClient } from '@tanstack/react-query'
 import { CalendarPlus, Send, UserRoundCog } from 'lucide-react'
@@ -48,7 +48,9 @@ function Notice({ g }: { g: GoalDetail }) {
  *  ?tab=mid-year / ?tab=year-end (menu 4 opens Year-End, CR-032 B3). An Exception has no Mid-Year, no Year-End.
  *  Tab Mid-Year (INC-6): ratings read only here, comments for everybody in scope (Campus HR, Corporate HR comment here,
  *  PM-20); the employee rates in menu 6, the person rating in menu 5. Tab Year-End (INC-7a): the employee's Year-End
- *  self rating read only (from his Submit for others); button Gia hạn tự đánh giá (PM-23). */
+ *  self rating read only (from his Submit for others); button Gia hạn tự đánh giá (PM-23). The icon button "Xem hạn
+ *  Mid-Year" / "Xem hạn Year-End" (when its notice bar is closed) sits at the right of the row of tabs, never on a line of
+ *  its own (CR-033, decision 0035 B1); Comment stays in the block (standard section 12). */
 export default function GoalSheetDetail() {
   const { id = '' } = useParams()
   const [params] = useSearchParams()
@@ -57,6 +59,8 @@ export default function GoalSheetDetail() {
   const [confirm, setConfirm] = useState(false)
   const [reassign, setReassign] = useState(false)
   const [extend, setExtend] = useState(false)
+  const [tabAside, setTabAside] = useState<HTMLElement | null>(null)
+  const slots = useMemo(() => ({ actions: null, nextToSwitch: tabAside }), [tabAside])    // stable for the memo'd header
   if (q.isLoading) return <Skeleton className="h-96 w-full" />
   if (q.isError || !q.data) return <p className="text-sm text-destructive">Không mở được goal sheet {id}: {errorText(q.error)}</p>
   const g = q.data
@@ -87,19 +91,22 @@ export default function GoalSheetDetail() {
       <Notice g={g} />
       {showSubmit && !can('submit') && g.blocked.submit && <p role="status" className="text-sm text-muted-foreground">{g.blocked.submit}</p>}
       <Tabs defaultValue={['mid-year', 'year-end'].includes(params.get('tab') ?? '') && g.status !== 'Exception' ? params.get('tab')! : 'goals'}>
-        <TabsList>
-          <TabsTrigger value="goals">Mục tiêu</TabsTrigger>
-          <TabsTrigger value="info">Thông tin</TabsTrigger>
-          {g.status !== 'Exception' && <TabsTrigger value="mid-year">Mid-Year</TabsTrigger>}
-          {g.status !== 'Exception' && <TabsTrigger value="year-end">Year-End</TabsTrigger>}
-          <TabsTrigger value="history">History</TabsTrigger>
-        </TabsList>
+        <div className="flex flex-wrap items-center gap-2">
+          <TabsList>
+            <TabsTrigger value="goals">Mục tiêu</TabsTrigger>
+            <TabsTrigger value="info">Thông tin</TabsTrigger>
+            {g.status !== 'Exception' && <TabsTrigger value="mid-year">Mid-Year</TabsTrigger>}
+            {g.status !== 'Exception' && <TabsTrigger value="year-end">Year-End</TabsTrigger>}
+            <TabsTrigger value="history">History</TabsTrigger>
+          </TabsList>
+          <div ref={setTabAside} data-slot="tab-aside" className="ml-auto flex items-center gap-2" />
+        </div>
         <TabsContent value="goals" className="pt-3"><GoalLines g={g} /></TabsContent>
         <TabsContent value="info" className="pt-3">
           <Card><CardContent>
             <FieldList rows={[
               ['Mã goal sheet', <span className="font-mono">{g.goal_sheet_id}</span>],
-              ['Nhân viên', `${g.emp_code} · ${g.full_name}`], ['Chức danh', g.designation], ['Campus (pool)', g.org_code],
+              ['Nhân viên', `${g.emp_code} · ${g.full_name}`], ['Chức danh', g.designation], ['Campus', g.org_code],
               ['Chu kỳ', `${g.cycle_code} · ${g.cycle_name} (${g.cycle_status})`], ['L1', g.l1],
               ['Template', g.template_code], ['Bản lúc giao', g.source_version],
               ['Kết quả giao', <ResultBadge result={g.assign_result} note={g.exception_note} />],
@@ -119,14 +126,14 @@ export default function GoalSheetDetail() {
                   className={`rounded-sm font-medium text-primary underline-offset-4 hover:underline ${FOCUS_RING}`}>{g.owner ? 'menu 6' : 'menu 5'}</Link>; ở đây chỉ xem và comment.
               </p>
             )}
-            <MidYearPanel gsId={g.goal_sheet_id} place="view" />
+            <MidYearPanel gsId={g.goal_sheet_id} place="view" slots={slots} />
           </TabsContent>
         )}
         {g.status !== 'Exception' && (
           <TabsContent value="year-end" className="space-y-3 pt-3">
             {g.owner && <p className="text-sm text-muted-foreground">Bạn tự đánh giá Year-End ở{' '}
               <Link to={`/my-review?cycle=${g.cycle_code}`} className={`rounded-sm font-medium text-primary underline-offset-4 hover:underline ${FOCUS_RING}`}>menu 6</Link>; ở đây chỉ xem.</p>}
-            <MidYearPanel gsId={g.goal_sheet_id} place="view" phase="YE" />
+            <MidYearPanel gsId={g.goal_sheet_id} place="view" slots={slots} phase="YE" />
           </TabsContent>
         )}
         <TabsContent value="history" className="pt-3"><GoalHistory id={g.goal_sheet_id} /></TabsContent>

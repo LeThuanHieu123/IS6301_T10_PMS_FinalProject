@@ -8,7 +8,9 @@ tests/test_inc8_norm_oracle.py (written before this file).
   the pool has fewer people than the minimum of Settings (BR-25.2).
 - post norm = MIN(10, MAX(1, pre × (1 + pct))) with 6 digits; final rating = the level of that score (score.level_of).
 - the level of a person overrides the level of the pool (BR-23.2).
-- a level is off the guideline when |exact share − standard share| > tolerance (equal is not off)."""
+- a level is off the guideline when |exact share − standard share| > tolerance (equal is not off).
+- people by the guideline: expected = standard share × people (exact), expected_people = that rounded half-up to a whole
+  person, the only one the screen shows (CR-033, decision 0035 B4); the warning still compares the shares."""
 from decimal import ROUND_HALF_UP, Decimal
 
 from app.services.rating.score import POINTS, level_of, q6
@@ -64,8 +66,8 @@ def distribution(levels: list[str], guideline: list[dict]) -> list[dict]:
         exact = Decimal(count) / Decimal(n) if n else Decimal(0)
         std, tol = Decimal(by[code]['standard_share']), Decimal(by[code]['tolerance'])
         out.append({'level_code': code, 'points': POINTS[code], 'standard_share': std, 'tolerance': tol,
-                    'expected': std * n, 'count': count, 'share': q6(exact), 'deviation': q6(exact - std),
-                    'warn': n > 0 and abs(exact - std) > tol})
+                    'expected': std * n, 'expected_people': int((std * n).quantize(ONE, ROUND_HALF_UP)),
+                    'count': count, 'share': q6(exact), 'deviation': q6(exact - std), 'warn': n > 0 and abs(exact - std) > tol})
     return out
 
 

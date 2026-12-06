@@ -22,7 +22,7 @@ BOARD_STAGES = ('Normalization', 'Published', 'Closed')
 def cycle(db: Session, cycle_id: int) -> AppraisalCycle:
     c = db.get(AppraisalCycle, cycle_id)
     if c is None:
-        raise NotFound('Không có pool (chu kỳ) này')
+        raise NotFound('Không có chu kỳ chuẩn hóa này của campus')
     return c
 
 
@@ -76,8 +76,15 @@ def check_revision(db: Session, c: AppraisalCycle, rev: int | None) -> None:
     (scenarios, services) = no check; the screen always sends it."""
     now = revision(db, c)
     if rev is not None and rev != now:
-        raise RuleError('DR-05', f'Pool {c.org_code} vừa được người khác chuẩn hóa (lần {now}, bạn đang xem lần {rev}): '
+        raise RuleError('DR-05', f'Campus {c.org_code} vừa được người khác chuẩn hóa (lần {now}, bạn đang xem lần {rev}): '
                                  'tải lại board để xem mức mới rồi làm lại (DR-05).')
+
+
+def cycle_years(db: Session) -> list[tuple[str, int]]:
+    """(cycle code, year) of the cycles some campus opened (not Draft), newest first: the selector "Chu kỳ" (CR-033 B8)."""
+    q = (select(AppraisalCycle.cycle_code, AppraisalCycle.appraisal_year).where(AppraisalCycle.status != 'Draft').distinct()
+         .order_by(AppraisalCycle.appraisal_year.desc(), AppraisalCycle.cycle_code))
+    return [(code, year) for code, year in db.execute(q).all()]
 
 
 def cycles_of_year(db: Session, year: int) -> list[AppraisalCycle]:

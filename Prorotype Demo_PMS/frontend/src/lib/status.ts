@@ -65,6 +65,10 @@ export function plainStatusTone(status: string): Tone {
   return TONE[status] ?? 'info'
 }
 
-/** Level card off the guideline on the Calibration Board (BR-27.1, INC-8): the warning tone of the notice bar, a frame on the
- *  card and the word "Lệch" with an icon (colour is never the only sign). */
-export const OFF_GUIDELINE = { card: 'border-amber-400 dark:border-amber-700', text: NOTICE_CLASS.warning.icon }
+/** Level card off the guideline on the Bảng chuẩn hóa (BR-27.1, INC-8; CR-033 B9: same card, stronger): the warning tone of
+ *  the notice bar, a thick amber frame on a light amber ground and the word "Lệch" in bold with an icon (colour is never the
+ *  only sign). */
+export const OFF_GUIDELINE = {
+  card: 'border-2 border-amber-600 bg-amber-50 dark:border-amber-500 dark:bg-amber-950/50',
+  text: `font-semibold ${NOTICE_CLASS.warning.icon}`,
+}

@@ -40,7 +40,9 @@ def test_late_l1_rating_enters_pre_normalized_without_the_pool_level(client, db)
     m = member(b, 'EMP-059')
     assert (m['status'], m['late_entry'], m['pct'], m['post_score']) == ('Pre-Normalized', True, None, None)
     assert b['people'] == 6 and D(b['pool_mean']) == D('4.3') and D(b['suggested_pct']) == D('0.15')
-    assert b['publish_block']['code'] == 'DR-25' and b['publish_block']['emp_codes'] == ['EMP-059']
+    info = b['publish_info']                        # CR-033: counted for the confirm box, no longer a block (decision 0035 B5)
+    assert (info['pending'], info['normalized'], info['block']) == (1, 5, None) and 'publish' in b['allowed_actions']
+    assert info['pool_level']['level_code'] == 'NL-P15' and 'emp_codes' not in info
     b = ok(apply_pool(client, h, 'C04', 'NL-P15', 'Áp lại cho người mới vào pool'))
     m = member(b, 'EMP-059')
     assert (m['status'], m['late_entry'], D(m['post_score']), m['post_level']) == ('Normalized', False, D('8.395'), '2A')
@@ -54,11 +56,12 @@ def test_ts32_2_c04_publish_blocked_on_12_12_allowed_on_16_12(client, db):
     h = login(client, CHR_004)
     ok(apply_pool(client, h, 'C04', 'NL-P15'))
     r = publish(client, h, 'C04')
-    assert r.status_code == 409 and 'EMP-059' in board(client, h, 'C04')['publish_block']['emp_codes']
+    info = board(client, h, 'C04')['publish_info']              # CR-033: a count and the latest date, never the codes
+    assert r.status_code == 409 and (info['waiting'], info['l1_last_date'], info['block']['code']) == (1, '2026-12-15', 'BR-44.5')
     go(db, dt.date(2026, 12, 16))                                                       # EMP-059 → YE Manager-Missing
     db.expire_all()
     b = board(client, h, 'C04')
-    assert b['waiting'] == [] and [m['emp_code'] for m in b['missing']] == ['EMP-059'] and b['publish_block'] is None
+    assert b['waiting'] == [] and [m['emp_code'] for m in b['missing']] == ['EMP-059'] and b['publish_info']['block'] is None
     out = ok(publish(client, h, 'C04'))
     assert out['cycle_status'] == 'Published' and sheet(db, 'EMP-059').status == 'YE Manager-Missing'
 

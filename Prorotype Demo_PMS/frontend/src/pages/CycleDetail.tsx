@@ -64,7 +64,7 @@ function HistoryTab({ id }: { id: number }) {
   if (h.isLoading) return <Skeleton className="h-24 w-full" />
   if (h.isError) return <p className="text-sm text-destructive">Không tải được History: {errorText(h.error)}</p>
   if (!h.data?.length) return <p className="text-sm text-muted-foreground">Chưa có dòng History nào cho chu kỳ này.</p>
-  const text: Record<string, string> = { create_or_clone_cycle: 'Tạo', activate_cycle: 'Kích hoạt', edit_cycle: 'Sửa mốc', publish_pool: 'Publish pool', close_cycle: 'Đóng chu kỳ' }
+  const text: Record<string, string> = { create_or_clone_cycle: 'Tạo', activate_cycle: 'Kích hoạt', edit_cycle: 'Sửa mốc', publish_pool: 'Publish campus', close_cycle: 'Đóng chu kỳ' }
   type Entry = NonNullable<typeof h.data>[number]
   return (
     <ListPanel>
@@ -109,7 +109,7 @@ export default function CycleDetail() {
           ]} />
         </>} />
       <ConfirmBox open={closing} title={`Đóng chu kỳ ${c.cycle_code} ${c.org_code}?`} confirm="Đóng chu kỳ" onClose={() => setClosing(false)}
-        text="Pool của chu kỳ đã publish. Đóng xong thì chu kỳ chỉ còn để xem (PM-41)."
+        text="Campus của chu kỳ đã publish. Đóng xong thì chu kỳ chỉ còn để xem (PM-41)."
         onConfirm={async () => {
           const { error } = await closeCycle(c.id)
           if (error) { toast.error(errorText(error)); return }

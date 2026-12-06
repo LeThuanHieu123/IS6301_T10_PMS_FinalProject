@@ -48,9 +48,10 @@ def test_warning_counts_people_of_the_viewed_pool_and_never_blocks(client, db):
     assert any(r['warn'] for r in b['distribution'])
     two_b = by['2B']                                          # EMP-039 7.1 → 2B: 1 of 6
     assert (two_b['count'], D(two_b['share']), D(two_b['expected'])) == (1, D('0.166667'), D('0.72'))
+    assert two_b['expected_people'] == 1                      # CR-033 B4: shown as a whole person, 0.72 → 1 (half-up)
     assert D(two_b['deviation']) == D('0.166667') - D('0.12')
     b = ok(apply_pool(client, h, 'C02', 'NL-000', 'Pool gần bell curve chuẩn'))
-    assert any(r['post_warn'] for r in b['distribution']) and b['publish_block'] is None and 'publish' in b['allowed_actions']
+    assert any(r['post_warn'] for r in b['distribution']) and b['publish_info']['block'] is None and 'publish' in b['allowed_actions']
     assert ok(publish(client, h, 'C02'))['cycle_status'] == 'Published'
 
 

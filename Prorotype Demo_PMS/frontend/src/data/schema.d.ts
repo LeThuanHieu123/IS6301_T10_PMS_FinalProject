@@ -1468,6 +1468,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/pools/cycles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Pool Cycles
+         * @description Selector "Chu kỳ" of menu 4, the same as menu 3 (CR-033 B8): cycle name, newest first.
+         */
+        get: operations["pool_cycles_api_pools_cycles_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/pools/{cycle_id}/board": {
         parameters: {
             query?: never;
@@ -1967,7 +1987,7 @@ export interface components {
             pool_level: components["schemas"]["PoolLevel"] | null;
             /** Pool Mean */
             pool_mean: string | null;
-            publish_block: components["schemas"]["PublishBlock"] | null;
+            publish_info: components["schemas"]["PublishInfo"];
             /** Recommended */
             recommended: number;
             /** Revision */
@@ -3356,6 +3376,15 @@ export interface components {
             /** Pct */
             pct: string;
         };
+        /** LevelRef */
+        LevelRef: {
+            /** Level Code */
+            level_code: string;
+            /** Name */
+            name: string;
+            /** Pct */
+            pct: string;
+        };
         /** LevelResult */
         LevelResult: {
             /** Kras */
@@ -3381,6 +3410,8 @@ export interface components {
             deviation: string;
             /** Expected */
             expected: string;
+            /** Expected People */
+            expected_people: number;
             /** Level Code */
             level_code: string;
             /** Points */
@@ -3705,6 +3736,15 @@ export interface components {
             kra_name: string;
             /** Kra Weight */
             kra_weight: number;
+        };
+        /** NormCycle */
+        NormCycle: {
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+            /** Year */
+            year: number;
         };
         /** NormLevelIn */
         NormLevelIn: {
@@ -4038,15 +4078,34 @@ export interface components {
         PublishBlock: {
             /** Code */
             code: string;
-            /** Emp Codes */
-            emp_codes: string[];
             /** Message */
             message: string;
         };
         /** PublishIn */
         PublishIn: {
+            /** Reason */
+            reason?: string | null;
             /** Revision */
             revision?: number | null;
+        };
+        /**
+         * PublishInfo
+         * @description Numbers of the confirm box of Publish (CR-033, decision 0035 B5, C1): counts only, never who.
+         */
+        PublishInfo: {
+            block: components["schemas"]["PublishBlock"] | null;
+            /** L1 Last Date */
+            l1_last_date: string;
+            no_change: components["schemas"]["LevelRef"];
+            /** Normalized */
+            normalized: number;
+            /** Pending */
+            pending: number;
+            /** People */
+            people: number;
+            pool_level: components["schemas"]["LevelRef"] | null;
+            /** Waiting */
+            waiting: number;
         };
         /** Rater */
         Rater: {
@@ -4546,6 +4605,8 @@ export interface components {
         };
         /** SettingsOut */
         SettingsOut: {
+            /** Allowed Actions */
+            allowed_actions: string[];
             /** Guideline */
             guideline: components["schemas"]["GuidelineRow"][];
             /** Ideal Mean */
@@ -8514,6 +8575,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PoolRow"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    pool_cycles_api_pools_cycles_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NormCycle"][];
                 };
             };
             /** @description Validation Error */

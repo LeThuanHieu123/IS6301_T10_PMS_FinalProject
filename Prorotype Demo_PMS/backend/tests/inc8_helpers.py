@@ -44,8 +44,10 @@ def apply_person(client, h, gs_id: str, level: str, reason: str | None = 'Giữ 
     return client.post(f'/api/goal-sheets/{gs_id}/norm-level', json={'level_code': level, 'reason': reason}, headers=h)
 
 
-def publish(client, h, org: str):
-    return client.post(f'/api/pools/{cid(client, h, org)}/publish', headers=h)
+def publish(client, h, org: str, reason: str | None = None, revision: int | None = None):
+    """POST publish; `reason` = the reason of No Change for people still without a level (CR-033)."""
+    body = {k: v for k, v in (('reason', reason), ('revision', revision)) if v is not None}
+    return client.post(f'/api/pools/{cid(client, h, org)}/publish', json=body or None, headers=h)
 
 
 def ok(r) -> dict:
