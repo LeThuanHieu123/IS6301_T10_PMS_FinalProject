@@ -24,7 +24,7 @@ const ALL = { value: '', label: 'Tất cả' }
 const GROUPS = [ALL, { value: 'event', label: 'Theo sự kiện' }, { value: 'reminder', label: 'Nhắc hạn' }]
 const STATE = [ALL, { value: 'on', label: 'Đang bật' }, { value: 'off', label: 'Đang tắt' }]
 
-/** Menu 8.4 Notification (PM-38): the 21 types of docs/design/05 (DR-33). A type switched off sends nothing. No real
+/** Menu 8.4 Notification (PM-38): the 23 types of docs/design/05 (DR-33, v29). A type switched off sends nothing. No real
  *  e-mail: every notification goes to the bell of each person (BR-32.1). Every role reads the list (v21, CR-024);
  *  only Corporate HR (can_edit) gets the switch and Sửa, the others get Xem chi tiết (the drawer, read only). */
 export default function NotificationSettings() {

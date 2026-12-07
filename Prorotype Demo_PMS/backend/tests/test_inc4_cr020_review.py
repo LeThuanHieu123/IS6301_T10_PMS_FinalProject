@@ -88,7 +88,7 @@ def test_publish_and_revoke_when_a_campus_runs_two_cycles(client, db):
 def test_upgrade_of_a_v18_database_turns_approved_into_applied(db):
     """Review CR020_1 F2: in v18 an approved request set the bản đang dùng at once (Approved = in use with a part); in v19
     Approved waits for Apply. Upgrading a v18 database (downgrade to f0500a1b2c3d, put the v18 status back, upgrade) gives
-    Applied rows and goal sheets "(C02, Applied)", rows in CYC-2026 and 21 notification types (decision 0023 B2)."""
+    Applied rows and goal sheets "(C02, Applied)", rows in CYC-2026 and 23 notification types (decision 0023 B2; v29 BR-41.7, BR-41.8)."""
     campus_2026(db)
     db.flush()
     conn = db.connection()
@@ -106,5 +106,5 @@ def test_upgrade_of_a_v18_database_turns_approved_into_applied(db):
                             f"WHERE (t.template_code, t.org_code) IN {pairs}")).all()
     assert sorted(got) == [('Applied', 'CYC-2026'), ('Applied', 'CYC-2026')]
     assert conn.scalar(text("SELECT count(*) FROM goal_sheet WHERE source_version LIKE '%Approved)'")) == 0
-    assert conn.scalar(text("SELECT count(*) FROM notification_setting")) == 21
+    assert conn.scalar(text("SELECT count(*) FROM notification_setting")) == 23
     db.expire_all()
