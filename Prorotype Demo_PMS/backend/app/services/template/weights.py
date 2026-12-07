@@ -33,7 +33,7 @@ def weight_error(v, kind: str) -> str | None:
     if d == 0:
         return f'Trọng số {kind} phải lớn hơn 0% (DR-10)'
     if d.as_tuple().exponent < -2:
-        return 'Trọng số tối đa 2 chữ số lẻ'
+        return 'Trọng số tối đa 2 chữ số thập phân'
     return None
 
 

@@ -71,7 +71,7 @@ export default function CampusActions({ t }: { t: Template }) {
         </div>
       </ConfirmBox>
       <ConfirmBox open={open === 'withdraw'} title={`Withdraw ${c.pending_request ?? ''}?`} confirm="Withdraw"
-        text="Yêu cầu được rút; status về status ngay trước khi gửi (BR-41.3)." input={{ label: 'Lý do', note: 'Không bắt buộc' }}
+        text="Yêu cầu được rút; status quay về như trước khi gửi (BR-41.3)." input={{ label: 'Lý do', note: 'Không bắt buộc' }}
         onClose={close} onConfirm={(why) => write(withdrawRequest(c.pending_request!, why), `Đã rút ${c.pending_request}`).then(done)} />
       <ProposalDrawer t={t} open={open === 'propose'} onClose={close} />
       {c.changes.length > 0 && <VersionDrawer t={t} open={open === 'version'} onClose={close} />}

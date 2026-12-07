@@ -40,7 +40,7 @@ export default function EmployeeDirectory() {
     { key: 'designation', label: 'Designation', value: f.designation, onChange: set('designation'), options: [ALL, ...des.map((d) => ({ value: d.designation_code, label: d.name_en }))] },
     { key: 'category', label: 'Category', value: f.category, onChange: set('category'),
       options: [ALL, { value: 'Academic', label: 'Academic' }, { value: 'Non-Academic', label: 'Non-Academic' }] },
-    ...(seeInactive ? [{ key: 'status', label: 'Trạng thái', value: f.status, resetTo: 'Active', onChange: set('status'),
+    ...(seeInactive ? [{ key: 'status', label: 'Status', value: f.status, resetTo: 'Active', onChange: set('status'),
       options: [{ value: 'Active', label: 'Active' }, { value: 'Inactive', label: 'Inactive (đã nghỉ)' }, { value: 'all', label: 'Tất cả' }] }] : []),
   ]
   const rows = useMemo(() => {
@@ -61,7 +61,7 @@ export default function EmployeeDirectory() {
     { key: 'l1', header: 'Reports To (L1)', width: '10rem', cell: (r) => person(r.reports_to) },
     { key: 'fm', header: 'Functional manager', width: '10rem', cell: (r) => person(r.functional_manager) },
     { key: 'backup', header: 'Backup', width: '10rem', cell: (r) => person(r.backup) },
-    ...(seeInactive ? [{ key: 'status', header: 'Trạng thái', width: '8rem', cell: (r: DirectoryRow) => <StatusBadge status={r.status} /> }] : []),
+    ...(seeInactive ? [{ key: 'status', header: 'Status', width: '8rem', cell: (r: DirectoryRow) => <StatusBadge status={r.status} /> }] : []),
   ]
   return (
     <div className="space-y-5">

@@ -48,7 +48,7 @@ export default function DemoTools() {
 
   return (
     <div className="max-w-5xl space-y-5">
-      <PageHeader title="Demo tools" description="Vùng riêng ngoài 8 menu, chỉ có khi bật demo mode (bro đã duyệt, plan mục 13 câu 7)." />
+      <PageHeader title="Demo tools" description="Vùng riêng ngoài 8 menu, chỉ có khi bật demo mode." />
       <div className="grid gap-4 md:grid-cols-2">
         <Card>
           <CardHeader><CardTitle>Đồng hồ demo</CardTitle><CardDescription>Chỉ chạy tới; muốn lùi thì reset-demo. Mỗi ngày đi qua đều chạy job theo thứ tự.</CardDescription></CardHeader>
