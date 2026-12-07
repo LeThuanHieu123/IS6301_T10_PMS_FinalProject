@@ -116,7 +116,7 @@ def test_campus_hr_sees_final_line_after_publish_and_employee_tab(page, login):
     tok = login('EMP-022', '/dashboard')
     mine = next(t for t in api('/api/dashboard/overview?year=2026', token=tok)['tabs'] if t['role'] == 'EMP')
     weights = page.get_by_role('list', name='KRA và trọng số của tôi')
-    for code, name, weight in next(t for t in mine['tables'] if t['title'] == 'KRA của tôi')['rows']:
+    for _code, name, weight in next(t for t in mine['tables'] if t['title'] == 'KRA của tôi')['rows']:
         expect(weights.get_by_role('listitem').filter(has_text=name)).to_contain_text(f'{vn(weight)}%')
     expect(weights.get_by_role('listitem').filter(has_text='Teaching Quality')).to_contain_text('30%')
     result = page.get_by_role('list', name='Kết quả theo chu kỳ')
