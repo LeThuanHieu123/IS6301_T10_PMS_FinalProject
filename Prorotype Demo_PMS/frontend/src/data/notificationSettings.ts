@@ -1,4 +1,4 @@
-// Menu 8.4 Notification: the 21 types of docs/design/05 (PM-38). Every role reads; only Corporate HR edits (can_edit, CR-024).
+// Menu 8.4 Notification: the 23 types of docs/design/05 (PM-38, DR-33 v29). Every role reads; only Corporate HR edits (can_edit, CR-024).
 import { useQuery } from '@tanstack/react-query'
 import { api, unwrap } from '@/data/api'
 import type { components } from '@/data/schema'

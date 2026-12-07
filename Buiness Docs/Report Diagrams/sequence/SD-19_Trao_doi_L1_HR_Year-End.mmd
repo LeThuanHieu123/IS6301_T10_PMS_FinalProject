@@ -1,0 +1,24 @@
+%% SD-19. Trao đổi nội bộ L1 ↔ HR ở Year-End (menu 5, menu 3)
+%% Nguồn: api/yearend.py talk; services/yearend/talk.py add, view; ye_actions.py TALK; core/visibility.py ye_talk
+%% BR-37.2, BR-37.3; PM-22; DR-29
+sequenceDiagram
+    title SD-19. Trao đổi nội bộ L1 ↔ HR ở Year-End
+    autonumber
+    actor W as Bên trao đổi
+    participant UI as Giao diện goal sheet Year-End
+    participant API as API Year-End
+    participant YE as Dịch vụ Year-End
+    participant DB as CSDL
+
+    loop Nhiều vòng, tới khi goal sheet được công bố
+        W->>UI: Bên đánh giá, Campus HR hoặc Corporate HR viết trao đổi chung hoặc trên một KPI
+        UI->>API: POST /goal-sheets/{id}/year-end/talk
+        API->>YE: Kiểm quyền (không trên goal sheet của chính mình), cửa sổ trao đổi
+        YE->>YE: Kiểm nội dung (bắt buộc, tối đa 1.000 chữ), KPI thuộc goal sheet
+        alt Sai
+            YE-->>UI: Báo lỗi
+        else Hợp lệ
+            YE->>DB: Lưu trao đổi, ghi backup làm thay nếu là backup
+            YE-->>UI: Hiện trao đổi (nhân viên không thấy, không mở lại rating)
+        end
+    end

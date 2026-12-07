@@ -133,9 +133,9 @@ def test_ts30_1_four_bad_values_each_refused(page: Page, login):
 
 
 @pytest.mark.req('DR-33')
-def test_8_4_lists_21_types_and_switches_one_off(page: Page, login):
+def test_8_4_lists_23_types_and_switches_one_off(page: Page, login):
     login(CHR, '/config/notification')
-    expect(page.get_by_text('21 loại')).to_be_visible()      # v19: + GOAL_SUBMIT_REMINDER, REQUEST_APPROVED, TEMPLATE_APPLY_REMINDER
+    expect(page.get_by_text('23 loại')).to_be_visible()      # v29: + REQUEST_SUBMITTED, REQUEST_REJECTED (BR-41.7, BR-41.8)
     page.get_by_role('switch', name='Bật / tắt Chưa có Appraisal Policy để kích hoạt chu kỳ').click()
     expect(page.get_by_text('đã tắt, hệ thống không gửi loại này')).to_be_visible()
     rows = api('/api/notification-settings', token=token(CHR))['rows']
@@ -144,9 +144,9 @@ def test_8_4_lists_21_types_and_switches_one_off(page: Page, login):
 
 @pytest.mark.req('PM-38')
 def test_8_4_read_only_for_an_employee(page: Page, login):
-    """v21 (CR-024, decision 0025): an Employee opens 8.4 from the menu, reads the 21 types, no switch, Xem chi tiết only."""
+    """v21 (CR-024, decision 0025): an Employee opens 8.4 from the menu, reads the 23 types, no switch, Xem chi tiết only."""
     login('EMP-022', '/config/notification')
-    expect(page.get_by_text('21 loại')).to_be_visible()
+    expect(page.get_by_text('23 loại')).to_be_visible()
     expect(page.get_by_text('Chỉ Corporate HR bật / tắt và sửa; bạn chỉ xem.')).to_be_visible()
     expect(page.get_by_role('switch')).to_have_count(0)
     page.get_by_label('Tìm loại thông báo').fill('YE_L1_LATE_REMINDER')                 # the table has pages: find the row

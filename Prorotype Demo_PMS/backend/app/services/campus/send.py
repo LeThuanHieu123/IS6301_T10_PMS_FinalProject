@@ -16,7 +16,9 @@ from app.core.context import Actor
 from app.core.errors import RuleError
 from app.data.campus_tables import CampusRequest
 from app.data.template_tables import CampusTemplate
+from app.services.access.hr_people import corporate_hr_for_campus
 from app.services.campus import campus_actions, items, proposal, state
+from app.services.notify.send import notify
 
 CAMPUS = 'Campus Template'
 REQUEST = 'Campus Request'                  # its own status (v18, BR-41.1)
@@ -59,7 +61,7 @@ def _start(db: Session, actor: Actor, ct: CampusTemplate, rev: int | None, actio
 
 def create(db: Session, actor: Actor, ct: CampusTemplate, content: dict, note: str | None) -> CampusRequest:
     """REQ-<n> (DR-44) in the cycle of the campus row, campus → Waiting Approval; the bản đang dùng stays in force until the
-    approved version is Applied (BR-40.3, decision 0022 B2)."""
+    approved version is Applied (BR-40.3, decision 0022 B2). The Corporate HR in charge of the campus are told (BR-41.7)."""
     taken = list(db.scalars(select(CampusRequest.req_code)))
     before, shown = ct.status, lines(db, ct, content)          # lines first: "Giữ" is read while the campus is still New
     state_machine.transition(db, CAMPUS, ct, f'{ct.template_code}/{ct.org_code}', 'send_for_approval', actor, 'CAHR')
@@ -71,6 +73,8 @@ def create(db: Session, actor: Actor, ct: CampusTemplate, content: dict, note: s
     state_machine.transition(db, REQUEST, r, r.req_code, 'send_for_approval', actor, 'CAHR')
     db.add(r)
     state.bump(ct)
+    notify(db, 'REQUEST_SUBMITTED', corporate_hr_for_campus(db, ct.org_code),          # BR-41.7, recipients as DR-43
+           {'mã yêu cầu': r.req_code, 'template': ct.template_code, 'campus': ct.org_code}, link=f'/library/requests/{r.req_code}')
     db.flush()
     return r
 

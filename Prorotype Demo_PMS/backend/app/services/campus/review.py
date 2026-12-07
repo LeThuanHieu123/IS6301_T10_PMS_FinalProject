@@ -3,8 +3,8 @@
 - Corporate HR approves the whole request (BR-10.3, BR-11.2; no partial approval, no editing): campus → Approved and
   the Campus HR are told (REQUEST_APPROVED); the bản đang dùng does not change until the Campus HR presses Apply
   (apply.py mode approved; v19 decision 0022 B2, B5). Not from the lock date (BR-39.6).
-- Corporate HR rejects with a reason, and may write a reason per line (BR-11.1): campus → Rejected; the campus fixes
-  and sends again (TS-07.1: REQ-002 Rejected, REQ-003 Approved).
+- Corporate HR rejects with a reason, and may write a reason per line (BR-11.1): campus → Rejected and the Campus HR are
+  told with the reason (REQUEST_REJECTED, BR-41.8); the campus fixes and sends again (TS-07.1: REQ-002 Rejected, REQ-003 Approved).
 - Campus HR withdraws (BR-41.3): campus back to the status before sending.
 - Corporate HR revokes the template (BR-41.4, v18): campus → Revoked, request → Withdrawn "Corporate HR đã revoke
   template", Campus HR told (REQUEST_WITHDRAWN_BY_REVOKE).
@@ -72,6 +72,8 @@ def reject(db: Session, actor: Actor, r: CampusRequest, reason: str | None, line
     ct.status_before_request = None
     _close(db, r, 'reject_request', actor, 'CHR', actor.emp_code, why)
     state.bump(ct)
+    notify(db, 'REQUEST_REJECTED', campus_hr(db, r.org_code), {'mã yêu cầu': r.req_code, 'template': r.template_code, 'lý do': why},
+           link=f'/library/requests/{r.req_code}')                                         # BR-41.8
     db.flush()
 
 

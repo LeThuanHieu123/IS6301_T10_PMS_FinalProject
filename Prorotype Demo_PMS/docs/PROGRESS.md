@@ -523,6 +523,11 @@ unlogs\cr033_check_all.log`): số dòng ≤ 300, doctor, drift OK 353 ref / 0 c
   3. Thực hiện lượt dọn giao diện đã chốt ở decision 0028 B8: thống nhất chữ “Progress”/“Tiến độ” và chuyển các dải ghi chú còn lại sang `NoticeBanner`.
   4. P6/UAT với BA lead, P7 diễn tập và chuẩn bị bản demo bàn giao. Nếu dùng bản xem web, còn việc ghi file đính kèm để bản xem có ảnh bình luận và cập nhật bản đã xuất.
 
+## Ngày 06/12/2026: thông báo yêu cầu sửa đổi template (BR-41.7, BR-41.8; decision 0037, docs v29; thành viên Quốc Hưng, branch `fix/br-41-notify`)
+- **Backend:** 8.4 thêm 2 loại (23 loại, DR-33): `REQUEST_SUBMITTED` "Có yêu cầu sửa đổi mới" khi Campus HR Send for Approval (từ drawer Đề xuất thay đổi và Version mới có Giữ), gửi Corporate HR có campus trong campus phụ trách, không ai phụ trách thì mọi Corporate HR (như CYCLE_NO_POLICY, DR-43); `REQUEST_REJECTED` "Yêu cầu bị từ chối" khi Corporate HR từ chối, gửi mọi Campus HR của campus kèm lý do. Cùng transaction với việc gửi / từ chối. Migration `n0370a1b2c3d` thêm 2 dòng cài đặt (bật mặc định) cho DB đã seed; DB mới lấy từ seed.
+- **Test:** `test_inc4_br41_notify.py` (3, mới): C02 → EMP-003, EMP-007, EMP-008; bỏ hết campus phụ trách C02 → mọi Corporate HR; từ chối → Campus HR C02 nhận "bị từ chối: <lý do>". Sửa `test_inc2_notification.py` (danh sách 23 loại).
+- **Chưa làm:** brief INC-02, INC-04, INC-05, INC-07 còn ghi "21 loại" (tài liệu của BA lead, để BA lead sửa nếu cần).
+
 ## Ngày 07/12/2026: sửa chữ giao diện theo góp ý nhóm (branch `fix/ui-copy-policy-drawer`)
 - Hiếu duyệt 8 mục của Hưng Nguyễn ("verify trước rồi proceed"); đã sửa 7 mục: mô tả Demo tools, quyền EMP ở 8.3, lỗi không gọi được backend, xác nhận Withdraw (2.2), xác nhận Reset rubric ("trở về", bỏ tên sheet), "chữ số lẻ" → "chữ số thập phân" (4 lỗi backend), "Trạng thái" → "Status" ở Employee Directory và panel người Org chart (sửa E2E `test_inc1_cr008_ui.py`). Drawer Policy 8.1: khối Cửa sổ điều chỉnh mục tiêu mỗi trường rộng 2 cột (commit 351ce75).
 - Mục 7 (Mid-Year "Tiến độ"): kiểm trên localhost, drawer đã hiện "Tiến độ" + "102,5%", không còn chữ progress (đã xong ở CR-028, decision 0031 B8): không sửa.

@@ -1,0 +1,26 @@
+%% SD-20. Corporate HR lưu tab Cài đặt chuẩn hóa (menu 4)
+%% Nguồn: api/normalization.py settings; services/normalization/settings.py view, save; snapshot.py
+%% BR-23.1, BR-25.2, BR-27.1, BR-27.3; PM-36
+sequenceDiagram
+    title SD-20. Corporate HR lưu tab Cài đặt chuẩn hóa (menu 4)
+    autonumber
+    actor CHR as Corporate HR
+    participant UI as Giao diện menu 4
+    participant API as API chuẩn hóa
+    participant NS as Dịch vụ cài đặt chuẩn hóa
+    participant DB as CSDL
+
+    CHR->>UI: Mở tab Cài đặt
+    UI->>API: GET /normalization/settings
+    API->>NS: Lấy guideline 10 mức, số nhân viên tối thiểu của pool, danh mục mức −15% … +15%
+    NS->>DB: Đọc cài đặt (chu kỳ đã publish thì đọc bản lưu lúc publish)
+    NS-->>UI: Cài đặt đang dùng, tài khoản và lúc lưu gần nhất
+    CHR->>UI: Sửa tỷ lệ chuẩn, mức lệch cho phép từng mức, số nhân viên tối thiểu
+    UI->>API: PUT /normalization/settings
+    API->>NS: Kiểm đủ 10 mức 1A … 5B, mỗi tỷ lệ 0 - 100%, tối đa 2 chữ số lẻ, tổng 100%, tối thiểu từ 1
+    alt Sai
+        NS-->>UI: Báo lỗi dưới từng ô và ô tổng
+    else Hợp lệ
+        NS->>DB: Lưu guideline và số nhân viên tối thiểu, ghi nhật ký
+        NS-->>UI: Cài đặt mới
+    end
