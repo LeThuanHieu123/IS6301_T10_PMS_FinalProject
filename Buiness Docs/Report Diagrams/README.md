@@ -1070,7 +1070,21 @@ Sinh lại khi model đổi (chạy trong `Prorotype Demo_PMS/backend`): `PYTHON
 
 ## 8. Sơ đồ giao diện
 
-Chờ đăng nhập Whimsical: connector Whimsical chưa được BA lead đăng nhập (`/mcp`) nên chưa vẽ được. Danh sách màn cần vẽ theo HANDOVER mục 6.6; thư mục `ui/` chưa tạo.
+### Hình UI-01. Sơ đồ giao diện của PMS
+
+**Tóm tắt:** Sơ đồ giao diện dạng mindmap cho thấy 8 menu của PMS, role được vào từng menu và các màn hình, tab, drawer, popup chính trong mỗi menu.
+
+- Hình vẽ dạng mindmap như mục "Sơ đồ giao diện" của báo cáo tham khảo: tâm là hệ thống, nhánh cấp 1 là 8 menu, nhánh sau là màn hình và tab; tên menu, màn hình và tab lấy đúng từ prototype (`frontend/src/lib/menu.ts`, các trang trong `frontend/src/pages`).
+- Role được vào mỗi menu lấy từ `spec/menu_access.yaml`; người dùng thấy hợp các menu của mọi role mình có, nên Campus HR và L1 Manager vẫn thấy menu 6 nhờ role Employee (MN-6).
+- Menu 1 Dashboard: Overview khác nhau theo role (Corporate HR, Campus HR, L1 Manager, Employee); từ Overview mở các trang báo cáo D1 - D10, có lọc và xuất Excel; không có menu 1.2 riêng (CR-003, BR-36.6).
+- Menu 2 Appraisal Parameter Library: 2.1 có danh sách KRA - KPI, form KPI, chi tiết KPI và chi tiết KRA; 2.2 có danh sách template với tab Yêu cầu sửa đổi, chi tiết template 5 tab, drawer Đề xuất thay đổi của Campus HR và trang chi tiết yêu cầu sửa đổi (BR-41.1).
+- Menu 3 Employee Goal Setting: danh sách goal sheet theo phạm vi của role và chi tiết goal sheet với tab Mục tiêu, Thông tin, Mid-Year, Year-End, History.
+- Menu 4 Normalization chỉ Corporate HR vào: tab Bảng chuẩn hóa (Calibration Board) với popup Publish campus, tab Cài đặt chuẩn hóa, tab Lịch sử chuẩn hóa (BR-24.1, BR-27.1).
+- Menu 5 Team Appraisal Review cho L1 Manager: danh sách direct report và trang đánh giá một nhân viên với tab Mid-Year, Year-End; menu 6 My Appraisal Rating & Review cho nhân viên tự đánh giá, cũng hai tab Mid-Year, Year-End.
+- Menu 7 Organization mọi role đều vào: 7.1 Org Structure (tab Tổ chức có org chart, tab Designation), 7.2 Employee Directory xem theo phạm vi (PM-02).
+- Menu 8 Configuration: 8.1 Appraisal Policy, 8.2 Appraisal Cycle, 8.3 Access Management cho Corporate HR và Campus HR; 8.4 Notification mọi role xem, chỉ Corporate HR sửa (PM-38).
+
+File: Whimsical <https://whimsical.com/LjFoC3ETqJJFhti5QDceET>, `ui/UI-01_So_do_giao_dien_PMS.png`.
 
 ---
 
