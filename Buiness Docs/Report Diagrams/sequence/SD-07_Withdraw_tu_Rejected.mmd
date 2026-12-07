@@ -1,7 +1,7 @@
 %% SD-07. Yêu cầu sửa đổi của campus kết thúc: Withdraw, Corporate HR từ chối, hoặc hệ thống tự Rejected ở ngày khóa (SP2)
 %% Nguồn: api/campus.py withdraw, reject; services/campus/review.py withdraw, reject, auto_reject; services/campus/lock_job.py; core/jobs.py
 %% BR-39.6, BR-39.7, BR-41.3, BR-41.6, BR-41.7, BR-41.8, BR-11.1; DR-33
-%% Hai thông báo BR-41.7, BR-41.8 vẽ theo tài liệu bản 29 (decision 0037); prototype chưa có, sẽ bổ sung code riêng.
+%% Hai thông báo BR-41.7, BR-41.8 (decision 0037) khớp code PR #5 fix/br-41-notify: send.py create gửi REQUEST_SUBMITTED, review.py reject gửi REQUEST_REJECTED.
 sequenceDiagram
     title SD-07. Yêu cầu sửa đổi của campus: Withdraw, bị từ chối, hoặc tự Rejected ở ngày khóa (SP2)
     autonumber
@@ -17,7 +17,7 @@ sequenceDiagram
     CAHR->>API: Send for Approval (xem SD-04)
     API->>CS: Tạo yêu cầu REQ-xxx, mỗi template ở mỗi campus chỉ một yêu cầu đang chờ
     CS->>DB: Yêu cầu → Waiting Approval, nhớ status trước khi gửi
-    CS->>NT: Báo Corporate HR phụ trách campus: Có yêu cầu sửa đổi mới
+    CS->>NT: Báo Corporate HR phụ trách campus (không ai phụ trách thì mọi Corporate HR): Có yêu cầu sửa đổi mới
     NT-->>CHR: Thông báo Có yêu cầu sửa đổi mới
     alt Campus HR Withdraw
         CAHR->>UI: Withdraw yêu cầu
@@ -35,7 +35,7 @@ sequenceDiagram
     else Tới ngày khóa mà chưa ai xử lý
         JOB->>CS: Tìm yêu cầu Waiting Approval của chu kỳ đã tới ngày khóa
         loop Mỗi yêu cầu còn chờ
-            CS->>DB: Yêu cầu → Rejected, lý do tự điền (gửi lại được khi chu kỳ Closed)
+            CS->>DB: Yêu cầu → Rejected, lý do tự điền
             CS->>NT: Báo Campus HR: Yêu cầu bị hệ thống từ chối
             NT-->>CAHR: Thông báo Yêu cầu bị hệ thống từ chối
         end

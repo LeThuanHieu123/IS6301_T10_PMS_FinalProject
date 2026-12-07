@@ -1,25 +1,38 @@
 %% SD-22. Dashboard: Overview theo role, báo cáo D1 - D10, xuất Excel (menu 1)
-%% Nguồn: docs/RTM.md dòng INC-9 (OV-CHR, OV-CAHR, OV-L1, OV-EMP, D1 - D10, PM-37); docs/00_SDLC_Plan.md INC-9; decision 0009; CR-003
-%% BR-27.2, BR-36.6, BR-36.9, BR-45.5; DR-14, DR-31, DR-36; PM-35, PM-37
-%% Prototype chưa làm Dashboard (INC-9 0 / 28 test), không có API và dịch vụ riêng nên chỉ vẽ ở mức hệ thống.
+%% Nguồn: INC-9 trên main: api/dashboard.py (overview, reports, export); services/dashboard/overview.py, scope.py, reports.py, progress.py, distribution.py, ratings.py, templates.py, excel.py
+%% BR-27.2, BR-27.3, BR-36.6, BR-36.9; DR-14, DR-36; PM-37
+%% Branch inc-9/dashboard-ux chỉ đổi giao diện, không đổi API và dịch vụ (đối chiếu 07/12/2026).
 sequenceDiagram
     title SD-22. Dashboard: Overview theo role, báo cáo D1 - D10, xuất Excel (menu 1)
     autonumber
     actor U as User
     participant UI as Giao diện menu 1
-    participant SYS as Hệ thống PMS
+    participant API as API Dashboard
+    participant DS as Dịch vụ Dashboard
     participant DB as CSDL
 
-    U->>UI: Corporate HR, Campus HR, L1 hoặc nhân viên mở Overview (trang mặc định sau đăng nhập)
-    UI->>SYS: Lấy Overview theo role (nhiều role thì mỗi role một tab)
-    SYS->>DB: Đọc số liệu trong phạm vi: Corporate HR tất cả, Campus HR campus mình (trừ goal sheet của Campus HR), L1 team, nhân viên của mình
-    SYS-->>UI: Thẻ và biểu đồ theo role, cảnh báo lệch guideline tính trên cả chu kỳ
-    U->>UI: Mở một báo cáo từ thẻ, biểu đồ hoặc danh sách Tất cả báo cáo
-    UI->>SYS: Lấy báo cáo D1 - D10 kèm bộ lọc chu kỳ, campus, department, category, L1
-    SYS->>DB: Đọc dữ liệu theo quy tắc xem từng giai đoạn
-    SYS-->>UI: Báo cáo và danh sách nhân viên (sau publish hiện điểm trước và sau chuẩn hóa)
+    U->>UI: Mở Overview (trang mặc định sau đăng nhập), chọn năm
+    UI->>API: GET /dashboard/overview?year
+    API->>API: Kiểm quyền xem menu 1 (PM-37)
+    API->>DS: Overview theo các role của User, năm (mặc định năm nay, chưa có chu kỳ năm nay thì năm gần nhất)
+    DS->>DS: Một tab công việc theo role cao nhất (Corporate HR, Campus HR, L1), thêm tab Của tôi nếu là nhân viên
+    DS->>DB: Đọc goal sheet, chu kỳ, template, yêu cầu trong phạm vi: Corporate HR tất cả,<br/>Campus HR campus mình (trừ goal sheet của Campus HR), L1 direct report, Của tôi goal sheet của mình
+    DS-->>UI: Mỗi tab: thẻ số liệu, việc cần làm, bảng tiến độ, phân bố rating và cảnh báo lệch guideline, link báo cáo
+    U->>UI: Mở một báo cáo D1 - D10 từ thẻ, việc cần làm hoặc danh sách báo cáo
+    UI->>API: GET /dashboard/reports/{D1..D10}?year, năm so sánh, campus, phòng ban, L1, nhóm nhân sự, nhân viên
+    API->>DS: Lấy báo cáo
+    DS->>DS: Kiểm role được xem báo cáo (D10: Campus HR chỉ khi campus đã Published)
+    alt Không được xem
+        DS-->>UI: Từ chối: không có quyền xem báo cáo này trong chu kỳ đã chọn
+    else Được xem
+        DS->>DB: Đọc dữ liệu trong phạm vi của role, rồi áp bộ lọc
+        DS->>DS: Cảnh báo lệch guideline tính trên mọi dòng trong phạm vi, không theo bộ lọc,<br/>điểm sau chuẩn hóa chỉ hiện khi goal sheet Published (Corporate HR thấy trước)
+        DS-->>UI: Bảng báo cáo và các lựa chọn của bộ lọc
+    end
     opt Xuất Excel
         U->>UI: Xuất Excel
-        UI->>SYS: Xuất báo cáo đang lọc
-        SYS-->>UI: File Excel
+        UI->>API: GET /dashboard/reports/{D1..D10}/export (cùng năm và bộ lọc)
+        API->>DS: Lấy báo cáo như trên
+        DS-->>API: Các bảng của báo cáo
+        API-->>UI: File Excel D1..D10-năm.xlsx
     end

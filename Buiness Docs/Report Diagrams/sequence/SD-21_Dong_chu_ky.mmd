@@ -1,6 +1,7 @@
 %% SD-21. Corporate HR đóng chu kỳ (menu 8.2)
-%% Nguồn: api/cycles.py close; services/cycle/close.py; services/campus (khóa BR-39.6 giữ tới khi Closed)
-%% BR-39.6, BR-39.9
+%% Nguồn: api/cycles.py close; services/cycle/close.py; services/cycle/stage.py RUNNING; services/campus/cycle_of.py is_working, campus_actions.py _cycle_open
+%% Docx định hướng mục 5.2 A: "chu kỳ Closed chỉ xem"; mục 8 dòng 62: "Closed: chỉ xem" (BA lead xác nhận 07/12/2026)
+%% BR-39.9
 sequenceDiagram
     title SD-21. Corporate HR đóng chu kỳ (menu 8.2)
     autonumber
@@ -17,5 +18,5 @@ sequenceDiagram
         CY-->>UI: Chặn: chỉ đóng được khi campus đã publish
     else Chu kỳ Published
         CY->>DB: Chu kỳ → Closed, ghi nhật ký
-        CY-->>UI: Đã đóng, Campus HR được Apply và gửi yêu cầu sửa lại
+        CY-->>UI: Đã đóng, mọi dữ liệu của chu kỳ chỉ còn xem
     end

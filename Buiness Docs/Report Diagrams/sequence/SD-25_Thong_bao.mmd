@@ -1,7 +1,7 @@
 %% SD-25. Cấu hình 23 loại thông báo (menu 8.4) và gửi thông báo theo sự kiện, theo lịch nhắc
 %% Nguồn: api/notification_settings.py; services/notify/catalog.py, settings.py update, send.py notify, schedule.py is_reminder_day; các job nhắc (goal/reminders.py, midyear/reminders.py, yearend/reminders.py, yearend/l1_jobs.py)
 %% BR-32.1; DR-33; 23 loại = 15 sự kiện + 8 nhắc hạn theo tài liệu bản 29
-%% Prototype có 21 loại; 2 loại Có yêu cầu sửa đổi mới (BR-41.7) và Yêu cầu bị từ chối (BR-41.8) vẽ theo tài liệu bản 29 (decision 0037), sẽ bổ sung code riêng.
+%% 23 loại khớp services/notify/catalog.py của PR #5 fix/br-41-notify (thêm Có yêu cầu sửa đổi mới BR-41.7, Yêu cầu bị từ chối BR-41.8, decision 0037).
 sequenceDiagram
     title SD-25. Cấu hình 23 loại thông báo và gửi theo sự kiện, theo lịch nhắc
     autonumber

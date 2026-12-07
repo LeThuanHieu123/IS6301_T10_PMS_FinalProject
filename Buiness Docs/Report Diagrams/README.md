@@ -316,7 +316,7 @@ File: `activity/AD-SP1_Master_data.drawio`, `.png`.
 - Kích hoạt chu kỳ khi chưa có policy Active cho campus + năm thì bị chặn và hệ thống báo Corporate HR "Chưa có Appraisal Policy để kích hoạt chu kỳ" (BR-35.5, DR-43).
 - Kích hoạt được thì chu kỳ chốt mã policy và mọi template Published áp cho campus về New (BR-35.5, BR-40.7).
 - Theo bản gốc, theo hết version mới hoặc dùng bản đã duyệt thì Apply ngay, không cần duyệt; giữ giá trị cũ hoặc sửa thêm thì phải gửi duyệt (BR-40.3, BR-40.4, BR-40.5, BR-40.6).
-- Send for Approval thì hệ thống báo Corporate HR "Có yêu cầu sửa đổi mới" (BR-41.7).
+- Send for Approval thì hệ thống báo Corporate HR phụ trách campus "Có yêu cầu sửa đổi mới", không ai phụ trách thì mọi Corporate HR (BR-41.7).
 - Yêu cầu đang chờ kết thúc theo một trong ba lối: Corporate HR xử lý, Campus HR Withdraw, hoặc tới ngày khóa thì hệ thống tự Rejected và báo Campus HR (BR-41.3, BR-39.7).
 - Corporate HR từ chối phải ghi lý do; hệ thống báo Campus HR "Yêu cầu bị từ chối" kèm lý do và Campus HR sửa rồi gửi lại (BR-11.1, BR-41.8).
 - Corporate HR duyệt thì hệ thống báo Campus HR "Yêu cầu được duyệt"; bản đã duyệt chỉ dùng khi Campus HR bấm Apply (BR-10.3, DR-33).
@@ -453,7 +453,7 @@ File: `sequence/SD-03_Chuan_hoa_Publish.mmd`, `.png`.
 - Corporate HR mở tab Yêu cầu sửa đổi và xem từng dòng New / Old; Corporate HR không sửa trực tiếp yêu cầu (BR-11.2).
 - Nếu duyệt, yêu cầu và template ở campus sang Approved, hệ thống báo Campus HR "Yêu cầu được duyệt", rồi Campus HR Apply bản đã duyệt như SD-01 (BR-10.3, BR-39.2).
 - Nếu từ chối, Corporate HR bắt buộc ghi lý do, có thể ghi ở từng dòng; yêu cầu và template ở campus sang Rejected, hệ thống báo Campus HR "Yêu cầu bị từ chối" kèm lý do, Campus HR sửa rồi gửi lại (BR-11.1, BR-41.8).
-- Hai thông báo "Có yêu cầu sửa đổi mới" và "Yêu cầu bị từ chối" vẽ theo tài liệu bản 29 (decision 0037); prototype sẽ bổ sung sau (DR-33, danh mục 23 loại thông báo).
+- Hai thông báo "Có yêu cầu sửa đổi mới" và "Yêu cầu bị từ chối" (decision 0037) khớp code PR #5 (`fix/br-41-notify`): gửi lúc tạo yêu cầu (`send.py` create) và lúc từ chối (`review.py` reject) (DR-33).
 
 Nguồn code: `api/campus.py` (propose, approve, reject), `services/campus/send.py`, `proposal.py`, `review.py`.
 File: `sequence/SD-04_De_xuat_sua_template_duyet.mmd`, `.png`.
@@ -482,10 +482,10 @@ File: `sequence/SD-05_Template_Publish_Revoke.mmd`, `.png`.
 - Hệ thống ghép bản theo lựa chọn rồi kiểm 2 tầng trọng số 100%; chưa đúng thì chặn và gợi ý dùng Đề xuất thay đổi (BR-02.3, BR-39.5).
 - Theo hết: xem trước số nhân viên được giao, trùng template, phải Submit lại; xác nhận thì template ở campus sang Applied và hệ thống giao mục tiêu như SD-01 (BR-40.4, BR-39.10).
 - Có item Giữ: tạo yêu cầu REQ-xxx, yêu cầu và template ở campus sang Waiting Approval; bản đang dùng vẫn giữ hiệu lực (BR-40.5, BR-41.6).
-- Gửi duyệt thì hệ thống báo Corporate HR phụ trách campus "Có yêu cầu sửa đổi mới" (BR-41.7).
+- Gửi duyệt thì hệ thống báo Corporate HR phụ trách campus "Có yêu cầu sửa đổi mới", không ai phụ trách thì mọi Corporate HR (BR-41.7).
 - Corporate HR duyệt thì template ở campus sang Approved và hệ thống báo Campus HR "Yêu cầu được duyệt" (BR-40.3).
 - Corporate HR từ chối phải ghi lý do; template ở campus sang Rejected và hệ thống báo Campus HR "Yêu cầu bị từ chối" kèm lý do (BR-11.1, BR-41.8).
-- Hai thông báo BR-41.7, BR-41.8 vẽ theo tài liệu bản 29 (decision 0037); prototype chưa gửi hai thông báo này (DR-33).
+- Hai thông báo BR-41.7, BR-41.8 (decision 0037) khớp code PR #5 (`fix/br-41-notify`) (DR-33).
 
 Nguồn code: `api/campus.py` (version, approve, reject), `services/campus/apply.py`, `send.py`, `review.py`, `services/goal/assign.py`.
 
@@ -495,11 +495,11 @@ File: `sequence/SD-06_Version_moi_Theo_Giu.mmd`, `.png`.
 
 **Tóm tắt:** Yêu cầu đang chờ duyệt kết thúc theo một trong ba lối; lối nào có Campus HR chịu tác động thì đều có thông báo.
 
-- Gửi yêu cầu thì hệ thống nhớ status trước khi gửi và báo Corporate HR "Có yêu cầu sửa đổi mới"; mỗi template ở mỗi campus chỉ một yêu cầu đang chờ (BR-41.6, BR-41.7).
+- Gửi yêu cầu thì hệ thống nhớ status trước khi gửi và báo Corporate HR phụ trách campus (không ai phụ trách thì mọi Corporate HR) "Có yêu cầu sửa đổi mới"; mỗi template ở mỗi campus chỉ một yêu cầu đang chờ (BR-41.6, BR-41.7).
 - Campus HR Withdraw thì yêu cầu sang Withdrawn và template ở campus về status trước khi gửi (BR-41.3).
 - Corporate HR từ chối trước ngày khóa, bắt buộc lý do; yêu cầu và template ở campus sang Rejected, hệ thống báo Campus HR "Yêu cầu bị từ chối" (BR-11.1, BR-41.8).
-- Tới ngày khóa mà chưa ai xử lý, job hằng ngày tự Rejected kèm lý do tự điền và báo Campus HR "Yêu cầu bị hệ thống từ chối"; Campus HR gửi lại được khi chu kỳ Closed (BR-39.6, BR-39.7).
-- Thông báo BR-41.7, BR-41.8 vẽ theo tài liệu bản 29 (decision 0037); prototype chưa gửi (DR-33).
+- Tới ngày khóa mà chưa ai xử lý, job hằng ngày tự Rejected kèm lý do tự điền và báo Campus HR "Yêu cầu bị hệ thống từ chối" (BR-39.6, BR-39.7).
+- Thông báo BR-41.7, BR-41.8 (decision 0037) khớp code PR #5 (`fix/br-41-notify`) (DR-33).
 
 Nguồn code: `api/campus.py` (withdraw, reject), `services/campus/review.py` (withdraw, reject, auto_reject), `lock_job.py`.
 
@@ -678,26 +678,31 @@ File: `sequence/SD-20_Cai_dat_chuan_hoa.mmd`, `.png`.
 
 ### Hình SD-21. Sơ đồ tuần tự Corporate HR đóng chu kỳ
 
-**Tóm tắt:** Chu kỳ chỉ đóng được khi campus đã publish; đóng xong thì khóa điều chỉnh template của campus được gỡ.
+**Tóm tắt:** Chu kỳ chỉ đóng được khi campus đã publish; đóng xong thì mọi dữ liệu của chu kỳ chỉ còn xem.
 
 - Chỉ đóng được chu kỳ ở status Published (BR-39.9).
-- Tới khi chu kỳ Closed, Campus HR không Apply và không gửi yêu cầu sửa template (BR-39.6).
+- Chu kỳ Closed chỉ xem (docx định hướng mục 5.2 A và mục 8 dòng 62; BA lead xác nhận 07/12/2026): bản campus của chu kỳ đó không Apply, không đề xuất, không gửi duyệt, không Withdraw.
+- Code chỉ cho thao tác trên chu kỳ đang chạy mới nhất của campus (đã kích hoạt, chưa Closed); chu kỳ khác báo "chỉ xem".
 
-Nguồn code: `api/cycles.py` (close), `services/cycle/close.py`.
+Nguồn code: `api/cycles.py` (close), `services/cycle/close.py`, `services/cycle/stage.py` (RUNNING), `services/campus/cycle_of.py` (is_working), `campus_actions.py` (_cycle_open).
 
 File: `sequence/SD-21_Dong_chu_ky.mmd`, `.png`.
 
 ### Hình SD-22. Sơ đồ tuần tự Dashboard: Overview, báo cáo D1 - D10, xuất Excel
 
-**Tóm tắt:** Mỗi role xem Overview của mình, mở báo cáo D1 - D10 từ Overview, lọc và xuất Excel trong phạm vi dữ liệu được xem.
+**Tóm tắt:** Người dùng xem Overview theo role, mở báo cáo D1 - D10 từ Overview, lọc và xuất Excel trong phạm vi dữ liệu được xem.
 
-- Nhiều role thì mỗi role một tab Overview (DR-36).
-- Phạm vi: Corporate HR tất cả, Campus HR campus mình trừ goal sheet của Campus HR, L1 team, nhân viên của mình (BR-36.6, BR-36.9, PM-37).
-- Cảnh báo lệch guideline ở Overview và D7 tính trên cả chu kỳ (BR-27.2).
-- Sau publish, Campus HR và L1 thấy cả điểm trước và sau chuẩn hóa (DR-14).
-- Prototype chưa làm Dashboard (INC-9), nên hình vẽ ở mức hệ thống theo RTM.
+- Overview có một tab công việc theo role cao nhất (Corporate HR, rồi Campus HR, rồi L1 Manager) và thêm tab Của tôi nếu người dùng là nhân viên (DR-36).
+- Mỗi tab có thẻ số liệu, việc cần làm, bảng tiến độ, phân bố rating, cảnh báo lệch guideline và link tới các báo cáo role đó được mở; năm mặc định là năm nay, chưa có chu kỳ năm nay thì năm gần nhất.
+- Phạm vi: Corporate HR tất cả, Campus HR campus mình trừ goal sheet của Campus HR, L1 direct report, tab Của tôi goal sheet của mình (BR-36.6, BR-36.9, PM-37).
+- Mỗi báo cáo có danh sách role được xem; D10 chỉ mở cho Campus HR khi campus đã Published; không được xem thì hệ thống từ chối (PM-37).
+- Bộ lọc tùy báo cáo: năm, năm so sánh (D7), campus, phòng ban, L1, nhóm nhân sự, nhân viên.
+- Cảnh báo lệch guideline tính trên mọi dòng trong phạm vi được xem, không theo bộ lọc; với Corporate HR là toàn chu kỳ (BR-27.2, BR-27.3).
+- Điểm sau chuẩn hóa chỉ hiện khi goal sheet Published; Corporate HR thấy cả trước khi Published (DR-14).
+- Xuất Excel lấy lại đúng báo cáo với cùng năm, bộ lọc và phạm vi.
+- Đối chiếu với code INC-9 trên main ngày 07/12/2026; branch `inc-9/dashboard-ux` chỉ đổi frontend, không đổi API và dịch vụ.
 
-Nguồn: `docs/RTM.md` (dòng INC-9: OV-CHR, OV-CAHR, OV-L1, OV-EMP, D1 - D10), `docs/00_SDLC_Plan.md`, CR-003.
+Nguồn code: `api/dashboard.py`, `services/dashboard/overview.py`, `scope.py`, `reports.py`, `distribution.py`, `excel.py`.
 
 File: `sequence/SD-22_Dashboard.mmd`, `.png`.
 
@@ -735,7 +740,7 @@ File: `sequence/SD-24_Tai_khoan.mmd`, `.png`.
 - 8 loại nhắc hạn: Nhắc nộp mục tiêu; Nhắc Apply template; Chưa Submit lại mục tiêu; Nhắc tự đánh giá Mid-Year; Nhắc L1 đánh giá Mid-Year; Nhắc tự đánh giá Year-End; Nhắc L1 đánh giá Year-End; L1 đánh giá Year-End trễ hạn (DR-33).
 - Mẫu nội dung bắt buộc, tối đa 1.000 ký tự, chỉ dùng biến của loại đó; loại sự kiện không có lịch nhắc; loại nhắc hạn có ít nhất một ngày nhắc, không lặp (DR-33).
 - Loại đang tắt thì không gửi (BR-32.1).
-- Prototype có 21 loại; "Có yêu cầu sửa đổi mới" (BR-41.7) và "Yêu cầu bị từ chối" (BR-41.8) vẽ theo tài liệu bản 29 (decision 0037).
+- 23 loại khớp từng chữ `services/notify/catalog.py` của PR #5 (`fix/br-41-notify`), bản thêm "Có yêu cầu sửa đổi mới" (BR-41.7) và "Yêu cầu bị từ chối" (BR-41.8) theo decision 0037; main còn 21 loại tới khi PR #5 được merge.
 
 Nguồn code: `api/notification_settings.py`, `services/notify/catalog.py`, `settings.py`, `send.py`, `schedule.py`.
 
@@ -932,7 +937,7 @@ File: `dfd/DFD-0_Ngu_canh.drawio`, `.png`.
 - 3 Giao mục tiêu: nhận hồ sơ từ HRMS, đọc bản đang dùng, ghi goal sheet, báo nhân viên và Corporate HR (BR-13, BR-14, BR-29.2, BR-32.2).
 - 4 Xem và nộp mục tiêu: lần mở rubric, Submit, áp lại khi có bản mới, nhắc hạn (BR-15.1, BR-15.2, BR-39.4, BR-39.8).
 - 5, 6 Mid-Year: tự đánh giá, L1 đánh giá, comment, đóng Mid-Year (BR-16, BR-18, BR-19.1, BR-43, BR-47.1).
-- 7 Year-End: tự đánh giá, gia hạn, L1 đánh giá, trao đổi L1 ↔ HR, nhắc và khóa quá hạn, tính điểm (BR-32.3, BR-33.1, BR-34, BR-37.2, BR-44).
+- 7 Year-End: tự đánh giá, gia hạn, L1 đánh giá, trao đổi L1 ↔ HR, nhắc và khóa quá hạn, tính điểm; Corporate HR gia hạn và trao đổi trên goal sheet của Campus HR (BR-32.3, BR-33.1, BR-34, BR-36.9, BR-37.2, BR-44).
 - 8 Chuẩn hóa và công bố: cài đặt, Calibration Board, Publish, đóng chu kỳ (BR-23, BR-24, BR-27.1, BR-32.7, BR-39.9).
 
 File: `dfd/DFD-L0_Muc_0.drawio`, `.png`.
@@ -1004,7 +1009,7 @@ File: `dfd/DFD-1.6_SP6.drawio`, `.png`.
 - 7.3 L1 đánh giá; 7.4 trao đổi L1 ↔ HR không thông báo (BR-37.2).
 - 7.5 Nhắc L1, báo trễ hạn cho L1 và Campus HR, khóa Manager-Missing khi qua hạn tối đa (BR-44.1 .. BR-44.3).
 - 7.6 Tính điểm Year-End theo tỷ lệ self : L1 của policy chốt vào chu kỳ (BR-32.3, BR-33.1).
-- Corporate HR cũng gia hạn và trao đổi trên goal sheet của Campus HR (DR-29); hình chỉ vẽ Campus HR cho gọn.
+- Corporate HR gia hạn (7.2) và trao đổi (7.4) trên goal sheet của Campus HR, vì Campus HR không thao tác trên goal sheet của Campus HR (BR-36.9, DR-29); nhắc L1 trễ hạn chỉ gửi L1 và Campus HR nên 7.5 không có Corporate HR.
 
 Nguồn code: `services/yearend/rating.py`, `l1_rating.py`, `extend.py`, `due_job.py`, `talk.py`, `l1_jobs.py`, `scoring.py`.
 
@@ -1088,12 +1093,12 @@ File: Whimsical <https://whimsical.com/LjFoC3ETqJJFhti5QDceET>, `ui/UI-01_So_do_
 
 ---
 
-## 9. Câu hỏi cho BA lead
+## 9. Câu hỏi cho BA lead (đã trả lời 07/12/2026)
 
-1. ST-05, ST-09: tên các khung trạng thái ghép ("Template đang Published", "Không có yêu cầu đang chờ", "Chưa đóng Mid-Year", "Chờ L1 đánh giá Year-End") là tên tôi tự đặt, tài liệu không có; BA lead xác nhận giữ tên này hay đổi.
-2. State: tôi thêm nút kết thúc sau Goal Sheet Published và sau Cycle Closed; BA lead xác nhận hai trạng thái này là trạng thái cuối.
-3. BR-41.7, BR-41.8: hình vẽ theo tài liệu v29 (quyết định 0037), nhưng prototype chưa có hai thông báo này (code có 21 loại, tài liệu có 23 loại; SD-06, SD-07, SD-25). Cần báo dev bổ sung hay ghi chú trong báo cáo?
-4. SD-22 Dashboard: hình vẽ theo RTM khi prototype chưa có Dashboard; nay INC-9 Dashboard đã vào main (PR #4) nhưng tôi chưa đối chiếu lại SD-22 với code. Cần đối chiếu trước khi dùng trong báo cáo.
-5. SD-21: việc Campus HR Apply lại được sau khi chu kỳ Closed lấy từ comment trong code, tài liệu chưa ghi; cần xác nhận.
-6. DFD mức 0: 8.3 tài khoản và 8.4 cấu hình thông báo gộp vào tiến trình 1; HRMS gộp vào tiến trình 3; Dashboard không đưa vào DFD. BA lead xác nhận cách gộp.
-7. DFD-1.7: không vẽ nhánh Corporate HR thao tác trên goal sheet của Campus HR (để hình gọn); có cần thêm không?
+1. ST-05, ST-09, tên các khung trạng thái ghép ("Template đang Published", "Không có yêu cầu đang chờ", "Chưa đóng Mid-Year", "Chờ L1 đánh giá Year-End"): BA lead đồng ý giữ nguyên. Không sửa hình.
+2. Nút kết thúc sau Goal Sheet Published và sau Cycle Closed: BA lead đồng ý. Không sửa hình.
+3. BR-41.7, BR-41.8: BA lead yêu cầu bổ sung vào prototype và giữ consistency. Code ở PR #5 (`fix/br-41-notify`, 23 loại, chưa merge). Đã đối chiếu SD-04, SD-06, SD-07, SD-25, AD-02b, AD-SP2 với code: tên thông báo, người nhận và lúc gửi khớp. Đã bổ sung người nhận dự phòng "không ai phụ trách thì mọi Corporate HR" vào SD-04, SD-06, SD-07 và mô tả AD-SP2, bỏ các ghi chú "prototype chưa có".
+4. SD-22 Dashboard: BA lead yêu cầu đối chiếu với INC-9. Đã vẽ lại theo code trên main, có API và dịch vụ Dashboard. Chỗ lệch so với hình cũ: Overview là một tab theo role cao nhất cộng tab Của tôi (không phải mỗi role một tab); có bước kiểm role được xem từng báo cáo; bộ lọc theo năm, năm so sánh, nhân viên (không lọc theo chu kỳ); cảnh báo lệch guideline tính trong phạm vi được xem. Branch `inc-9/dashboard-ux` không đổi backend nên luồng dữ liệu không đổi.
+5. SD-21: BA lead xác nhận đóng chu kỳ thì chỉ còn xem. Docx định hướng khớp: mục 5.2 A "chu kỳ Closed chỉ xem", mục 8 dòng 62 "Closed: chỉ xem". Code cũng không cho Apply sau Closed; câu cũ trong SD-21 do tôi đọc nhầm docstring `close.py`. Đã sửa SD-21 và bỏ "gửi lại được khi chu kỳ Closed" ở SD-07.
+6. Cách gộp DFD mức 0: BA lead đồng ý. Còn mở: DFD trích xuất dữ liệu cho Dashboard (INC-9), chờ bản cập nhật INC-9 (`inc-9/dashboard-ux`) chạy ổn rồi mới vẽ.
+7. DFD-1.7: BA lead yêu cầu bổ sung. Đã thêm Corporate HR vào 7.2 (gia hạn) và 7.4 (trao đổi) trên goal sheet của Campus HR (BR-36.9), và thêm luồng tương ứng ở tiến trình 7 của DFD mức 0 để cân bằng mức.
