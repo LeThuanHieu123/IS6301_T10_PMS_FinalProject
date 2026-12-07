@@ -1,0 +1,49 @@
+%% SD-09. Tạo / clone, kích hoạt chu kỳ và job đổi giai đoạn theo ngày (menu 8.2)
+%% Nguồn: api/cycles.py; services/cycle/cycles.py create, clone_preview; activate.py; milestones.py; stage_job.py; campus/rows.py on_activate
+%% BR-35.5, BR-39.3, BR-40.7; DR-02, DR-26, DR-41, DR-44, DR-45
+sequenceDiagram
+    title SD-09. Tạo / clone, kích hoạt chu kỳ và job đổi giai đoạn theo ngày (menu 8.2)
+    autonumber
+    actor CAHR as Campus HR
+    actor CHR as Corporate HR
+    participant UI as Giao diện menu 8.2
+    participant API as API chu kỳ
+    participant CY as Dịch vụ chu kỳ
+    participant CS as Dịch vụ bản campus
+    participant JOB as Job hằng ngày
+    participant NT as Dịch vụ thông báo
+    participant DB as CSDL
+
+    CAHR->>UI: Tạo chu kỳ mới hoặc clone chu kỳ cũ (chỉ lấy ngày, không lấy policy)
+    UI->>API: POST /cycles
+    API->>CY: Kiểm campus, tên, thứ tự các mốc ngày
+    alt Sai
+        CY-->>UI: Báo lỗi dưới từng ô
+    else Hợp lệ
+        CY->>DB: Chu kỳ Draft, mã CYC-năm của campus
+    end
+    CAHR->>UI: Kích hoạt chu kỳ
+    UI->>API: POST /cycles/{id}/activate
+    API->>CY: Kiểm campus chưa có chu kỳ khác đang chạy cùng năm
+    CY->>DB: Tìm policy Active cho campus + năm
+    alt Chưa có policy Active
+        CY->>NT: Báo Corporate HR: Chưa có Appraisal Policy để kích hoạt chu kỳ
+        NT-->>CHR: Thông báo Chưa có Appraisal Policy để kích hoạt chu kỳ
+        CY-->>UI: Không kích hoạt được, đã báo Corporate HR
+    else Có policy Active
+        CY->>DB: Chu kỳ → Active, chốt mã policy, tính ngày khóa = ngày bắt đầu Mid-Year - số ngày khóa
+        CY->>CS: Mọi template Published áp cho campus → New, mang bản đang dùng của chu kỳ trước
+        CY-->>UI: Đã kích hoạt (cảnh báo nếu ngày khóa không sau hạn nộp mục tiêu)
+    end
+    loop Mỗi ngày
+        JOB->>CY: Chu kỳ tới ngày của giai đoạn kế tiếp
+        alt Active, tới 01/06
+            CY->>DB: Chu kỳ → Mid-Year
+        else Mid-Year, tới 01/10
+            CY->>DB: Chu kỳ → Year-End
+        else Year-End, tới 01/12
+            CY->>DB: Chu kỳ → Normalization
+            CY->>NT: Báo Corporate HR: Bắt đầu chuẩn hóa
+            NT-->>CHR: Thông báo Bắt đầu chuẩn hóa
+        end
+    end

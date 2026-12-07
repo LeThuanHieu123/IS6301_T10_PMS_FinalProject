@@ -1,0 +1,39 @@
+%% SD-23. Đăng nhập, xác định role và menu, kiểm quyền từng thao tác (allowed_actions)
+%% Nguồn: api/auth.py login, me; core/auth.py login, current_actor; core/permissions.py grants, pick; core/actions.py allowed_actions, ensure
+%% BR-30.2; DR-29, DR-32; PM-xx theo spec/permissions.yaml
+sequenceDiagram
+    title SD-23. Đăng nhập, xác định role và menu, kiểm quyền từng thao tác
+    autonumber
+    actor U as User
+    participant UI as Giao diện PMS
+    participant API as API
+    participant AU as Dịch vụ xác thực
+    participant PM as Dịch vụ quyền
+    participant DB as CSDL
+
+    U->>UI: Nhập tài khoản, mật khẩu
+    UI->>API: POST /auth/login
+    API->>AU: Kiểm tài khoản
+    AU->>DB: Đọc tài khoản và nhân viên
+    alt Không có tài khoản, tài khoản Locked hoặc nhân viên đã nghỉ
+        AU-->>UI: Từ chối đăng nhập
+    else Hợp lệ
+        AU-->>UI: Token
+    end
+    UI->>API: GET /auth/me
+    API->>AU: Đọc lại tài khoản theo token (khóa hoặc nghỉ việc thì mất quyền ngay)
+    AU->>PM: Role gán tay (Corporate HR, Campus HR) và role hệ thống suy ra (L1 Manager, nhân viên)
+    PM-->>UI: Role và menu được thấy
+    U->>UI: Mở một danh sách hoặc chi tiết
+    UI->>API: GET dữ liệu
+    API->>PM: Lọc theo phạm vi các role, mỗi dòng tính allowed_actions
+    PM->>PM: Chọn quyền theo quan hệ với dữ liệu (của mình: nhân viên, direct report: L1, campus: Campus HR, tất cả: Corporate HR), rồi kiểm điều kiện nghiệp vụ
+    PM-->>UI: Dữ liệu kèm nút được bấm và lý do nút bị ẩn
+    U->>UI: Bấm một nút
+    UI->>API: Gọi API ghi
+    API->>PM: Kiểm lại đúng quyền và điều kiện như lúc hiện nút
+    alt Không đủ quyền hoặc vi phạm điều kiện
+        PM-->>UI: Từ chối, kèm mã BR / DR
+    else Được phép
+        PM->>DB: Thực hiện thao tác
+    end

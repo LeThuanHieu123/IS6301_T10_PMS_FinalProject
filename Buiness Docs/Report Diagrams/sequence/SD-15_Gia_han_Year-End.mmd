@@ -1,0 +1,28 @@
+%% SD-15. Gia hạn tự đánh giá Year-End (menu 3)
+%% Nguồn: api/yearend.py extend; services/yearend/extend.py; extend_rules.py; reminders.py after_extension
+%% BR-34.1; PM-23; DR-05, DR-29, DR-30
+sequenceDiagram
+    title SD-15. Gia hạn tự đánh giá Year-End (menu 3)
+    autonumber
+    actor HR as HR
+    actor EMP as Employee
+    participant UI as Giao diện menu 3
+    participant API as API Year-End
+    participant YE as Dịch vụ Year-End
+    participant NT as Dịch vụ thông báo
+    participant DB as CSDL
+
+    HR->>UI: Gia hạn tự đánh giá, chọn hạn mới, ghi lý do
+    UI->>API: POST /goal-sheets/{id}/year-end/extend
+    API->>YE: Kiểm số bản lưu, quyền (Campus HR: campus mình, Corporate HR: goal sheet của Campus HR)
+    YE->>YE: Kiểm giai đoạn Year-End, status Mid-Year Completed, hạn hiện tại chưa qua
+    alt Thiếu lý do, hạn mới không sau hạn hiện tại hoặc quá số ngày làm việc tối đa của policy
+        YE-->>UI: Chặn, báo ngày muộn nhất
+    else Hợp lệ
+        YE->>DB: Lưu hạn mới, lý do, HR gia hạn, ghi nhật ký hạn cũ → hạn mới
+        opt Hôm nay là ngày nhắc của hạn mới mà không phải của hạn cũ
+            YE->>NT: Nhắc tự đánh giá Year-End
+            NT-->>EMP: Thông báo Nhắc tự đánh giá Year-End
+        end
+        YE-->>UI: Đã gia hạn
+    end

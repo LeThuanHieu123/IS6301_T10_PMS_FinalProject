@@ -1,0 +1,42 @@
+%% SD-24. Tài khoản: tạo, khóa, mở khóa (menu 8.3)
+%% Nguồn: api/accounts.py; services/access/accounts.py create; lock.py lock, unlock, guards; guards.py; services/goal/joiner.py on_new_person
+%% BR-12.1, BR-13.2, BR-30.2, BR-30.3; PM-03; DR-46
+sequenceDiagram
+    title SD-24. Tài khoản: tạo, khóa, mở khóa (menu 8.3)
+    autonumber
+    actor HR as Corporate HR / Campus HR
+    actor EMP as Employee
+    participant UI as Giao diện menu 8.3
+    participant API as API tài khoản
+    participant AC as Dịch vụ tài khoản
+    participant GS as Dịch vụ giao mục tiêu
+    participant NT as Dịch vụ thông báo
+    participant DB as CSDL
+
+    HR->>UI: Tạo tài khoản cho nhân viên, chọn role gán tay, campus phụ trách
+    UI->>API: POST /accounts
+    API->>AC: Kiểm quyền, nhân viên còn Active, chưa có tài khoản
+    alt Không hợp lệ (Campus HR chỉ gán role Campus HR trong campus mình)
+        AC-->>UI: Chặn, báo lý do
+    else Hợp lệ
+        AC->>DB: Tài khoản Active, username là email công việc, lưu role và campus phụ trách
+        AC->>GS: Kiểm nhân viên vào giữa chu kỳ
+        opt Đủ điều kiện nhận goal sheet
+            GS->>DB: Tạo goal sheet Assigned
+            GS->>NT: Báo nhân viên: Đã giao mục tiêu
+            NT-->>EMP: Thông báo Đã giao mục tiêu
+        end
+    end
+    HR->>UI: Khóa tài khoản
+    UI->>API: POST /accounts/{username}/lock
+    API->>AC: Kiểm không tự khóa mình, Campus HR chỉ khóa tài khoản campus mình
+    AC->>DB: Tài khoản → Locked (mất quyền ngay ở request kế tiếp)
+    HR->>UI: Mở khóa tài khoản
+    UI->>API: POST /accounts/{username}/unlock
+    API->>AC: Kiểm nhân viên còn Active trên HRMS
+    alt Nhân viên đã nghỉ
+        AC-->>UI: Chặn: không mở khóa được
+    else Còn Active
+        AC->>DB: Tài khoản → Active
+        AC->>GS: Kiểm nhân viên vừa đủ điều kiện, campus đã giao mục tiêu thì giao goal sheet (như bước tạo tài khoản)
+    end

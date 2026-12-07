@@ -1,0 +1,42 @@
+%% SD-07. Yêu cầu sửa đổi của campus kết thúc: Withdraw, Corporate HR từ chối, hoặc hệ thống tự Rejected ở ngày khóa (SP2)
+%% Nguồn: api/campus.py withdraw, reject; services/campus/review.py withdraw, reject, auto_reject; services/campus/lock_job.py; core/jobs.py
+%% BR-39.6, BR-39.7, BR-41.3, BR-41.6, BR-41.7, BR-41.8, BR-11.1; DR-33
+%% Hai thông báo BR-41.7, BR-41.8 (decision 0037) khớp code PR #5 fix/br-41-notify: send.py create gửi REQUEST_SUBMITTED, review.py reject gửi REQUEST_REJECTED.
+sequenceDiagram
+    title SD-07. Yêu cầu sửa đổi của campus: Withdraw, bị từ chối, hoặc tự Rejected ở ngày khóa (SP2)
+    autonumber
+    actor CAHR as Campus HR
+    actor CHR as Corporate HR
+    participant UI as Giao diện menu 2.2
+    participant API as API bản campus
+    participant CS as Dịch vụ bản campus
+    participant JOB as Job hằng ngày
+    participant NT as Dịch vụ thông báo
+    participant DB as CSDL
+
+    CAHR->>API: Send for Approval (xem SD-04)
+    API->>CS: Tạo yêu cầu REQ-xxx, mỗi template ở mỗi campus chỉ một yêu cầu đang chờ
+    CS->>DB: Yêu cầu → Waiting Approval, nhớ status trước khi gửi
+    CS->>NT: Báo Corporate HR phụ trách campus (không ai phụ trách thì mọi Corporate HR): Có yêu cầu sửa đổi mới
+    NT-->>CHR: Thông báo Có yêu cầu sửa đổi mới
+    alt Campus HR Withdraw
+        CAHR->>UI: Withdraw yêu cầu
+        UI->>API: POST /campus-requests/{req}/withdraw
+        API->>CS: Kiểm quyền, yêu cầu còn chờ
+        CS->>DB: Yêu cầu → Withdrawn, template ở campus về status trước khi gửi
+        CS-->>UI: Đã rút yêu cầu
+    else Corporate HR từ chối
+        CHR->>UI: Từ chối, ghi lý do (có thể ghi từng dòng)
+        UI->>API: POST /campus-requests/{req}/reject
+        API->>CS: Kiểm lý do, trước ngày khóa
+        CS->>DB: Yêu cầu → Rejected, template ở campus → Rejected
+        CS->>NT: Báo Campus HR: Yêu cầu bị từ chối, kèm lý do
+        NT-->>CAHR: Thông báo Yêu cầu bị từ chối (kèm lý do)
+    else Tới ngày khóa mà chưa ai xử lý
+        JOB->>CS: Tìm yêu cầu Waiting Approval của chu kỳ đã tới ngày khóa
+        loop Mỗi yêu cầu còn chờ
+            CS->>DB: Yêu cầu → Rejected, lý do tự điền
+            CS->>NT: Báo Campus HR: Yêu cầu bị hệ thống từ chối
+            NT-->>CAHR: Thông báo Yêu cầu bị hệ thống từ chối
+        end
+    end
