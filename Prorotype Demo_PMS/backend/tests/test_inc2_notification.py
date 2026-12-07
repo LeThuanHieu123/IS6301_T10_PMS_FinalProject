@@ -1,4 +1,4 @@
-"""INC-2 menu 8.4 (PM-38, DR-33): the 21 types (v19), on / off, content, reminder schedule; every role reads, only Corporate HR
+"""INC-2 menu 8.4 (PM-38, DR-33): the 23 types (v29), on / off, content, reminder schedule; every role reads, only Corporate HR
 edits (v21, CR-024); seed layer L1 (CR-001 row 1)."""
 import datetime as dt
 
@@ -8,10 +8,11 @@ from inc2_helpers import CAHR_C01, CHR, CHR_C01, EMP, L1, cycle
 
 from app.services.notify.schedule import is_reminder_day, reminder_days
 
-DESIGN_05 = ['GOAL_ASSIGNED', 'NO_TEMPLATE', 'CYCLE_NO_POLICY', 'GOAL_REAPPLIED', 'REQUEST_AUTO_REJECTED', 'REQUEST_APPROVED',
-             'REQUEST_WITHDRAWN_BY_REVOKE', 'MY_SELF_SUBMITTED', 'MY_L1_SUBMITTED', 'MY_COMMENT_NEW', 'YE_SELF_SUBMITTED',
-             'NORMALIZATION_START', 'RESULT_PUBLISHED', 'GOAL_SUBMIT_REMINDER', 'TEMPLATE_APPLY_REMINDER', 'RESUBMIT_OVERDUE',
-             'MY_SELF_REMINDER', 'MY_L1_REMINDER', 'YE_SELF_REMINDER', 'YE_L1_REMINDER', 'YE_L1_LATE_REMINDER']  # v19: 21 types
+DESIGN_05 = ['GOAL_ASSIGNED', 'NO_TEMPLATE', 'CYCLE_NO_POLICY', 'GOAL_REAPPLIED', 'REQUEST_SUBMITTED', 'REQUEST_AUTO_REJECTED',
+             'REQUEST_APPROVED', 'REQUEST_REJECTED', 'REQUEST_WITHDRAWN_BY_REVOKE', 'MY_SELF_SUBMITTED', 'MY_L1_SUBMITTED',
+             'MY_COMMENT_NEW', 'YE_SELF_SUBMITTED', 'NORMALIZATION_START', 'RESULT_PUBLISHED', 'GOAL_SUBMIT_REMINDER',
+             'TEMPLATE_APPLY_REMINDER', 'RESUBMIT_OVERDUE', 'MY_SELF_REMINDER', 'MY_L1_REMINDER', 'YE_SELF_REMINDER',
+             'YE_L1_REMINDER', 'YE_L1_LATE_REMINDER']  # v29: 23 types
 
 
 @pytest.mark.br('DR-33')
@@ -65,7 +66,7 @@ def test_reminder_days_follow_offsets():
 @pytest.mark.req('PM-38')                    # MN-8.4 per role: test_p3_auth_menu.py (owner P3)
 @pytest.mark.parametrize('who', [CAHR_C01, L1, EMP])
 def test_every_role_reads_8_4_only_corporate_hr_edits(client, who):
-    """v21 (CR-024, decision 0025): Campus HR, L1 and Employee read the 21 types, cannot switch or edit any."""
+    """v21 (CR-024, decision 0025): Campus HR, L1 and Employee read the 23 types, cannot switch or edit any."""
     h = login(client, who)
     got = client.get('/api/notification-settings', headers=h).json()
     assert [r['event_code'] for r in got['rows']] == DESIGN_05 and got['can_edit'] is False

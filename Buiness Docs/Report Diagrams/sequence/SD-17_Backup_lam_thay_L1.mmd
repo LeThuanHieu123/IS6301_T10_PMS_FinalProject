@@ -1,0 +1,28 @@
+%% SD-17. Backup làm thay L1 đã nghỉ việc (menu 5)
+%% Nguồn: services/midyear/rater.py rater_of, acting_for; services/goal/l1.py backup_usable; midyear/rating.py submit; comments.py add
+%% BR-29.2, BR-29.4, BR-45.2, BR-45.4, BR-45.5, BR-45.7
+sequenceDiagram
+    title SD-17. Backup làm thay L1 đã nghỉ việc (menu 5)
+    autonumber
+    actor BK as Backup của L1
+    participant UI as Giao diện menu 5
+    participant API as API Mid-Year / Year-End
+    participant RT as Dịch vụ bên đánh giá
+    participant DB as CSDL
+
+    BK->>UI: Mở danh sách nhân viên cần đánh giá
+    UI->>API: Lấy goal sheet trong phạm vi
+    API->>RT: Xác định bên đánh giá của từng goal sheet
+    RT->>DB: Đọc Reports To của nhân viên và status của L1
+    alt L1 còn Active
+        RT-->>API: Bên đánh giá là L1
+    else L1 đã nghỉ, backup Active, có tài khoản Active, không phải chính nhân viên
+        RT-->>API: Bên đánh giá là backup, nhãn Làm thay cho L1 cũ
+    else Không có backup dùng được
+        RT-->>API: Chưa có bên đánh giá
+    end
+    API-->>UI: Danh sách kèm nhãn Làm thay
+    BK->>UI: Đánh giá, comment, Submit thay L1
+    UI->>API: Submit
+    API->>RT: Kiểm backup là bên đánh giá hiện tại
+    RT->>DB: Lưu đánh giá, ghi tài khoản thực sự Submit và L1 được làm thay

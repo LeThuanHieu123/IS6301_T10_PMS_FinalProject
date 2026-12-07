@@ -1,0 +1,32 @@
+%% SD-10. Nhân viên xem rubric từng KPI và nộp mục tiêu (menu 6, SP4)
+%% Nguồn: api/goal_sheets.py rubric-viewed, submit; services/goal/submit.py mark_viewed, submit; goal_actions.py SUBMIT
+%% BR-15.1, BR-15.2, BR-39.8; DR-05
+sequenceDiagram
+    title SD-10. Nhân viên xem rubric từng KPI và nộp mục tiêu (SP4)
+    autonumber
+    actor EMP as Employee
+    participant UI as Giao diện menu 6
+    participant API as API goal sheet
+    participant GS as Dịch vụ goal sheet
+    participant DB as CSDL
+
+    loop Mỗi KPI trong goal sheet
+        EMP->>UI: Mở rubric của KPI
+        UI->>API: POST /goal-sheets/{id}/rubric-viewed
+        API->>GS: Ghi nhận lần mở
+        opt Chính nhân viên mở lần đầu (L1, HR mở không tính)
+            GS->>DB: Lưu thời điểm đã xem rubric của KPI
+        end
+        GS-->>UI: Bật Submit khi mọi KPI đã được mở
+    end
+    EMP->>UI: Submit mục tiêu
+    UI->>API: POST /goal-sheets/{id}/submit (kèm số bản lưu đang xem)
+    API->>GS: Kiểm số bản lưu, status Assigned, mọi KPI đã mở rubric
+    alt Goal sheet vừa bị áp lại hoặc đồng bộ
+        GS-->>UI: Từ chối, yêu cầu tải lại trang
+    else Còn KPI chưa mở rubric
+        GS-->>UI: Chặn, báo số KPI còn lại
+    else Hợp lệ (nộp trễ vẫn được tới khi đóng Mid-Year)
+        GS->>DB: Goal sheet → Goal Submitted, lưu tài khoản và thời điểm nộp, tăng số bản lưu
+        GS-->>UI: Đã nộp mục tiêu
+    end

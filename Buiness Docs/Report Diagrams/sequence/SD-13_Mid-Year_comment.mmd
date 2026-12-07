@@ -1,0 +1,32 @@
+%% SD-13. Mid-Year: comment, trả lời, cảm xúc, file đính kèm (SP5, SP6)
+%% Nguồn: api/midyear.py comments, reaction; services/midyear/comments.py add, participants, _tell; reactions.py put; comment_files.py check, save
+%% BR-16.1, BR-16.2, BR-16.3, BR-16.4, BR-16.5, BR-16.6, BR-16.7; PM-20
+sequenceDiagram
+    title SD-13. Mid-Year: comment, trả lời, cảm xúc, file đính kèm (SP5, SP6)
+    autonumber
+    actor W as Bên viết
+    actor O as Bên nhận
+    participant UI as Giao diện goal sheet Mid-Year
+    participant API as API Mid-Year
+    participant CM as Dịch vụ comment
+    participant NT as Dịch vụ thông báo
+    participant DB as CSDL
+
+    W->>UI: Nhân viên, bên đánh giá hoặc HR viết comment chung hoặc trên một KPI, hoặc trả lời một comment, kèm file
+    UI->>API: POST /goal-sheets/{id}/comments
+    API->>CM: Kiểm quyền, chu kỳ còn ở giai đoạn Mid-Year
+    CM->>CM: Kiểm nội dung (tối đa 1.000 chữ) và từng file (tối đa 5 file, 5 MB, đúng loại)
+    alt Có lỗi
+        CM-->>UI: Từ chối cả comment và file
+    else Hợp lệ
+        CM->>DB: Lưu comment (trả lời tối đa 3 tầng, theo KPI của comment gốc) và file
+        loop Mỗi bên trong cuộc trừ bên viết
+            CM->>NT: Báo: Comment Mid-Year mới
+            NT-->>O: Thông báo Comment Mid-Year mới
+        end
+        CM-->>UI: Hiện comment (status goal sheet không đổi)
+    end
+    W->>UI: Chọn cảm xúc trên một comment (chọn lại thì bỏ)
+    UI->>API: PUT /comments/{id}/reaction
+    API->>CM: Kiểm quyền comment, loại cảm xúc
+    CM->>DB: Thêm, đổi hoặc xóa cảm xúc của tài khoản này (không thông báo)

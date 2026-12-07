@@ -1,0 +1,43 @@
+%% SD-12. Mid-Year: nhân viên tự đánh giá, L1 đánh giá (menu 6, menu 5; SP5, SP6)
+%% Nguồn: api/midyear.py PUT mid-year/{side}, summary, submit; services/midyear/rating.py save, submit, check_complete, _prefill_l1; rater.py
+%% BR-18.1, BR-18.2, BR-19.1, BR-32.5, BR-43.1, BR-45.2, BR-47.1; DR-05, DR-18, DR-22, DR-27
+sequenceDiagram
+    title SD-12. Mid-Year: nhân viên tự đánh giá, L1 đánh giá (SP5, SP6)
+    autonumber
+    actor EMP as Employee
+    actor L1 as L1 Manager
+    participant UI as Giao diện menu 6 / menu 5
+    participant API as API Mid-Year
+    participant MY as Dịch vụ Mid-Year
+    participant NT as Dịch vụ thông báo
+    participant DB as CSDL
+
+    EMP->>UI: Nhập achievement, chọn mức, nhận xét từng KPI, điền Tổng kết
+    UI->>API: PUT .../mid-year/self (Lưu nháp)
+    API->>MY: Kiểm số bản lưu, mức còn bật trong rubric, số không âm
+    MY->>DB: Lưu nháp, đánh dấu ô nhân viên tự nhập
+    EMP->>UI: Submit tự đánh giá
+    UI->>API: POST .../mid-year/self/submit
+    API->>MY: Kiểm đủ achievement, mức, nhận xét khi khác mức gợi ý, đủ Tổng kết
+    alt Còn thiếu
+        MY-->>UI: Chặn, báo mọi KPI và ô còn thiếu một lần
+    else Đủ
+        MY->>DB: Goal sheet → Mid-Year Self-Rated, khóa phần nhân viên
+        MY->>DB: KPI Manual: điền sẵn ô L1 bằng số của nhân viên (trừ khi L1 đã tự nhập)
+        MY->>NT: Báo bên đánh giá: Nhân viên đã tự đánh giá Mid-Year
+        NT-->>L1: Thông báo Nhân viên đã tự đánh giá Mid-Year
+    end
+    L1->>UI: Nhập achievement, chọn mức, nhận xét từng KPI, điền Tổng kết
+    UI->>API: PUT .../mid-year/l1 (Lưu nháp)
+    API->>MY: Kiểm quyền bên đánh giá hiện tại (L1, backup hoặc L1 mới)
+    MY->>DB: Lưu nháp phần L1
+    L1->>UI: Submit đánh giá
+    UI->>API: POST .../mid-year/l1/submit
+    API->>MY: Kiểm đủ như phần nhân viên
+    alt Còn thiếu
+        MY-->>UI: Chặn, báo mọi KPI và ô còn thiếu
+    else Đủ
+        MY->>DB: Goal sheet → Mid-Year Manager-Rated, lưu tài khoản thực sự Submit
+        MY->>NT: Báo nhân viên: L1 đã đánh giá Mid-Year
+        NT-->>EMP: Thông báo L1 đã đánh giá Mid-Year
+    end

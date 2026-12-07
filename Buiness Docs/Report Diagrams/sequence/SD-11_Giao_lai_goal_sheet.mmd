@@ -1,0 +1,30 @@
+%% SD-11. Campus HR giao lại goal sheet Exception "trùng template" (menu 3, SP3)
+%% Nguồn: api/goal_sheets.py reassign; services/goal/reassign.py choices, reassign, reassign_many; goal_actions.py REASSIGN; assign.py tell
+%% BR-14.1, BR-14.2, BR-32.2; PM-16; DR-05, DR-24, DR-29
+sequenceDiagram
+    title SD-11. Campus HR giao lại goal sheet Exception trùng template (SP3)
+    autonumber
+    actor CAHR as Campus HR
+    actor EMP as Employee
+    participant UI as Giao diện menu 3
+    participant API as API goal sheet
+    participant GS as Dịch vụ giao mục tiêu
+    participant NT as Dịch vụ thông báo
+    participant DB as CSDL
+
+    CAHR->>UI: Chọn goal sheet Exception trùng template, mở Giao lại
+    UI->>API: POST /goal-sheets/{id}/reassign (xem trước)
+    API->>GS: Kiểm quyền (goal sheet của Campus HR do Corporate HR giao), status Exception
+    GS->>DB: Lấy các template khớp chức danh và bản đang dùng ở campus
+    GS-->>UI: Danh sách template được chọn, số KRA, số KPI
+    CAHR->>UI: Chọn một template, xác nhận
+    UI->>API: POST /goal-sheets/{id}/reassign
+    API->>GS: Kiểm số bản lưu, template nằm trong danh sách khớp
+    alt Template chưa Apply ở campus hoặc không thuộc danh sách
+        GS-->>UI: Chặn, báo lý do
+    else Hợp lệ
+        GS->>DB: Goal sheet → Assigned theo bản đang dùng, đặt hạn nộp, ghi dòng KPI
+        GS->>NT: Báo nhân viên: Đã giao mục tiêu
+        NT-->>EMP: Thông báo Đã giao mục tiêu
+        GS-->>UI: Đã giao lại
+    end

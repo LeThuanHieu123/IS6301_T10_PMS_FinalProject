@@ -1,0 +1,44 @@
+%% SD-08. Corporate HR tạo, sửa, bật / tắt Appraisal Policy (menu 8.1)
+%% Nguồn: api/policies.py; services/policy/policies.py create, update, toggle, remove; rules.py; locks.py; actions.py; cycle/milestones.py refresh_lock_dates
+%% BR-35.2, BR-35.3, BR-35.4, BR-35.6, BR-35.7, BR-35.8, BR-35.9, BR-35.10, BR-35.11; DR-44
+sequenceDiagram
+    title SD-08. Corporate HR tạo, sửa, bật / tắt Appraisal Policy (menu 8.1)
+    autonumber
+    actor CHR as Corporate HR
+    participant UI as Giao diện menu 8.1
+    participant API as API policy
+    participant PS as Dịch vụ policy
+    participant DB as CSDL
+
+    CHR->>UI: Tạo mới hoặc clone policy, nhập trường và lý do thay đổi
+    UI->>API: POST /policies
+    API->>PS: Kiểm từng trường (tên, năm, campus, tỷ lệ self, số ngày khóa, số ngày Submit lại, lý do)
+    alt Có trường sai
+        PS-->>UI: Báo lỗi dưới từng ô
+    else Hợp lệ
+        PS->>DB: Policy Inactive, mã POL-năm, version 1, lưu campus áp dụng và nội dung version
+        PS-->>UI: Policy đã tạo
+    end
+    CHR->>UI: Sửa policy, ghi lý do
+    UI->>API: PUT /policies/{code}
+    API->>PS: Kiểm trường, trường bị khóa theo chu kỳ đã chốt policy
+    alt Trường bị khóa hoặc trùng campus với policy Active cùng năm
+        PS-->>UI: Chặn, báo lý do dưới ô
+    else Không đổi gì
+        PS-->>UI: Không có thay đổi nào để lưu
+    else Hợp lệ
+        PS->>DB: Lưu, version + 1, lưu nội dung version kèm lý do
+        opt Đổi số ngày khóa
+            PS->>DB: Tính lại ngày khóa của các chu kỳ đã chốt policy
+        end
+    end
+    CHR->>UI: Bật hoặc tắt policy
+    UI->>API: POST /policies/{code}/toggle
+    API->>PS: Kiểm điều kiện bật / tắt
+    alt Bật mà campus đã thuộc policy Active khác cùng năm
+        PS-->>UI: Chặn, báo campus trùng
+    else Tắt mà còn chu kỳ chưa Closed đã chốt policy
+        PS-->>UI: Chặn, báo các chu kỳ còn chạy
+    else Được phép
+        PS->>DB: Đổi Active / Inactive, ghi nhật ký (không tạo version)
+    end
