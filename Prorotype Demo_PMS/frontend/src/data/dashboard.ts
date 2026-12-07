@@ -1,10 +1,11 @@
-import { useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { api, unwrap } from '@/data/api'
 import type { components, paths } from '@/data/schema'
 
 type Schemas = components['schemas']
 export type DashboardTable = Schemas['DashboardTable']
 export type DashboardTab = Schemas['DashboardTab']
+export type DashboardMetric = Schemas['DashboardMetric']
 export type ReportId = Schemas['ReportLink']['id']
 export type ReportQuery = NonNullable<paths['/api/dashboard/reports/{report_id}']['get']['parameters']['query']>
 
@@ -21,6 +22,7 @@ export function useDashboardReport(report_id: ReportId, query: ReportQuery) {
     queryKey: ['dashboard-report', report_id, query],
     queryFn: () => unwrap(api.GET('/api/dashboard/reports/{report_id}', { params: { path: { report_id }, query } })),
     retry: false,
+    placeholderData: keepPreviousData,      // a new filter keeps the charts on screen (faded) until the numbers arrive
   })
 }
 

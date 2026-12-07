@@ -31,6 +31,7 @@ def test_overview_actor_tabs_reports_and_excel(page, login):
     expect(page.get_by_role('link', name='D9 · Kết quả và lịch sử cá nhân', exact=True)).to_be_visible()
     expect(page.get_by_role('link', name='D5 · Chênh lệch Self và L1')).to_have_count(0)
     page.get_by_role('link', name='D9 · Kết quả và lịch sử cá nhân', exact=True).click()
+    expect(page.get_by_role('heading', name='D9 · Kết quả và lịch sử cá nhân')).to_be_visible()   # the Overview has a "Chu kỳ" select too
     page.get_by_role('combobox', name='Chu kỳ', exact=True).click()
     page.get_by_role('option', name='2025').click()
     expect(page.get_by_role('table', name='Kết quả theo chu kỳ')).to_contain_text('Closed')
