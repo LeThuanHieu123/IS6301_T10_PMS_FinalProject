@@ -528,6 +528,11 @@ unlogs\cr033_check_all.log`): số dòng ≤ 300, doctor, drift OK 353 ref / 0 c
 - **Test:** `test_inc4_br41_notify.py` (3, mới): C02 → EMP-003, EMP-007, EMP-008; bỏ hết campus phụ trách C02 → mọi Corporate HR; từ chối → Campus HR C02 nhận "bị từ chối: <lý do>". Sửa `test_inc2_notification.py` (danh sách 23 loại).
 - **Chưa làm:** brief INC-02, INC-04, INC-05, INC-07 còn ghi "21 loại" (tài liệu của BA lead, để BA lead sửa nếu cần).
 
+## Ngày 07/12/2026: sửa chữ giao diện theo góp ý nhóm (branch `fix/ui-copy-policy-drawer`)
+- Hiếu duyệt 8 mục của Hưng Nguyễn ("verify trước rồi proceed"); đã sửa 7 mục: mô tả Demo tools, quyền EMP ở 8.3, lỗi không gọi được backend, xác nhận Withdraw (2.2), xác nhận Reset rubric ("trở về", bỏ tên sheet), "chữ số lẻ" → "chữ số thập phân" (4 lỗi backend), "Trạng thái" → "Status" ở Employee Directory và panel người Org chart (sửa E2E `test_inc1_cr008_ui.py`). Drawer Policy 8.1: khối Cửa sổ điều chỉnh mục tiêu mỗi trường rộng 2 cột (commit 351ce75).
+- Mục 7 (Mid-Year "Tiến độ"): kiểm trên localhost, drawer đã hiện "Tiến độ" + "102,5%", không còn chữ progress (đã xong ở CR-028, decision 0031 B8): không sửa.
+- Card Reset demo: "nạp dữ liệu mẫu từ file master data xlsx" (BA lead duyệt bỏ số phiên bản, 07/12/2026).
+
 ## Việc tiếp theo (theo thứ tự)
 1. INC-3: reviewer G4.3 xong, recheck PASS; Q1 thành CR-011 (xong, đã stamp bản 15); Q2 và góp ý 2.1 thành CR-012 (xong); góp ý giao diện thành CR-013 (xong); ý #8 và form template thành CR-014 (xong, docx / xlsx về bản 16); 6 ý tiếp theo thành CR-015 (xong, xlsx bản 16.1); 4 ý về bảng thành CR-016 (xong). Reviewer CR-015 + CR-016 (session mới): PASS có điều kiện, F1 Major đã sửa và recheck đóng; đã stamp 19 ref drift từng ref (decision 0016 A5), DRIFT OK. Q1, Q2 của review bro đã chốt (decision 0017) → CR-017. Chờ bro: xem demo (bản web hoặc `docs/demo/INC-3/demo_script.md`). Bro cho phép thì mới mở INC-4 ở session mới; snapshot `G4.3` khi đóng gate.
 2. INC-2 → INC-9 theo plan 0.5 (mỗi increment một session mới; viết acceptance criteria vào brief trước, gồm dữ liệu mẫu phải nạp; màn hình theo `docs/design/06_UI_Standard.md`, tự kiểm checklist mục 10). Tối 19/11 bro ngồi review 2 - 3 increment.

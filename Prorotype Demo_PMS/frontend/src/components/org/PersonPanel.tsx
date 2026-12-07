@@ -25,7 +25,7 @@ export default function PersonPanel({ node, onClose }: { node: ChartNode | null;
         <div className="flex-1 overflow-y-auto px-6 py-5 text-sm">
           {node?.kind === 'vacancy' && (
             <FieldList narrow rows={[
-              ['Vị trí', node.designation], ['Department', node.dept_name], ['Trạng thái', node.label ?? ''],
+              ['Vị trí', node.designation], ['Department', node.dept_name], ['Status', node.label ?? ''],
               ['Backup resource', node.backup ? `${node.backup.full_name} (${node.backup.emp_code})${node.backup.usable ? '' : ' · chưa có tài khoản PMS dùng được'}` : '—'],
               ['Direct report', node.direct_report_count],
             ]} />
@@ -35,7 +35,7 @@ export default function PersonPanel({ node, onClose }: { node: ChartNode | null;
             <FieldList narrow rows={[
               ['Mã', p.emp_code], ['Họ tên', p.full_name], ['Đơn vị', `${p.org_name} (${p.org_code})`], ['Department', p.dept_name],
               ['Designation', p.designation], ['Reports To (L1)', show(p.reports_to)], ['Backup resource', show(p.backup)],
-              ['Direct report', node?.direct_report_count ?? 0], ['Trạng thái', <StatusBadge key="s" status={p.status} />],
+              ['Direct report', node?.direct_report_count ?? 0], ['Status', <StatusBadge key="s" status={p.status} />],
             ]} />
           )}
         </div>

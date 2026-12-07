@@ -67,7 +67,7 @@ def field_errors(db: Session, d: dict, kpi: Kpi | None) -> dict[str, str]:
     elif not t.is_finite() or t <= 0:
         e['target'] = 'Target là số lớn hơn 0 (progress = achievement ÷ target)'
     elif t.as_tuple().exponent < -4 or t >= Decimal('1e10'):
-        e['target'] = 'Target tối đa 4 chữ số lẻ'
+        e['target'] = 'Target tối đa 4 chữ số thập phân'
     if d['achievement_input'] == 'Automation' and not d['data_source']:
         e['data_source'] = 'KPI Automation phải ghi nguồn dữ liệu (hệ thống đồng bộ achievement)'
     if d['cumulative'] == 'Y' and d['progress_type'] == 'Number':

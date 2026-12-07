@@ -50,7 +50,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 function describe(e: unknown): string {
   if (!e) return ''
-  if (e instanceof TypeError) return 'Không kết nối được backend (http://localhost:8000). Chạy scripts/dev.ps1 rồi tải lại trang.'
+  if (e instanceof TypeError) return 'Không kết nối được máy chủ PMS. Kiểm tra backend đã chạy rồi tải lại trang.'
   const err = e as { code?: string; message?: string }
   if (err.message?.startsWith('HTTP 5')) return `Backend chưa sẵn sàng (${err.message}). Chạy scripts/dev.ps1 rồi tải lại trang.`
   return `Không lấy được thông tin đăng nhập: ${err.message ?? err.code ?? 'lỗi không xác định'}`

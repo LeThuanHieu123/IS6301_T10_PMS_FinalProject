@@ -17,13 +17,13 @@ def test_directory_filter_bar_follows_the_role(page: Page, login):
     expect(page.get_by_role('heading', name='Employee Directory').locator('..')).to_contain_text(f'{n} nhân viên')
     page.get_by_role('button', name='Bộ lọc').click()
     panel = page.locator(PANEL)
-    expect(panel.get_by_role('combobox')).to_have_count(5)                 # đơn vị, department, designation, category, trạng thái
+    expect(panel.get_by_role('combobox')).to_have_count(5)                 # đơn vị, department, designation, category, status
     expect(panel.locator('select')).to_have_count(0)                       # shared Select, no native select (CR-010)
-    panel.get_by_label('Trạng thái').click()
+    panel.get_by_label('Status').click()
     page.get_by_role('option', name='Tất cả').click()
     page.keyboard.press('Escape')
-    chip = page.get_by_title('Bỏ lọc Trạng thái')
-    expect(chip).to_contain_text('Trạng thái: Tất cả')
+    chip = page.get_by_title('Bỏ lọc Status')
+    expect(chip).to_contain_text('Status: Tất cả')
     expect(page.get_by_label('1 bộ lọc đang bật')).to_be_visible()
     page.get_by_role('button', name='Xóa bộ lọc').click()
     expect(chip).to_have_count(0)
@@ -31,8 +31,8 @@ def test_directory_filter_bar_follows_the_role(page: Page, login):
 
     login(L1_C01, '/org/directory')
     page.get_by_role('button', name='Bộ lọc').click()
-    expect(page.locator(PANEL).get_by_role('combobox')).to_have_count(4)  # no Trạng thái: L1 never sees people who left
-    expect(page.locator(PANEL).get_by_label('Trạng thái')).to_have_count(0)
+    expect(page.locator(PANEL).get_by_role('combobox')).to_have_count(4)  # no Status: L1 never sees people who left
+    expect(page.locator(PANEL).get_by_label('Status')).to_have_count(0)
 
 
 def test_collapsed_menu_is_remembered_and_works_with_the_keyboard(page: Page, login):

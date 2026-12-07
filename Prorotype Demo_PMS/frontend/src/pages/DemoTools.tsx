@@ -48,7 +48,7 @@ export default function DemoTools() {
 
   return (
     <div className="max-w-5xl space-y-5">
-      <PageHeader title="Demo tools" description="Vùng riêng ngoài 8 menu, chỉ có khi bật demo mode (bro đã duyệt, plan mục 13 câu 7)." />
+      <PageHeader title="Demo tools" description="Vùng riêng ngoài 8 menu, chỉ có khi bật demo mode." />
       <div className="grid gap-4 md:grid-cols-2">
         <Card>
           <CardHeader><CardTitle>Đồng hồ demo</CardTitle><CardDescription>Chỉ chạy tới; muốn lùi thì reset-demo. Mỗi ngày đi qua đều chạy job theo thứ tự.</CardDescription></CardHeader>
@@ -81,7 +81,7 @@ export default function DemoTools() {
           </CardContent>
         </Card>
         <Card>
-          <CardHeader><CardTitle>Reset demo</CardTitle><CardDescription>Xóa dữ liệu, dựng lại schema, nạp dữ liệu mẫu từ xlsx v9.3, đồng hồ về 01/01/2026.</CardDescription></CardHeader>
+          <CardHeader><CardTitle>Reset demo</CardTitle><CardDescription>Xóa dữ liệu, dựng lại schema, nạp dữ liệu mẫu từ file master data xlsx, đồng hồ về 01/01/2026.</CardDescription></CardHeader>
           <CardContent className="space-y-3">
             <Button variant="destructive" disabled={busy} onClick={() => window.confirm('Reset demo sẽ xóa mọi dữ liệu đã thao tác và đưa đồng hồ về 01/01/2026. Tiếp tục?') && run('Đã reset demo', () => api.POST('/api/demo/reset'))}>Reset demo</Button>
             <div><Link className="inline-flex min-h-6 items-center text-sm font-medium text-primary hover:underline" to="/demo/layouts">Xem 4 khuôn trang (wireframe)</Link></div>

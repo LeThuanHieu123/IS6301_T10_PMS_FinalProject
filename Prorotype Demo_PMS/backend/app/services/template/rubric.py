@@ -108,7 +108,7 @@ def range_errors(levels: list[dict]) -> dict[str, str]:
         if i < len(LEVELS) - 1 and froms[i] is None:
             e[f'{key}.range_from'] = 'Nhập from (tính cả from)'
         elif froms[i] is not None and _bad_number(froms[i]):
-            e[f'{key}.range_from'] = 'From là số, tối đa 4 chữ số lẻ'
+            e[f'{key}.range_from'] = 'From là số, tối đa 4 chữ số thập phân'
     if levels[-1]['enabled'] != 'Y':
         e['level.5B.enabled'] = '5B không tắt được: không có mức kế dưới để gộp range, range sẽ bị hở (BR-08.1, BR-09.1)'
     if any(k.endswith('range_from') for k in e):

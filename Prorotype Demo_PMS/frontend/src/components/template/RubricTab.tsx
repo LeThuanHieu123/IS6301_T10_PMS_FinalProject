@@ -76,8 +76,8 @@ export default function RubricTab({ t }: { t: Template }) {
       <ConfirmDelete open={!!reset} onClose={() => setReset(null)} onConfirm={doReset} confirm="Reset To Default"
         title={`Reset ${name}: ${RESET.find((r) => r.part === reset)?.label.toLowerCase() ?? ''}?`}
         text={onChung
-          ? 'Phần được chọn của cả 10 mức về thang 10 mức (Rating_Scale); reset range thì mọi mức bật lại. KPI còn Default đổi theo (BR-07.1).'
-          : 'Phần được chọn của cả 10 mức về rubric chung của template (KPI Number: % × target). Reset cả hai thì rubric về Default và lại theo rubric chung (BR-07.1).'} />
+          ? 'Phần được chọn của cả 10 mức trở về thang mặc định; reset range thì mọi mức bật lại. KPI còn Default đổi theo (BR-07.1).'
+          : 'Phần được chọn của cả 10 mức trở về rubric chung của template (KPI Number: % × target). Reset cả hai thì rubric về Default và lại theo rubric chung (BR-07.1).'} />
     </div>
   )
 }

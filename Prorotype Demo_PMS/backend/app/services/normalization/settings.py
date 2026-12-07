@@ -93,7 +93,7 @@ def save(db: Session, actor: Actor, rows: list[dict], min_size: int | None) -> d
             fields[f'{code}.tolerance'] = 'Mức lệch cho phép từ 0% tới 100%'
         for key, v in (('standard_share', share), ('tolerance', tol)):     # column Numeric(5,4): 2 decimals of a percent
             if v != v.quantize(Decimal('0.0001')):
-                fields[f'{code}.{key}'] = 'Tối đa 2 chữ số lẻ ở % (ví dụ 12.35%)'
+                fields[f'{code}.{key}'] = 'Tối đa 2 chữ số thập phân ở % (ví dụ 12.35%)'
     total = sum(Decimal(str(by[c]['standard_share'])) for c in ORDER)
     if total != Decimal(1):
         fields['total'] = f'Tổng tỷ lệ chuẩn phải là 100% (đang là {total * 100:g}%)'

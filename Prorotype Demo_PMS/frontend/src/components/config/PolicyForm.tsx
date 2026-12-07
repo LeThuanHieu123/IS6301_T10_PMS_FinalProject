@@ -41,8 +41,8 @@ export default function PolicyForm({ initial, code, locked = {}, fixedCampuses =
     setErrors(error ? fieldErrors(error) : {})
   }
   const attrs = (id: keyof PolicyIn) => ({ id: `pf-${id}`, 'aria-invalid': !!errors[id], 'aria-describedby': errors[id] || locked[id] ? `pf-${id}-msg` : undefined })
-  const field = (id: keyof PolicyIn, label: string, input: ReactElement<{ disabled?: boolean }>, note?: string) => (
-    <FormField key={id} id={`pf-${id}`} label={label} required error={errors[id]} note={locked[id] ?? note}>
+  const field = (id: keyof PolicyIn, label: string, input: ReactElement<{ disabled?: boolean }>, note?: string, className?: string) => (
+    <FormField key={id} id={`pf-${id}`} label={label} required error={errors[id]} note={locked[id] ?? note} className={className}>
       {locked[id] ? cloneElement(input, { disabled: true }) : input}
     </FormField>
   )
@@ -70,8 +70,8 @@ export default function PolicyForm({ initial, code, locked = {}, fixedCampuses =
             aria-describedby={errors.description ? 'pf-description-msg' : undefined} onChange={(x) => set({ description: x })} />
         </FormField>
       </section>
-      <section aria-label="Dùng ở Year-End" className="grid gap-4 rounded-xl border bg-muted/60 p-4 md:grid-cols-4">
-        <div className="md:col-span-4"><h3 className="text-base font-semibold">Dùng ở Year-End</h3><p className="text-sm text-muted-foreground">Khóa khi một chu kỳ đã chốt policy sang Year-End</p></div>
+      <section aria-label="Dùng ở Year-End" className="grid gap-4 rounded-xl border bg-muted/60 p-4 md:grid-cols-2">
+        <div className="md:col-span-2"><h3 className="text-base font-semibold">Dùng ở Year-End</h3><p className="text-sm text-muted-foreground">Khóa khi một chu kỳ đã chốt policy sang Year-End</p></div>
         {field('self_weight', 'Tỷ lệ self (%)', numInput('self_weight'))}
         <FormField id="pf-l1" label="Tỷ lệ L1 (%)" note={locked.self_weight ?? 'Hệ thống tính: 100 - tỷ lệ self'}>
           <Input id="pf-l1" disabled type="number" value={l1} placeholder="Tự tính" aria-describedby="pf-l1-msg" />
@@ -79,8 +79,8 @@ export default function PolicyForm({ initial, code, locked = {}, fixedCampuses =
         {field('self_ext_max_days', 'Số ngày làm việc gia hạn tối đa', numInput('self_ext_max_days'))}
         {field('l1_late_last_date', 'Hạn đánh giá tối đa của L1', <Input {...attrs('l1_late_last_date')} type="date" value={v.l1_late_last_date ?? ''} onChange={(e) => set({ l1_late_last_date: e.target.value || null })} />)}
       </section>
-      <section aria-label="Cửa sổ điều chỉnh mục tiêu" className="grid gap-4 rounded-xl border bg-muted/60 p-4 md:grid-cols-4">
-        <div className="md:col-span-4"><h3 className="text-base font-semibold">Cửa sổ điều chỉnh mục tiêu</h3><p className="text-sm text-muted-foreground">Ngày lịch; khóa khi chu kỳ bắt đầu giao mục tiêu</p></div>
+      <section aria-label="Cửa sổ điều chỉnh mục tiêu" className="grid gap-4 rounded-xl border bg-muted/60 p-4 md:grid-cols-2">
+        <div className="md:col-span-2"><h3 className="text-base font-semibold">Cửa sổ điều chỉnh mục tiêu</h3><p className="text-sm text-muted-foreground">Ngày lịch; khóa khi chu kỳ bắt đầu giao mục tiêu</p></div>
         {field('goal_lock_days', 'Số ngày khóa trước ngày mở Mid-Year', numInput('goal_lock_days'))}
         {field('goal_resubmit_days', 'Số ngày Submit lại mục tiêu', numInput('goal_resubmit_days'))}
       </section>
