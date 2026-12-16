@@ -1,6 +1,7 @@
 """INC-9 Dashboard UX rework: every chart prints the numbers of the report API, nothing else (BR-36.6, BR-27.2, DR-14).
 Each test reads the same endpoint the page reads, with the same token, and checks the chart against it, plus a few
 figures of the scenario itself so a wrong API would not pass silently either."""
+import re
 from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
@@ -55,8 +56,19 @@ def test_overview_charts_print_the_api_numbers(page, login):
     expect(legend).to_contain_text('Actual (Pre Norm)')
     expect(legend).not_to_contain_text('Final (Post Norm)')
     warn = next(t for t in tab['tables'] if t['title'].startswith('Cảnh báo lệch'))
-    expect(page.get_by_text(f"{len(warn['rows'])} mức lệch guideline quá dung sai")).to_be_visible()
-    expect(page.get_by_text('mức 2B: lệch +18,95 điểm %')).to_be_visible()
+    bar = page.locator('main').get_by_role('status').filter(has_text='mức lệch guideline')
+    expect(bar).to_contain_text(f"{len(warn['rows'])} mức lệch guideline")
+    expect(bar).to_contain_text('Ngoài mức lệch cho phép của từng mức.')
+    expect(bar).to_contain_text('Actual (Pre Norm)')
+    expect(bar).to_contain_text('2B: Ideal 5 nhân viên (12%) · Actual 13 nhân viên (30,95%) · lệch +18,95 điểm phần trăm')
+    expect(bar).to_contain_text('lệch −')
+    bar_text = bar.inner_text()
+    assert not re.search(r'\d+,\d+ nhân viên', bar_text), bar_text
+    assert not re.search(r'dung sai', page.locator('main').inner_text(), re.I)
+    people_tbl = page.get_by_role('table', name='Tiến độ từng nhân viên')
+    emp22_row = people_tbl.get_by_role('row').filter(has_text='EMP-022')
+    expect(emp22_row).to_contain_text('Lâm Thị Thu')
+    expect(emp22_row).not_to_contain_text('EMP-020')
 
 
 @pytest.mark.ts('TS-20.1')
@@ -95,6 +107,18 @@ def test_report_charts_d1_d6_d10_match_the_api(page, login):
     for i, r in enumerate(impact):
         expect(bars.nth(i)).to_have_attribute('aria-label', f"{r['Campus / nhân viên']}: Xuống mức {r['Xuống mức']}, Lên mức {r['Lên mức']}")
     assert up + down > 0, 'S-PUB2026 moves people between levels'
+    impact_tbl = page.get_by_role('table', name='Mức áp dụng và tác động')
+    expect(impact_tbl).to_contain_text('Campus Hà Nội')
+    expect(impact_tbl).to_contain_text('NL-M15 (−15%)')
+    expect(impact_tbl).to_contain_text('Theo mức gợi ý của campus')
+    expect(bars.first).to_contain_text('NL-M15 (−15%)')
+    hist_tbl = page.get_by_role('table', name='Lịch sử áp mức')
+    expect(hist_tbl).to_contain_text('NL-M15 (−15%)')
+    time_cells = hist_tbl.locator('tbody tr').first.get_by_role('cell').last.inner_text()
+    assert re.fullmatch(r'\d{2}/\d{2}/\d{4} \d{2}:\d{2}', time_cells), time_cells
+    d10_text = page.locator('main').inner_text()
+    assert not re.search(r'\bpool\b', d10_text, re.I)
+    assert not re.search(r'dung sai', d10_text, re.I)
 
 
 @pytest.mark.ts('TS-20.1')
@@ -112,6 +136,14 @@ def test_campus_hr_sees_final_line_after_publish_and_employee_tab(page, login):
         expect(row).to_contain_text(vn(r['Actual (Pre Norm) %']))
         if r['Final (Post Norm) %'] is not None:
             expect(row).to_contain_text(vn(r['Final (Post Norm) %']))
+    warn_bar = page.locator('main').get_by_role('status').filter(has_text='mức lệch guideline')
+    warn_text = warn_bar.inner_text()
+    assert warn_text.index('Final (Post Norm)') < warn_text.index('Actual (Pre Norm)')
+    assert not re.search(r'\d+,\d+ nhân viên', warn_text), warn_text
+    assert not re.search(r'dung sai', page.locator('main').inner_text(), re.I)
+    warn_tbl = page.get_by_role('table', name='Cảnh báo lệch guideline trong phạm vi được xem')
+    expect(warn_tbl.get_by_role('columnheader', name='Đường', exact=True)).to_be_visible()
+    expect(warn_tbl.get_by_role('columnheader', name='Lệch (điểm phần trăm)', exact=True)).to_be_visible()
 
     tok = login('EMP-022', '/dashboard')
     mine = next(t for t in api('/api/dashboard/overview?year=2026', token=tok)['tabs'] if t['role'] == 'EMP')
@@ -122,5 +154,9 @@ def test_campus_hr_sees_final_line_after_publish_and_employee_tab(page, login):
     result = page.get_by_role('list', name='Kết quả theo chu kỳ')
     expect(result.get_by_role('listitem').filter(has_text='Final rating')).to_contain_text('2B')
     expect(result.get_by_role('listitem').filter(has_text='Điểm Self')).to_contain_text('8.0800')
+    expect(result.get_by_role('listitem').filter(has_text='Điểm sau chuẩn hóa')).to_have_count(0)
     expect(result).to_contain_text('Chu kỳ 2026')                         # a year, never "2.026"
     expect(page.get_by_role('columnheader', name='Mã nhân viên')).to_have_count(0)
+    expect(page.get_by_role('columnheader', name='Điểm trước chuẩn hóa', exact=True)).to_have_count(0)
+    expect(page.get_by_role('columnheader', name='Giai đoạn', exact=True)).to_be_visible()
+    expect(page.get_by_role('columnheader', name='Chu kỳ', exact=True)).to_have_count(0)

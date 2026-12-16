@@ -20,7 +20,7 @@ export default function DivergingBars({ label, rows, downLabel, upLabel }: Props
             className="grid grid-cols-[minmax(7rem,12rem)_minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-3">
             <div className="min-w-0">
               <div className="truncate text-sm font-medium" title={r.label}>{r.label}</div>
-              {r.sub && <div className="truncate text-xs text-muted-foreground">{r.sub}</div>}
+              {r.sub && <div className="truncate text-xs text-muted-foreground" title={r.sub}>{r.sub}</div>}
             </div>
             <div className="flex items-center justify-end gap-2 border-r-2 border-muted-foreground/40 pr-1">
               <span className="text-sm font-semibold tabular-nums">{r.down}</span>

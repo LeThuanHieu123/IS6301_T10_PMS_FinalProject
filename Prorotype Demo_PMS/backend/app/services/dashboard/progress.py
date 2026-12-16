@@ -5,6 +5,7 @@ from app.core.visibility import YE_AFTER_L1, YE_AFTER_SELF
 from app.services.dashboard.scope import l1_key
 from app.services.dashboard.tables import PERSON, metric, percent, person, table
 from app.services.goal.match import RESULT_LABEL
+from app.services.org.people import display_name
 from app.services.yearend.window import due
 
 STEPS = ('Giao mục tiêu', 'Nộp mục tiêu', 'Tự đánh giá Mid-Year', 'L1 đánh giá Mid-Year',
@@ -47,7 +48,8 @@ def d1(db, rows, day):
             groups[(label, code)].append(row)
             if delays and code:
                 late[label, code] += 1
-        people.append([*person(row), e.dept_code, live_rater or 'Chưa có người đánh giá', gs.status,
+        rater_name = display_name(db, live_rater) if live_rater else 'Chưa có người đánh giá'
+        people.append([*person(row), e.dept_code, rater_name, gs.status,
                        delays or None, gs.my_incomplete == 'Y', gs.l1_missing == 'Y'])
     issues = [
         ['Mid-Year chưa hoàn tất', sum(r.sheet.my_incomplete == 'Y' for r in rows)],

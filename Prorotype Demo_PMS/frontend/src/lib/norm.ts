@@ -33,6 +33,11 @@ export function levelPct(code: string): number {
   return code[3] === 'M' ? -n : n
 }
 
+/** "NL-M05" → "NL-M05 (−5%)", "NL-000" → "NL-000 (0%)", "NL-P05" → "NL-P05 (+5%)". */
+export function levelLabel(code: string): string {
+  return /^NL-(000|[MP]\d{2})$/.test(code) ? `${code} (${pctText(String(levelPct(code)))})` : code
+}
+
 /** One step up / down in the 7 levels −15% … +15% (docx Bảng 41: nút ↑ ↓ chuyển qua 7 mức). */
 export function stepLevel(current: string | null | undefined, dir: 1 | -1, codes: string[]): string | null {
   const i = codes.indexOf(current ?? 'NL-000')

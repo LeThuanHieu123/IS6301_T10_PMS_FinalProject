@@ -18,8 +18,8 @@ from app.services.normalization import apply, board, calc, publish
 from app.services.normalization import pool as P
 
 CHR = 'EMP-004'
-REASON_C01 = 'Pool đánh giá cao hơn bell curve chuẩn'
-REASON_ALL = 'Theo mức gợi ý của pool'
+REASON_C01 = 'Campus đánh giá cao hơn bell curve chuẩn'
+REASON_ALL = 'Theo mức gợi ý của campus'
 
 
 def _late_until_1212(db: Session) -> None:
@@ -57,9 +57,9 @@ def _publish_2026(db: Session) -> None:
     publish_all(db)
 
 
-register(Scenario('S-NORM1212', 'TS-32.2 ngày 12/12/2026: pool C04 còn EMP-059 chờ L1 nên chưa publish được; sau S-YE2026L1',
+register(Scenario('S-NORM1212', 'TS-32.2 ngày 12/12/2026: campus C04 còn EMP-059 chờ L1 nên chưa publish được; sau S-YE2026L1',
                   dt.date(2026, 12, 12), _late_until_1212, 'INC-8'))
-register(Scenario('S-NORM2026', 'Chuẩn hóa ngày 17/12/2026: Corporate HR EMP-004 áp −15% cho pool C01, chưa publish (TS-22.1, '
+register(Scenario('S-NORM2026', 'Chuẩn hóa ngày 17/12/2026: Corporate HR EMP-004 áp −15% cho campus C01, chưa publish (TS-22.1, '
                   'TS-14.1); sau S-YELATE2026', dt.date(2026, 12, 17), _c01_minus_15, 'INC-8'))
-register(Scenario('S-PUB2026', 'Công bố ngày 21/12/2026: mọi pool áp mức gợi ý rồi publish (TS-22.1 sau publish, TS-28.2, TS-34.3, '
+register(Scenario('S-PUB2026', 'Công bố ngày 21/12/2026: mọi campus áp mức gợi ý rồi publish (TS-22.1 sau publish, TS-28.2, TS-34.3, '
                   'TS-32.2); sau S-YELATE2026', dt.date(2026, 12, 21), _publish_2026, 'INC-8'))

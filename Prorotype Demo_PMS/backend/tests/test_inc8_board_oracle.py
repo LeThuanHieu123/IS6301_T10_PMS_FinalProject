@@ -20,7 +20,7 @@ from inc7a_helpers import GS_022, login
 from app.scenarios.inc7b_yearend import ye_late_2026
 
 D = Decimal
-REASON = 'Pool đánh giá cao hơn bell curve chuẩn'
+REASON = 'Campus đánh giá cao hơn bell curve chuẩn'
 
 # pool: (people, pool mean 6 digits, gap 6 digits, suggested pct, members). C01 = sheet minus EMP-027 (10 → 7.3, 5B self)
 # and EMP-074 (7.4 → 6.684, 5B self): 125.042 ÷ 19; C04 = sheet minus EMP-059 (no L1 rating): 18.5 ÷ 5, exactly the minimum

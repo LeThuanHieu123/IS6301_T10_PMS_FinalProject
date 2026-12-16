@@ -2,7 +2,7 @@
 - reference rows of sheet Normalization: the 7 levels NL-M15 … NL-P15 (rows 5 - 11), the guideline of the 10 rating
   levels (rows 16 - 25: standard share, tolerance), the Settings row (minimum people of a pool = 5, BR-25.2);
 - the normalization of cycle 2025 (already Closed in the xlsx): each pool gets its suggested level (No Change under the
-  minimum) with the reason "Theo mức gợi ý của pool", by Corporate HR EMP-004 on 10/12/2025, then is published on
+  minimum) with the reason "Theo mức gợi ý của campus", by Corporate HR EMP-004 on 10/12/2025, then is published on
   12/12/2025: 43 goal sheets Published with norm_pct / final_score / final_level, records Confirmed, and the settings
   kept for each published cycle (default settings, BR-27.3; CR-034, decision 0036 C2). Written directly
   with History rows of those dates (the cycle is Closed, so the screens' commands cannot run), with the same arithmetic
@@ -32,7 +32,7 @@ YEAR = 2025
 CHR = 'EMP-004'
 APPLIED_AT = dt.datetime(2025, 12, 10, 10, 0, tzinfo=TZ)
 PUBLISHED_AT = dt.datetime(2025, 12, 12, 16, 0, tzinfo=TZ)
-REASON = 'Theo mức gợi ý của pool'
+REASON = 'Theo mức gợi ý của campus'
 EXPECTED_L6 = {'normalization_level': 7, 'guideline_distribution': 10, 'published_2025': 43, 'setting_snapshot': 5}
 
 

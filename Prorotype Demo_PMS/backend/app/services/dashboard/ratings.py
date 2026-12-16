@@ -85,18 +85,23 @@ def analysis(db, rows):
                   ([*key, avg(v)] for key, v in sorted(kras.items())))]
 
 
-def history(db, rows):
+def history(db, rows, staff=False):
+    show_norm = any(r.role != 'EMP' for r in rows) if rows else staff
     results, ratings, kras, comments = [], [], [], []
     for row in rows:
         g, role = row.sheet, row.role
         display = final(db, role, g)
         pre = vis.can_see(role, vis.YE_SCORE, g) and g.pre_norm_score is not None
         recorded_l1 = display_name(db, g.l1_emp_code) if g.l1_emp_code else None
+        scores = (
+            [g.ye_self_score if pre or display else None, g.pre_norm_score if pre else None,
+             g.norm_pct * 100 if g.status == 'Published' and role != 'EMP' and g.norm_pct is not None else None,
+             g.ye_l1_score if pre or display else None, display['score'] if display else None]
+            if show_norm else
+            [g.ye_self_score if pre or display else None, g.ye_l1_score if pre or display else None]
+        )
         results.append([*person(row), row.cycle.appraisal_year, row.cycle.status, display['level'] if display else None,
-                        g.ye_self_score if pre or display else None, g.pre_norm_score if pre else None,
-                        g.norm_pct * 100 if g.status == 'Published' and role != 'EMP' and g.norm_pct is not None else None,
-                        g.ye_l1_score if pre or display else None, display['score'] if display else None,
-                        recorded_l1, display['note'] or display['message'] if display else None])
+                        *scores, recorded_l1, display['note'] or display['message'] if display else None])
         if pre:
             kras.extend([*person(row), k['kra_code'], k['kra_name'], k['score']] for k in scoring.view(db, g)['kras'])
         my_self = vis.can_see(role, vis.MY_SELF, g)
@@ -110,8 +115,10 @@ def history(db, rows):
                 ratings.append([*person(row), x.kra_code, x.kpi_code, x.kpi_name, x.my_self_level if my_self else None,
                                 x.my_l1_level if my_l1 else None, x.ye_self_level if ye_self else None,
                                 x.ye_l1_level if ye_l1 else None])
-    return [table('Kết quả theo chu kỳ', (*PERSON, 'Năm', 'Chu kỳ', 'Final rating', 'Điểm Self', 'Điểm trước chuẩn hóa',
-                                           'Mức chuẩn hóa (%)', 'Điểm L1', 'Điểm sau chuẩn hóa', 'L1 đã lưu', 'Ghi chú'), results),
+    columns = ((*PERSON, 'Năm', 'Giai đoạn', 'Final rating', 'Điểm Self', 'Điểm trước chuẩn hóa',
+                'Mức chuẩn hóa (%)', 'Điểm L1', 'Điểm sau chuẩn hóa', 'L1 đã lưu', 'Ghi chú') if show_norm else
+               (*PERSON, 'Năm', 'Giai đoạn', 'Final rating', 'Điểm Self', 'Điểm L1', 'L1 đã lưu', 'Ghi chú'))
+    return [table('Kết quả theo chu kỳ', columns, results),
             table('So sánh Mid-Year và Year-End', (*PERSON, 'KRA', 'Mã KPI', 'KPI', 'Mid-Year Self', 'Mid-Year L1',
                                                     'Year-End Self', 'Year-End L1'), ratings),
             table('Điểm KRA', (*PERSON, 'Mã KRA', 'KRA', 'Điểm Year-End'), kras),

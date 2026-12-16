@@ -7,7 +7,7 @@ from inc7a_helpers import GS_022, login  # noqa: F401
 
 from app.scenarios.inc7b_yearend import ye_late_2026
 
-REASON = 'Pool đánh giá cao hơn bell curve chuẩn'
+REASON = 'Campus đánh giá cao hơn bell curve chuẩn'
 
 
 def late(db, day: dt.date = dt.date(2026, 12, 16)) -> None:

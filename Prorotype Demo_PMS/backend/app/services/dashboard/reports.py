@@ -47,7 +47,7 @@ def get_report(db, actor, roles, report_id, year, compare_year, filters, day):
         'D6': lambda: ratings.trends(db, rows, all_rows),
         'D7': lambda: distribution.d7(db, scoped, rows, all_rows, year, compare_year, filters),
         'D8': lambda: ratings.analysis(db, rows),
-        'D9': lambda: ratings.history(db, rows),
+        'D9': lambda: ratings.history(db, rows, staff=bool(roles - {'EMP'})),
         'D10': lambda: distribution.d10(db, scoped, rows, cycles, filters),
     }
     campuses = (c.org_code for c in cycles if 'CHR' in roles or c.org_code in scoped.campuses)

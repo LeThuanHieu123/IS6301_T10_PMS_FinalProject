@@ -1,6 +1,7 @@
 // Reading the report tables of menu 1 (INC-9). The backend sends every report as titled tables (the same rows go to
 // Excel); the charts only pick columns out of them by their header, never compute a business figure of their own.
 import type { DashboardMetric, DashboardTable } from '@/data/dashboard'
+import { fmtAt } from '@/lib/stamps'
 
 export type Cell = DashboardTable['rows'][number][number]
 
@@ -31,13 +32,14 @@ export const numText = (n: number) => (Number.isInteger(n) ? String(n) : decimal
 /** "89,47%"; null → "—". */
 export const pctText = (n: number | null) => (n === null ? '—' : `${numText(n)}%`)
 
-/** Text of a table cell: — when empty, Có / Không, numbers as numText, ISO dates as dd/mm/yyyy. */
+/** Text of a table cell: — when empty, Có / Không, numbers as numText, ISO dates as dd/mm/yyyy, timestamps as dd/mm/yyyy HH:mm. */
 export function cellText(value: Cell): string {
   if (value === null) return '—'
   if (typeof value === 'boolean') return value ? 'Có' : 'Không'
   if (typeof value === 'number' || /^-?\d+(\.\d+)?$/.test(value)) return numText(Number(value))
   if (/^-?\d+(\.\d+)?%$/.test(value)) return pctText(Number(value.slice(0, -1)))
   if (/^\d{4}-\d\d-\d\d$/.test(value)) return value.split('-').reverse().join('/')
+  if (/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(value)) return fmtAt(value)
   return value
 }
 

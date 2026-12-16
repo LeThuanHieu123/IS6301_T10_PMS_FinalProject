@@ -5,7 +5,7 @@ import ListPanel from '@/components/ds/ListPanel'
 import StatusBadge from '@/components/StatusBadge'
 import type { DashboardTable } from '@/data/dashboard'
 import { cellText } from '@/lib/dashboardData'
-import { score4 } from '@/lib/norm'
+import { levelLabel, score4 } from '@/lib/norm'
 
 type Props = {
   table: DashboardTable
@@ -23,7 +23,7 @@ const EMPTY: Record<string, string> = {
 const WRAP = ['Ghi chú', 'Lý do', 'Nhân viên', 'Nhận xét', 'KPI', 'KRA', 'Trễ hạn']
 
 /** One report table of menu 1: its chart (components/dashboard/visuals) and the numbers under it in the PMS table.
- *  Status and cycle cells are badges; scores show 4 digits with the 6 in the tooltip (ADR-09); empty cells "—". */
+ *  Status and D9 stage cells are badges; scores show 4 digits with the 6 in the tooltip (ADR-09); empty cells "—". */
 export default function ReportData({ table, href, overview, hide = [] }: Props) {
   const visual = visualOf(table, overview)
   const shown = table.columns.map((label, index) => ({ label, index })).filter((c) => !hide.includes(c.label))
@@ -32,7 +32,10 @@ export default function ReportData({ table, href, overview, hide = [] }: Props) 
     key: String(index), header: label, width: WRAP.includes(label) ? undefined : '7rem', wrap: WRAP.includes(label),
     cell: (row: (typeof rows)[number]) => {
       const value = row.values[index] ?? null
-      if ((label === 'Trạng thái' || label === 'Chu kỳ') && typeof value === 'string') return <StatusBadge status={value} />
+      if ((label === 'Trạng thái' || (label === 'Giai đoạn' && table.title === 'Kết quả theo chu kỳ')) && typeof value === 'string') {
+        return <StatusBadge status={value} />
+      }
+      if (label === 'Mức' && typeof value === 'string' && value.startsWith('NL-')) return levelLabel(value)
       if (label.startsWith('Điểm ') && value !== null && typeof value !== 'boolean') {
         return <span className="tabular-nums" title={String(value)}>{score4(String(value))}</span>
       }

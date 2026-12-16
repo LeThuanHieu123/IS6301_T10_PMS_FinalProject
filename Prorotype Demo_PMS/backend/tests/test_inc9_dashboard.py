@@ -6,20 +6,36 @@ from inc8_helpers import CHR_004, EMP_022, L1_020, login, ok, user
 @pytest.mark.req('PM-37', 'OV-EMP', 'D9', 'DR-34')
 @pytest.mark.ts('TS-20.1')
 def test_employee_dashboard_and_closed_cycle(db, client):
+    from io import BytesIO
+    from zipfile import ZipFile
+
+    masked = ('Điểm trước chuẩn hóa', 'Mức chuẩn hóa (%)', 'Điểm sau chuẩn hóa')
     headers = login(client, EMP_022)
-    overview = ok(client.get('/api/dashboard/overview', headers=headers))
+    overview = ok(client.get('/api/dashboard/overview?year=2025', headers=headers))
     assert [tab['role'] for tab in overview['tabs']] == ['EMP']
     assert [r['id'] for r in overview['reports']] == ['D9']
+    ov_result = next(t for t in overview['tabs'][0]['tables'] if t['title'] == 'Kết quả theo chu kỳ')
+    assert all(col not in ov_result['columns'] for col in masked)
     for suffix in ('D5', 'D5/export'):
         assert client.get(f'/api/dashboard/reports/{suffix}', headers=headers).status_code == 403
 
     report = ok(client.get('/api/dashboard/reports/D9?year=2025', headers=headers))
+    cols = report['tables'][0]['columns']
+    assert 'Giai đoạn' in cols and 'Chu kỳ' not in cols
+    assert all(col not in cols for col in masked)
     rows = report['tables'][0]['rows']
     assert [row[0] for row in rows] == ['EMP-022']
     assert rows[0][5] in {'1A', '1B', '2A', '2B', '3A', '3B', '4A', '4B', '5A', '5B'}
-    assert rows[0][7:9] == [None, None]
+    assert rows[0][6] is not None and rows[0][7] is not None
     file = client.get('/api/dashboard/reports/D9/export?year=2025', headers=headers)
     assert file.status_code == 200 and file.content.startswith(b'PK')
+    with ZipFile(BytesIO(file.content)) as z:
+        sheet_xml = z.read('xl/worksheets/sheet1.xml').decode()
+        assert all(col not in sheet_xml for col in masked)
+
+    corp_d9 = ok(client.get('/api/dashboard/reports/D9?year=2025&employee=EMP-022', headers=login(client, CHR_004)))['tables'][0]
+    assert all(col in corp_d9['columns'] for col in masked)
+    assert all(corp_d9['rows'][0][i] is not None for i in (7, 8, 10))
 
 
 @pytest.mark.br('BR-36.9@INC-9')
@@ -74,8 +90,11 @@ def test_role_and_stage_visibility(db, client):
             assert total == 16
         expected = {code: round(Decimal(count) * 100 / total - Decimal(ideal), 2)
                     for code, ideal, count, *_ in rows[0]['rows'] if abs(Decimal(count) * 100 / total - Decimal(ideal)) > 5}
-        scoped_alerts = {r[2]: round(Decimal(r[3]), 2) for r in rows[-1]['rows'] if r[0] == 2026}
+        assert rows[-1]['columns'] == ['Năm', 'Đường', 'Mức', 'Ideal (nhân viên)', 'Ideal (%)',
+                                       'Thực tế (nhân viên)', 'Thực tế (%)', 'Lệch (điểm phần trăm)']
+        scoped_alerts = {r[2]: round(Decimal(r[7]), 2) for r in rows[-1]['rows'] if r[0] == 2026}
         assert scoped_alerts == expected
+        assert all(isinstance(r[3], int) and isinstance(r[5], int) for r in rows[-1]['rows'])
         assert rows[-1]['title'] == 'Cảnh báo lệch guideline trong phạm vi được xem'
         own_tab_alerts = next(t for t in overview(staff)['tables'] if t['title'] == rows[-1]['title'])
         assert own_tab_alerts['rows'] == [r for r in rows[-1]['rows'] if r[0] == 2026]
@@ -83,20 +102,32 @@ def test_role_and_stage_visibility(db, client):
         assert Decimal(d9[7]) == Decimal('7.758')
         assert d9[5] is None and d9[8] is None and d9[10] is None
 
-    employee_row = report('D9', employee)['tables'][0]['rows'][0]
-    assert employee_row[5] is None and employee_row[9] is None
+    masked = ('Điểm trước chuẩn hóa', 'Mức chuẩn hóa (%)', 'Điểm sau chuẩn hóa')
+    emp_d9 = report('D9', employee)['tables'][0]
+    assert all(col not in emp_d9['columns'] for col in masked)
+    employee_row = emp_d9['rows'][0]
+    assert employee_row[5] is None and employee_row[7] is None
     assert client.get('/api/dashboard/reports/D10?year=2026', headers=hr).status_code == 403
 
     ok(publish(client, corp, 'C01'))
-    for staff in (hr, manager):
-        d9 = report('D9', staff, employee='EMP-022')['tables'][0]['rows'][0]
+    for staff in (hr, manager, corp):
+        d9_tbl = report('D9', staff, employee='EMP-022')['tables'][0]
+        assert all(col in d9_tbl['columns'] for col in masked)
+        d9 = d9_tbl['rows'][0]
         assert d9[5] == '2B' and Decimal(d9[10]) == Decimal('6.5943')
-        assert any(row[5] is not None for row in report('D7', staff)['tables'][0]['rows'])
-    employee_row = report('D9', employee)['tables'][0]['rows'][0]
-    assert employee_row[5] == '2B' and employee_row[9] is not None
-    assert employee_row[7:9] == [None, None] and employee_row[10] is None
-    assert employee_row[12] == 'Đã điều chỉnh khi chuẩn hóa'
-    assert {r[0] for r in report('D10', hr)['tables'][0]['rows']} == {'C01'}
+        if staff is not corp:
+            assert any(row[5] is not None for row in report('D7', staff)['tables'][0]['rows'])
+    emp_d9 = report('D9', employee)['tables'][0]
+    assert all(col not in emp_d9['columns'] for col in masked)
+    employee_row = emp_d9['rows'][0]
+    assert employee_row[5] == '2B' and employee_row[7] is not None
+    assert employee_row[9] == 'Đã điều chỉnh khi chuẩn hóa'
+    d10_hr = report('D10', hr)['tables'][0]['rows']
+    assert {r[0] for r in d10_hr} == {'C01'}
+    assert {r[1] for r in d10_hr} == {'Campus Hà Nội'}
+    d10_2025 = ok(client.get('/api/dashboard/reports/D10?year=2025&org=C01', headers=corp))['tables']
+    assert d10_2025[0]['rows'][0][1] == 'Campus Hà Nội'
+    assert d10_2025[0]['rows'][0][5] == 'Theo mức gợi ý của campus'
 
 
 @pytest.mark.br('BR-45.5')
@@ -113,6 +144,8 @@ def test_progress_uses_live_rater_and_backup(db, client):
     ok(client.post('/api/demo/hrms/employee-change', json={'emp_code': 'EMP-036', 'status': 'Inactive'}, headers=headers))
     people = ok(client.get('/api/dashboard/reports/D1?year=2026&org=C02', headers=headers))['tables'][-1]['rows']
     assert {r[0] for r in people if r[4] == 'Chưa có người đánh giá'} >= {'EMP-037', 'EMP-041', 'EMP-076'}
+    named_raters = [r[4] for r in people if r[4] != 'Chưa có người đánh giá']
+    assert named_raters and all(not r.startswith('EMP-') for r in named_raters)
 
 
 @pytest.mark.req('DR-31@INC-9')
@@ -153,16 +186,25 @@ def test_full_cycle_warning_ignores_the_report_filter(db, client):
         return both
 
     before = warnings()
-    assert {r[2]: round(Decimal(r[3]), 2) for r in before} == {
+    assert {r[2]: round(Decimal(r[7]), 2) for r in before} == {
         '2B': Decimal('18.23'), '3A': Decimal('-11.37'), '4A': Decimal('-5.02'),
     }
-    assert all(Decimal(r[4]) > 0 for r in before)
+    assert all(isinstance(r[3], int) and isinstance(r[5], int) for r in before)
     for i in PEOPLE_ROWS:
         sample = POOL[i]
         g = sheet(db, sample[0], 2025)
         g.status, g.final_level = 'Normalized', sample[11]
     db.flush()
     assert warnings() == before
+    d7_xlsx = client.get('/api/dashboard/reports/D7/export?year=2025', headers=actor)
+    assert d7_xlsx.status_code == 200
+    from io import BytesIO
+    from zipfile import ZipFile
+
+    with ZipFile(BytesIO(d7_xlsx.content)) as z:
+        warn_xml = z.read('xl/worksheets/sheet2.xml').decode()
+        assert 'Đường' in warn_xml and 'Ideal (nhân viên)' in warn_xml and 'Lệch (điểm phần trăm)' in warn_xml
+        assert 'Số nhân viên lệch so với chuẩn' not in warn_xml and 'dung sai' not in warn_xml.lower()
 
 
 @pytest.mark.req('D2', 'D3', 'D4', 'D5', 'D6', 'D8')

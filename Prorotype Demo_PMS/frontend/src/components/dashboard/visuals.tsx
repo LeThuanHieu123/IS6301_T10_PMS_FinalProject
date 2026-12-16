@@ -4,12 +4,12 @@ import BellChart from '@/components/dashboard/BellChart'
 import DivergingBars from '@/components/dashboard/DivergingBars'
 import DotCompare from '@/components/dashboard/DotCompare'
 import { GapBars, ProgressHeat } from '@/components/dashboard/GroupedCharts'
+import GuidelineWarning from '@/components/dashboard/GuidelineWarning'
 import Heatmap from '@/components/dashboard/Heatmap'
 import TileRow, { type Tile } from '@/components/dashboard/TileRow'
-import NoticeBanner from '@/components/NoticeBanner'
 import type { DashboardTable } from '@/data/dashboard'
 import { countTrue, distinct, num, numText, pctText, pick, sum } from '@/lib/dashboardData'
-import { score4 } from '@/lib/norm'
+import { levelLabel, score4 } from '@/lib/norm'
 
 /** What goes above the numbers of one report table. `complete`: the visual itself prints every number of the table
  *  (a heatmap, a bar list with values), so the Overview may leave the plain table out; the D page always keeps it. */
@@ -117,30 +117,21 @@ export function visualOf(t: DashboardTable, overview = false): Visual | null {
     ) }
   }
   if (t.title.startsWith('Phân bố ')) return { complete: false, node: <BellChart table={t} /> }
-  if (t.title.startsWith('Cảnh báo lệch')) {
-    if (!rows.length) return { complete: true, node: <NoticeBanner tone="info" title="Không có mức nào lệch guideline quá dung sai" /> }
-    return { complete: true, node: (
-      <NoticeBanner tone="warning" title={`${rows.length} mức lệch guideline quá dung sai`}>
-        <ul className="space-y-0.5">
-          {rows.map((r, i) => {
-            const dev = num(pick(t, r, 'Lệch (điểm %)')) ?? 0
-            return <li key={i}>{`${pick(t, r, 'Năm')} · ${pick(t, r, 'Giai đoạn')} · mức ${pick(t, r, 'Mức')}: lệch ${dev > 0 ? '+' : ''}${numText(dev)} điểm %, ${numText(num(pick(t, r, 'Số nhân viên lệch so với chuẩn')) ?? 0)} nhân viên`}</li>
-          })}
-        </ul>
-      </NoticeBanner>
-    ) }
-  }
+  if (t.title.startsWith('Cảnh báo lệch')) return { complete: true, node: <GuidelineWarning table={t} /> }
   if (t.title === 'Điểm KPI theo campus') return { complete: false, node: scoreGrid(t, 'Mã KPI', 'KPI') }
   if (t.title === 'Điểm KRA theo campus') return { complete: true, node: scoreGrid(t, 'Mã KRA', 'KRA') }
   if (t.title === 'Kết quả theo chu kỳ' && distinct(t, 'Mã nhân viên').length === 1 && rows.length === 1) {
     const r = rows[0]
     const score = (c: string) => { const v = pick(t, r, c); return v === null ? '—' : score4(String(v)) }
-    return { complete: false, node: tiles(t.title, [
-      { label: 'Final rating', value: String(pick(t, r, 'Final rating') ?? '—'), hint: `Chu kỳ ${pick(t, r, 'Năm')}` },
-      { label: 'Điểm Self', value: score('Điểm Self') },
-      { label: 'Điểm L1', value: score('Điểm L1') },
-      { label: 'Điểm sau chuẩn hóa', value: score('Điểm sau chuẩn hóa') },
-    ]) }
+    const items: Tile[] = [
+      ...(t.columns.includes('Final rating')
+        ? [{ label: 'Final rating', value: String(pick(t, r, 'Final rating') ?? '—'), hint: `Chu kỳ ${pick(t, r, 'Năm')}` }]
+        : []),
+      ...['Điểm Self', 'Điểm L1', 'Điểm sau chuẩn hóa']
+        .filter((c) => t.columns.includes(c))
+        .map((c) => ({ label: c, value: score(c) })),
+    ]
+    return { complete: false, node: tiles(t.title, items) }
   }
   if (t.title === 'Điểm KRA' && distinct(t, 'Mã nhân viên').length === 1) {
     return { complete: true, node: <BarList label={t.title} items={rows.map((r) => {
@@ -155,7 +146,7 @@ export function visualOf(t: DashboardTable, overview = false): Visual | null {
         {tiles(t.title, [{ label: 'Nhân viên lên mức', value: numText(sum(t, 'Lên mức')) }, { label: 'Nhân viên xuống mức', value: numText(sum(t, 'Xuống mức')) }])}
         <DivergingBars label={`${t.title} · số nhân viên đổi mức`} downLabel="Xuống mức" upLabel="Lên mức"
           rows={rows.map((r, i) => ({ key: String(i), label: String(pick(t, r, 'Campus / nhân viên')),
-            sub: `${pick(t, r, 'Campus')} · mức ${pick(t, r, 'Mức')}`,
+            sub: `${pick(t, r, 'Campus')} · mức ${levelLabel(String(pick(t, r, 'Mức') ?? ''))}`,
             down: num(pick(t, r, 'Xuống mức')) ?? 0, up: num(pick(t, r, 'Lên mức')) ?? 0 }))} />
       </div>
     ) }

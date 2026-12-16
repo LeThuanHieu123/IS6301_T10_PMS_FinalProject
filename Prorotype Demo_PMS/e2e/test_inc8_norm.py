@@ -33,7 +33,7 @@ def test_corporate_hr_normalizes_and_publishes_c01_then_the_employee_reads_2b(pa
     expect(drawer).to_contain_text('nhân viên đổi rating')                                     # CR-034 B8
     drawer.get_by_role('button', name='Áp mức').click()
     expect(drawer.get_by_text('Nhập lý do')).to_be_visible()                                          # BR-24.2
-    drawer.get_by_label('Lý do').fill('Pool đánh giá cao hơn bell curve chuẩn')
+    drawer.get_by_label('Lý do').fill('Campus đánh giá cao hơn bell curve chuẩn')
     drawer.get_by_role('button', name='Áp mức').click()
     expect(page.get_by_text('Đã áp Scale Down 15% cho campus C01')).to_be_visible()
     row = page.get_by_role('row').filter(has_text='EMP-022')

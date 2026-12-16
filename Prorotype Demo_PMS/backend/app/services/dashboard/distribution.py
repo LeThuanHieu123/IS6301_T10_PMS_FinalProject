@@ -1,11 +1,11 @@
 """Distributions (D7, BR-27.2) and scoped normalization history (D10)."""
 from collections import defaultdict
 
+from app.data.org_tables import OrgUnit
 from app.services.dashboard.scope import Scope, matches
 from app.services.dashboard.tables import table
 from app.services.normalization import calc, history, pool, snapshot
 from app.services.org.people import display_name
-from app.services.rating.score import q6
 
 
 def _rated(row):
@@ -52,9 +52,9 @@ def _distribution(title, before, after):
 
 def alerts(rows, guideline, label):
     before, after = series(rows, guideline)
-    return [[label, phase, data['level_code'], data['deviation'] * 100,
-             q6(abs(data['count'] - data['expected']))]
-            for phase, distributions in (('Actual (Pre Norm)', before), ('Final (Post Norm)', after or []))
+    return [[label, line, data['level_code'], data['expected_people'], data['standard_share'] * 100,
+             data['count'], data['share'] * 100, data['deviation'] * 100]
+            for line, distributions in (('Final (Post Norm)', after or []), ('Actual (Pre Norm)', before))
             for data in distributions if data['warn']]
 
 
@@ -70,7 +70,8 @@ def d7(db, scope: Scope, rows, all_rows, year, compare_year, filters):
         warnings.extend(alerts(comparison, old_guide, compare_year))
     warning_title = ('Cảnh báo lệch guideline toàn chu kỳ' if 'CHR' in scope.roles
                      else 'Cảnh báo lệch guideline trong phạm vi được xem')
-    charts.append(table(warning_title, ('Năm', 'Giai đoạn', 'Mức', 'Lệch (điểm %)', 'Số nhân viên lệch so với chuẩn'), warnings))
+    charts.append(table(warning_title, ('Năm', 'Đường', 'Mức', 'Ideal (nhân viên)', 'Ideal (%)',
+                                        'Thực tế (nhân viên)', 'Thực tế (%)', 'Lệch (điểm phần trăm)'), warnings))
     return charts
 
 
@@ -95,13 +96,16 @@ def d10(db, scope: Scope, rows, cycles, filters):
             target = record.pool_or_emp
             if record.scope_type == pool.POOL and include_pool:
                 members = [r for r in people.values() if r.sheet.final_level and r.sheet.pre_norm_level]
+                org = db.get(OrgUnit, target)
+                target_name = org.org_name if org else target
             elif target in people:
                 r = people[target]
                 members = [r] if r.sheet.final_level and r.sheet.pre_norm_level else []
+                target_name = r.employee.full_name
             else:
                 continue
             delta = [calc.POINTS[r.sheet.final_level] - calc.POINTS[r.sheet.pre_norm_level] for r in members]
-            changes.append([cycle.org_code, target, record.level_code, sum(d > 0 for d in delta),
+            changes.append([cycle.org_code, target_name, record.level_code, sum(d > 0 for d in delta),
                             sum(d < 0 for d in delta), record.reason, display_name(db, record.applied_by)])
     return [table('Mức áp dụng và tác động', ('Campus', 'Campus / nhân viên', 'Mức', 'Lên mức', 'Xuống mức', 'Lý do',
                                                'Người thực hiện'), changes),
