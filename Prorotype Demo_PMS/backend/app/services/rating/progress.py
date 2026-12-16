@@ -89,4 +89,4 @@ def evaluate(line, phase: str, achievement) -> dict:
     else:
         fill = HUNDRED * 2 if p is None else p
     return {'progress': None if p is None else float(p), 'suggested': lvl, 'milestone': milestone,
-            'fill': None if fill is None else float(min(max(fill, Decimal(0)), Decimal(150)))}
+            'fill': None if fill is None else float(min(max(fill, Decimal(0)), Decimal(200)))}

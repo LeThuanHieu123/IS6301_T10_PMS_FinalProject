@@ -4704,6 +4704,11 @@ export interface components {
         ScenarioOut: {
             /** Code */
             code: string;
+            /**
+             * Group
+             * @default standard
+             */
+            group: string;
             /** Owner */
             owner: string;
             /** Target Date */

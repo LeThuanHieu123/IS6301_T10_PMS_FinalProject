@@ -30,7 +30,8 @@ from app.api import (
 from app.core import errors, stamps  # noqa: F401  (stamps: người / thời gian tạo, cập nhật, CR-015)
 from app.core.spec import get_spec
 from app.data import all_tables  # noqa: F401
-from app.scenarios import (  # noqa: F401  (INC-1 - INC-8 scenarios)
+from app.scenarios import (  # noqa: F401  (INC-1 - INC-8 + CR-036 case-study scenarios)
+    case_study_teacher,
     inc1_org,
     inc2_cycle,
     inc3_library,

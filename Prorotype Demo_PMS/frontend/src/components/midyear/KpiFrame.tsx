@@ -42,7 +42,7 @@ export default function KpiFrame({ b, k, editing, edit, error, canFile, open, on
       <section aria-label="Kết quả" className="space-y-5 rounded-xl border bg-muted/40 p-5">
         <KpiNumbers b={b} k={k} editing={editing} edit={edit} error={error} onAchievement={onAchievement} />
         <hr />
-        <KpiProgress k={k} editing={editing} edit={edit} />
+        <KpiProgress key={k.kpi_code} k={k} editing={editing} edit={edit} />
       </section>
       <Labeled label="Rubric đánh giá">
         <div className="flex items-center justify-between gap-3">

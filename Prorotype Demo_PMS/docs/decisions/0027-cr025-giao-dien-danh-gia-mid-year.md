@@ -58,6 +58,7 @@ Nguồn: tin nhắn của BA lead ngày 29/11/2026 sau khi xem demo INC-6 (kèm 
 - **B6 Drawer đánh giá (A9):**
   - Trượt từ phải, có tab "Đánh giá" và "Comment".
   - Thanh progress to có số %.
+  - *(Cập nhật 16/12/2026, CR-035: thay luật thanh không vượt đầy 100% bằng "Vạch 100% + đoạn vượt" tới 200% kèm nhãn "Vượt mục tiêu".)*
   - Chân drawer: Trước / Sau / "KPI 2/10" / Hủy / Lưu. Đang có thay đổi mà bấm Trước / Sau thì tự lưu nháp rồi mới chuyển.
   - Bỏ tag Individual KPI.
 - **B7 Tab Tổng kết (A10, A12):**

@@ -20,15 +20,16 @@ from app.services.yearend import extend, rating
 YEAR_KEY = 'YE-2026'
 
 
-def feed_all(db: Session, fixed: dict[tuple[str, str], Decimal] | None = None) -> None:
-    """The outside systems send a Year-End number for every Auto Rating KPI of 2026, then Demo tools presses Đồng bộ Year-End."""
+def feed_all(db: Session, fixed: dict[tuple[str, str], Decimal] | None = None, cycle_code: str = 'CYC-2026') -> None:
+    """The outside systems send a Year-End number for every Auto Rating KPI of the cycle, then Demo tools presses Đồng bộ Year-End."""
     fixed = fixed or {}
-    for gs in db.scalars(select(GoalSheet).where(GoalSheet.cycle_code == 'CYC-2026', GoalSheet.status == 'MY Completed')
+    for gs in db.scalars(select(GoalSheet).where(GoalSheet.cycle_code == cycle_code, GoalSheet.status == 'MY Completed')
                          .order_by(GoalSheet.goal_sheet_id)):
         levels, _ = l1_steps.plan(db, gs)
         for x in build.lines(db, gs):
             if x.auto_rating == 'Y':
-                value = fixed.get((gs.emp_code, x.kpi_code)) or sample.value_for(x, 'YE', levels[x.kpi_code])
+                key = (gs.emp_code, x.kpi_code)
+                value = fixed[key] if key in fixed else sample.value_for(x, 'YE', levels[x.kpi_code])
                 sync.record(db, gs, x.kpi_code, 'YE', value)
     sync.run(db, 'YE')
 

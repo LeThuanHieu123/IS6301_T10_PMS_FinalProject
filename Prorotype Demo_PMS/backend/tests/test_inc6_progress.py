@@ -59,4 +59,13 @@ def test_lower_is_better_and_zero(db):
             'rubric': _line(db, 'EMP-022', 'ACA-01').rubric}
     ev = progress.evaluate(line, 'MY', Decimal(700))                         # FIN-01 example of decision 0009 M3
     assert (ev['progress'], ev['suggested'], ev['milestone']['reached']) == (107.142857, '2A', True)
-    assert progress.evaluate(line, 'MY', Decimal(0))['suggested'] == '1A'    # DR-35: highest level still on
+    zero = progress.evaluate(line, 'MY', Decimal(0))
+    assert (zero['progress'], zero['suggested'], zero['fill']) == (None, '1A', 200.0)   # DR-35 + CR-035: full overflow up to 200
+
+
+def test_fill_clamp_allows_up_to_200_and_keeps_real_progress(db):
+    aca01 = _line(db, 'EMP-022', 'ACA-01')                                   # Higher, target 80
+    ev180 = progress.evaluate(aca01, 'MY', Decimal(144))                     # 180%: inside 0..200 clamp
+    assert (ev180['progress'], ev180['fill']) == (180.0, 180.0)
+    ev250 = progress.evaluate(aca01, 'MY', Decimal(200))                     # 250%: real progress kept, bar fill clamped at 200
+    assert (ev250['progress'], ev250['fill']) == (250.0, 200.0)

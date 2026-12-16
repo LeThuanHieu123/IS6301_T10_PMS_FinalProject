@@ -26,3 +26,5 @@ export function useEnter(ref: RefObject<HTMLElement | null>, deps: unknown[], y 
     })
   }, { scope: ref, dependencies: deps })
 }
+
+export { useProgressMotion, type ProgressMotionArgs } from '@/lib/progressMotion'

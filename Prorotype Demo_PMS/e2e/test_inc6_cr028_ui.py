@@ -46,8 +46,13 @@ def test_progress_block_one_shape_and_a_number_kpi_has_no_percent(page: Page, lo
     block = d.get_by_role('region', name='Tiến độ', exact=True)
     expect(block).to_contain_text('4,2 điểm / 5')                                                  # BR-17.1: the result itself
     expect(block.get_by_role('progressbar')).to_have_attribute('aria-valuetext', '4,2 điểm / 5')
-    expect(block.get_by_role('progressbar')).to_have_attribute('aria-valuenow', '100')            # 4,2 of a 4,2 target: full bar
-    expect(block).not_to_contain_text('%')
+    expect(block.get_by_role('progressbar')).to_have_attribute('aria-valuenow', '100')            # 4,2 of a 4,2 target: reached knob
+    expect(block.get_by_role('progressbar')).to_have_attribute('aria-valuemax', '200')
+    expect(block.get_by_test_id('progress-target-tick')).to_have_attribute('data-reached', 'true')
+    expect(block.get_by_test_id('progress-overflow')).to_have_count(0)
+    expect(block.get_by_text('Vượt mục tiêu')).to_have_count(0)
+    expect(block.locator('h4 + div')).not_to_contain_text('%')                                    # figure has no % (bar axis has "150%+")
+    expect(block).not_to_contain_text('4,2%')
     expect(block).to_contain_text('Tính theo')
     expect(block).to_contain_text('So với target')
     expect(d).not_to_contain_text('Progress')                                                    # one word in the drawer (B8)
@@ -75,3 +80,31 @@ def test_comment_box_holds_its_tools_and_send_sits_outside(page: Page, login):
     box.fill('Em gửi thầy kế hoạch dự giờ.')
     expect(send).to_be_enabled()
     assert send.evaluate('e => getComputedStyle(e).backgroundColor') == 'rgb(190, 24, 93)'          # Rose, the main colour
+
+
+@pytest.mark.ts('TS-36.1')
+def test_progress_bar_shows_overflow_and_target_tick_above_100(page: Page, login):
+    scenario('S-MY2026')
+    login('EMP-022', '/my-review')
+    d = open_kpi(page, 'COM-01')                                                                  # Number KPI, target 4.2
+    block = d.get_by_role('region', name='Tiến độ', exact=True)
+    bar = block.get_by_role('progressbar')
+    knob = block.get_by_test_id('progress-target-tick')
+    d.get_by_label('Achievement (Emp.)').fill('4.2')                                              # 100%: reached knob, no overflow, no badge
+    expect(bar).to_have_attribute('aria-valuenow', '100')
+    expect(bar).to_have_attribute('aria-valuemax', '200')
+    expect(knob).to_be_visible()
+    expect(knob).to_have_attribute('data-reached', 'true')
+    expect(block.get_by_test_id('progress-overflow')).to_have_count(0)
+    expect(block.get_by_text('Vượt mục tiêu')).to_have_count(0)
+    d.get_by_label('Achievement (Emp.)').fill('4.8')                                              # CR-035: 4.8 / 4.2 ≈ 114.29%
+    expect(bar).to_have_attribute('aria-valuenow', '114')
+    expect(bar).to_have_attribute('aria-valuemax', '200')
+    expect(bar).to_have_attribute('aria-valuetext', '4,8 điểm / 5')
+    expect(block.get_by_test_id('progress-overflow')).to_be_visible()
+    expect(knob).to_be_visible()
+    expect(knob).to_have_attribute('data-reached', 'true')
+    expect(block.get_by_text('Vượt mục tiêu', exact=True)).to_be_visible()
+    expect(block.locator('[role="progressbar"] + div[aria-hidden]')).to_contain_text('100%')
+    knob.hover()
+    expect(block.get_by_text('Mục tiêu · 4,2 điểm / 5', exact=True)).to_be_visible()

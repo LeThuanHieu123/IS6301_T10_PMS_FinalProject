@@ -26,6 +26,8 @@ export default function DemoTools() {
   const [who, setWho] = useState('')
   const scenarios = useQuery({ queryKey: ['scenarios'], queryFn: async () => (await api.GET('/api/demo/scenarios')).data ?? [] })
   const accounts = useQuery({ queryKey: ['demo-accounts'], queryFn: async () => (await api.GET('/api/demo/accounts')).data ?? [] })
+  const caseStudy = (scenarios.data ?? []).filter((s) => s.group === 'case_study')
+  const standard = (scenarios.data ?? []).filter((s) => s.group !== 'case_study')
 
   const refresh = () => qc.invalidateQueries()
   const run = async (label: string, fn: () => Promise<{ error?: unknown }>) => {
@@ -68,10 +70,31 @@ export default function DemoTools() {
             <Button disabled={!who} onClick={switchTo}>Đổi sang tài khoản này</Button>
           </CardContent>
         </Card>
+        <Card className="md:col-span-2">
+          <CardHeader>
+            <CardTitle>Case study: Giáo viên (dùng khi quay video demo)</CardTitle>
+            <CardDescription>Mỗi bước dựng lại dữ liệu từ đầu tới hết bước đó; chạy theo thứ tự B1 → B5.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-2">
+            {caseStudy.map((s) => (
+              <div key={s.code} className="flex items-center justify-between gap-3 rounded-lg border p-3">
+                <div className="min-w-0 text-sm">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-medium">{s.code}</span>
+                    <span className="text-xs text-muted-foreground tabular-nums">{fmt(s.target_date)}</span>
+                  </div>
+                  <div className="text-muted-foreground">{s.title}</div>
+                </div>
+                <Button size="sm" variant="outline" disabled={busy}
+                  onClick={() => run(`Đã dựng ${s.code}`, () => api.POST('/api/demo/scenarios/{code}', { params: { path: { code: s.code } } }))}>Chạy</Button>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
         <Card>
           <CardHeader><CardTitle>Scenario</CardTitle><CardDescription>Luôn bắt đầu bằng reset-demo, rồi chạy thao tác thật tới ngày đích.</CardDescription></CardHeader>
           <CardContent className="space-y-2">
-            {(scenarios.data ?? []).map((s) => (
+            {standard.map((s) => (
               <div key={s.code} className="flex items-center justify-between gap-3 rounded-lg border p-3">
                 <div className="text-sm"><div className="font-medium">{s.code}</div><div className="text-muted-foreground">{s.title}</div></div>
                 <Button size="sm" variant="outline" disabled={busy}

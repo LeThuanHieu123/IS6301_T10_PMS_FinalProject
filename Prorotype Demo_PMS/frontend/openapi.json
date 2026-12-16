@@ -9475,6 +9475,11 @@
       "title": "Code",
       "type": "string"
      },
+     "group": {
+      "default": "standard",
+      "title": "Group",
+      "type": "string"
+     },
      "owner": {
       "title": "Owner",
       "type": "string"

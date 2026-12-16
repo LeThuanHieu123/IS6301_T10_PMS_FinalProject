@@ -20,6 +20,7 @@ class ScenarioOut(BaseModel):
     title: str
     target_date: str
     owner: str
+    group: str = 'standard'
 
 
 class ResetOut(BaseModel):
@@ -36,7 +37,7 @@ def reset(_: Actor = Depends(current_actor), db: Session = Depends(get_db)):
 
 @router.get('/scenarios', response_model=list[ScenarioOut])
 def scenarios():
-    return [ScenarioOut(code=s.code, title=s.title, target_date=s.target_date.isoformat(), owner=s.owner)
+    return [ScenarioOut(code=s.code, title=s.title, target_date=s.target_date.isoformat(), owner=s.owner, group=s.group)
             for s in registry.all_scenarios()]
 
 

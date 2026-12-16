@@ -19,6 +19,7 @@ class Scenario:
     target_date: dt.date
     steps: Callable[[Session], None]
     owner: str
+    group: str = 'standard'
 
 
 _SCENARIOS: dict[str, Scenario] = {}

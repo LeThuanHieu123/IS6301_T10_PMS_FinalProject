@@ -78,7 +78,7 @@ export default function PublishDialog({ b, open, onClose, onShowPending }: Props
         <DialogBody>
           <ul className="space-y-3 text-sm">
             <Row icon={Users}><b className="font-semibold">{info.people} nhân viên</b> trong campus {b.org_code}</Row>
-            <Row icon={CircleCheck} tone="text-emerald-700 dark:text-emerald-300"><b className="font-semibold">{info.normalized} nhân viên</b> đã áp mức</Row>
+            <Row icon={CircleCheck} tone="text-green-800 dark:text-green-300"><b className="font-semibold">{info.normalized} nhân viên</b> đã áp mức</Row>
             {info.pending > 0 && info.pool_level && (
               <Row icon={SlidersHorizontal}>Mức chung đang áp: <b className="font-semibold">{info.pool_level.name} ({pctText(info.pool_level.pct)})</b>, không tự áp cho nhân viên vào sau</Row>
             )}

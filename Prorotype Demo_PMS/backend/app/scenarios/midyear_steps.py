@@ -19,18 +19,19 @@ from app.services.rating import progress, sample
 YEAR_KEY = 'MY-2026'
 
 
-def sheet(db: Session, emp_code: str) -> GoalSheet:
-    return db.scalar(select(GoalSheet).where(GoalSheet.emp_code == emp_code, GoalSheet.cycle_code == 'CYC-2026'))
+def sheet(db: Session, emp_code: str, cycle_code: str = 'CYC-2026') -> GoalSheet:
+    return db.scalar(select(GoalSheet).where(GoalSheet.emp_code == emp_code, GoalSheet.cycle_code == cycle_code))
 
 
-def feed_all(db: Session, fixed: dict[tuple[str, str], Decimal] | None = None) -> None:
-    """The outside systems send a Mid-Year number for every Auto Rating KPI of 2026, then Demo tools presses Đồng bộ."""
+def feed_all(db: Session, fixed: dict[tuple[str, str], Decimal] | None = None, cycle_code: str = 'CYC-2026') -> None:
+    """The outside systems send a Mid-Year number for every Auto Rating KPI of the cycle, then Demo tools presses Đồng bộ."""
     fixed = fixed or {}
-    for gs in db.scalars(select(GoalSheet).where(GoalSheet.cycle_code == 'CYC-2026', GoalSheet.status != 'Exception')
+    for gs in db.scalars(select(GoalSheet).where(GoalSheet.cycle_code == cycle_code, GoalSheet.status != 'Exception')
                          .order_by(GoalSheet.goal_sheet_id)):
         for x in build.lines(db, gs):
             if x.auto_rating == 'Y':
-                value = fixed.get((gs.emp_code, x.kpi_code)) or sample.rate(x, 'MY', f'{YEAR_KEY}-{gs.emp_code}-{x.kpi_code}')[0]
+                key = (gs.emp_code, x.kpi_code)
+                value = fixed[key] if key in fixed else sample.rate(x, 'MY', f'{YEAR_KEY}-{gs.emp_code}-{x.kpi_code}')[0]
                 sync.record(db, gs, x.kpi_code, 'MY', value)
     sync.run(db, 'MY')
 
