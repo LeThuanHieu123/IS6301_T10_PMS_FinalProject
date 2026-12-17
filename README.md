@@ -1,6 +1,6 @@
 # IS6301_T10_PMS_FinalProject
 
-Đồ án cuối kỳ môn Phân tích thiết kế HTTT nâng cao (Nhóm 3): **PMS (Performance Management System)** cho một tập đoàn giáo dục nhiều cơ sở. Tên giả lập: "VietGrowth Group" (1 HQ + 5 campus). Mọi dữ liệu trong repo là dữ liệu mẫu, không có dữ liệu thật.
+Đồ án cuối kỳ môn Phân tích thiết kế HTTT nâng cao (Nhóm 10): **PMS (Performance Management System)** cho một tập đoàn giáo dục nhiều cơ sở. Tên giả lập: "VietGrowth Group" (1 HQ + 5 campus). Mọi dữ liệu trong repo là dữ liệu mẫu, không có dữ liệu thật.
 
 - **Mốc nộp báo cáo đồ án:** trước **07/12/2026**.
 - **BA lead (người duyệt mọi thay đổi nghiệp vụ và giao diện):** Lê Thuận Hiếu (GitHub `LeThuanHieu123`).
